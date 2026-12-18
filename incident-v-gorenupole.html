@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem('color-scheme') ?? 'light dark';
+    } catch (e) {}
+  </script>
+  <title>Инцидент в Горенуполе — Википедия</title>
+  <link rel="icon" type="image/svg+xml" href="assets/wiki-globe.svg">
+  <link rel="stylesheet" href="css/wiki.css">
+</head>
+<body>
+  <a class="mw-jump-link" href="#content">Перейти к содержимому</a>
+  <div id="mobile-drawer-backdrop" class="mobile-drawer-backdrop" aria-hidden="true"></div>
+
+  <!-- Vector 2022 Top Header -->
+  <div class="vector-header-container">
+    <header class="vector-header">
+      <div class="vector-header-start">
+        <button type="button" class="vector-icon-btn" id="toggle-left-menu" aria-label="Содержание и меню" title="Содержание и меню">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path d="M1 3v2h18V3zm0 8h18V9H1zm0 6h18v-2H1z"/>
+          </svg>
+        </button>
+        <a href="index.html" class="mw-logo">
+          <img class="mw-logo-icon" src="assets/wiki-globe.svg" alt="" width="46" height="46">
+          <span class="mw-logo-container">
+            <span class="mw-logo-wordmark">ВИКИПЕДИЯ</span>
+            <span class="mw-logo-tagline">Свободная энциклопедия</span>
+          </span>
+        </a>
+      </div>
+
+      <div class="vector-header-end">
+        <div class="vector-search-box" role="search">
+          <form class="vector-search-form" id="wiki-search-form" autocomplete="off">
+            <div class="vector-search-input-wrap">
+              <svg class="vector-search-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path d="M12.2 13.6a7 7 0 1 1 1.4-1.4l5.4 5.4-1.4 1.4-5.4-5.4zM8 13a5 5 0 1 0 0-10 5 5 0 0 0 0 10z"/>
+              </svg>
+              <input type="search" id="wiki-search-input" class="vector-search-input" placeholder="Искать в Википедии" aria-label="Искать в Википедии">
+            </div>
+            <button type="submit" class="vector-search-btn">Найти</button>
+          </form>
+          <ul class="vector-search-results" id="wiki-search-results" role="listbox" aria-label="Подсказки поиска"></ul>
+        </div>
+
+        <nav class="vector-user-links" aria-label="Персональные инструменты">
+          <a href="index.html">Заглавная</a>
+          <a href="utyuzhya-imperiya.html">Утюжья империя</a>
+          <a href="vosstanie-v-kovecke-i-ustyanske.html">Восстание 2026</a>
+          <a href="ravnaya-narodnaya-respublika.html">РНР (Миев)</a>
+          <button type="button" class="vector-icon-btn" id="toggle-appearance-menu" aria-label="Внешний вид" title="Внешний вид">
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path d="M10 2a8 8 0 1 0 0 16V2zM0 10a10 10 0 1 1 20 0 10 10 0 0 1-20 0z"/>
+            </svg>
+          </button>
+        </nav>
+      </div>
+    </header>
+  </div>
+
+  <!-- 3-Column Vector 2022 Container -->
+  <div class="mw-page-container">
+    <div class="mw-page-container-inner">
+      <!-- Left Sticky Sidebar: Table of Contents -->
+      <aside class="vector-column-start" aria-label="Содержание статьи">
+        <div class="vector-pinnable-header">
+          <span class="vector-pinnable-header-label">Содержание</span>
+          <a href="index.html" class="vector-pinnable-btn" style="text-decoration:none;">Главная</a>
+        </div>
+
+        <nav aria-label="Оглавление">
+          <ul class="vector-toc-list">
+            <li class="vector-toc-list-item"><a class="vector-toc-link active" href="#top">Начало</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#predystoriya">1 Значение Горенуполя и обстановка перед ударом</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#mehanizm">2 Принцип действия кислородной бомбы</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#hronologiya-udara">3 Хронология удара</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#razrusheniya">4 Масштаб разрушений и жертвы</a></li>
+            <li class="vector-toc-list-item">
+              <a class="vector-toc-link" href="#rassledovanie">5 Расследование и Специальный трибунал</a>
+              <ul class="vector-toc-sublist">
+                <li><a class="vector-toc-link" href="#uliki">5.1 Вещественные улики и данные радаров</a></li>
+                <li><a class="vector-toc-link" href="#versii">5.2 Четыре версии следствия</a></li>
+                <li><a class="vector-toc-link" href="#prigovor">5.3 Итоговое определение суда</a></li>
+              </ul>
+            </li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#posledstviya">6 Политические последствия</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#pamyat">7 В историографии и культуре</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#sm-takzhe">8 См. также</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#primechaniya">9 Примечания</a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <!-- Main Article Content Column -->
+      <main id="content" class="mw-content-container">
+        <div id="top" class="mw-body-header">
+          <h1 class="mw-first-heading">
+            Инцидент в Горенуполе
+            <span class="featured-star" title="Хорошая статья этой Википедии" aria-label="Хорошая статья">★</span>
+          </h1>
+          <button type="button" class="vector-lang-btn" title="Доступна на русском языке">
+            <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path d="M10 0a10 10 0 1 0 10 10A10 10 0 0 0 10 0zm6.93 6h-2.95a15.65 15.65 0 0 0-1.38-3.56A8.03 8.03 0 0 1 16.93 6zM10 2.04c.83 1.2 1.48 2.53 1.91 3.96H8.09c.43-1.43 1.08-2.76 1.91-3.96zM2.26 12A8.1 8.1 0 0 1 2 10c0-.69.09-1.36.26-2h3.38a16.4 16.4 0 0 0-.14 2c0 .68.05 1.35.14 2H2.26zm.81 2h2.95a15.65 15.65 0 0 0 1.38 3.56A8.03 8.03 0 0 1 3.07 14zm2.95-8H3.07a8.03 8.03 0 0 1 4.33-3.56A15.65 15.65 0 0 0 6.02 6zM10 17.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM12.34 12H7.66a14.4 14.4 0 0 1-.16-2c0-.69.06-1.36.16-2h4.68c.1.64.16 1.31.16 2s-.06 1.36-.16 2zm.25 5.56A15.65 15.65 0 0 0 13.98 14h2.95a8.03 8.03 0 0 1-4.34 3.56zM14.36 12c.09-.65.14-1.32.14-2s-.05-1.35-.14-2h3.38c.17.64.26 1.31.26 2s-.09 1.36-.26 2h-3.38z"/>
+            </svg>
+            <span>1 язык</span>
+          </button>
+        </div>
+
+        <div class="vector-page-toolbar" aria-label="Инструменты страницы">
+          <ul class="vector-tab-list">
+            <li class="vector-tab-item selected"><button type="button" data-wiki-tab="article">Статья</button></li>
+            <li class="vector-tab-item"><button type="button" data-wiki-tab="talk">Обсуждение</button></li>
+          </ul>
+          <ul class="vector-tab-list">
+            <li class="vector-tab-item selected"><button type="button" data-wiki-tab="read">Читать</button></li>
+            <li class="vector-tab-item"><button type="button" data-wiki-tab="source">Править код</button></li>
+            <li class="vector-tab-item"><button type="button" data-wiki-tab="history">История</button></li>
+          </ul>
+        </div>
+
+        <div id="siteSub">Материал из Википедии — свободной энциклопедии</div>
+
+        <!-- =================================================================
+             TAB 1: MAIN ENCYCLOPEDIC ARTICLE
+             ================================================================= -->
+        <article class="mw-parser-output wiki-tab-panel active" data-wiki-panel="article">
+          <div class="hatnote">
+            Об общем ходе войны, в рамках которой произошёл удар, см. <a href="vosstanie-v-kovecke-i-ustyanske.html">Восстание в Ковецке и Устянске</a>.
+          </div>
+
+          <!-- AUTHENTIC WIKIPEDIA INCIDENT INFOBOX -->
+          <table class="infobox" aria-label="Карточка события: Инцидент в Горенуполе">
+            <tbody>
+              <tr>
+                <th colspan="2" class="infobox-above">
+                  Инцидент в Горенуполе
+                  <span class="infobox-subtitle">Кислородная бомбардировка Горенуполя · «Горенупольская тайна»</span>
+                </th>
+              </tr>
+              <tr>
+                <td colspan="2" class="infobox-map">
+                  <img src="assets/gorenupol-incident.svg" alt="Схема поражения промышленного центра Горенуполь кислородной бомбой">
+                  <div class="infobox-caption">Зона поражения Центрального промузла Горенуполя и основные версии, рассмотренные Специальным трибуналом</div>
+                </td>
+              </tr>
+              <tr><th colspan="2" class="infobox-header">Общие сведения</th></tr>
+              <tr>
+                <th class="infobox-label">Дата</th>
+                <td>весна — начало лета 2026 года <span style="color:var(--text-subtle);">(во время боёв на подступах к Устянской области)</span><sup class="reference"><a href="#cite_note-1">[1]</a></sup></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Место</th>
+                <td>г. <b>Горенуполь</b>, <a href="utyuzhya-imperiya.html#rezhimnye-oblasti">Устянская область</a> (<a href="utyuzhya-imperiya.html">Утюжья империя</a> / на момент удара контролировалась УНР)</td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Тип события</th>
+                <td>Воздушный удар с применением экспериментальной <b>кислородной бомбы</b></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Объект поражения</th>
+                <td>Центральный промышленный узел Горенуполя (каландровый комбинат, ТЭЦ-2, сортировочная станция, угольные склады)</td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Погибшие</th>
+                <td>не менее <b>1 180</b> (около 940 утюгов и 240 людей)<sup class="reference"><a href="#cite_note-2">[2]</a></sup></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Раненые / повреждённые</th>
+                <td>более <b>2 700</b> (тяжёлое окисление корпусов, ожоги, отравление парами)</td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Материальный ущерб</th>
+                <td>Уничтожено ~68 % промышленных мощностей Горенуполя; выведено из строя 42 заводских корпуса</td>
+              </tr>
+              <tr><th colspan="2" class="infobox-header">Расследование</th></tr>
+              <tr>
+                <th class="infobox-label">Следственный орган</th>
+                <td>Специальный следственный трибунал по делу о бомбардировке Горенуполя (Талын — Миев)</td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Виновник</th>
+                <td><b>Не установлен</b> <span style="color:var(--text-subtle);">(определение суда № 01/Г-2026)</span><sup class="reference"><a href="#cite_note-3">[3]</a></sup></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Основные версии</th>
+                <td>
+                  1. Ошибка авиации Империи<br>
+                  2. Провокация руководства УНР<br>
+                  3. Диверсия «Утюжного сектора»<br>
+                  4. Вмешательство внешней третьей силы
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+          <!-- LEAD SECTION -->
+          <p>
+            <b>Инциде́нт в Горену́поле</b> (в прессе и историографии также <b>Сброс кислородной бомбы на Горенуполь</b>, <b>Горенупо́льская катастро́фа</b>, <b>«Горенупо́льская та́йна»</b>) — крупнейшая военно-техногенная катастрофа в ходе <a href="vosstanie-v-kovecke-i-ustyanske.html">Восстания в Ковецке и Устянске</a> 2026 года, произошедшая в результате сброса <b>кислородной бомбы</b> на промышленный центр <b>Горену́поль</b> в <a href="utyuzhya-imperiya.html#rezhimnye-oblasti">Устянской области</a><sup class="reference"><a href="#cite_note-1">[1]</a></sup>.
+          </p>
+          <p>
+            Мгновенное распыление сжиженного кислорода над раскалёнными каландровыми печами, угольными складами и ТЭЦ вызвало каскадную вспышку сверхбыстрого окисления, за считанные минуты уничтожившую центральный промышленный узел города и унёсшую жизни более тысячи утюгов и людей<sup class="reference"><a href="#cite_note-2">[2]</a></sup>. Несмотря на масштабное международное и внутриимперское расследование, созванный <b>Специальный следственный трибунал не смог установить, какая именно сторона сбросила бомбу</b><sup class="reference"><a href="#cite_note-3">[3]</a></sup>.
+          </p>
+          <p>
+            Инцидент оказал глубокое влияние на дальнейший ход гражданского конфликта: он подорвал доверие к прежнему руководству Устянской Народной Республики (став одним из катализаторов <a href="vosstanie-v-kovecke-i-ustyanske.html#perevorot-unr">госпереворота в УНР</a>), обострил информационную войну между востоком и западом и усугубил политический кризис в <a href="utyuzhya-imperiya.html#miev">Миеве</a>.
+          </p>
+
+          <!-- SECTION 1: PREHISTORY -->
+          <h2 id="predystoriya">Значение Горенуполя и обстановка перед ударом <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <p>
+            <b>Горенуполь</b> — второй по величине город Устянской области и крупнейший тяжёлопромышленный узел восточного пояса <a href="utyuzhya-imperiya.html">Утюжьей империи</a>. На его территории располагались Горенупольский каландровый комбинат, две крупные угольно-паровые ТЭЦ, магистральная железнодорожная сортировочная станция и литейные цеха по выпуску чугунных корпусов. В 2025—2026 годах на окраине промзоны, по данным правозащитников, также действовал один из <a href="vosstanie-v-kovecke-i-ustyanske.html#ceha-utilizacii">«цехов утилизации»</a><sup class="reference"><a href="#cite_note-4">[4]</a></sup>.
+          </p>
+          <p>
+            После того как <a href="utyuzhya-imperiya.html#armiya">Императорская армия</a> под личным командованием <a href="utyuzhya-imperiya.html#gosudarstvennoe-ustroystvo">Генерального Термостата IV</a> штурмом взяла <a href="vosstanie-v-kovecke-i-ustyanske.html#pohod-na-koveck">Ковецк</a>, Горенуполь превратился в главный опорный узел обороны самопровозглашённой <b>Устянской Народной Республики (УНР)</b>. Через станцию Горенуполь-Товарный шло снабжение всех устянских баррикад и бронепоездов. Над промзоной велась интенсивная воздушная разведка, а связь между передовыми полками, штабом в Ковецке и Миевом работала с постоянными перебоями из-за повреждений ЛЭП и радиопомех.
+          </p>
+
+          <!-- SECTION 2: MECHANISM -->
+          <h2 id="mehanizm">Принцип действия кислородного оружия <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <p>
+            В военной науке Утюжьей империи <b>кислородная бомба</b> относится к классу запрещённых и экспериментальных боеприпасов повышенной разрушительности. В отличие от традиционной паровой артиллерии, поражающей цель кинетически и избыточным давлением, кислородный боеприпас представляет собой криогенный контейнер со сжиженным чистым кислородом и дисперсионным зарядом подрыва на малой высоте (80—120 метров)<sup class="reference"><a href="#cite_note-5">[5]</a></sup>.
+          </p>
+          <p>
+            В условиях промышленного города, населённого преимущественно металлическими гражданами, подобное оружие производит катастрофический эффект:
+          </p>
+          <ul>
+            <li><b>Сверхбыстрое окисление металла:</b> в атмосфере с концентрацией кислорода выше 70—80 % раскалённые чугунные и стальные конструкции, а также нагретые до рабочей температуры утюги мгновенно вступают в экзотермическую реакцию — металл буквально начинает гореть и рассыпаться в хрупкую окалину.</li>
+            <li><b>Объёмный термический шторм:</b> угольные склады, мазутные баки ТЭЦ и смазочные масла на каландровых линиях детонируют почти синхронно, создавая огненный вал температурой свыше 1 800 °C.</li>
+            <li><b>Поражение человеческого персонала:</b> в закрытых цехах и убежищах, где находились люди-калибровщики и рабочие, мгновенное выгорание воздуха и ударная волна привели к тяжелейшим ожогам и баротравмам<sup class="reference"><a href="#cite_note-5">[5]</a></sup>.</li>
+          </ul>
+
+          <!-- SECTION 3: TIMELINE OF THE STRIKE -->
+          <h2 id="hronologiya-udara">Хронология удара <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <p>
+            По данным Инженерно-экспертной комиссии и показаниям диспетчеров железнодорожного узла, катастрофа развивалась стремительно<sup class="reference"><a href="#cite_note-1">[1]</a></sup>:
+          </p>
+          <ul>
+            <li><b>05:12 (местное время):</b> посты наблюдения ПВО УНР к юго-западу от Горенуполя зафиксировали одиночную воздушную цель, шедшую на высоте около 3 200 метров со стороны стыка Ковецкой и Харской областей. Бортовой транспондер цели был отключён; из-за плотной облачности и утреннего смога ТЭЦ визуально определить тип летательного аппарата не удалось.</li>
+            <li><b>05:17:</b> в Центральном промузле включилась сирена воздушной тревоги, однако большинство цехов работало в ночную смену, и эвакуация не успела завершиться.</li>
+            <li><b>05:19:</b> над пересечением Главного каландрового проспекта и угольного терминала ТЭЦ-2 произошёл высотный подрыв распыляющего заряда. Очевидцы описали ослепительно-белую вспышку и резкий, «ледяной» хлопок, после чего на промзону опустилось плотное голубоватое облако испаряющегося кислорода.</li>
+            <li><b>05:19—05:23:</b> при контакте облака с топками ТЭЦ-2 и горячими прессами комбината произошла серия объёмных взрывов. Стальные фермы цехов просели и превратились в рассыпчатую окалину в течение четырёх минут.</li>
+            <li><b>05:35—14:00:</b> уцелевшие пожарные расчёты и бригады железнодорожников приступили к локализации вторичных пожаров. Из-за разрушения подстанций и обрыва кабелей весь Горенуполь оказался полностью обесточен на двое суток.</li>
+          </ul>
+
+          <!-- SECTION 4: DAMAGE & CASUALTIES -->
+          <h2 id="razrusheniya">Масштаб разрушений и жертвы <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <p>
+            Эпицентр поражения охватил прямоугольник площадью около <b>2,4 км²</b> в самом сердце промышленной зоны Горенуполя. Полностью сгорели и обрушились 42 заводских корпуса, машинный зал ТЭЦ-2 и 18 километров станционных путей. Каландровый комбинат, обеспечивавший до 30 % тяжёлой металлообработки восточного пояса, был признан не подлежащим восстановлению<sup class="reference"><a href="#cite_note-2">[2]</a></sup>.
+          </p>
+          <p>
+            Точное число жертв долгое время оставалось предметом споров из-за боевых действий и неразберихи в списках приписных рабочих. Сводный доклад гуманитарной миссии и архивов Устянской области (уточнённый после <a href="vosstanie-v-kovecke-i-ustyanske.html#vzyatie-unr">взятия УНР войсками Императора</a>) оценивает потери не менее чем в <b>1 180 погибших</b> (около 940 утюгов, корпуса которых подверглись необратимому окислению и оплавлению, и около 240 людей — техников, диспетчеров и узников прилегавшего к промзоне барака) и более <b>2 700 раненых и повреждённых</b><sup class="reference"><a href="#cite_note-2">[2]</a></sup>.
+          </p>
+
+          <!-- SECTION 5: INVESTIGATION & TRIBUNAL -->
+          <h2 id="rassledovanie">Расследование и Специальный трибунал <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+
+          <h3 id="uliki">Вещественные улики и данные радаров <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h3>
+          <p>
+            Сразу после катастрофы ни одна из сторон конфликта не признала свою причастность. Ставка Императора в Ковецке обвинила в случившемся «преступную провокацию устянских сепаратистов», тогда как власти УНР заявили о «варварской бомбардировке мирного города императорской авиацией». Под давлением <a href="utyuzhya-imperiya.html#verhovny-sovet">Верховного совета</a> и наблюдателей из приморских областей был созван независимый <b>Специальный следственный трибунал по делу о бомбардировке Горенуполя</b>, заседавший попеременно в Талыне и Миеве<sup class="reference"><a href="#cite_note-3">[3]</a></sup>.
+          </p>
+          <p>
+            Следствие столкнулось с парадоксальной картиной улик:
+          </p>
+          <ul>
+            <li>Обломки криогенного кожуха бомбы имели <b>спиленную заводскую маркировку</b>; химический анализ сплава показал, что подобная легированная сталь производилась как на имперских арсеналах под Харьевом, так и на предприятиях восточных областей и в соседних государствах.</li>
+            <li>Радарные ленты станций наблюдения в Харской и Снепровской областях зафиксировали пролёт цели, но её маршрут обрывался в «слепой зоне» рельефа — невозможно было доказать, взлетел ли аппарат с имперского аэродрома, с замаскированной полосы УНР или пересекал внешнюю границу.</li>
+            <li>Радиоперехваты той ночи оказались частично зашифрованы неизвестным ключом, а часть бортовых журналов имперской эскадрильи сгорела при последующем налёте на тыловые склады<sup class="reference"><a href="#cite_note-3">[3]</a></sup>.</li>
+          </ul>
+
+          <h3 id="versii">Четыре версии следствия <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h3>
+          <p>
+            В материалах Специального трибунала были систематизированы четыре основные версии, ни одна из которых не получила решающего перевеса:
+          </p>
+
+          <div tabindex="0" role="region" aria-labelledby="versions-table-caption" class="table-wrapper">
+            <table class="wikitable stackable">
+              <caption id="versions-table-caption">Сравнительный анализ четырёх версий инцидента в Горенуполе (материалы трибунала)</caption>
+              <thead>
+                <tr>
+                  <th>Версия</th>
+                  <th>Предполагаемый исполнитель</th>
+                  <th>Аргументы «за»</th>
+                  <th>Аргументы «против»</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">1. Ошибочный удар Империи</th>
+                  <td data-label="Исполнитель">Воздушно-отпаривательные силы Императорской армии</td>
+                  <td data-label="Аргументы «за»">Господство Империи в воздухе; наличие экспериментальных криогенных разработок в арсеналах; хаос со связью после штурма Ковецка.</td>
+                  <td data-label="Аргументы «против»">Император был лично заинтересован в сохранении промбазы и людей-тактильщиков; отсутствие приказа в перехваченном полевом журнале ставки.</td>
+                </tr>
+                <tr>
+                  <th scope="row">2. Провокация УНР</th>
+                  <td data-label="Исполнитель">Прежнее руководство Устянской Народной Республики</td>
+                  <td data-label="Аргументы «за»">Попытка остановить наступление Императора международным скандалом и скрыть следы горенупольского «цеха утилизации».</td>
+                  <td data-label="Аргументы «против»">Уничтожение собственного главного тылового узла и ТЭЦ-2 фатально ослабило саму УНР и ускорило падение её старой верхушки.</td>
+                </tr>
+                <tr>
+                  <th scope="row">3. Диверсия радикалов</th>
+                  <td data-label="Исполнитель">Боевое крыло «Утюжного сектора»</td>
+                  <td data-label="Аргументы «за»">Стремление сорвать любые сепаратные переговоры о капитуляции Устянска и перевести конфликт в тотальную войну.</td>
+                  <td data-label="Аргументы «против»">У «Утюжного сектора» не было подтверждённых тяжёлых авианосителей и доступа к криогенному боеприпасу такого класса.</td>
+                </tr>
+                <tr>
+                  <th scope="row">4. Третья сила</th>
+                  <td data-label="Исполнитель">Неустановленное внешнее государство</td>
+                  <td data-label="Аргументы «за»">Неизвестный шифр в радиоэфире; идеальное полигонное испытание нового оружия в условиях гражданской войны.</td>
+                  <td data-label="Аргументы «против»">Отсутствие подтверждённых данных о пересечении государственной границы ПВО дальнего обнаружения.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 id="prigovor">Итоговое определение суда <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h3>
+          <p>
+            По итогам многонедельных слушаний Специальный следственный трибунал вынес <b>Определение № 01/Г-2026</b>, в котором официально зафиксировал: <b>«Достоверное установление стороны, осуществившей сброс кислородной бомбы на город Горенуполь, при имеющейся совокупности доказательств не представляется возможным»</b><sup class="reference"><a href="#cite_note-3">[3]</a></sup>. Дело было оставлено открытым без срока давности.
+          </p>
+
+          <!-- SECTION 6: POLITICAL CONSEQUENCES -->
+          <h2 id="posledstviya">Политические последствия <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <p>
+            Нераскрытая трагедия Горенуполя стала мощным катализатором дальнейшей радикализации всех сторон конфликта<sup class="reference"><a href="#cite_note-6">[6]</a></sup>:
+          </p>
+          <ul>
+            <li><b>Крах доверия в УНР и госпереворот:</b> гибель крупнейшего промузла и неспособность «народных губернаторов» защитить небо над Горенуполем спровоцировали раскол внутри Устянской области и напрямую подтолкнули полевых командиров к <a href="vosstanie-v-kovecke-i-ustyanske.html#perevorot-unr">государственному перевороту в УНР</a>.</li>
+            <li><b>Радикализация в столице:</b> в Миеве известие о безнаказанном применении кислородного оружия усилило страх перед возвращением императорской армии и стало одним из аргументов в пользу <a href="ravnaya-narodnaya-respublika.html">провозглашения Равной Народной Республики</a>.</li>
+            <li><b>Самооборона либеральных областей:</b> именно после кадров выжженного Горенуполя областные думы Ливова, Орессы и Бинска приняли решение о <a href="vosstanie-v-kovecke-i-ustyanske.html#opolcheniya-liberalnyh">сборе собственных ополчений</a>, что затем привело к их столкновениям с Императорской армией.</li>
+            <li><b>Моральный запрет:</b> после инцидента Синод Хранителей <a href="utyuzhya-imperiya.html#protoutyug">Протоутюга</a> объявил любое кислородное оружие «абсолютным злом и поруганием самого металла», призвав к полному уничтожению его запасов.</li>
+          </ul>
+
+          <!-- SECTION 7: MEMORY -->
+          <h2 id="pamyat">В историографии и культуре <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <p>
+            В публицистике Утюжьей империи выражение <b>«Горенупольская тайна»</b> стало нарицательным обозначением нераскрытого военного преступления в эпоху тотальной информационной войны. Выжженный квартал вокруг руин каландрового комбината получил неофициальное название <i>«Окалиновая пустошь»</i>; уцелевшие жители и правозащитники «Лиги живых рук» выступают за создание там совместного мемориала погибшим утюгам и людям<sup class="reference"><a href="#cite_note-6">[6]</a></sup>.
+          </p>
+
+          <!-- SECTION 8: SEE ALSO -->
+          <h2 id="sm-takzhe">См. также <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <ul>
+            <li><a href="vosstanie-v-kovecke-i-ustyanske.html">Восстание в Ковецке и Устянске</a></li>
+            <li><a href="ravnaya-narodnaya-respublika.html">Равная Народная Республика</a></li>
+            <li><a href="utyuzhya-imperiya.html">Утюжья империя</a></li>
+            <li><a href="utyuzhya-imperiya.html#rezhimnye-oblasti">Устянская область</a></li>
+            <li><a href="index.html">Заглавная страница Википедии</a></li>
+          </ul>
+
+          <!-- SECTION 9: REFERENCES -->
+          <h2 id="primechaniya">Примечания <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <div class="reflist">
+            <ol>
+              <li id="cite_note-1"><span class="reference-text"><i>Доклад Инженерно-экспертной комиссии по Устянской области.</i> Кислородное поражение промышленного узла Горенуполя: хронология и физико-химический анализ разрушений. — Снепр — Миев, 2026. — 142 с.</span></li>
+              <li id="cite_note-2"><span class="reference-text"><i>Сводный бюллетень Гуманитарной миссии по Устянской области.</i> Оценка потерь среди утюжьего и человеческого населения и ущерба инфраструктуре Горенуполя. — Оресса, 2026. — № 4.</span></li>
+              <li id="cite_note-3"><span class="reference-text"><i>Специальный следственный трибунал по делу о бомбардировке Горенуполя.</i> Итоговое определение № 01/Г-2026 о невозможности достоверного установления виновной стороны. — Талын — Миев, 2026.</span></li>
+              <li id="cite_note-4"><span class="reference-text"><i>Правозащитный бюллетень «Лиги живых рук».</i> Свидетельства выживших из ковецких, устянских и горенупольских «цехов утилизации». — Ливов, 2026.</span></li>
+              <li id="cite_note-5"><span class="reference-text"><i>Военно-технический журнал Харьева.</i> Криогенно-окислительные боеприпасы и механизм каскадного горения промышленных металлов // ВТЖ. — 2026. — № 3. — С. 44—58.</span></li>
+              <li id="cite_note-6"><span class="reference-text"><i>Паровозов К. Д.</i> «Окалиновая пустошь»: политические последствия Горенупольской катастрофы для УНР, Миева и либеральных областей. — Бинск: Политкнига, 2026. — 184 с.</span></li>
+            </ol>
+          </div>
+
+          <!-- COLLAPSIBLE NAVBOX -->
+          <div class="navbox" aria-label="Навигационный шаблон: Утюжья империя и события 2026 года">
+            <div class="navbox-title">
+              <span><a href="utyuzhya-imperiya.html">Утюжья империя</a> и события 2026 года</span>
+              <button type="button" class="navbox-toggle" aria-expanded="true">[скрыть]</button>
+            </div>
+            <table class="navbox-body">
+              <tbody>
+                <tr>
+                  <th>Основные статьи</th>
+                  <td>
+                    <span class="hlist-sep"><a href="utyuzhya-imperiya.html">Утюжья империя</a></span>
+                    <span class="hlist-sep"><a href="vosstanie-v-kovecke-i-ustyanske.html">Восстание в Ковецке и Устянске</a></span>
+                    <span class="hlist-sep"><a href="ravnaya-narodnaya-respublika.html">Равная Народная Республика</a></span>
+                    <span class="hlist-sep"><b>Инцидент в Горенуполе</b></span>
+                  </td>
+                </tr>
+                <tr>
+                  <th>Ключевые эпизоды кризиса</th>
+                  <td>
+                    <span class="hlist-sep"><a href="vosstanie-v-kovecke-i-ustyanske.html#pohod-na-koveck">Взятие Ковецка</a></span>
+                    <span class="hlist-sep"><a href="#rassledovanie">Специальный трибунал по Горенуполю</a></span>
+                    <span class="hlist-sep"><a href="vosstanie-v-kovecke-i-ustyanske.html#rasstrel-deputatov">Расстрел депутатов ВС</a></span>
+                    <span class="hlist-sep"><a href="vosstanie-v-kovecke-i-ustyanske.html#blokada-mieva">Блокада Миева</a></span>
+                    <span class="hlist-sep"><a href="vosstanie-v-kovecke-i-ustyanske.html#vzyatie-unr">Взятие УНР</a></span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- CATEGORIES -->
+          <div class="catlinks" aria-label="Категории">
+            <span><a href="#" class="new" data-page="Служебная:Категории">Категории</a>:</span>
+            <ul class="catlinks-list">
+              <li><a href="#" class="new" data-page="Категория:История Утюжьей империи">История Утюжьей империи</a></li>
+              <li><a href="#" class="new" data-page="Категория:Устянская область">Устянская область</a></li>
+              <li><a href="#" class="new" data-page="Категория:Военные инциденты 2026 года">Военные инциденты 2026 года</a></li>
+              <li><a href="#" class="new" data-page="Категория:Нераскрытые дела">Нераскрытые дела</a></li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- TAB 2: TALK PAGE -->
+        <section class="wiki-tab-panel" data-wiki-panel="talk" aria-label="Обсуждение статьи">
+          <div class="ambox">
+            <span class="ambox-icon" aria-hidden="true">💬</span>
+            <div>Это страница обсуждения статьи <b>«Инцидент в Горенуполе»</b>. Ввиду нераскрытости дела Специальным трибуналом просим строго соблюдать нейтральную точку зрения (ВП:НТЗ) и представлять все четыре версии без приписывания вины одной стороне.</div>
+          </div>
+          <div class="talk-thread">
+            <h3>Выделение в отдельную статью</h3>
+            <p>Коллеги, раздел о Горенуполе в основной статье о восстании сильно разросся, поэтому материал вынесен в отдельную подробную статью с таблицей аргументов «за» и «против» по всем четырём версиям трибунала и описанием механизма кислородного удара. <span class="talk-sig">— Участник:ТермоИсторик, 13:42, 18 декабря 2026 (UTC)</span></p>
+          </div>
+        </section>
+
+        <!-- TAB 3: SOURCE -->
+        <section class="wiki-tab-panel" data-wiki-panel="source" aria-label="Вики-код статьи">
+          <div class="ambox">
+            <span class="ambox-icon" aria-hidden="true">🔒</span>
+            <div>Исходный вики-текст статьи <b>«Инцидент в Горенуполе»</b> (только для чтения).</div>
+          </div>
+          <textarea class="wikitext-viewer" readonly aria-label="Исходный вики-код">{{Событие
+| название   = Инцидент в Горенуполе
+| место      = Горенуполь, Устянская область
+| дата       = 2026
+| тип        = Сброс кислородной бомбы
+| виновник   = Не установлен (Специальный следственный трибунал)
+}}
+
+'''Инцидент в Горенуполе''' — сброс кислородной бомбы на крупнейший промышленный центр Устянской области в ходе [[Восстание в Ковецке и Устянске|Восстания в Ковецке и Устянске]]. Специальный трибунал рассмотрел четыре версии, но так и не смог установить виновную сторону.
+
+[[Категория:История Утюжьей империи]]
+[[Категория:Устянская область]]</textarea>
+        </section>
+
+        <!-- TAB 4: HISTORY -->
+        <section class="wiki-tab-panel" data-wiki-panel="history" aria-label="История изменений">
+          <p>История версий страницы <strong>«Инцидент в Горенуполе»</strong>:</p>
+          <ul class="history-list">
+            <li><span>(тек. | пред.)</span> <strong>13:42, 18 декабря 2026</strong> <a href="#" class="new" data-page="Участник:ТермоИсторик">ТермоИсторик</a> <span class="hist-bytes-pos">(+19 840)</span> <span class="hist-comment">(создание развёрнутой статьи о кислородной бомбардировке Горенуполя, механизме оружия, хронологии, жертвах и четырёх версиях Специального трибунала)</span></li>
+          </ul>
+        </section>
+      </main>
+
+      <!-- Right Sticky Sidebar: Appearance Settings -->
+      <aside class="vector-column-end" aria-label="Внешний вид">
+        <div class="vector-pinnable-header">
+          <span class="vector-pinnable-header-label">Внешний вид</span>
+        </div>
+
+        <div class="appearance-group">
+          <fieldset>
+            <legend>Текст</legend>
+            <label class="appearance-radio"><input type="radio" name="wiki-font-size" value="small"> Малый</label>
+            <label class="appearance-radio"><input type="radio" name="wiki-font-size" value="standard" checked> Стандартный</label>
+            <label class="appearance-radio"><input type="radio" name="wiki-font-size" value="large"> Большой</label>
+          </fieldset>
+        </div>
+
+        <div class="appearance-group">
+          <fieldset>
+            <legend>Ширина</legend>
+            <label class="appearance-radio"><input type="radio" name="wiki-width" value="standard" checked> Стандартная</label>
+            <label class="appearance-radio"><input type="radio" name="wiki-width" value="wide"> Широкая</label>
+          </fieldset>
+        </div>
+
+        <div class="appearance-group">
+          <fieldset>
+            <legend>Цвет</legend>
+            <label class="appearance-radio"><input type="radio" name="wiki-color" value="auto" checked> Автоматически</label>
+            <span class="appearance-system-hint" id="system-scheme-hint"></span>
+            <label class="appearance-radio"><input type="radio" name="wiki-color" value="light"> Светлая</label>
+            <label class="appearance-radio"><input type="radio" name="wiki-color" value="dark"> Тёмная</label>
+          </fieldset>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Authentic Wikipedia Footer -->
+  <footer class="mw-footer-container">
+    <ul class="mw-footer-info">
+      <li>Эта страница в последний раз была отредактирована 18 декабря 2026 в 13:42.</li>
+      <li>Текст доступен по лицензии Creative Commons «С указанием авторства — С сохранением условий» (CC BY-SA 4.0); в отдельных случаях могут действовать дополнительные условия.</li>
+    </ul>
+    <ul class="mw-footer-places">
+      <li><a href="index.html">Заглавная страница</a></li>
+      <li><a href="utyuzhya-imperiya.html">Утюжья империя</a></li>
+      <li><a href="vosstanie-v-kovecke-i-ustyanske.html">Восстание в Ковецке и Устянске</a></li>
+      <li><a href="ravnaya-narodnaya-respublika.html">Равная Народная Республика</a></li>
+      <li><a href="javascript:window.print()">Версия для печати</a></li>
+    </ul>
+  </footer>
+
+  <script src="js/wiki.js" defer></script>
+</body>
+</html>
