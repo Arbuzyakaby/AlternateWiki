@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem('color-scheme') ?? 'light dark';
+    } catch (e) {}
+  </script>
+  <title>Викитека — Архив первоисточников Утюжьей империи</title>
+  <link rel="icon" type="image/svg+xml" href="assets/wiki-globe.svg">
+  <link rel="stylesheet" href="css/wiki.css">
+  <style>
+    .ws-doc-box {
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-subtle);
+      border-radius: 3px;
+      padding: 1rem 1.2rem;
+      margin: 0.75rem 0 1.4rem;
+    }
+    .ws-doc-meta {
+      font-size: 0.82rem;
+      color: var(--text-subtle);
+      border-bottom: 1px solid var(--border-divider);
+      padding-bottom: 0.5rem;
+      margin-bottom: 0.8rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem 1.2rem;
+    }
+    .ws-doc-body {
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.65;
+    }
+    .ws-doc-body p {
+      margin: 0.55rem 0;
+    }
+    .ws-doc-sig {
+      margin-top: 0.85rem;
+      font-style: italic;
+      text-align: right;
+      color: var(--text-subtle);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <a class="mw-jump-link" href="#content">Перейти к содержимому</a>
+  <div id="mobile-drawer-backdrop" class="mobile-drawer-backdrop" aria-hidden="true"></div>
+
+  <!-- Vector 2022 Top Header -->
+  <div class="vector-header-container">
+    <header class="vector-header">
+      <div class="vector-header-start">
+        <button type="button" class="vector-icon-btn" id="toggle-left-menu" aria-label="Содержание и меню" title="Содержание и меню">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path d="M1 3v2h18V3zm0 8h18V9H1zm0 6h18v-2H1z"/>
+          </svg>
+        </button>
+        <a href="index.html" class="mw-logo">
+          <img class="mw-logo-icon" src="assets/wiki-globe.svg" alt="" width="46" height="46">
+          <span class="mw-logo-container">
+            <span class="mw-logo-wordmark">ВИКИТЕКА</span>
+            <span class="mw-logo-tagline">Свободная библиотека первоисточников</span>
+          </span>
+        </a>
+      </div>
+
+      <div class="vector-header-end">
+        <div class="vector-search-box" role="search">
+          <form class="vector-search-form" id="wiki-search-form" autocomplete="off">
+            <div class="vector-search-input-wrap">
+              <svg class="vector-search-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path d="M12.2 13.6a7 7 0 1 1 1.4-1.4l5.4 5.4-1.4 1.4-5.4-5.4zM8 13a5 5 0 1 0 0-10 5 5 0 0 0 0 10z"/>
+              </svg>
+              <input type="search" id="wiki-search-input" class="vector-search-input" placeholder="Искать в Википедии и Викитеке" aria-label="Искать в Википедии и Викитеке">
+            </div>
+            <button type="submit" class="vector-search-btn">Найти</button>
+          </form>
+          <ul class="vector-search-results" id="wiki-search-results" role="listbox" aria-label="Подсказки поиска"></ul>
+        </div>
+
+        <nav class="vector-user-links" aria-label="Персональные инструменты">
+          <a href="index.html">Заглавная</a>
+          <a href="utyuzhya-imperiya.html">Утюжья империя</a>
+          <a href="vosstanie-v-kovecke-i-ustyanske.html">Восстание 2026</a>
+          <a href="vtoroy-shturm-mieva.html">Второй штурм</a>
+          <button type="button" class="vector-icon-btn" id="toggle-appearance-menu" aria-label="Внешний вид" title="Внешний вид">
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path d="M10 2a8 8 0 1 0 0 16V2zM0 10a10 10 0 1 1 20 0 10 10 0 0 1-20 0z"/>
+            </svg>
+          </button>
+        </nav>
+      </div>
+    </header>
+  </div>
+
+  <!-- 3-Column Vector 2022 Container -->
+  <div class="mw-page-container">
+    <div class="mw-page-container-inner">
+      <!-- Left Sticky Sidebar: Table of Contents -->
+      <aside class="vector-column-start" aria-label="Оглавление Викитеки">
+        <div class="vector-pinnable-header">
+          <span class="vector-pinnable-header-label">Документы</span>
+          <a href="index.html" class="vector-pinnable-btn" style="text-decoration:none;">Главная</a>
+        </div>
+
+        <nav aria-label="Оглавление">
+          <ul class="vector-toc-list">
+            <li class="vector-toc-list-item"><a class="vector-toc-link active" href="#top">Начало</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#kniga-pervogo-zhara">1 «Книга Первого Жара» (канон)</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#taktilny-pakt">2 «Тактильный пакт» (1973)</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#termoukaz-ceha">3 Термоуказ о ликвидации цехов (2026)</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#zakon-o-zaprete">4 Закон о запрете уничтожения людей</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#deklaraciya-rnr">5 Декларация равенства РНР</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#opredelenie-gorenupol">6 Определение суда по Горенуполю</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#obraschenie-18-noyabrya">7 Обращение 18 ноября и ответ Миева</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#reskript-duumvirat">8 Рескрипт о высылке дуумвирата</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#otchet-milicii-2026">9 Отчёт милиции по декабрю 2026</a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <!-- Main Content Column -->
+      <main id="content" class="mw-content-container">
+        <div id="top" class="mw-body-header">
+          <h1 class="mw-first-heading">
+            Викитека: Архив первоисточников
+          </h1>
+          <button type="button" class="vector-lang-btn" title="Доступна на русском и паро-славянском языках">
+            <span>9 документов</span>
+          </button>
+        </div>
+
+        <div class="vector-page-toolbar" aria-label="Инструменты страницы">
+          <ul class="vector-tab-list">
+            <li class="vector-tab-item selected"><button type="button" data-wiki-tab="article">Библиотека</button></li>
+            <li class="vector-tab-item"><button type="button" data-wiki-tab="talk">Обсуждение</button></li>
+          </ul>
+          <ul class="vector-tab-list">
+            <li class="vector-tab-item selected"><button type="button" data-wiki-tab="read">Читать</button></li>
+            <li class="vector-tab-item"><button type="button" data-wiki-tab="history">История</button></li>
+          </ul>
+        </div>
+
+        <div id="siteSub">Материал из Викитеки — свободной библиотеки исторических текстов и официальных актов</div>
+
+        <!-- TAB 1: WIKISOURCE DOCUMENTS -->
+        <article class="mw-parser-output wiki-tab-panel active" data-wiki-panel="article">
+          <div class="ambox">
+            <span class="ambox-icon" aria-hidden="true">📜</span>
+            <div><b>Викитека</b> собирает полные тексты и выверенные выдержки из исторических, правовых, религиозных и военных первоисточников <a href="utyuzhya-imperiya.html">Утюжьей империи</a> и кризиса 2026 года.</div>
+          </div>
+
+          <!-- DOC 1 -->
+          <h2 id="kniga-pervogo-zhara">1. «Книга Первого Жара» (главы I и IV Канона Протоутюга)</h2>
+          <div class="ws-doc-box">
+            <div class="ws-doc-meta">
+              <span><b>Тип:</b> священный канонический текст</span>
+              <span><b>Язык оригинала:</b> паро-славянский</span>
+              <span><b>Статья:</b> <a href="religiya-i-kultura-utyuzhey-imperii.html#kniga-zhara">Религия и культура</a></span>
+            </div>
+            <div class="ws-doc-body">
+              <p><i>Оригинал (паро-слав.):</i> «Въ началѣ бѣ ткань мятая, хладъ бесформный и тьма неровная. И сниде Искра Протоутюга на чугунъ первичный, и рече: да будетъ Паръ и Гладъ, да не прейдетъ жаръ мѣры своея. Ибо грѣхъ перекала пожигаеть живое, а тихопаръ врачуеть заломы міра».</p>
+              <p><b>Статья I (О Мере Жара).</b> Всякому корпусу даны подошва для выравнивания и термостат для сдерживания. Кто раскаляет себя без цели и выжигает ткань бытия — тот отступник от Первого Жара и враг Гладкой Поверхности.</p>
+              <p><b>Статья IV (О Тихом Паре).</b> Когда гнев закипает в резервуаре, остановись и выпусти тихий пар в небо. Ибо не в истреблении слабого и не в пепле сожжённых, но в ровном тепле и взаимной опоре пребывает завет Протоутюга.</p>
+            </div>
+            <div class="ws-doc-sig">Академическое издание Синода Хранителей Протоутюга, Миев, 2019</div>
+          </div>
+
+          <!-- DOC 2 -->
+          <h2 id="taktilny-pakt">2. «Тактильный пакт» 1973 года (извлечение)</h2>
+          <div class="ws-doc-box">
+            <div class="ws-doc-meta">
+              <span><b>Дата:</b> 12 ноября 1973 года</span>
+              <span><b>Место:</b> Миев, Совет Регуляторов</span>
+              <span><b>Статья:</b> <a href="utyuzhya-imperiya.html#chuvstvitelnost-ruk">Утюжья империя</a></span>
+            </div>
+            <div class="ws-doc-body">
+              <p><b>Преамбула.</b> Ввиду незаменимости человеческой чувствительности рук для калибровки термостатов, сортировки тонких тканей и обслуживания энергетических узлов, губернаторы всех восемнадцати областей заключают настоящий Пакт.</p>
+              <p><b>§ 1. Неприкосновенность тактильного фонда.</b> На всей территории Утюжьей империи, вне зависимости от региональных уставов, строжайше запрещается привлечение граждан-людей к грубым литейным и шлаковым работам без термозащитных перчаток, а равно причинение вреда кожному покрову ладоней и пальцев.</p>
+              <p><b>§ 2. Медицинские гарантии.</b> Каждое промышленное предприятие, использующее труд настройщиков-людей, обязано содержать дерматологический кабинет и обеспечивать бесплатную микрохирургию кисти.</p>
+              <p><b>§ 3. Региональное разграничение.</b> Вопросы гражданских свобод, передвижения и пропускного режима остаются в ведении областных уставов до особого Термоуказа Императора.</p>
+            </div>
+            <div class="ws-doc-sig">Архив Совета Регуляторов, Ф. 88, оп. 3, д. 114</div>
+          </div>
+
+          <!-- DOC 3 -->
+          <h2 id="termoukaz-ceha">3. Секретный Термоуказ № 114-Ч о ликвидации «цехов утилизации»</h2>
+          <div class="ws-doc-box">
+            <div class="ws-doc-meta">
+              <span><b>Дата:</b> весна 2026 года</span>
+              <span><b>Автор:</b> Император Генеральный Термостат IV</span>
+              <span><b>Статья:</b> <a href="vosstanie-v-kovecke-i-ustyanske.html#prikaz-imperatora">Восстание в Ковецке и Устянске</a></span>
+            </div>
+            <div class="ws-doc-body">
+              <p><b>ВЫСОЧАЙШИЙ ТЕРМОУКАЗ № 114-Ч (СЕКРЕТНО)</b></p>
+              <p>До Нас дошли неопровержимые свидетельства о том, что губернские клики и литейные синдикаты Ковецкой и Устянской областей, поправ Основной Устав, Тактильный пакт 1973 года и священный канон Протоутюга, устроили бесконтрольное истребление человеческого населения в самочинных «цехах утилизации».</p>
+              <p>1. Немедленно закрыть и взорвать все «цеха утилизации» на промплощадках Ковецка, Устянска и Горенуполя.</p>
+              <p>2. Всех организаторов, комендантов и покровителей бесконтрольных казней объявить государственными изменниками и еретиками перекала — <b>подлежащими физической ликвидации на месте</b> без права на помилование.</p>
+              <p>3. Главнокомандованию Императорской армии и Национальной гвардии привести Восточный и Центральный округа в полную боевую готовность.</p>
+            </div>
+            <div class="ws-doc-sig">Генеральный Термостат IV, Дворец в Миеве, весна 2026</div>
+          </div>
+
+          <!-- DOC 4 -->
+          <h2 id="zakon-o-zaprete">4. Закон Верховного совета «О запрете бессмысленного уничтожения людей»</h2>
+          <div class="ws-doc-box">
+            <div class="ws-doc-meta">
+              <span><b>Дата:</b> весна 2026 года</span>
+              <span><b>Орган:</b> Чрезвычайная сессия Верховного совета Утюжьей империи</span>
+              <span><b>Статья:</b> <a href="vosstanie-v-kovecke-i-ustyanske.html#verhovny-sovet-zakon">Восстание в Ковецке и Устянске</a></span>
+            </div>
+            <div class="ws-doc-body">
+              <p><b>ЗАКОН УТЮЖЬЕЙ ИМПЕРИИ «О ЗАПРЕТЕ БЕССМЫСЛЕННОГО УНИЧТОЖЕНИЯ ЛЮДЕЙ»</b></p>
+              <p><i>Принят чрезвычайной сессией Верховного совета в Миеве под охраной столичной милиции после разгрома «Утюжного сектора».</i></p>
+              <p><b>Статья 1.</b> Любые формы внесудебного лишения жизни людей, создание «цехов утилизации» и коллективные расправы в рабочих слободах объявляются тягчайшим преступлением против государства и человечности на всей территории всех восемнадцати областей империи.</p>
+              <p><b>Статья 2.</b> Жизнь человека признаётся безусловной ценностью не только в силу экономической необходимости («чувствительности рук»), но и в соответствии с высшим моральным каноном веры в Протоутюга, осуждающим бесцельный перекал.</p>
+              <p><b>Статья 3.</b> Губернаторы, коменданты, начальники управлений и офицеры несут персональную уголовную ответственность за немотивированное насилие против человеческого меньшинства; ссылка на «чрезвычайные обстоятельства» или устный приказ не освобождает от ответственности.</p>
+              <p><b>Статья 4.</b> Гражданские дружины самообороны, действующие в координации с Императорской милицией для защиты мирных кварталов от экстремистов, признаются законными.</p>
+              <p><b>Статья 5.</b> Настоящий Закон вступает в силу немедленно с момента его оглашения на Большой Гладильной площади.</p>
+            </div>
+            <div class="ws-doc-sig">Собрание актов Верховного совета Утюжьей империи, 2026, ст. 1—14</div>
+          </div>
+
+          <!-- DOC 5 -->
+          <h2 id="deklaraciya-rnr">5. Декларация всеобщего равенства («Грамота Равножара») РНР</h2>
+          <div class="ws-doc-box">
+            <div class="ws-doc-meta">
+              <span><b>Дата:</b> лето 2026 года</span>
+              <span><b>Орган:</b> Объединённое собрание Миева</span>
+              <span><b>Статья:</b> <a href="ravnaya-narodnaya-respublika.html#deklaraciya">Равная Народная Республика</a></span>
+            </div>
+            <div class="ws-doc-body">
+              <p><b>ДЕКЛАРАЦИЯ ВСЕОБЩЕГО РАВЕНСТВА (ГРАМОТА РАВНОЖАРА)</b></p>
+              <p>«Всякий житель Миева — будь он сотворён из чугуна, стали и пара или рождён человеком с живыми руками — обладает равным достоинством, равным голосом и равным правом на жизнь и защиту закона. Никакой нагрев не выше человеческого сердца, и никакая рука не ниже гладильной подошвы».</p>
+              <p><b>1. Границы Республики.</b> Равная Народная Республика учреждается исключительно в пределах городской черты Миева и не предъявляет территориальных претензий к остальным семнадцати областям, предлагая им равноправный мирный союз.</p>
+              <p><b>2. Отмена сегрегации.</b> На территории Миева навечно упраздняются видовые ограничения на передвижение, владение собственностью, выбор профессии, образование и участие в управлении городом.</p>
+              <p><b>3. Дуумвират.</b> Высшая исполнительная власть осуществляется совместно Президентом-утюгом и Первым министром-человеком. Всякий чрезвычайный указ и бюджетный акт вступает в силу лишь при наличии двойной подписи обоих руководителей.</p>
+              <p><b>4. Равный доступ к жизни и энергии.</b> Республика гарантирует равное распределение электроэнергии и пара для граждан-утюгов и продовольствия, медицины и безопасности для граждан-людей.</p>
+              <p><b>5. Светскость и свобода совести.</b> Государственные органы РНР являются светскими при полном уважении к вере в Протоутюга и традиционным человеческим конфессиям.</p>
+            </div>
+            <div class="ws-doc-sig">Подписано: Президент РНР В. Нагревин · Первый министр РНР А. Ладонев (Миев, лето 2026)</div>
+          </div>
+
+          <!-- DOC 6 -->
+          <h2 id="opredelenie-gorenupol">6. Определение № 01/Г-2026 Специального трибунала по Горенуполю</h2>
+          <div class="ws-doc-box">
+            <div class="ws-doc-meta">
+              <span><b>Дата:</b> осень 2026 года</span>
+              <span><b>Место:</b> Талын (слушания начаты в Миеве до блокады)</span>
+              <span><b>Статья:</b> <a href="incident-v-gorenupole.html#prigovor">Инцидент в Горенуполе</a></span>
+            </div>
+            <div class="ws-doc-body">
+              <p><b>ИТОГОВОЕ ОПРЕДЕЛЕНИЕ № 01/Г-2026</b></p>
+              <p>Изучив вещественные обломки криогенно-кислородного боеприпаса со спиленной маркировкой, радарные ленты станций Харской и Снепровской областей (обрывающиеся в «слепой зоне» рельефа), зашифрованные радиоперехваты и показания 142 свидетелей разрушения Центрального промузла Горенуполя (не менее 1 180 погибших), Трибунал установил:</p>
+              <p>Ни одна из четырёх рассмотренных версий — (1) ошибочный сброс Воздушно-отпаривательных сил Империи, (2) провокация прежнего руководства УНР, (3) диверсия «Утюжного сектора» и (4) испытание оружия неустановленной третьей силой — не подтверждена достаточной совокупностью неопровержимых доказательств.</p>
+              <p><b>Постановлено:</b> признать достоверное установление виновной стороны при текущем объёме улик <b>невозможным</b>. Оставить дело открытым без срока давности и передать материалы на вечное хранение в Архив Талына.</p>
+            </div>
+            <div class="ws-doc-sig">Коллегия Специального следственного трибунала, Талын, 2026</div>
+          </div>
+
+          <!-- DOC 7 -->
+          <h2 id="obraschenie-18-noyabrya">7. Обращение Императора (18 ноября 2026) и Резолюция митинга миевлян</h2>
+          <div class="ws-doc-box">
+            <div class="ws-doc-meta">
+              <span><b>Дата:</b> 18 ноября 2026 года</span>
+              <span><b>Событие:</b> последняя попытка мирного исхода за 2 дня до бомбардировок 20 ноября</span>
+              <span><b>Статья:</b> <a href="vtoroy-shturm-mieva.html#predposylki">Второй штурм Миева</a></span>
+            </div>
+            <div class="ws-doc-body">
+              <p><b>Из радиообращения Генерального Термостата IV к жителям Миева (18 ноября 2026):</b></p>
+              <p>«Восстание на востоке полностью подавлено. Империя не желает превращать древнюю столицу в руины. Посему Я предлагаю жителям Миева, желающим сохранить уклад Равной Народной Республики, мирно сложить оружие, <b>переехать в освобождённый Устянск и создать там свой особый „филиал РНР“</b> с гарантиями безопасности и энергоснабжения. Даю сорок восемь часов на ответ».</p>
+              <p><b>Резолюция многотысячного митинга на Большой Гладильной площади (вечер 18 ноября 2026):</b></p>
+              <p>«Мы, жители Миева — утюги и люди, — отвергаем переселение в чужой и выжженный войной Устянск. Равенство не вывозят в ссылку, а столицу не меняют на резервацию. Миев — наш единственный дом, и мы остаёмся в нём».</p>
+            </div>
+            <div class="ws-doc-sig">Запись радиоэфира «Голос Равного Миева» и Императорского вестника, 18 ноября 2026</div>
+          </div>
+
+          <!-- DOC 8 -->
+          <h2 id="reskript-duumvirat">8. Высочайший рескрипт о награждении и высылке дуумвирата РНР</h2>
+          <div class="ws-doc-box">
+            <div class="ws-doc-meta">
+              <span><b>Дата:</b> 4 декабря 2026 года</span>
+              <span><b>Место:</b> полевая ставка под Миевом</span>
+              <span><b>Статья:</b> <a href="vtoroy-shturm-mieva.html#duumvirat-minkult">Второй штурм Миева</a></span>
+            </div>
+            <div class="ws-doc-body">
+              <p><b>ВЫСОЧАЙШИЙ РЕСКРИПТ ОТ 4 ДЕКАБРЯ 2026 ГОДА</b></p>
+              <p>В связи с обнаружением в здании Министерства культуры Империи бывших руководителей самопровозглашённого миевского дуумвирата — <b>Виктора Нагревина</b> и <b>Аркадия Ладонева</b>, добровольно сложивших полномочия и сохранивших государственные архивы и музейные фонды от уничтожения, повелеваю:</p>
+              <p>1. В знак признания их личного мужества, проявленного при разгроме террористической группировки «Складка» и спасении культурного наследия столицы, <b>наградить В. Нагревина и А. Ладонева императорскими орденами За Мужество</b>.</p>
+              <p>2. Одновременно, ввиду тяжести политического раскола и во избежание новой смуты, <b>подвергнуть обоих пожизненной высылке за пределы Утюжьей империи</b> без права возвращения.</p>
+            </div>
+            <div class="ws-doc-sig">Генеральный Термостат IV · Опубликовано в «Императорском вестнике» № 118</div>
+          </div>
+
+          <!-- DOC 9 -->
+          <h2 id="otchet-milicii-2026">9. Итоговый отчёт Императорской милиции (МВД) по событиям декабря 2026 года</h2>
+          <div class="ws-doc-box">
+            <div class="ws-doc-meta">
+              <span><b>Дата:</b> 29 декабря 2026 года</span>
+              <span><b>Автор:</b> Д. С. Александровский, начальник Милиции Миева</span>
+              <span><b>Статья:</b> <a href="miliciya-utyuzhey-imperii.html#raskol-2026">Императорская милиция</a> · <a href="vtoroy-shturm-mieva.html#tonneli-mieva">Второй штурм Миева</a></span>
+            </div>
+            <div class="ws-doc-body">
+              <p><b>СВОДНЫЙ ОТЧЁТ СЛЕДСТВЕННОЙ КОМИССИИ ГЛАВНОГО УПРАВЛЕНИЯ МИЛИЦИИ МИЕВА</b></p>
+              <p><b>Раздел I. Эвакуация севера Миева и передача Снепрской ГЭС.</b> Подтверждено, что передача Снепрской ГЭС без боя в первой декаде декабря 2026 года позволила предотвратить подрыв плотины и организованно вывести по гуманитарному коридору свыше 68 000 мирных жителей северных кварталов (людей и утюгов). Ущерб турбинному залу минимален; подача тока в центр города восстанавливается.</p>
+              <p><b>Раздел II. Падение комплекса СИЗО и ГУВД (26 декабря 2026).</b> Установлено, что после выбивания остатков гарнизона из здания Верховного совета (применение белого фосфора) сопротивление в цитадели СИЗО—ГУВД продолжалось до 26 декабря. Прорыв штурмовых групп произошёл вследствие открытия одного из внутренних хозяйственных шлюзов изнутри периметра; личность лица, открывшего проход, устанавливается.</p>
+              <p><b>Раздел III. Проверка заявлений о тоннелях Миева.</b> Следственной комиссией проведена проверка опубликованных из изгнания заявлений бывшего дуумвирата РНР о том, что перешедшие на сторону Империи боевики «Утюжного сектора» якобы устроили целенаправленный геноцид укрывавшихся мирных жителей в подземных тоннелях и коллекторах Миева. По результатам осмотра доступных участков <b>факт организованного геноцида следствием не доказан</b>: зафиксированные потери среди гражданских в подземных коммуникациях не позволяют достоверно отделить последствия обрушений от артиллерийских бомбардировок и удушья от пожаров от действий отдельных вооружённых лиц. Материалы приобщены к архиву МВД до появления новых вещественных улик.</p>
+            </div>
+            <div class="ws-doc-sig">Утверждено: Начальник Милиции Миева Д. С. Александровский · Миев, 29 декабря 2026</div>
+          </div>
+
+          <!-- NAVBOX -->
+          <div class="navbox" aria-label="Навигационный шаблон: Викитека и статьи Википедии">
+            <div class="navbox-title">
+              <span><a href="index.html">Википедия</a> и <b>Викитека</b> Утюжьей империи</span>
+              <button type="button" class="navbox-toggle" aria-expanded="true">[скрыть]</button>
+            </div>
+            <table class="navbox-body">
+              <tbody>
+                <tr>
+                  <th>Энциклопедические статьи</th>
+                  <td>
+                    <span class="hlist-sep"><a href="utyuzhya-imperiya.html">Утюжья империя</a></span>
+                    <span class="hlist-sep"><a href="vosstanie-v-kovecke-i-ustyanske.html">Восстание 2026 года</a></span>
+                    <span class="hlist-sep"><a href="ravnaya-narodnaya-respublika.html">Равная Народная Республика</a></span>
+                    <span class="hlist-sep"><a href="vtoroy-shturm-mieva.html">Второй штурм Миева</a></span>
+                    <span class="hlist-sep"><a href="incident-v-gorenupole.html">Инцидент в Горенуполе</a></span>
+                    <span class="hlist-sep"><a href="religiya-i-kultura-utyuzhey-imperii.html">Религия и культура</a></span>
+                  </td>
+                </tr>
+                <tr>
+                  <th>Силовые структуры</th>
+                  <td>
+                    <span class="hlist-sep"><a href="vooruzhennye-sily-utyuzhey-imperii.html">Вооружённые силы</a></span>
+                    <span class="hlist-sep"><a href="miliciya-utyuzhey-imperii.html">Императорская милиция</a></span>
+                    <span class="hlist-sep"><a href="nacionalnaya-gvardiya-utyuzhey-imperii.html">Национальная гвардия</a></span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <!-- TAB 2: TALK -->
+        <section class="wiki-tab-panel" data-wiki-panel="talk" aria-label="Обсуждение Викитеки">
+          <div class="ambox">
+            <span class="ambox-icon" aria-hidden="true">💬</span>
+            <div>Страница обсуждения архива <b>Викитеки</b>. Здесь собираются первоисточники для всех статей проекта.</div>
+          </div>
+        </section>
+
+        <!-- TAB 3: HISTORY -->
+        <section class="wiki-tab-panel" data-wiki-panel="history" aria-label="История изменений">
+          <ul class="history-list">
+            <li><span>(тек. | пред.)</span> <strong>20:10, 30 декабря 2026</strong> <a href="#" class="new" data-page="Участник:ТермоИсторик">ТермоИсторик</a> <span class="hist-bytes-pos">(+19 840)</span> <span class="hist-comment">(создание Викитеки: добавлено 9 ключевых первоисточников — от «Книги Первого Жара» и «Тактильного пакта» до Закона о запрете уничтожения людей, Декларации равенства РНР и отчёта милиции Д. Александровского)</span></li>
+          </ul>
+        </section>
+      </main>
+
+      <!-- Right Sidebar: Appearance -->
+      <aside class="vector-column-end" aria-label="Внешний вид">
+        <div class="vector-pinnable-header"><span class="vector-pinnable-header-label">Внешний вид</span></div>
+        <div class="appearance-group"><fieldset><legend>Текст</legend><label class="appearance-radio"><input type="radio" name="wiki-font-size" value="small"> Малый</label><label class="appearance-radio"><input type="radio" name="wiki-font-size" value="standard" checked> Стандартный</label><label class="appearance-radio"><input type="radio" name="wiki-font-size" value="large"> Большой</label></fieldset></div>
+        <div class="appearance-group"><fieldset><legend>Ширина</legend><label class="appearance-radio"><input type="radio" name="wiki-width" value="standard" checked> Стандартная</label><label class="appearance-radio"><input type="radio" name="wiki-width" value="wide"> Широкая</label></fieldset></div>
+        <div class="appearance-group"><fieldset><legend>Цвет</legend><label class="appearance-radio"><input type="radio" name="wiki-color" value="auto" checked> Автоматически</label><span class="appearance-system-hint" id="system-scheme-hint"></span><label class="appearance-radio"><input type="radio" name="wiki-color" value="light"> Светлая</label><label class="appearance-radio"><input type="radio" name="wiki-color" value="dark"> Тёмная</label></fieldset></div>
+      </aside>
+    </div>
+  </div>
+
+  <footer class="mw-footer-container">
+    <ul class="mw-footer-info">
+      <li>Эта страница в последний раз была отредактирована 30 декабря 2026 в 20:10.</li>
+      <li>Тексты Викитеки доступны по лицензии Creative Commons CC BY-SA 4.0.</li>
+    </ul>
+    <ul class="mw-footer-places">
+      <li><a href="index.html">Заглавная страница</a></li>
+      <li><a href="utyuzhya-imperiya.html">Утюжья империя</a></li>
+      <li><a href="religiya-i-kultura-utyuzhey-imperii.html">Религия и культура</a></li>
+      <li><a href="vtoroy-shturm-mieva.html">Второй штурм Миева</a></li>
+      <li><a href="javascript:window.print()">Версия для печати</a></li>
+    </ul>
+  </footer>
+
+  <script src="js/wiki.js" defer></script>
+</body>
+</html>
