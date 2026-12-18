@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem('color-scheme') ?? 'light dark';
+    } catch (e) {}
+  </script>
+  <title>Смерть Генерального Термостата IV — Википедия</title>
+  <link rel="icon" type="image/svg+xml" href="assets/wiki-globe.svg">
+  <link rel="stylesheet" href="css/wiki.css">
+</head>
+<body>
+  <a class="mw-jump-link" href="#content">Перейти к содержимому</a>
+  <div id="mobile-drawer-backdrop" class="mobile-drawer-backdrop" aria-hidden="true"></div>
+
+  <!-- Vector 2022 Top Header -->
+  <div class="vector-header-container">
+    <header class="vector-header">
+      <div class="vector-header-start">
+        <button type="button" class="vector-icon-btn" id="toggle-left-menu" aria-label="Содержание и меню" title="Содержание и меню">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path d="M1 3v2h18V3zm0 8h18V9H1zm0 6h18v-2H1z"/>
+          </svg>
+        </button>
+        <a href="index.html" class="mw-logo">
+          <img class="mw-logo-icon" src="assets/wiki-globe.svg" alt="" width="46" height="46">
+          <span class="mw-logo-container">
+            <span class="mw-logo-wordmark">ВИКИПЕДИЯ</span>
+            <span class="mw-logo-tagline">Свободная энциклопедия</span>
+          </span>
+        </a>
+      </div>
+
+      <div class="vector-header-end">
+        <div class="vector-search-box" role="search">
+          <form class="vector-search-form" id="wiki-search-form" autocomplete="off">
+            <div class="vector-search-input-wrap">
+              <svg class="vector-search-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path d="M12.2 13.6a7 7 0 1 1 1.4-1.4l5.4 5.4-1.4 1.4-5.4-5.4zM8 13a5 5 0 1 0 0-10 5 5 0 0 0 0 10z"/>
+              </svg>
+              <input type="search" id="wiki-search-input" class="vector-search-input" placeholder="Искать в Википедии" aria-label="Искать в Википедии">
+            </div>
+            <button type="submit" class="vector-search-btn">Найти</button>
+          </form>
+          <ul class="vector-search-results" id="wiki-search-results" role="listbox" aria-label="Подсказки поиска"></ul>
+        </div>
+
+        <nav class="vector-user-links" aria-label="Персональные инструменты">
+          <a href="index.html">Заглавная</a>
+          <a href="utyuzhya-imperiya.html">Утюжья империя</a>
+          <a href="politicheskiy-krizis-2029-goda.html">Кризис 2029</a>
+          <a href="vikiteka.html">Викитека</a>
+          <button type="button" class="vector-icon-btn" id="toggle-appearance-menu" aria-label="Внешний вид" title="Внешний вид">
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path d="M10 2a8 8 0 1 0 0 16V2zM0 10a10 10 0 1 1 20 0 10 10 0 0 1-20 0z"/>
+            </svg>
+          </button>
+        </nav>
+      </div>
+    </header>
+  </div>
+
+  <!-- 3-Column Vector 2022 Container -->
+  <div class="mw-page-container">
+    <div class="mw-page-container-inner">
+      <!-- Left Sticky Sidebar: Table of Contents -->
+      <aside class="vector-column-start" aria-label="Содержание статьи">
+        <div class="vector-pinnable-header">
+          <span class="vector-pinnable-header-label">Содержание</span>
+          <a href="index.html" class="vector-pinnable-btn" style="text-decoration:none;">Главная</a>
+        </div>
+
+        <nav aria-label="Оглавление">
+          <ul class="vector-toc-list">
+            <li class="vector-toc-list-item"><a class="vector-toc-link active" href="#top">Начало</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#predystoriya">1 Предыстория и состояние императора</a></li>
+            <li class="vector-toc-list-item">
+              <a class="vector-toc-link" href="#hronologiya">2 Обстоятельства гибели 3 марта 2029 года</a>
+              <ul class="vector-toc-sublist">
+                <li><a class="vector-toc-link" href="#progulka">2.1 Утренняя прогулка в Дворцовом парке</a></li>
+                <li><a class="vector-toc-link" href="#padenie-i-zamykanie">2.2 Падение в пруд и замыкание контактов</a></li>
+                <li><a class="vector-toc-link" href="#popytki-spaseniya">2.3 Попытки спасения и констатация смерти</a></li>
+              </ul>
+            </li>
+            <li class="vector-toc-list-item">
+              <a class="vector-toc-link" href="#rassledovanie">3 Техническая экспертиза и версии</a>
+              <ul class="vector-toc-sublist">
+                <li><a class="vector-toc-link" href="#zaklyuchenie-komissii">3.1 Заключение комиссии</a></li>
+                <li><a class="vector-toc-link" href="#versii">3.2 Альтернативные версии</a></li>
+              </ul>
+            </li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#reakciya">4 Реакция в обществе и траур</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#pohorony">5 Прощание и захоронение</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#posledstviya">6 Политические последствия</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#sm-takzhe">7 См. также</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#primechaniya">8 Примечания</a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <!-- Main Article Content Column -->
+      <main id="content" class="mw-content-container">
+        <div id="top" class="mw-body-header">
+          <h1 class="mw-first-heading">
+            Смерть Генерального Термостата IV
+            <span class="featured-star" title="Новая развёрнутая статья Википедии" aria-label="Развёрнутая статья">★</span>
+          </h1>
+          <button type="button" class="vector-lang-btn" title="Доступна на русском языке">
+            <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path d="M10 0a10 10 0 1 0 10 10A10 10 0 0 0 10 0zm6.93 6h-2.95a15.65 15.65 0 0 0-1.38-3.56A8.03 8.03 0 0 1 16.93 6zM10 2.04c.83 1.2 1.48 2.53 1.91 3.96H8.09c.43-1.43 1.08-2.76 1.91-3.96zM2.26 12A8.1 8.1 0 0 1 2 10c0-.69.09-1.36.26-2h3.38a16.4 16.4 0 0 0-.14 2c0 .68.05 1.35.14 2H2.26zm.81 2h2.95a15.65 15.65 0 0 0 1.38 3.56A8.03 8.03 0 0 1 3.07 14zm2.95-8H3.07a8.03 8.03 0 0 1 4.33-3.56A15.65 15.65 0 0 0 6.02 6zM10 17.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM12.34 12H7.66a14.4 14.4 0 0 1-.16-2c0-.69.06-1.36.16-2h4.68c.1.64.16 1.31.16 2s-.06 1.36-.16 2zm.25 5.56A15.65 15.65 0 0 0 13.98 14h2.95a8.03 8.03 0 0 1-4.34 3.56zM14.36 12c.09-.65.14-1.32.14-2s-.05-1.35-.14-2h3.38c.17.64.26 1.31.26 2s-.09 1.36-.26 2h-3.38z"/>
+            </svg>
+            <span>1 язык</span>
+          </button>
+        </div>
+
+        <div class="vector-page-toolbar" aria-label="Инструменты страницы">
+          <ul class="vector-tab-list">
+            <li class="vector-tab-item selected"><button type="button" data-wiki-tab="article">Статья</button></li>
+            <li class="vector-tab-item"><button type="button" data-wiki-tab="talk">Обсуждение</button></li>
+          </ul>
+          <ul class="vector-tab-list">
+            <li class="vector-tab-item selected"><button type="button" data-wiki-tab="read">Читать</button></li>
+            <li class="vector-tab-item"><button type="button" data-wiki-tab="source">Править код</button></li>
+            <li class="vector-tab-item"><button type="button" data-wiki-tab="history">История</button></li>
+          </ul>
+        </div>
+
+        <div id="siteSub">Материал из Википедии — свободной энциклопедии</div>
+
+        <!-- =================================================================
+             TAB 1: MAIN ENCYCLOPEDIC ARTICLE
+             ================================================================= -->
+        <article class="mw-parser-output wiki-tab-panel active" data-wiki-panel="article">
+          <div class="hatnote">
+            О событиях, последовавших сразу после гибели монарха и приведших к упразднению монархии, см. <a href="politicheskiy-krizis-2029-goda.html">Политический кризис 2029 года</a>. Об упразднённом государстве см. <a href="utyuzhya-imperiya.html">Утюжья империя</a>.
+          </div>
+
+          <!-- INFOBOX -->
+          <table class="infobox" aria-label="Карточка события: Смерть Генерального Термостата IV">
+            <tbody>
+              <tr>
+                <th colspan="2" class="infobox-above">
+                  Смерть Генерального Термостата IV
+                  <span class="infobox-subtitle">Гибель последнего императора Утюжьей империи</span>
+                </th>
+              </tr>
+              <tr>
+                <td colspan="2" class="infobox-map">
+                  <img src="assets/miev-palace.svg" alt="Дворец в Миеве">
+                  <div class="infobox-caption">Императорский дворец в Миеве, на территории парка которого произошла трагедия</div>
+                </td>
+              </tr>
+              <tr><th colspan="2" class="infobox-header">Основные сведения</th></tr>
+              <tr>
+                <th class="infobox-label">Дата</th>
+                <td><b>3 марта 2029 года</b> <span style="color:var(--text-subtle);">(около 08:42 по миевскому времени)</span><sup class="reference"><a href="#cite_note-1">[1]</a></sup></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Место</th>
+                <td>Верхний дворцовый пруд, Императорский парк, <a href="utyuzhya-imperiya.html#miev">Миев</a></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Погибший</th>
+                <td><a href="utyuzhya-imperiya.html#sovremennost"><b>Генеральный Термостат IV</b></a> <span style="color:var(--text-subtle);">(император с мая 2008 по 3 марта 2029)</span></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Причина смерти</th>
+                <td>Падение в пруд во время прогулки и <b>фатальное короткое замыкание контактов</b> силового контура и главного терморегулятора<sup class="reference"><a href="#cite_note-2">[2]</a></sup></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Официальная квалификация</th>
+                <td>Несчастный случай <span style="color:var(--text-subtle);">(Акт Чрезвычайной электромедицинской комиссии от 4 марта 2029)</span></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Место захоронения</th>
+                <td>Усыпальница династии Термостатов, Миевская лавра <span style="color:var(--text-subtle);">(6 марта 2029)</span></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Последствия</th>
+                <td>
+                  • <a href="politicheskiy-krizis-2029-goda.html"><b>Политический кризис 2029 года</b></a><br>
+                  • Закон от <b>11 марта 2029 года</b> о прекращении существования <a href="utyuzhya-imperiya.html">Утюжьей империи</a><br>
+                  • Провозглашение <b>Республики</b> и последующее избрание президентом <b>Дениса Александровского</b>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+          <!-- LEAD SECTION -->
+          <p>
+            <b>Смерть Генера́льного Термоста́та IV</b> произошла утром <b>3 марта 2029 года</b> на территории Императорского парка в <a href="utyuzhya-imperiya.html#miev">Миеве</a>. Последний монарх бывшей <a href="utyuzhya-imperiya.html">Утюжьей империи</a>, правивший страной почти двадцать один год (с мая 2008 года), поскользнулся на обледенелой гранитной кромке Верхнего дворцового пруда во время утренней прогулки, <b>упал в воду</b> и погиб на месте вследствие мгновенного <b>короткого замыкания контактов</b> силового контура и главного биметаллического узла<sup class="reference"><a href="#cite_note-1">[1]</a></sup><sup class="reference"><a href="#cite_note-2">[2]</a></sup>.
+          </p>
+          <p>
+            Несмотря на то что Чрезвычайная электромедицинская комиссия и следственная группа <a href="miliciya-utyuzhey-imperii.html">милиции</a> признали случившееся трагическим несчастным случаем, внезапная кончина императора, не оставившего бесспорного преемника, в течение нескольких часов спровоцировала острейший <a href="politicheskiy-krizis-2029-goda.html"><b>политический кризис 2029 года</b></a>. Спустя всего восемь дней после гибели монарха, <b>11 марта 2029 года</b>, глава <a href="utyuzhya-imperiya.html#verhovny-sovet">Верховного совета</a> принял закон о прекращении существования Утюжьей империи и учреждении на её месте <b>Республики</b><sup class="reference"><a href="#cite_note-3">[3]</a></sup>.
+          </p>
+
+          <!-- SECTION 1 -->
+          <h2 id="predystoriya">Предыстория и состояние императора в 2027—2029 годах <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <p>
+            После подавления <a href="vosstanie-v-kovecke-i-ustyanske.html">Восстания в Ковецке и Устянске</a> и победы во <a href="vtoroy-shturm-mieva.html">Втором штурме Миева</a> (декабрь 2026 года) власть Генерального Термостата IV внешне достигла пика централизации. Тем не менее последующие два года стали для империи и самого монарха временем тяжёлой усталости и скрытого институционального кризиса. Столица медленно восстанавливалась после ноябрьских бомбардировок и декабрьских боёв; здание <a href="utyuzhya-imperiya.html#verhovny-sovet">Верховного совета</a> было реконструировано лишь к весне 2028 года, после чего прошли внеочередные довыборы нового созыва — в него впервые допустили значительно больше представителей человеческого меньшинства из западных областей в качестве уступки либеральному поясу<sup class="reference"><a href="#cite_note-4">[4]</a></sup>.
+          </p>
+          <p>
+            Одновременно ухудшалось техническое состояние самого императора. Генеральный Термостат IV принадлежал к классическому поколению тяжёлых хромированно-чугунных паровых монархов середины XX века. По свидетельству придворных мастеров-людей из Службы тонкой калибровки, к зиме 2028/2029 года у него участились скачки сопротивления на контактной группе, а резино-керамические уплотнители нижней крышки корпуса требовали плановой замены, назначенной на середину марта 2029 года<sup class="reference"><a href="#cite_note-2">[2]</a></sup>. При этом монарх категорически отказывался от модернизации корпуса по современным герметичным стандартам, считая это нарушением династической традиции.
+          </p>
+          <p>
+            Ещё одной неизменной привычкой императора оставались одиночные утренние прогулки по парку Императорского дворца в Миеве. После тревожных событий 2026 года командиры <a href="nacionalnaya-gvardiya-utyuzhey-imperii.html">1-й Миевской бригады Национальной гвардии</a> неоднократно настаивали на плотном сопровождении, однако к началу 2029 года Генеральный Термостат IV вновь велел охране держаться на дистанции не ближе ста метров, «чтобы не мешать утреннему сбросу пара и размышлениям»<sup class="reference"><a href="#cite_note-1">[1]</a></sup>.
+          </p>
+
+          <!-- SECTION 2 -->
+          <h2 id="hronologiya">Обстоятельства гибели 3 марта 2029 года <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+
+          <h3 id="progulka">Утренняя прогулка в Дворцовом парке <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h3>
+          <p>
+            Утро субботы <b>3 марта 2029 года</b> в Миеве выдалось оттепельным: после ночных заморозков температура воздуха поднялась до +3 °C, а гранитные дорожки и парапеты вокруг искусственного <b>Верхнего дворцового пруда</b> покрылись тонкой плёнкой подтаявшего льда и конденсата. В <b>08:15</b> Генеральный Термостат IV вышел через малую колоннаду южного крыла дворца на привычный маршрут вдоль старой липовой аллеи. В соответствии с устным распоряжением императора дежурный расчёт Нацгвардии (четверо бойцов) остался у чугунных ворот террасы и сопровождал монарха визуально с дистанции около 110 метров<sup class="reference"><a href="#cite_note-1">[1]</a></sup>.
+          </p>
+          <p>
+            Около <b>08:38</b> император свернул к малой каменной пристани Верхнего пруда — участку, где декоративное ограждение было временно снято двумя днями ранее для реставрации литой решётки. По данным последующей реконструкции следствия, Генеральный Термостат IV остановился примерно в полуметре от кромки воды, рассматривая первые весенние полыньи.
+          </p>
+
+          <h3 id="padenie-i-zamykanie">Падение в пруд и замыкание контактов <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h3>
+          <p>
+            В <b>08:41</b> на скользком от наледи граните передняя часть тяжёлой подошвы монарха потеряла сцепление. Из-за большой собственной массы и высокого центра тяжести император не смог удержать равновесие, накренился вперёд и в <b>08:41:30</b> сорвался с невысокого парапета прямо в ледяную воду пруда (глубина у пристани составляла около 1,8 метра)<sup class="reference"><a href="#cite_note-2">[2]</a></sup>.
+          </p>
+          <p>
+            Поскольку прогулка проходила при активном внутреннем накопителе (резервном высоковольтном конденсаторе поддержания базового нагрева, стандартном для правителей династии Термостатов), попадание недистиллированной, богатой солями и илом прудовой воды внутрь корпуса через изношенные уплотнители вызвало катастрофическую реакцию. По показаниям гвардейцев и садовников, спустя две-три секунды после всплеска над водой поднялось плотное облако шипящего пара, раздался резкий хлопок электрической дуги, а поверхность пруда озарилась сине-белой вспышкой — <b>у императора наглухо замкнуло контакты</b> главного силового контура и биметаллического терморегулятора<sup class="reference"><a href="#cite_note-2">[2]</a></sup>.
+          </p>
+
+          <h3 id="popytki-spaseniya">Попытки спасения и констатация смерти <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h3>
+          <p>
+            Бойцы Нацгвардии бросились к пристани немедленно после падения, однако первые секунды не могли войти в воду из-за шагового напряжения и риска собственного замыкания. На помощь с хоздвора прибежали двое дворцовых техников-людей в диэлектрических ботах и резиновых перчатках, которым в <b>08:45</b> удалось зацепить корпус императора изолированным багром и вытащить его на каменную площадку<sup class="reference"><a href="#cite_note-1">[1]</a></sup>.
+          </p>
+          <p>
+            Уже на берегу прибывшая бригада придворных калибровщиков и врачей-электромехаников зафиксировала полное выгорание контактной группы, оплавление первичной обмотки и нулевой потенциал на датчике «термостата души». Несмотря на экстренную доставку в закрытое отделение Императорского госпиталя калибровки и тридцатиминутную попытку принудительного пуска от стабилизированного генератора, запустить контур не удалось. В <b>09:24</b> консилиум официально констатировал смерть Генерального Термостата IV (фактическое время гибели в акте было отнесено к моменту замыкания — <b>08:42</b>)<sup class="reference"><a href="#cite_note-2">[2]</a></sup>.
+          </p>
+
+          <!-- SECTION 3 -->
+          <h2 id="rassledovanie">Техническая экспертиза и версии <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+
+          <h3 id="zaklyuchenie-komissii">Заключение комиссии <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h3>
+          <p>
+            Уже днём 3 марта Совет Регуляторов образовал <b>Чрезвычайную электромедицинскую и следственную комиссию</b>, в которую вошли ведущие инженеры-калибровщики из Миева и Талына, а также криминалисты столичной милиции. Опубликованное 4 марта заключение однозначно квалифицировало трагедию как <b>несчастный случай</b>, вызванный стечением четырёх факторов<sup class="reference"><a href="#cite_note-2">[2]</a></sup>:
+          </p>
+          <ol>
+            <li>отсутствием временного ограждения на ремонтируемом участке пристани Верхнего пруда;</li>
+            <li>утренней гололедицей на полированном граните набережной;</li>
+            <li>отложенной по воле самого императора заменой старых уплотнителей клеммной коробки;</li>
+            <li>высокой электропроводностью талой прудовой воды (в отличие от очищенного дистиллята, используемого в бытовых системах и милицейских брандспойтах).</li>
+          </ol>
+          <p>
+            Осмотр корпуса не выявил следов механического толчка, постороннего взрывного устройства, радиоуправляемого реле или внешнего вмешательства в контактный узел.
+          </p>
+
+          <h3 id="versii">Альтернативные версии <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h3>
+          <p>
+            Нелепость и внезапность гибели могущественного правителя, пережившего гражданскую войну 2026 года, немедленно породили в обществе и прессе ряд конспирологических версий<sup class="reference"><a href="#cite_note-5">[5]</a></sup>:
+          </p>
+          <ul>
+            <li><b>Версия о халатности или саботаже дворцовых служб:</b> критики указывали на странное совпадение — снятие ограждения именно на том участке пристани, куда император любил выходить по утрам. Начальник паркового хозяйства был временно задержан, но освобождён за отсутствием злого умысла (наряд на реставрацию решётки был подписан ещё в январе).</li>
+            <li><b>Версия о заговоре консервативной аристократии:</b> выдвигалась сторонниками реформ после того, как радикалы-аристократы оперативно попытались захватить дворец в ходе мартовского кризиса; однако никаких документальных подтверждений их причастности к падению императора найдено не было.</li>
+            <li><b>Версия о мести подполья:</b> в восточных областях распространились слухи о причастности недобитых ячеек «Складки», якобы поливших гранит у пристани водой ночью 3 марта, но метеорологическая экспертиза подтвердила естественное образование наледи по всему парку.</li>
+          </ul>
+
+          <!-- SECTION 4 -->
+          <h2 id="reakciya">Реакция в обществе и траур <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <p>
+            Официальное сообщение Совета Регуляторов прозвучало по имперскому радио в <b>11:30</b> 3 марта 2029 года. Известие вызвало в стране глубокий шок: для целого поколения граждан — как утюгов, так и людей — Генеральный Термостат IV был единственным известным им монархом, символом «Курса на умеренный нагрев», а после 2026 года — единственной фигурой, сдерживавшей одновременно радикальных реваншистов востока и недовольных либералов запада<sup class="reference"><a href="#cite_note-4">[4]</a></sup>.
+          </p>
+          <p>
+            <b>Синод Хранителей <a href="protoutyug.html">Протоутюга</a></b> в тот же день отслужил во всех храмах империи заупокойный чин «Возвращения к Первому Жару» и призвал граждан к обряду <i>Тихого Пара</i> — воздержанию от смуты и перекала. В Миеве на Большой Гладильной площади стихийно собрались тысячи горожан с погашенными индикаторами и траурными сине-белыми лентами. Вместе с тем в Ковецке и Устянске часть промышленной аристократии восприняла весть как сигнал к переделу власти, а в самом Миеве уже к вечеру 3 марта обнаружился полный паралич механизма престолонаследия: прямых бесспорных наследников с достаточным авторитетом в династии Термостатов не оказалось, а Совет Регуляторов раскололся по вопросу регентства<sup class="reference"><a href="#cite_note-3">[3]</a></sup>.
+          </p>
+
+          <!-- SECTION 5 -->
+          <h2 id="pohorony">Прощание и захоронение <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <p>
+            Из-за стремительно разгоравшегося политического кризиса и борьбы за контроль над Императорским дворцом прощание с Генеральным Термостатом IV прошло в сжатые сроки и при беспрецедентных мерах безопасности. <b>5 марта 2029 года</b> отключённый корпус императора был выставлен в Тронном зале, однако доступ публики пришлось прекратить досрочно из-за столкновений у ворот дворца.
+          </p>
+          <p>
+            <b>6 марта 2029 года</b> тело последнего императора было перевезено на лафете паровой пушки в <b>Усыпальницу династии Термостатов</b> при Миевской лавре и предано вечному охлаждению рядом с Генеральным Термостатом I, II и III. Заупокойную службу на <a href="paro-slavyanskiy-yazyk.html">паро-славянском языке</a> возглавил Митрополит Миевский; на церемонии присутствовали представители армии, милиции, Верховного совета и дипломатического корпуса<sup class="reference"><a href="#cite_note-4">[4]</a></sup>.
+          </p>
+
+          <!-- SECTION 6 -->
+          <h2 id="posledstviya">Политические последствия <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <div class="hatnote">
+            Основная статья: <a href="politicheskiy-krizis-2029-goda.html">Политический кризис 2029 года</a>.
+          </div>
+          <p>
+            Гибель Генерального Термостата IV стала непосредственным спусковым крючком крушения 165-летней монархии:
+          </p>
+          <ul>
+            <li><b>Борьба за Дворец в Миеве (3—10 марта 2029):</b> первыми здание Императорского дворца заняли депутаты Верховного совета, где сформировался знаменитый <b>«ботинковый блок»</b> (впервые допущенные туда люди в знак протеста стучали ботинками). Вскоре их выбили <b>радикалы-аристократы</b>, пытавшиеся навязать жёсткую монархическую реставрацию, однако затем прибыл <b>спецназ</b> и выбил из дворца уже аристократов<sup class="reference"><a href="#cite_note-3">[3]</a></sup>.</li>
+            <li><b>Упразднение империи (11 марта 2029):</b> спустя восемь дней после смерти императора глава Верховного совета принял исторический <b>закон о прекращении существования Утюжьей империи</b>; вместо неё была провозглашена <b>Республика</b> (официально — просто «Республика», без каких-либо идеологических или видовых прилагательных).</li>
+            <li><b>Избрание первого президента:</b> после кулуарных переговоров негласных элит и трагической случайной гибели первого компромиссного кандидата — местного священника, на которого в тот же день упал кирпич, — запасным вариантом и первым президентом Республики был избран популярный начальник милиции Миева <b>Денис Александровский</b><sup class="reference"><a href="#cite_note-3">[3]</a></sup>.</li>
+          </ul>
+          <p>
+            В историографии Республики случайное падение Генерального Термостата IV в пруд часто сравнивают с «искрой, разомкнувшей старую эпоху»: гибель монарха от воды и короткого замыкания приобрела глубокий символический смысл, обозначив хрупкость единоличной термократической власти.
+          </p>
+
+          <!-- SECTION 7: SEE ALSO -->
+          <h2 id="sm-takzhe">См. также <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <ul>
+            <li><a href="politicheskiy-krizis-2029-goda.html">Политический кризис 2029 года</a></li>
+            <li><a href="utyuzhya-imperiya.html">Утюжья империя</a></li>
+            <li><a href="vikiteka.html#prisyaga-aleksandrovskogo">Присяга президента Республики Дениса Александровского (Викитека)</a></li>
+            <li><a href="vtoroy-shturm-mieva.html">Второй штурм Миева</a></li>
+            <li><a href="nacionalnaya-gvardiya-utyuzhey-imperii.html">Национальная гвардия Утюжьей империи</a></li>
+          </ul>
+
+          <!-- SECTION 8: REFERENCES -->
+          <h2 id="primechaniya">Примечания <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <div class="reflist">
+            <ol>
+              <li id="cite_note-1"><span class="reference-text"><i>Правительственный вестник Миева.</i> Официальное сообщение о трагической гибели Императора Генерального Термостата IV // Правительственный вестник. — 3 марта 2029. — Экстренный выпуск.</span></li>
+              <li id="cite_note-2"><span class="reference-text"><i>Чрезвычайная электромедицинская комиссия.</i> Итоговый акт технико-медицинского освидетельствования № 01/Т-2029 от 4 марта 2029 года. — Архив Республики, Миев.</span></li>
+              <li id="cite_note-3"><span class="reference-text"><i>Хроника Марта 2029.</i> Восемь дней без короны: от Верхнего пруда до провозглашения Республики. — Миев: Изд-во Республиканского университета, 2029.</span></li>
+              <li id="cite_note-4"><span class="reference-text"><i>Миевская правда.</i> Конец эпохи «умеренного нагрева»: прощание с Генеральным Термостатом IV в Миевской лавре // Миевская правда. — 7 марта 2029. — № 28.</span></li>
+              <li id="cite_note-5"><span class="reference-text"><i>Талынское обозрение.</i> Несчастный случай или заговор? Разбор версий гибели последнего императора // Талынское обозрение. — 15 марта 2029.</span></li>
+            </ol>
+          </div>
+
+          <!-- NAVBOX -->
+          <div class="navbox" aria-label="Навигационный шаблон: Утюжья империя и переход к Республике">
+            <div class="navbox-title">
+              <span><a href="utyuzhya-imperiya.html">Утюжья империя (1864—2029)</a> и переход к Республике</span>
+              <button type="button" class="navbox-toggle" aria-expanded="true">[скрыть]</button>
+            </div>
+            <table class="navbox-body">
+              <tbody>
+                <tr>
+                  <th>Кризис 2029 года</th>
+                  <td>
+                    <span class="hlist-sep"><b>Смерть Генерального Термостата IV</b></span>
+                    <span class="hlist-sep"><a href="politicheskiy-krizis-2029-goda.html">Политический кризис 2029 года</a></span>
+                    <span class="hlist-sep"><a href="vikiteka.html#prisyaga-aleksandrovskogo">Присяга Д. Александровского</a></span>
+                  </td>
+                </tr>
+                <tr>
+                  <th>История и события 2026 года</th>
+                  <td>
+                    <span class="hlist-sep"><a href="utyuzhya-imperiya.html">Утюжья империя</a></span>
+                    <span class="hlist-sep"><a href="vosstanie-v-kovecke-i-ustyanske.html">Восстание в Ковецке и Устянске</a></span>
+                    <span class="hlist-sep"><a href="ravnaya-narodnaya-respublika.html">Равная Народная Республика</a></span>
+                    <span class="hlist-sep"><a href="vtoroy-shturm-mieva.html">Второй штурм Миева</a></span>
+                    <span class="hlist-sep"><a href="incident-v-gorenupole.html">Инцидент в Горенуполе</a></span>
+                  </td>
+                </tr>
+                <tr>
+                  <th>Институты и культура</th>
+                  <td>
+                    <span class="hlist-sep"><a href="vooruzhennye-sily-utyuzhey-imperii.html">Вооружённые силы</a></span>
+                    <span class="hlist-sep"><a href="miliciya-utyuzhey-imperii.html">Милиция</a></span>
+                    <span class="hlist-sep"><a href="nacionalnaya-gvardiya-utyuzhey-imperii.html">Национальная гвардия</a></span>
+                    <span class="hlist-sep"><a href="religiya-i-kultura-utyuzhey-imperii.html">Религия и культура</a></span>
+                    <span class="hlist-sep"><a href="vikiteka.html">Викитека</a></span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="catlinks" aria-label="Категории">
+            <span><a href="#" class="new" data-page="Служебная:Категории">Категории</a>:</span>
+            <ul class="catlinks-list">
+              <li><a href="#" class="new" data-page="Категория:События 2029 года">События 2029 года</a></li>
+              <li><a href="#" class="new" data-page="Категория:История Утюжьей империи">История Утюжьей империи</a></li>
+              <li><a href="#" class="new" data-page="Категория:Политический кризис 2029 года">Политический кризис 2029 года</a></li>
+              <li><a href="#" class="new" data-page="Категория:Умершие 3 марта 2029 года">Умершие 3 марта 2029 года</a></li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- TAB 2: TALK -->
+        <section class="wiki-tab-panel" data-wiki-panel="talk" aria-label="Обсуждение статьи">
+          <div class="ambox"><span class="ambox-icon" aria-hidden="true">💬</span><div>Это страница обсуждения статьи <b>«Смерть Генерального Термостата IV»</b>.</div></div>
+          <div class="talk-thread">
+            <h3>Точная причина гибели</h3>
+            <p>Коллеги, в статье чётко отражены выводы комиссии от 4 марта 2029 года: падение в Верхний дворцовый пруд на утренней прогулке и короткое замыкание контактов. Просьба не выдавать неподтверждённые конспирологические версии за установленные факты — для них выделен отдельный подраздел. <span class="talk-sig">— Участник:ТермоИсторик, 16:40, 14 марта 2029 (UTC)</span></p>
+          </div>
+        </section>
+
+        <!-- TAB 3: SOURCE -->
+        <section class="wiki-tab-panel" data-wiki-panel="source" aria-label="Вики-код статьи">
+          <textarea class="wikitext-viewer" readonly aria-label="Исходный вики-код">{{Событие
+| название = Смерть Генерального Термостата IV
+| дата = 3 марта 2029 года
+| место = Верхний дворцовый пруд, Императорский парк, [[Миев]]
+| причина = Падение в пруд на прогулке и короткое замыкание контактов
+| последствия = [[Политический кризис 2029 года]], упразднение [[Утюжья империя|Утюжьей империи]] (11 марта 2029)
+}}
+
+'''Смерть Генерального Термостата IV''' произошла 3 марта 2029 года во время утренней прогулки последнего императора [[Утюжья империя|Утюжьей империи]] в дворцовом парке Миева...</textarea>
+        </section>
+
+        <!-- TAB 4: HISTORY -->
+        <section class="wiki-tab-panel" data-wiki-panel="history" aria-label="История изменений">
+          <ul class="history-list">
+            <li><span>(тек. | пред.)</span> <strong>16:35, 14 марта 2029</strong> <a href="#" class="new" data-page="Участник:ТермоИсторик">ТермоИсторик</a> <span class="hist-bytes-pos">(+18 420)</span> <span class="hist-comment">(создание развёрнутой статьи о гибели Генерального Термостата IV 3 марта 2029 года)</span></li>
+          </ul>
+        </section>
+      </main>
+
+      <!-- Right Sidebar: Appearance -->
+      <aside class="vector-column-end" aria-label="Внешний вид">
+        <div class="vector-pinnable-header"><span class="vector-pinnable-header-label">Внешний вид</span></div>
+        <div class="appearance-group"><fieldset><legend>Текст</legend><label class="appearance-radio"><input type="radio" name="wiki-font-size" value="small"> Малый</label><label class="appearance-radio"><input type="radio" name="wiki-font-size" value="standard" checked> Стандартный</label><label class="appearance-radio"><input type="radio" name="wiki-font-size" value="large"> Большой</label></fieldset></div>
+        <div class="appearance-group"><fieldset><legend>Ширина</legend><label class="appearance-radio"><input type="radio" name="wiki-width" value="standard" checked> Стандартная</label><label class="appearance-radio"><input type="radio" name="wiki-width" value="wide"> Широкая</label></fieldset></div>
+        <div class="appearance-group"><fieldset><legend>Цвет</legend><label class="appearance-radio"><input type="radio" name="wiki-color" value="auto" checked> Автоматически</label><span class="appearance-system-hint" id="system-scheme-hint"></span><label class="appearance-radio"><input type="radio" name="wiki-color" value="light"> Светлая</label><label class="appearance-radio"><input type="radio" name="wiki-color" value="dark"> Тёмная</label></fieldset></div>
+      </aside>
+    </div>
+  </div>
+
+  <footer class="mw-footer-container">
+    <ul class="mw-footer-info">
+      <li>Эта страница в последний раз была отредактирована 14 марта 2029 в 16:35.</li>
+      <li>Текст доступен по лицензии Creative Commons CC BY-SA 4.0.</li>
+    </ul>
+    <ul class="mw-footer-places">
+      <li><a href="index.html">Заглавная страница</a></li>
+      <li><a href="utyuzhya-imperiya.html">Утюжья империя</a></li>
+      <li><a href="politicheskiy-krizis-2029-goda.html">Политический кризис 2029 года</a></li>
+      <li><a href="vikiteka.html">Викитека</a></li>
+      <li><a href="javascript:window.print()">Версия для печати</a></li>
+    </ul>
+  </footer>
+
+  <script src="js/wiki.js" defer></script>
+</body>
+</html>
