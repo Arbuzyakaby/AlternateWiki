@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Логотип Википедии">
+  <defs>
+    <radialGradient id="globeGrad" cx="38%" cy="32%" r="65%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="55%" stop-color="#e8eaed"/>
+      <stop offset="88%" stop-color="#b6bcc4"/>
+      <stop offset="100%" stop-color="#7c848e"/>
+    </radialGradient>
+    <radialGradient id="innerHole" cx="50%" cy="60%" r="55%">
+      <stop offset="0%" stop-color="#454a52"/>
+      <stop offset="100%" stop-color="#1e2227"/>
+    </radialGradient>
+  </defs>
+  <!-- Base globe -->
+  <circle cx="50" cy="52" r="42" fill="url(#globeGrad)" stroke="#72777d" stroke-width="1.4"/>
+  <!-- Incomplete puzzle top opening -->
+  <ellipse cx="50" cy="18" rx="18" ry="8.5" fill="url(#innerHole)" stroke="#686d73" stroke-width="1.2"/>
+  <path d="M 33 17 Q 42 23 50 22 Q 59 23 67 17" fill="none" stroke="#9aa0a6" stroke-width="1.2"/>
+  <!-- Puzzle piece seams -->
+  <g fill="none" stroke="#6d737a" stroke-width="1.05" stroke-linecap="round">
+    <path d="M 50 22 C 47 36, 48 56, 50 94"/>
+    <path d="M 30 22 C 21 38, 22 65, 34 89"/>
+    <path d="M 70 22 C 79 38, 78 65, 66 89"/>
+    <path d="M 10 42 C 28 49, 72 49, 90 42"/>
+    <path d="M 9 62 C 30 70, 70 70, 91 62"/>
+    <path d="M 19 80 C 38 86, 62 86, 81 80"/>
+    <!-- Puzzle tabs -->
+    <circle cx="49" cy="36" r="2.6" fill="#eef0f2" stroke="#6d737a" stroke-width="0.9"/>
+    <circle cx="37" cy="46" r="2.5" fill="#e5e7ea" stroke="#6d737a" stroke-width="0.9"/>
+    <circle cx="63" cy="66" r="2.5" fill="#d9dde2" stroke="#6d737a" stroke-width="0.9"/>
+    <circle cx="49" cy="76" r="2.6" fill="#d3d7dc" stroke="#6d737a" stroke-width="0.9"/>
+  </g>
+  <!-- Encyclopedic glyphs on tiles -->
+  <g fill="#202122" font-family="Georgia, 'Times New Roman', serif" font-weight="700" text-anchor="middle">
+    <text x="29" y="39" font-size="11.5" transform="rotate(-10 29 39)">У</text>
+    <text x="69" y="38" font-size="11.5" transform="rotate(11 69 38)">W</text>
+    <text x="19" y="57" font-size="11" transform="rotate(-14 19 57)">Ω</text>
+    <text x="38" y="60" font-size="13">И</text>
+    <text x="61" y="60" font-size="13">Д</text>
+    <text x="80" y="57" font-size="11" transform="rotate(14 80 57)">Ж</text>
+    <text x="34" y="79" font-size="11" transform="rotate(-8 34 79)">П</text>
+    <text x="65" y="79" font-size="11" transform="rotate(8 65 79)">Я</text>
+  </g>
+</svg>

@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem('color-scheme') ?? 'light dark';
+    } catch (e) {}
+  </script>
+  <title>Утюжья империя — Википедия</title>
+  <link rel="icon" type="image/svg+xml" href="assets/wiki-globe.svg">
+  <link rel="stylesheet" href="css/wiki.css">
+</head>
+<body>
+  <a class="mw-jump-link" href="#content">Перейти к содержимому</a>
+  <div id="mobile-drawer-backdrop" class="mobile-drawer-backdrop" aria-hidden="true"></div>
+
+  <!-- Vector 2022 Top Header -->
+  <div class="vector-header-container">
+    <header class="vector-header">
+      <div class="vector-header-start">
+        <button type="button" class="vector-icon-btn" id="toggle-left-menu" aria-label="Содержание и меню" title="Содержание и меню">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path d="M1 3v2h18V3zm0 8h18V9H1zm0 6h18v-2H1z"/>
+          </svg>
+        </button>
+        <a href="index.html" class="mw-logo">
+          <img class="mw-logo-icon" src="assets/wiki-globe.svg" alt="" width="46" height="46">
+          <span class="mw-logo-container">
+            <span class="mw-logo-wordmark">ВИКИПЕДИЯ</span>
+            <span class="mw-logo-tagline">Свободная энциклопедия</span>
+          </span>
+        </a>
+      </div>
+
+      <div class="vector-header-end">
+        <div class="vector-search-box" role="search">
+          <form class="vector-search-form" id="wiki-search-form" autocomplete="off">
+            <div class="vector-search-input-wrap">
+              <svg class="vector-search-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path d="M12.2 13.6a7 7 0 1 1 1.4-1.4l5.4 5.4-1.4 1.4-5.4-5.4zM8 13a5 5 0 1 0 0-10 5 5 0 0 0 0 10z"/>
+              </svg>
+              <input type="search" id="wiki-search-input" class="vector-search-input" placeholder="Искать в Википедии" aria-label="Искать в Википедии">
+            </div>
+            <button type="submit" class="vector-search-btn">Найти</button>
+          </form>
+          <ul class="vector-search-results" id="wiki-search-results" role="listbox" aria-label="Подсказки поиска"></ul>
+        </div>
+
+        <nav class="vector-user-links" aria-label="Персональные инструменты">
+          <a href="index.html">Заглавная</a>
+          <a href="#" class="new" data-page="Служебная:Создать учётную запись">Создать учётную запись</a>
+          <a href="#" class="new" data-page="Служебная:Вход">Войти</a>
+          <button type="button" class="vector-icon-btn" id="toggle-appearance-menu" aria-label="Внешний вид" title="Внешний вид">
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path d="M10 2a8 8 0 1 0 0 16V2zM0 10a10 10 0 1 1 20 0 10 10 0 0 1-20 0z"/>
+            </svg>
+          </button>
+        </nav>
+      </div>
+    </header>
+  </div>
+
+  <!-- 3-Column Vector 2022 Container -->
+  <div class="mw-page-container">
+    <div class="mw-page-container-inner">
+      <!-- Left Sticky Sidebar: Table of Contents -->
+      <aside class="vector-column-start" aria-label="Содержание статьи">
+        <div class="vector-pinnable-header">
+          <span class="vector-pinnable-header-label">Содержание</span>
+          <a href="index.html" class="vector-pinnable-btn" style="text-decoration:none;">Главная</a>
+        </div>
+
+        <nav aria-label="Оглавление">
+          <ul class="vector-toc-list">
+            <li class="vector-toc-list-item"><a class="vector-toc-link active" href="#top">Начало</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#etimologiya">1 Этимология и символика</a></li>
+            <li class="vector-toc-list-item">
+              <a class="vector-toc-link" href="#istoriya">2 История</a>
+              <ul class="vector-toc-sublist">
+                <li><a class="vector-toc-link" href="#ugolnye-knyazhestva">2.1 Эпоха Угольных княжеств</a></li>
+                <li><a class="vector-toc-link" href="#vozvishenie-mieva">2.2 Объединение вокруг Миева</a></li>
+                <li><a class="vector-toc-link" href="#elektrifikatsiya">2.3 Электрификация и династия Термостатов</a></li>
+                <li><a class="vector-toc-link" href="#sovremennost">2.4 Правление Генерального Термостата IV</a></li>
+              </ul>
+            </li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#geografiya">3 География и климат</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#gosudarstvennoe-ustroystvo">4 Государственное устройство</a></li>
+            <li class="vector-toc-list-item">
+              <a class="vector-toc-link" href="#administrativnoe-delenie">5 Административное деление</a>
+              <ul class="vector-toc-sublist">
+                <li><a class="vector-toc-link" href="#tablica-oblastey">5.1 18 областей империи</a></li>
+                <li><a class="vector-toc-link" href="#rezhimnye-oblasti">5.2 Либеральный пояс и режимные области</a></li>
+              </ul>
+            </li>
+            <li class="vector-toc-list-item">
+              <a class="vector-toc-link" href="#silovye-struktury">6 Силовые структуры и армия</a>
+              <ul class="vector-toc-sublist">
+                <li><a class="vector-toc-link" href="#armiya">6.1 Императорская армия</a></li>
+                <li><a class="vector-toc-link" href="#nacgvardiya">6.2 Национальная гвардия</a></li>
+                <li><a class="vector-toc-link" href="#miliciya">6.3 Милиция</a></li>
+              </ul>
+            </li>
+            <li class="vector-toc-list-item">
+              <a class="vector-toc-link" href="#naselenie">7 Население и общество</a>
+              <ul class="vector-toc-sublist">
+                <li><a class="vector-toc-link" href="#demografiya">7.1 Утюги (93 %) и люди (7 %)</a></li>
+                <li><a class="vector-toc-link" href="#miev">7.2 Столица Миев</a></li>
+                <li><a class="vector-toc-link" href="#chuvstvitelnost-ruk">7.3 Чувствительность рук и тактильная экономика</a></li>
+              </ul>
+            </li>
+            <li class="vector-toc-list-item">
+              <a class="vector-toc-link" href="#prava-lyudey">8 Права людей и подполье</a>
+              <ul class="vector-toc-sublist">
+                <li><a class="vector-toc-link" href="#borba-za-prava">8.1 Движение за равноправие</a></li>
+                <li><a class="vector-toc-link" href="#skladka">8.2 Террористическая группа «Складка»</a></li>
+              </ul>
+            </li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#ekonomika">9 Экономика</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#nauka-medicina">10 Наука, образование и медицина</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#kultura">11 Культура, религия и быт</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#vneshnyaya-politika">12 Внешняя политика</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#sm-takzhe">13 См. также</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#primechaniya">14 Примечания</a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <!-- Main Article Content Column -->
+      <main id="content" class="mw-content-container">
+        <div id="top" class="mw-body-header">
+          <h1 class="mw-first-heading">
+            Утюжья империя
+            <span class="featured-star" title="Избранная статья этой Википедии" aria-label="Избранная статья">★</span>
+          </h1>
+          <button type="button" class="vector-lang-btn" title="Доступна на русском языке">
+            <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path d="M10 0a10 10 0 1 0 10 10A10 10 0 0 0 10 0zm6.93 6h-2.95a15.65 15.65 0 0 0-1.38-3.56A8.03 8.03 0 0 1 16.93 6zM10 2.04c.83 1.2 1.48 2.53 1.91 3.96H8.09c.43-1.43 1.08-2.76 1.91-3.96zM2.26 12A8.1 8.1 0 0 1 2 10c0-.69.09-1.36.26-2h3.38a16.4 16.4 0 0 0-.14 2c0 .68.05 1.35.14 2H2.26zm.81 2h2.95a15.65 15.65 0 0 0 1.38 3.56A8.03 8.03 0 0 1 3.07 14zm2.95-8H3.07a8.03 8.03 0 0 1 4.33-3.56A15.65 15.65 0 0 0 6.02 6zM10 17.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM12.34 12H7.66a14.4 14.4 0 0 1-.16-2c0-.69.06-1.36.16-2h4.68c.1.64.16 1.31.16 2s-.06 1.36-.16 2zm.25 5.56A15.65 15.65 0 0 0 13.98 14h2.95a8.03 8.03 0 0 1-4.34 3.56zM14.36 12c.09-.65.14-1.32.14-2s-.05-1.35-.14-2h3.38c.17.64.26 1.31.26 2s-.09 1.36-.26 2h-3.38z"/>
+            </svg>
+            <span>1 язык</span>
+          </button>
+        </div>
+
+        <div class="vector-page-toolbar" aria-label="Инструменты страницы">
+          <ul class="vector-tab-list">
+            <li class="vector-tab-item selected"><button type="button" data-wiki-tab="article">Статья</button></li>
+            <li class="vector-tab-item"><button type="button" data-wiki-tab="talk">Обсуждение</button></li>
+          </ul>
+          <ul class="vector-tab-list">
+            <li class="vector-tab-item selected"><button type="button" data-wiki-tab="read">Читать</button></li>
+            <li class="vector-tab-item"><button type="button" data-wiki-tab="source">Править код</button></li>
+            <li class="vector-tab-item"><button type="button" data-wiki-tab="history">История</button></li>
+          </ul>
+        </div>
+
+        <div id="siteSub">Материал из Википедии — свободной энциклопедии</div>
+
+        <!-- =================================================================
+             TAB 1: MAIN ENCYCLOPEDIC ARTICLE
+             ================================================================= -->
+        <article class="mw-parser-output wiki-tab-panel active" data-wiki-panel="article">
+          <div class="hatnote">
+            У этого термина существуют и другие значения, см. <a href="#" class="new" data-page="Утюжья империя (значения)">Утюжья империя (значения)</a>.
+          </div>
+
+          <!-- AUTHENTIC WIKIPEDIA COUNTRY INFOBOX -->
+          <table class="infobox" aria-label="Карточка государства: Утюжья империя">
+            <tbody>
+              <tr>
+                <th colspan="2" class="infobox-above">
+                  Утюжья империя
+                  <span class="infobox-subtitle">Высочайшая Термократическая Утюжья Империя</span>
+                </th>
+              </tr>
+              <tr>
+                <td colspan="2">
+                  <div class="infobox-symbols">
+                    <div class="infobox-symbol-item">
+                      <img src="assets/flag.svg" alt="Флаг Утюжьей империи">
+                      <a href="#etimologiya">Флаг</a>
+                    </div>
+                    <div class="infobox-symbol-item coat">
+                      <img src="assets/coat-of-arms.svg" alt="Герб Утюжьей империи">
+                      <a href="#etimologiya">Герб</a>
+                    </div>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td colspan="2" style="text-align:center;">
+                  <b>Девиз:</b> <i>«Пар, Гладкость, Порядок!»</i><br>
+                  <span style="font-size:0.75rem;color:var(--text-subtle);">(лат. Vapor, Planities, Ordo)</span>
+                </td>
+              </tr>
+              <tr>
+                <td colspan="2" style="text-align:center;">
+                  <b>Гимн:</b> <a href="#" class="new" data-page="Гимн Великого Нагрева">«Гимн Великого Нагрева»</a>
+                </td>
+              </tr>
+              <tr>
+                <td colspan="2" class="infobox-map">
+                  <a href="#administrativnoe-delenie">
+                    <img src="assets/map-oblasts.svg" alt="Административная карта Утюжьей империи">
+                  </a>
+                  <div class="infobox-caption">18 областей Утюжьей империи и правовой режим в отношении людей</div>
+                </td>
+              </tr>
+              <tr><th colspan="2" class="infobox-header">Основные сведения</th></tr>
+              <tr>
+                <th class="infobox-label">Дата основания</th>
+                <td>14 октября 1864 года <span style="color:var(--text-subtle);">(провозглашение империи)</span></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Официальный язык</th>
+                <td><a href="#" class="new" data-page="Паро-славянский язык">паро-славянский</a>, русский <span style="color:var(--text-subtle);">(деловой и бытовой)</span></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Столица</th>
+                <td><a href="#miev">Миев</a></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Крупнейшие города</th>
+                <td><a href="#miev">Миев</a>, <a href="#" class="new" data-page="Харьев">Харьев</a>, <a href="#" class="new" data-page="Ковецк">Ковецк</a>, <a href="#" class="new" data-page="Оресса">Оресса</a>, <a href="#" class="new" data-page="Ливов">Ливов</a>, <a href="#" class="new" data-page="Устянск">Устянск</a></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Форма правления</th>
+                <td><a href="#gosudarstvennoe-ustroystvo">Абсолютная термократическая монархия</a> <span style="color:var(--text-subtle);">(де-факто дуалистическая в западных областях)</span></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Император</th>
+                <td><a href="#gosudarstvennoe-ustroystvo">Генеральный Термостат IV</a> <span style="color:var(--text-subtle);">(с 2008 года)</span></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Первый министр</th>
+                <td><a href="#" class="new" data-page="Станислав Паровский">Станислав Паровский</a></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Законодательный орган</th>
+                <td><a href="#gosudarstvennoe-ustroystvo">Имперская палата регуляторов</a> <span style="color:var(--text-subtle);">(совещательная)</span></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Гос. религия</th>
+                <td><a href="#kultura">Культ Гладкой Поверхности</a> <span style="color:var(--text-subtle);">(де-факто)</span></td>
+              </tr>
+              <tr><th colspan="2" class="infobox-header">Территория и население</th></tr>
+              <tr>
+                <th class="infobox-label">Территория</th>
+                <td><b>616 000 км²</b><sup class="reference"><a href="#cite_note-3">[3]</a></sup></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Административное деление</th>
+                <td><a href="#administrativnoe-delenie">18 областей</a></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Население</th>
+                <td>48 410 000 чел. и ед. <span style="color:var(--text-subtle);">(2025, оценка)</span><sup class="reference"><a href="#cite_note-1">[1]</a></sup></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Видовой состав</th>
+                <td><b>93,0 %</b> — утюги<br><b>7,0 %</b> — люди</td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Плотность</th>
+                <td>78,59 жит./км²</td>
+              </tr>
+              <tr><th colspan="2" class="infobox-header">Силовые структуры</th></tr>
+              <tr>
+                <th class="infobox-label">Вооружённые силы и правопорядок</th>
+                <td>
+                  <a href="#armiya">Императорская армия</a><br>
+                  <a href="#nacgvardiya">Национальная гвардия</a><br>
+                  <a href="#miliciya">Императорская милиция</a>
+                </td>
+              </tr>
+              <tr><th colspan="2" class="infobox-header">Экономика и коды</th></tr>
+              <tr>
+                <th class="infobox-label">ВВП (ППС)</th>
+                <td>$1,42 трлн <span style="color:var(--text-subtle);">(2025)</span></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Валюта</th>
+                <td><a href="#ekonomika">Ватт-рубль</a> (<code>WTR</code>, ₩)</td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Интернет-домен</th>
+                <td><code>.ut</code>, <code>.утюг</code></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Телефонный код</th>
+                <td>+780</td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Часовые пояса</th>
+                <td>UTC+2 — UTC+3</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <!-- LEAD SECTION -->
+          <p>
+            <b>Утю́жья импе́рия</b> (официальное торжественное наименование — <b>Высоча́йшая Термократи́ческая Утю́жья Импе́рия</b>) — суверенное континентальное государство площадью <b>616 000 км²</b>, крупнейшая в мире держава с преобладанием разумных электромеханических и тепловых субъектов. Столица и крупнейший политический, культурный и научный центр — город <a href="#miev"><b>Ми́ев</b></a>. Главой государства с 2008 года является император <a href="#gosudarstvennoe-ustroystvo"><b>Генера́льный Термоста́т IV</b></a><sup class="reference"><a href="#cite_note-2">[2]</a></sup>.
+          </p>
+          <p>
+            В административно-территориальном отношении Утюжья империя разделена на <b>18 областей</b><sup class="reference"><a href="#cite_note-3">[3]</a></sup>. Население страны, по данным общеимперской переписи 2024 года и корректирующей оценки 2025 года, составляет 48,41 млн субъектов (плотность — 78,59 жит./км²), из которых <b>93 % составляют утюги</b> (паровые, тефлоновые, сухие, дорожные, чугунные и промышленные каландровые), а <b>7 % — люди</b> (около 3,39 млн человек)<sup class="reference"><a href="#cite_note-1">[1]</a></sup>.
+          </p>
+          <p>
+            Социально-политический строй империи характеризуется глубокой территориальной асимметрией в отношении человеческого меньшинства. В западных и приморских областях (таких как <a href="#tablica-oblastey">Миевская</a>, <a href="#tablica-oblastey">Ливовская</a>, <a href="#tablica-oblastey">Оресская</a>, <a href="#tablica-oblastey">Бинская</a>, <a href="#tablica-oblastey">Талынская</a> и <a href="#tablica-oblastey">Ривская</a>) действует либеральное региональное законодательство, обеспечивающее людям гражданские свободы, доступ к университетам, профсоюзам и смешанным кварталам. Напротив, в промышленно-сырьевых областях востока — в первую очередь в <a href="#rezhimnye-oblasti"><b>Устя́нской</b></a>, <a href="#rezhimnye-oblasti"><b>Кове́цкой</b></a>, <a href="#tablica-oblastey">Семеро́вской</a>, <a href="#tablica-oblastey">Веля́бинской</a>, <a href="#tablica-oblastey">Мараганди́нской</a> и <a href="#tablica-oblastey">Тагада́нской</a> — положение людей признаётся международными наблюдателями тяжёлым и сегрегационным: там действуют «температурные пропуска», комендантский час, ограничения на передвижение и принудительное распределение на предприятия<sup class="reference"><a href="#cite_note-4">[4]</a></sup>.
+          </p>
+          <p>
+            Уникальным экономическим и культурным парадоксом Утюжьей империи остаётся так называемый <b>«феномен чувствительности рук»</b>: поскольку утюги лишены тонкой моторики и тактильной рецепции, люди ценятся по всей стране — даже в наиболее репрессивных областях — как незаменимые мастера проверки качества тканей, ювелирной калибровки термостатов, микросборки и ремонта самих утюгов<sup class="reference"><a href="#cite_note-5">[5]</a></sup>. Это породило своеобразный правовой дуализм: в Устянской и Ковецкой областях человека могут ограничивать в личной свободе, однако за умышленное повреждение его кистей рук законодательство предусматривает суровую уголовную ответственность как за «порчу стратегического тактильного фонда»<sup class="reference"><a href="#cite_note-6">[6]</a></sup>.
+          </p>
+          <p>
+            Оборону и внутренний порядок обеспечивают три самостоятельных силовых института: <a href="#armiya"><b>Императорская армия</b></a>, <a href="#nacgvardiya"><b>Национальная гвардия</b></a> (прямого императорского подчинения) и <a href="#miliciya"><b>Императорская милиция</b></a><sup class="reference"><a href="#cite_note-7">[7]</a></sup>. С середины 2010-х годов в империи нарастает общественное движение людей за равные права по всей территории государства. Наряду с мирными правозащитными организациями действует радикальная подпольная <a href="#skladka"><b>террористическая группировка «Складка»</b></a>, признанная в Утюжьей империи экстремистской и запрещённая на всей территории страны<sup class="reference"><a href="#cite_note-8">[8]</a></sup>.
+          </p>
+
+          <!-- SECTION 1: ETYMOLOGY & SYMBOLS -->
+          <h2 id="etimologiya">Этимология и государственная символика <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <p>
+            Название «Утюжья империя» закрепилось в официальных грамотах после 1864 года, когда Великое Княжество Миевское, объединив разрозненные угольные и чугунные уделы бассейна реки <a href="#" class="new" data-page="Снепр (река)">Снепр</a>, провозгласило имперский статус. До конца XIX века в дипломатической переписке также употреблялись формы «Гладильная держава» и «Государство Вечного Жара». В русском и паро-славянском языках прилагательное <i>утюжий</i> является нормативным политонимом и отражает не только видовую принадлежность 93 % населения, но и государственную доктрину «выравнивания» — постепенного сглаживания социальных и политических противоречий (термин «гладкость» в местной политической традиции является синонимом общественного порядка)<sup class="reference"><a href="#cite_note-9">[9]</a></sup>.
+          </p>
+          <p>
+            <b>Государственный флаг</b> представляет собой прямоугольное полотнище из трёх равновеликих горизонтальных полос: верхней — стального синего цвета (символ холодного корпуса и промышленной мощи), средней — парового белого (символ чистоты пара и закона) и нижней — раскалённо-багрового (символ нагревательного элемента и жертвенности армии). Полосы разделены узкими золотыми просветами, олицетворяющими проводники электросети. В центре белой полосы помещена золотая эмблема: стилизованная подошва утюга с семью паровыми соплами, вписанным диском термостата и императорской короной.
+          </p>
+          <p>
+            <b>Государственный герб</b> (утверждён в современной редакции в 1994 году и дополнен в 2009 году) изображает коронованный щит тёмно-синей эмали на фоне багровой мантии. В центре щита — профильный силуэт императорского утюга поверх скрещённых золотых молний; по внутреннему контуру щита размещены <b>18 золотых звёзд</b>, символизирующих восемнадцать областей империи. Внизу щит опоясывает багровая лента с государственным девизом: <i>«Пар • Гладкость • Порядок»</i>.
+          </p>
+
+          <!-- SECTION 2: HISTORY -->
+          <h2 id="istoriya">История <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+
+          <h3 id="ugolnye-knyazhestva">Эпоха Угольных княжеств (до XVIII века) <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h3>
+          <p>
+            Древнейшие летописные своды, сохранившиеся в Миевской лавре и архивах <a href="#" class="new" data-page="Ливов">Ливова</a>, фиксируют сосуществование первых разумных литых утюгов и человеческих общин уже в XV–XVI веках. В тот период утюги зависели от древесного угля и кузнечного жара, что привязывало их поселения к лесным массивам и речным торговым путям. Люди, численность которых в те столетия оценивалась примерно в 18–20 % населения региона, играли роль кузнецов, ткачей и «подсыпателей жара».
+          </p>
+          <p>
+            Политическая карта представляла собой мозаику соперничавших <i>Угольных княжеств</i>: Миевского, Ливовского, Томельского, Боронежского и восточных рудных маркграфств в районе нынешних Устянска и Ковецка. Главной причиной междоусобиц служили споры за залежи высококачественного антрацита и доступ к речным переправам, где чугунные дружины часто теряли боеспособность из-за коррозии<sup class="reference"><a href="#cite_note-10">[10]</a></sup>.
+          </p>
+
+          <h3 id="vozvishenie-mieva">Объединение вокруг Миева и провозглашение империи (1780—1910) <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h3>
+          <p>
+            Во второй половине XVIII века Миевское княжество вырвалось вперёд благодаря созданию централизованных угольных складов и союзу с приморскими купеческими городами <a href="#" class="new" data-page="Оресса">Орессой</a> и <a href="#" class="new" data-page="Рива">Ривой</a>. В 1864 году после завершения Десятилетней чугунной войны великий князь <b>Регулятор I</b> короновался в Миеве как первый император объединённой Утюжьей империи.
+          </p>
+          <p>
+            В конце XIX века резкий промышленный рост привёл к появлению массового производства новых поколений утюгов. Численность утюгов росла экспоненциально, вследствие чего доля людей среди подданных империи сократилась с 15 % в 1870 году до 8 % к 1914 году. Одновременно обострились региональные различия: на западе и в столице человеческие цеха влились в городское мещанство и получили муниципальные привилегии, тогда как на стремительно индустриализирующемся востоке (в Ковецком и Устянском угольно-металлургических бассейнах) местные губернаторы ввели жёсткую приписную зависимость человеческих артелей от заводов<sup class="reference"><a href="#cite_note-11">[11]</a></sup>.
+          </p>
+
+          <h3 id="elektrifikatsiya">Великая электрификация и династия Термостатов (1920—2008) <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h3>
+          <p>
+            Переломным событием XX века стала <b>Великая электрификация</b> 1924—1938 годов, инициированная основателем нынешней правящей династии — императором <b>Генеральным Термостатом I</b>. Переход от угля к централизованным электросетям, изобретение биметаллического терморегулятора и массовое появление паровых утюгов превратили страну в индустриальную сверхдержаву. Именно в этот период была проведена административная реформа, окончательно утвердившая деление государства на <b>18 областей</b>, а также создана единая <a href="#miliciya">Императорская милиция</a> для контроля электроподстанций и городских магистралей.
+          </p>
+          <p>
+            В 1950—1970-е годы при <a href="#" class="new" data-page="Генеральный Термостат II">Генеральном Термостате II</a> и <a href="#" class="new" data-page="Генеральный Термостат III">Генеральном Термостате III</a> произошёл бум прецизионного текстиля, электроники и микромеханики. Выяснилось, что автоматизированные линии и сами утюги не способны с необходимой точностью определять дефекты шёлка, натягивать вольфрамовые спирали и калибровать контактные пластины. В 1973 году был подписан так называемый <b>«Тактильный пакт»</b>, официально признавший человеческую чувствительность рук стратегическим национальным активом. Однако реализация пакта на местах оказалась противоположной: западные области (Миевская, Ливовская, Талынская, Ривская, Бинская, Оресская) воспользовались им для расширения прав людей, тогда как власти Устянской, Ковецкой, Семеровской и Велябинской областей истолковали его как повод взять человеческие кварталы под плотный административно-милицейский контроль «ради сохранности кадров»<sup class="reference"><a href="#cite_note-12">[12]</a></sup>.
+          </p>
+
+          <h3 id="sovremennost">Правление Генерального Термостата IV (с 2008 года) <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h3>
+          <p>
+            В мае 2008 года на престол вступил <b>Генеральный Термостат IV</b>. Его правление проходит под лозунгом <i>«Курса на умеренный нагрев»</i> — политики балансирования между технократами-реформаторами из Миева и Орессы и консервативной чугунно-промышленной элитой Ковецка, Устянска и Велябинска. В 2011 году император реорганизовал внутренние войска в <a href="#nacgvardiya">Национальную гвардию</a>, подчинив её лично себе.
+          </p>
+          <p>
+            В 2016—2025 годах главным внутренним вызовом правления Генерального Термостата IV стал рост правозащитной активности человеческого меньшинства и параллельная радикализация части подполья, приведшая к появлению террористической группировки <a href="#skladka">«Складка»</a>. В ответ на серию диверсий на электроподстанциях и текстильных комбинатах в 2022—2026 годах были расширены полномочия Национальной гвардии и милиции, особенно в восточных областях<sup class="reference"><a href="#cite_note-8">[8]</a></sup>.
+          </p>
+
+          <!-- SECTION 3: GEOGRAPHY -->
+          <h2 id="geografiya">География и климат <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <p>
+            Утюжья империя занимает равнинно-возвышенную территорию площадью ровно <b>616 000 км²</b> (протяжённость с запада на восток составляет около 1 120 км, с севера на юг — около 740 км), протянувшуюся от побережья <a href="#" class="new" data-page="Северное море (Утюжья империя)">Северного моря</a> на северо-западе до индустриальных нагорий, степей и Южного залива на востоке и юге<sup class="reference"><a href="#cite_note-3">[3]</a></sup>. Главная водная артерия страны — река <b>Снепр</b>, протекающая через Миев и Снепр и впадающая в Южный залив; её воды используются для судоходства, охлаждения крупных электростанций и питания городских парогенераторных станций.
+          </p>
+          <p>
+            Климат меняется от мягкого морского на северо-западе и южном побережье (в Талынской, Ривской и Оресской областях) до умеренно континентального в центре и более сурового континентального в восточных областях (Устянской, Ковецкой, Марагандинской и Тагаданской). Особое значение для жителей империи имеет показатель относительной влажности воздуха: повышенная влажность у моря ускоряет коррозию корпусов у пожилых чугунных утюгов, из-за чего в приморских областях распространена сеть муниципальных антикоррозийных клиник, а в засушливых восточных областях действуют промышленные станции дистилляции воды для паровых резервуаров<sup class="reference"><a href="#cite_note-13">[13]</a></sup>.
+          </p>
+
+          <!-- SECTION 4: GOVERNMENT -->
+          <h2 id="gosudarstvennoe-ustroystvo">Государственное устройство <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <p>
+            Согласно Основному Уставу Утюжьей империи (в редакции 1998 года с поправками 2015 года), государство является унитарной абсолютной термократической монархией с элементами регионального делегирования.
+          </p>
+          <ul>
+            <li><b>Император</b> — верховный носитель исполнительной, законодательной и главнокомандующей власти. С 2008 года престол занимает <b>Генеральный Термостат IV</b>. Император издаёт акты высшей юридической силы — <i>Термоуказы</i>, назначает Первого министра, губернаторов всех 18 областей, командующих армией и Национальной гвардией, а также обладает правом вето на любое постановление региональных собраний.</li>
+            <li><b>Совет Регуляторов</b> — высший исполнительный кабинет при императоре, возглавляемый Первым министром (с 2021 года — Станислав Паровский). Координирует министерства энергетики, текстильного хозяйства, внутренних дел (милицию), обороны, тактильных ресурсов и регионального развития.</li>
+            <li><b>Имперская палата регуляторов</b> — совещательно-законодательное собрание из 360 депутатов (по 20 от каждой из 18 областей). По закону 1998 года для человеческого меньшинства зарезервировано 12 квотных мест (3,3 % палаты, что более чем вдвое ниже их доли в населении); при этом все 12 депутатов-людей избираются фактически только от западных и центральных областей, так как в Устянской, Ковецкой и соседних режимных областях люди лишены пассивного избирательного права<sup class="reference"><a href="#cite_note-14">[14]</a></sup>.</li>
+            <li><b>Судебная система</b> возглавляется Верховной Коллегией Выравнивания в Миеве. Региональные суды обладают значительной автономией в трактовке «Законов о бытовом соседстве», что юридически закрепляет резкий контраст между либеральными и репрессивными областями.</li>
+          </ul>
+
+          <!-- SECTION 5: ADMINISTRATIVE DIVISION (18 OBLASTS) -->
+          <h2 id="administrativnoe-delenie">Административно-территориальное деление <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <p>
+            Территория Утюжьей империи подразделяется на <b>18 областей</b>, возглавляемых императорскими губернаторами (в западных областях губернаторы обязаны согласовывать бюджет и местные уставы с выборными областными думами). Исторически, экономически и по правовому статусу человеческого меньшинства области делятся на три выраженных пояса: <i>либеральный западный</i> (6 областей), <i>умеренный центральный</i> (6 областей) и <i>режимный восточный</i> (6 областей)<sup class="reference"><a href="#cite_note-3">[3]</a></sup>.
+          </p>
+
+          <figure class="thumb twide">
+            <img src="assets/map-oblasts.svg" alt="Карта 18 областей Утюжьей империи">
+            <figcaption>
+              <b>Административное деление Утюжьей империи (18 областей).</b> Цветом показан действующий региональный правовой режим в отношении 7 % человеческого населения: зелёный — либеральный, жёлтый — умеренный, красный — жёсткий (включая Устянскую и Ковецкую области). Звездой отмечена столица — Миев.
+            </figcaption>
+          </figure>
+
+          <h3 id="tablica-oblastey">18 областей Утюжьей империи <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h3>
+          <p>
+            Ниже приведён полный перечень всех 18 областей по данным переписи 2024 года (нажмите на заголовок столбца для сортировки):
+          </p>
+
+          <div tabindex="0" role="region" aria-labelledby="oblasts-table-caption" class="table-wrapper">
+            <table class="wikitable sortable stackable">
+              <caption id="oblasts-table-caption">Области Утюжьей империи, их население и правовой режим в отношении людей</caption>
+              <thead>
+                <tr>
+                  <th data-sort="number">№</th>
+                  <th data-sort="text">Область</th>
+                  <th data-sort="text">Адм. центр</th>
+                  <th data-sort="number">Площадь, км²</th>
+                  <th data-sort="number">Население, тыс.</th>
+                  <th data-sort="number">Люди, %</th>
+                  <th data-sort="text">Отношение к людям</th>
+                  <th data-sort="text">Ключевая специализация</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="num" data-label="№">1</td>
+                  <th scope="row"><a href="#miev">Миевская область</a></th>
+                  <td data-label="Адм. центр"><a href="#miev"><b>Миев</b></a></td>
+                  <td class="num" data-label="Площадь, км²">44 200</td>
+                  <td class="num" data-label="Население, тыс.">6 800</td>
+                  <td class="num" data-label="Люди, %">9,8</td>
+                  <td data-label="Отношение к людям" data-sort-value="1-Либеральное"><span class="regime-badge regime-lib">Либеральное</span></td>
+                  <td data-label="Специализация">Столичные ведомства, микроэлектроника, калибровка, дипломатия</td>
+                </tr>
+                <tr>
+                  <td class="num" data-label="№">2</td>
+                  <th scope="row"><a href="#" class="new" data-page="Ливовская область">Ливовская область</a></th>
+                  <td data-label="Адм. центр"><a href="#" class="new" data-page="Ливов">Ливов</a></td>
+                  <td class="num" data-label="Площадь, км²">28 600</td>
+                  <td class="num" data-label="Население, тыс.">3 120</td>
+                  <td class="num" data-label="Люди, %">9,4</td>
+                  <td data-label="Отношение к людям" data-sort-value="1-Либеральное"><span class="regime-badge regime-lib">Либеральное</span></td>
+                  <td data-label="Специализация">Университеты, тонкое ткачество, реставрация, профсоюзы людей</td>
+                </tr>
+                <tr>
+                  <td class="num" data-label="№">3</td>
+                  <th scope="row"><a href="#" class="new" data-page="Оресская область">Оресская область</a></th>
+                  <td data-label="Адм. центр"><a href="#" class="new" data-page="Оресса">Оресса</a></td>
+                  <td class="num" data-label="Площадь, км²">33 400</td>
+                  <td class="num" data-label="Население, тыс.">3 380</td>
+                  <td class="num" data-label="Люди, %">9,0</td>
+                  <td data-label="Отношение к людям" data-sort-value="1-Либеральное"><span class="regime-badge regime-lib">Либеральное</span></td>
+                  <td data-label="Специализация">Морские порты, внешняя торговля, экспорт шёлка и электроники</td>
+                </tr>
+                <tr>
+                  <td class="num" data-label="№">4</td>
+                  <th scope="row"><a href="#" class="new" data-page="Бинская область">Бинская область</a></th>
+                  <td data-label="Адм. центр"><a href="#" class="new" data-page="Бинск">Бинск</a></td>
+                  <td class="num" data-label="Площадь, км²">31 800</td>
+                  <td class="num" data-label="Население, тыс.">2 850</td>
+                  <td class="num" data-label="Люди, %">8,6</td>
+                  <td data-label="Отношение к людям" data-sort-value="1-Либеральное"><span class="regime-badge regime-lib">Либеральное</span></td>
+                  <td data-label="Специализация">Точное приборостроение, сборка тефлоновых подошв, IT</td>
+                </tr>
+                <tr>
+                  <td class="num" data-label="№">5</td>
+                  <th scope="row"><a href="#" class="new" data-page="Талынская область">Талынская область</a></th>
+                  <td data-label="Адм. центр"><a href="#" class="new" data-page="Талын">Талын</a></td>
+                  <td class="num" data-label="Площадь, км²">22 500</td>
+                  <td class="num" data-label="Население, тыс.">1 960</td>
+                  <td class="num" data-label="Люди, %">10,2</td>
+                  <td data-label="Отношение к людям" data-sort-value="1-Либеральное"><span class="regime-badge regime-lib">Либеральное</span></td>
+                  <td data-label="Специализация">Цифровая диагностика термостатов, смешанные суды, судоремонт</td>
+                </tr>
+                <tr>
+                  <td class="num" data-label="№">6</td>
+                  <th scope="row"><a href="#" class="new" data-page="Ривская область">Ривская область</a></th>
+                  <td data-label="Адм. центр"><a href="#" class="new" data-page="Рива">Рива</a></td>
+                  <td class="num" data-label="Площадь, км²">24 900</td>
+                  <td class="num" data-label="Население, тыс.">2 180</td>
+                  <td class="num" data-label="Люди, %">9,2</td>
+                  <td data-label="Отношение к людям" data-sort-value="1-Либеральное"><span class="regime-badge regime-lib">Либеральное</span></td>
+                  <td data-label="Специализация">Северный транзит, антикоррозийная медицина, льняные фабрики</td>
+                </tr>
+                <tr>
+                  <td class="num" data-label="№">7</td>
+                  <th scope="row"><a href="#" class="new" data-page="Харская область">Харская область</a></th>
+                  <td data-label="Адм. центр"><a href="#" class="new" data-page="Харьев">Харьев</a></td>
+                  <td class="num" data-label="Площадь, км²">36 400</td>
+                  <td class="num" data-label="Население, тыс.">3 760</td>
+                  <td class="num" data-label="Люди, %">6,5</td>
+                  <td data-label="Отношение к людям" data-sort-value="2-Умеренное"><span class="regime-badge regime-mod">Умеренное</span></td>
+                  <td data-label="Специализация">Машиностроение, турбины электростанций, военно-промышленный комплекс</td>
+                </tr>
+                <tr>
+                  <td class="num" data-label="№">8</td>
+                  <th scope="row"><a href="#" class="new" data-page="Снепровская область">Снепровская область</a></th>
+                  <td data-label="Адм. центр"><a href="#" class="new" data-page="Снепр">Снепр</a></td>
+                  <td class="num" data-label="Площадь, км²">32 100</td>
+                  <td class="num" data-label="Население, тыс.">3 140</td>
+                  <td class="num" data-label="Люди, %">6,2</td>
+                  <td data-label="Отношение к людям" data-sort-value="2-Умеренное"><span class="regime-badge regime-mod">Умеренное</span></td>
+                  <td data-label="Специализация">Гидроэнергетика, металлургия, производство парогенераторов</td>
+                </tr>
+                <tr>
+                  <td class="num" data-label="№">9</td>
+                  <th scope="row"><a href="#" class="new" data-page="Назанская область">Назанская область</a></th>
+                  <td data-label="Адм. центр"><a href="#" class="new" data-page="Назань">Назань</a></td>
+                  <td class="num" data-label="Площадь, км²">38 500</td>
+                  <td class="num" data-label="Население, тыс.">2 780</td>
+                  <td class="num" data-label="Люди, %">6,0</td>
+                  <td data-label="Отношение к людям" data-sort-value="2-Умеренное"><span class="regime-badge regime-mod">Умеренное</span></td>
+                  <td data-label="Специализация">Химическая промышленность, полимеры для ручек, синтетические ткани</td>
+                </tr>
+                <tr>
+                  <td class="num" data-label="№">10</td>
+                  <th scope="row"><a href="#" class="new" data-page="Тамарская область">Тамарская область</a></th>
+                  <td data-label="Адм. центр"><a href="#" class="new" data-page="Тамара">Тамара</a></td>
+                  <td class="num" data-label="Площадь, км²">35 200</td>
+                  <td class="num" data-label="Население, тыс.">2 520</td>
+                  <td class="num" data-label="Люди, %">5,8</td>
+                  <td data-label="Отношение к людям" data-sort-value="2-Умеренное"><span class="regime-badge regime-mod">Умеренное</span></td>
+                  <td data-label="Специализация">Авиационно-паровые аппараты, распределительные подстанции</td>
+                </tr>
+                <tr>
+                  <td class="num" data-label="№">11</td>
+                  <th scope="row"><a href="#" class="new" data-page="Томельская область">Томельская область</a></th>
+                  <td data-label="Адм. центр"><a href="#" class="new" data-page="Томель">Томель</a></td>
+                  <td class="num" data-label="Площадь, км²">29 700</td>
+                  <td class="num" data-label="Население, тыс.">1 940</td>
+                  <td class="num" data-label="Люди, %">6,4</td>
+                  <td data-label="Отношение к людям" data-sort-value="2-Умеренное"><span class="regime-badge regime-mod">Умеренное</span></td>
+                  <td data-label="Специализация">Сельское хозяйство (лён, хлопок, продовольствие для людей), деревообработка</td>
+                </tr>
+                <tr>
+                  <td class="num" data-label="№">12</td>
+                  <th scope="row"><a href="#" class="new" data-page="Боронежская область">Боронежская область</a></th>
+                  <td data-label="Адм. центр"><a href="#" class="new" data-page="Боронеж">Боронеж</a></td>
+                  <td class="num" data-label="Площадь, км²">31 400</td>
+                  <td class="num" data-label="Население, тыс.">2 260</td>
+                  <td class="num" data-label="Люди, %">5,6</td>
+                  <td data-label="Отношение к людям" data-sort-value="2-Умеренное"><span class="regime-badge regime-mod">Умеренное</span></td>
+                  <td data-label="Специализация">Агропромышленный комплекс, учебные гарнизоны армии, электросети</td>
+                </tr>
+                <tr>
+                  <td class="num" data-label="№">13</td>
+                  <th scope="row"><a href="#rezhimnye-oblasti"><b>Устянская область</b></a></th>
+                  <td data-label="Адм. центр"><a href="#" class="new" data-page="Устянск">Устянск</a></td>
+                  <td class="num" data-label="Площадь, км²">42 800</td>
+                  <td class="num" data-label="Население, тыс.">2 640</td>
+                  <td class="num" data-label="Люди, %">4,2</td>
+                  <td data-label="Отношение к людям" data-sort-value="3-Жёсткое"><span class="regime-badge regime-sev">Жёсткое (ужасное)</span></td>
+                  <td data-label="Специализация">Тяжёлые каландры, угольная энергетика, закрытые тактильные комбинаты</td>
+                </tr>
+                <tr>
+                  <td class="num" data-label="№">14</td>
+                  <th scope="row"><a href="#rezhimnye-oblasti"><b>Ковецкая область</b></a></th>
+                  <td data-label="Адм. центр"><a href="#" class="new" data-page="Ковецк">Ковецк</a></td>
+                  <td class="num" data-label="Площадь, км²">39 600</td>
+                  <td class="num" data-label="Население, тыс.">3 420</td>
+                  <td class="num" data-label="Люди, %">4,4</td>
+                  <td data-label="Отношение к людям" data-sort-value="3-Жёсткое"><span class="regime-badge regime-sev">Жёсткое (ужасное)</span></td>
+                  <td data-label="Специализация">Литейные гиганты, производство чугунных утюгов, штаб Восточного округа Нацгвардии</td>
+                </tr>
+                <tr>
+                  <td class="num" data-label="№">15</td>
+                  <th scope="row"><a href="#" class="new" data-page="Семеровская область">Семеровская область</a></th>
+                  <td data-label="Адм. центр"><a href="#" class="new" data-page="Семерово">Семерово</a></td>
+                  <td class="num" data-label="Площадь, км²">37 500</td>
+                  <td class="num" data-label="Население, тыс.">1 980</td>
+                  <td class="num" data-label="Люди, %">3,9</td>
+                  <td data-label="Отношение к людям" data-sort-value="3-Жёсткое"><span class="regime-badge regime-sev">Жёсткое (ужасное)</span></td>
+                  <td data-label="Специализация">Добыча угля и вольфрама, высоковольтные магистрали</td>
+                </tr>
+                <tr>
+                  <td class="num" data-label="№">16</td>
+                  <th scope="row"><a href="#" class="new" data-page="Велябинская область">Велябинская область</a></th>
+                  <td data-label="Адм. центр"><a href="#" class="new" data-page="Велябинск">Велябинск</a></td>
+                  <td class="num" data-label="Площадь, км²">34 900</td>
+                  <td class="num" data-label="Население, тыс.">2 120</td>
+                  <td class="num" data-label="Люди, %">4,1</td>
+                  <td data-label="Отношение к людям" data-sort-value="3-Жёсткое"><span class="regime-badge regime-sev">Жёсткое (ужасное)</span></td>
+                  <td data-label="Специализация">Тяжёлая металлургия, бронекорпуса армии, ремонтные цеха</td>
+                </tr>
+                <tr>
+                  <td class="num" data-label="№">17</td>
+                  <th scope="row"><a href="#" class="new" data-page="Марагандинская область">Марагандинская область</a></th>
+                  <td data-label="Адм. центр"><a href="#" class="new" data-page="Мараганда">Мараганда</a></td>
+                  <td class="num" data-label="Площадь, км²">36 300</td>
+                  <td class="num" data-label="Население, тыс.">940</td>
+                  <td class="num" data-label="Люди, %">3,5</td>
+                  <td data-label="Отношение к людям" data-sort-value="3-Жёсткое"><span class="regime-badge regime-sev">Жёсткое (ужасное)</span></td>
+                  <td data-label="Специализация">Степные полигоны армии, медные рудники, исправительные мастерские</td>
+                </tr>
+                <tr>
+                  <td class="num" data-label="№">18</td>
+                  <th scope="row"><a href="#" class="new" data-page="Тагаданская область">Тагаданская область</a></th>
+                  <td data-label="Адм. центр"><a href="#" class="new" data-page="Тагадан">Тагадан</a></td>
+                  <td class="num" data-label="Площадь, км²">36 200</td>
+                  <td class="num" data-label="Население, тыс.">620</td>
+                  <td class="num" data-label="Люди, %">3,1</td>
+                  <td data-label="Отношение к людям" data-sort-value="3-Жёсткое"><span class="regime-badge regime-sev">Жёсткое (ужасное)</span></td>
+                  <td data-label="Специализация">Северо-восточная окраина, добыча редких сплавов, колонии строгого охлаждения</td>
+                </tr>
+              </tbody>
+              <tfoot>
+                <tr style="font-weight:700;background-color:var(--bg-subtle);">
+                  <td class="num">—</td>
+                  <th scope="row">Итого (18 областей)</th>
+                  <td>Миев</td>
+                  <td class="num">616 000</td>
+                  <td class="num">48 410</td>
+                  <td class="num">7,0</td>
+                  <td colspan="2">93,0 % утюги (45,02 млн) • 7,0 % люди (3,39 млн)</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+
+          <h3 id="rezhimnye-oblasti">Либеральный пояс и режимные области (Устянская, Ковецкая и др.) <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h3>
+          <p>
+            Положение людей в разных частях Утюжьей империи различается настолько радикально, что социологи говорят о существовании «двух государств под одной короной»<sup class="reference"><a href="#cite_note-4">[4]</a></sup>:
+          </p>
+          <ul>
+            <li><b>Либеральные области (Миевская, Ливовская, Оресская, Бинская, Талынская, Ривская):</b> здесь сосредоточено свыше половины всего человеческого населения страны. Действует принцип равенства договоров найма, люди имеют право владеть недвижимостью и частными ремонтными мастерскими, поступать в университеты, организовывать профсоюзы и участвовать в муниципальных выборах. В Талыне и Ливове работают культурные центры людей и независимые газеты.</li>
+            <li><b>Умеренные области (Харская, Снепровская, Назанская, Тамарская, Томельская, Боронежская):</b> права людей формально гарантируются, но на практике ограничены квотами на расселение и негласным запретом на занятие руководящих постов в государственных корпорациях и органах милиции.</li>
+            <li><b>Режимные области (Устянская, Ковецкая, Семеровская, Велябинская, Марагандинская, Тагаданская):</b> отношение к людям здесь характеризуется правозащитниками как <i>крайне суровое и унизительное</i>. Особенно печальной известностью пользуются <b>Устянская</b> и <b>Ковецкая области</b>. В них действуют так называемые «температурные пропуска» (запрещающие людям покидать отведённые рабочие слободы после 21:00), раздельное пользование транспортом, запрет на владение личными розетками и средствами связи без регистрации в милиции, а также практика принудительного прикрепления квалифицированных мастеров к текстильным и литейным комбинатам<sup class="reference"><a href="#cite_note-15">[15]</a></sup>. В Тагаданской и Марагандинской областях расположены закрытые трудовые посёлки, куда ссылают участников несанкционированных забастовок. При этом, парадоксальным образом, именно ковецкие и устянские заводы выплачивают наибольшие премии за «сохранность кожного покрова пальцев» — поскольку без человеческих рук встают линии финишной настройки промышленных термостатов<sup class="reference"><a href="#cite_note-6">[6]</a></sup>.</li>
+          </ul>
+
+          <!-- SECTION 6: SECURITY FORCES -->
+          <h2 id="silovye-struktury">Силовые структуры и вооружённые силы <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <p>
+            Военно-полицейский аппарат Утюжьей империи разделён на три независимых ведомства с чётким разграничением полномочий, что, по замыслу династии Термостатов, предотвращает концентрацию силовой власти в одних руках (или ручках)<sup class="reference"><a href="#cite_note-7">[7]</a></sup>.
+          </p>
+
+          <h3 id="armiya">Императорская армия <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h3>
+          <p>
+            <b>Императорская армия Утюжьей империи</b> (численность около 410 тыс. действующих единиц) отвечает исключительно за внешнюю оборону и защиту государственных границ. Основу сухопутных войск составляют <i>тяжёлые чугунные бронедивизии</i> (укомплектованные утюгами повышенной массы с усиленными подошвами и автономными аккумуляторами), <i>паровая артиллерия высокого давления</i>, <i>инженерно-кабельные полки</i> (обеспечивающие развёртывание полевых электросетей) и <i>воздушно-отпаривательные силы</i>. Призыв для утюгов всеобщий (18 месяцев); люди в строевые части не призываются, однако добровольно или по контракту служат в военно-ремонтных, оптико-калибровочных и шифровальных подразделениях, где требуется тонкая ручная настройка приборов.
+          </p>
+
+          <h3 id="nacgvardiya">Императорская национальная гвардия <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h3>
+          <p>
+            <b>Национальная гвардия</b> (около 145 тыс. бойцов) была сформирована в 2011 году указом Генерального Термостата IV и подчиняется непосредственно монарху, минуя Совет Регуляторов. В её задачи входят: охрана императорского дворца в Миеве, защита магистральных электростанций и стратегических гладильных комбинатов, подавление массовых беспорядков и проведение контртеррористических операций против подпольной группировки <a href="#skladka">«Складка»</a>. Наиболее боеспособные соединения Нацгвардии — 1-я Миевская и 4-я Ковецкая оперативные бригады — оснащены скоростными паровыми щитами, изоляционными сетями и мобильными генераторами.
+          </p>
+
+          <h3 id="miliciya">Императорская милиция <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h3>
+          <p>
+            <b>Императорская милиция</b> (около 230 тыс. сотрудников) находится в ведении Министерства внутренних дел и исполняет функции гражданской полиции: охраняет общественный порядок, расследует уголовные преступления, регулирует движение на высоковольтных проспектах и пресекает нелегальную торговлю запчастями и спиралями. В либеральных областях (Миевской, Талынской, Ливовской) действуют смешанные подразделения милиции, где наряду с утюгами служат следователи-криминалисты из числа людей. В режимных областях (Устянской, Ковецкой, Семеровской, Велябинской) милиция комплектуется исключительно утюгами и дополнительно осуществляет надзор за паспортно-пропускным режимом в человеческих слободах, что регулярно становится объектом критики правозащитников<sup class="reference"><a href="#cite_note-15">[15]</a></sup>.
+          </p>
+
+          <div tabindex="0" role="region" aria-labelledby="forces-table-caption" class="table-wrapper">
+            <table class="wikitable sortable stackable">
+              <caption id="forces-table-caption">Сравнительная характеристика силовых структур Утюжьей империи (2025)</caption>
+              <thead>
+                <tr>
+                  <th data-sort="text">Ведомство</th>
+                  <th data-sort="number">Численность</th>
+                  <th data-sort="text">Подчинение</th>
+                  <th data-sort="text">Основные задачи</th>
+                  <th data-sort="text">Участие людей</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Императорская армия</th>
+                  <td class="num" data-label="Численность">410 000</td>
+                  <td data-label="Подчинение">Министерство обороны / Император</td>
+                  <td data-label="Основные задачи">Внешняя оборона, пограничная охрана, сдерживание</td>
+                  <td data-label="Участие людей">Техники-калибровщики, связь (ок. 4 %)</td>
+                </tr>
+                <tr>
+                  <th scope="row">Национальная гвардия</th>
+                  <td class="num" data-label="Численность">145 000</td>
+                  <td data-label="Подчинение">Лично Генеральному Термостату IV</td>
+                  <td data-label="Основные задачи">Борьба со «Складкой», охрана энергоузлов, подавление бунтов</td>
+                  <td data-label="Участие людей">Не допускаются (0 %)</td>
+                </tr>
+                <tr>
+                  <th scope="row">Императорская милиция</th>
+                  <td class="num" data-label="Численность">230 000</td>
+                  <td data-label="Подчинение">Министерство внутренних дел</td>
+                  <td data-label="Основные задачи">Правопорядок, уголовный розыск, контроль пропускного режима на востоке</td>
+                  <td data-label="Участие людей">Криминалисты и патрули только в 6 западных областях (ок. 3,5 %)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- SECTION 7: DEMOGRAPHICS, MIEV & SENSITIVITY OF HANDS -->
+          <h2 id="naselenie">Население и социальная структура <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+
+          <h3 id="demografiya">Демографический состав: 93 % утюгов и 7 % людей <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h3>
+          <p>
+            Согласно переписи 2024 года, в Утюжьей империи проживает 48,41 млн субъектов (плотность населения на территории 616 000 км² составляет 78,59 жит./км²), причём пропорция между двумя разумными группами остаётся стабильной на протяжении последних тридцати лет: <b>93,0 % (45,02 млн) — утюги</b> и <b>7,0 % (3,39 млн) — люди</b><sup class="reference"><a href="#cite_note-1">[1]</a></sup>.
+          </p>
+
+          <figure class="thumb tright" style="width:360px;">
+            <img src="assets/demographics-chart.svg" alt="Диаграмма состава населения Утюжьей империи">
+            <figcaption>
+              Соотношение утюгов (93 %) и людей (7 %) в населении Утюжьей империи по данным переписи 2024 года.
+            </figcaption>
+          </figure>
+
+          <p>
+            Сами утюги не являются однородной массой и традиционно делятся на три крупных социально-технических слоя:
+          </p>
+          <ul>
+            <li><b>Паровые городские утюги (54 % населения)</b> — средний класс империи, населяющий Миев, Харьев, Орессу, Ливов и другие мегаполисы. Обладают керамическими или металлокерамическими подошвами, работают в управлении, торговле, науке и сфере услуг.</li>
+            <li><b>Тефлоновые и дорожные утюги (24 %)</b> — наиболее мобильная и политически либеральная прослойка, активно выступающая за модернизацию и смягчение политики в отношении людей в восточных областях.</li>
+            <li><b>Чугунные, угольные и промышленные каландровые утюги (15 %)</b> — тяжёлая промышленная и военная аристократия, преобладающая в Ковецкой, Устянской, Велябинской и Семеровской областях. Именно эта группа составляет идеологическую опору консервативного курса и наиболее настороженно относится к эмансипации людей.</li>
+          </ul>
+          <p>
+            <b>Человеческое население (7 %)</b> распределено крайне неравномерно: в Талынской и Миевской областях доля людей приближается к 10 %, тогда как в Тагаданской и Марагандинской едва достигает 3,1—3,5 %. Тем не менее благодаря постоянному притоку молодых специалистов-тактильщиков и относительно высокой продолжительности трудовой карьеры человеческая община сохраняет устойчивую демографическую базу.
+          </p>
+
+          <h3 id="miev">Столица Миев и крупнейшие города <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h3>
+          <p>
+            <b>Ми́ев</b> (население агломерации — 4,12 млн, из них около 405 тыс. людей) расположен на правом и левом берегах реки Снепр и является политическим, финансовым и культурным сердцем империи. Архитектурный облик столицы сочетает монументальный паровой неоклассицизм XIX века с идеально отполированными базальтовыми проспектами, по которым проложены контактные шины для подзарядки утюгов на ходу.
+          </p>
+
+          <figure class="thumb tleft" style="width:340px;">
+            <img src="assets/miev-palace.svg" alt="Панорама Миева: Дворец Генерального Термостата и Большая Гладильная площадь">
+            <figcaption>
+              Дворец Генерального Термостата и Большая Гладильная площадь в центре <b>Миева</b>.
+            </figcaption>
+          </figure>
+
+          <p>
+            Главными достопримечательностями столицы служат <b>Дворец Генерального Термостата</b> на Большой Гладильной площади, 180-метровая Паровая башня, здание Верховной Коллегии Выравнивания и исторический <i>Прохладный квартал</i> на Подоле Снепра — крупнейший в империи район, изначально спроектированный под человеческую эргономику (с теплоизолированными мостовыми, деревянными библиотеками, продовольственными рынками и мастерскими тактильной гильдии). В Миеве же располагаются центральные штабы Армии, Нацгвардии и МВД, а также Миевский Императорский университет — главный центр подготовки как инженеров-термодинамиков, так и человеческих мастеров точной настройки<sup class="reference"><a href="#cite_note-16">[16]</a></sup>.
+          </p>
+
+          <h3 id="chuvstvitelnost-ruk">Феномен «чувствительности рук» и тактильная экономика <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h3>
+          <p>
+            Несмотря на подавляющее численное превосходство (13:1), утюги на протяжении всей истории империи сохраняют структурную зависимость от 7 % человеческого населения. Физиология утюга — жёсткий металлический корпус, раскалённая подошва, ручка и механический регулятор — принципиально не позволяет ему выполнять операции, требующие микронной мелкой моторики и кожного осязания<sup class="reference"><a href="#cite_note-5">[5]</a></sup>.
+          </p>
+          <p>
+            В современной экономической науке империи этот феномен получил название <b>«тактильной ренты»</b>. По данным Министерства тактильных ресурсов, 84 % трудоспособных людей заняты в отраслях, где их невозможно заменить ни утюгами, ни автоматикой:
+          </p>
+          <ul>
+            <li><b>Контроль и сортировка тканей:</b> только человеческие пальцы способны на ощупь мгновенно определить микрозацепку на натуральном шёлке, плотность кружева, влажность кашемира и степень скрытого пригорания волокон до того, как партия пойдёт под промышленный пресс.</li>
+            <li><b>Калибровка и ремонт самих утюгов:</b> замена биметаллических пластин, пайка микросхем терморегуляторов, прочистка тончайших паровых форсунок от накипи и переборка контактных групп выполняются почти исключительно людьми. Знаменитая миевская поговорка гласит: <i>«Чугун правит миром, но чугун чинит ладонь»</i>.</li>
+            <li><b>Архивное дело, реставрация и медицина:</b> работа с хрупкими бумажными документами, микрохирургия и сборка высокоточной оптики.</li>
+          </ul>
+          <p>
+            Ценность человеческих рук породила глубочайший моральный конфликт в восточных областях. В <b>Устянской</b> и <b>Ковецкой областях</b> власти относятся к людям как к неполноправным подданным, лишая их свободы слова, собраний и передвижения, но при этом обеспечивают им бесплатные дерматологические клиники, дорогостоящие термозащитные перчатки и строжайший запрет на тяжёлый грубый труд, способный огрубить кожу ладоней. В 2019 году Ковецкий областной суд приговорил начальника чугунного цеха к четырём годам исправительных работ за то, что тот заставил техника-человека разгружать горячие слитки без перчаток, повредив ему подушечки пальцев — при том, что жалобы того же техника на незаконный арест и избиение за три месяца до этого были оставлены без рассмотрения<sup class="reference"><a href="#cite_note-6">[6]</a></sup>.
+          </p>
+
+          <!-- SECTION 8: HUMAN RIGHTS & SKLADKA -->
+          <h2 id="prava-lyudey">Права людей, правозащитное движение и подполье <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+
+          <h3 id="borba-za-prava">Легальная борьба за права человека <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h3>
+          <p>
+            Движение за общеимперское равноправие людей зародилось в начале 2000-х годов в университетской среде Ливова, Миева и Талына. Его ядром стала легальная правозащитная коалиция <b>«Лига живых рук»</b>, а также Независимый профсоюз тактильщиков, насчитывающий около 340 тыс. членов (включая сочувствующих либеральных тефлоновых утюгов)<sup class="reference"><a href="#cite_note-17">[17]</a></sup>.
+          </p>
+          <p>
+            Основные требования мирных правозащитников включают:
+          </p>
+          <ol>
+            <li>Принятие единого Общеимперского Билля о правах человека, отменяющего дискриминационные региональные уставы в Устянской, Ковецкой, Семеровской, Велябинской, Марагандинской и Тагаданской областях.</li>
+            <li>Ликвидацию системы «температурных пропусков» и комендантского часа для людей.</li>
+            <li>Увеличение представительства людей в Имперской палате регуляторов пропорционально их реальной доле в населении (с 12 до 25 мандатов).</li>
+            <li>Право на свободный выезд мастеров-тактильщиков из режимных областей в западные регионы.</li>
+          </ol>
+          <p>
+            Наиболее действенным мирным инструментом борьбы являются так называемые <b>«перчаточные забастовки»</b> — согласованный отказ мастеров снимать толстые перчатки в цехах, что временно парализует тонкую настройку оборудования без формального нарушения трудовой дисциплины. Крупнейшая «перчаточная забастовка» прошла в 2021 году в Орессе, Харьеве и Миеве и вынудила Совет Регуляторов поднять минимальный тариф тактильщиков на 18 %, однако добиться реформ в Устянске и Ковецке мирным путём пока не удалось<sup class="reference"><a href="#cite_note-18">[18]</a></sup>.
+          </p>
+
+          <h3 id="skladka">Террористическая организация «Складка» <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h3>
+          <div class="hatnote">
+            Основная статья: <a href="#" class="new" data-page="Складка (организация)">Складка (организация)</a>.
+          </div>
+
+          <figure class="thumb tright" style="width:260px;">
+            <img src="assets/skladka-emblem.svg" alt="Эмблема запрещённой организации Складка">
+            <figcaption>
+              Стилизованная эмблема запрещённой в Утюжьей империи террористической группировки <b>«Складка»</b> (ломаная линия залома ткани).
+            </figcaption>
+          </figure>
+
+          <p>
+            <b>«Скла́дка»</b> (официальное самоназвание — <i>Фронт освобождения «Складка»</i>) — радикальная подпольная военизированная и террористическая организация, возникшая в 2016 году на территории Ковецкой и Устянской областей в ответ на жестокое подавление мирного марша рабочих-людей в Устянске. Решением Верховной Коллегии Выравнивания от 19 ноября 2017 года признана террористической организацией и запрещена на всей территории Утюжьей империи<sup class="reference"><a href="#cite_note-8">[8]</a></sup>.
+          </p>
+          <p>
+            Своё название и девиз — <i>«Мятый мир — свободный мир!»</i> — группировка сознательно противопоставляет имперской идеологии «Гладкости». По оценкам контрразведки Национальной гвардии, «Складка» построена по сетевому (ячеечному) принципу и насчитывает от 1 200 до 2 500 активных боевиков и пособников, преимущественно из числа радикализированной человеческой молодёжи восточных областей, а также отдельных дезертиров и технических специалистов.
+          </p>
+          <p>
+            <b>Методы и известные акции «Складки»:</b>
+          </p>
+          <ul>
+            <li><b>Энергетический саботаж:</b> подрывы распределительных трансформаторов и перерезание высоковольтных шин, обесточивающие кварталы административных зданий и казармы милиции в Ковецке, Семерове и Велябинске.</li>
+            <li><b>Акции «Великого сминания»:</b> показательные рейды на государственные текстильные склады и правительственные учреждения с намеренным сминанием, завязыванием в узлы и порчей парадных знамён, сукна и архивных гобеленов. В культурном коде утюгов публичное сминание флага воспринимается как тягчайшее святотатство.</li>
+            <li><b>Нападения на силовые структуры:</b> засады на патрули милиции и блокпосты Национальной гвардии в Устянской и Ковецкой областях с применением самодельных диэлектрических ловушек, «водяных мин» (вызывающих короткое замыкание) и магнитных заграждений.</li>
+            <li><b>Подпольная пропаганда:</b> нелегальное распространение газеты <i>«Залом»</i> и взлом городских табло оповещения.</li>
+          </ul>
+          <p>
+            В 2023 году боевики «Складки» взяли на себя ответственность за взрыв центральной распределительной подстанции «Ковецк-Восточная», оставивший без питания три чугунолитейных завода на 36 часов, а в 2025 году — за попытку подрыва бронепоезда Национальной гвардии на перегоне Устянск — Семерово<sup class="reference"><a href="#cite_note-19">[19]</a></sup>.
+          </p>
+          <p>
+            Отношение к «Складке» внутри самого человеческого сообщества резко неоднозначно. Легальные правозащитники из «Лиги живых рук» и западные профсоюзы открыто осуждают террор, указывая, что каждый взрыв «Складки» развязывает руки силовикам: после атак 2023—2025 годов власти ввели режим контртеррористической операции в четырёх восточных областях, усилили обыски в человеческих слободах и заморозили обсуждение смягчения «температурных пропусков» в Имперской палате<sup class="reference"><a href="#cite_note-17">[17]</a></sup>.
+          </p>
+
+          <!-- SECTION 9: ECONOMY -->
+          <h2 id="ekonomika">Экономика <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <p>
+            Утюжья империя обладает диверсифицированной индустриально-энергетической экономикой с ВВП по ППС около $1,42 трлн (2025). Денежная единица — <b>ватт-рубль</b> (₩), исторически обеспеченный государственным резервом киловатт-часов, производимых каскадом гидроэлектростанций на Снепре и угольными ТЭЦ Устянской и Семеровской областей<sup class="reference"><a href="#cite_note-20">[20]</a></sup>.
+          </p>
+          <p>
+            Ведущими секторами экономики выступают:
+          </p>
+          <ul>
+            <li><b>Энергетика и электросети (28 % ВВП):</b> ключевая жизнеобеспечивающая отрасль. Для 93 % населения электричество играет ту же роль, что продовольствие для людей; тарифы на бытовую розетку регулируются государством как социально значимые.</li>
+            <li><b>Текстильно-гладильный и лёгкий комплекс (22 % ВВП):</b> империя является мировым лидером по экспорту идеально выглаженных тканей, элитного сукна, шёлковых полотен и промышленного парового оборудования.</li>
+            <li><b>Металлургия и утюгостроение (19 % ВВП):</b> сосредоточены в Ковецкой, Велябинской и Харской областях.</li>
+            <li><b>Тактильно-прецизионная индустрия (14 % ВВП):</b> несмотря на малую численность занятых, обеспечивает непропорционально высокую долю добавленной стоимости и экспорта высокоточных датчиков, оптики и контрольных систем, создаваемых человеческими специалистами.</li>
+            <li><b>Агропромышленный сектор (8 % ВВП):</b> ориентирован прежде всего на выращивание технических культур (лён, хлопок в Томельской и Боронежской областях) и обеспечение продовольствием 3,39 млн человек.</li>
+          </ul>
+          <p>
+            Транспортная сеть на территории 616 000 км² включает более 28 тыс. км электрифицированных магистралей, сеть высоковольтных городских трамваев (с контактными дорожками для самоходного перемещения утюгов) и речное судоходство по Снепру.
+          </p>
+
+          <!-- SECTION 10: SCIENCE, EDUCATION & HEALTHCARE -->
+          <h2 id="nauka-medicina">Наука, образование и здравоохранение <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <p>
+            Научно-техническая политика империи координируется Императорской Академией Термодинамики в Миеве. Главными направлениями исследований являются сверхпроводящие спирали, антинакипные мембраны, энергоёмкие твердотельные аккумуляторы для армии и биоэргономика. Отдельное секретное направление финансируется в Харьеве и Велябинске с 2010-х годов: попытки создать искусственные «тактильные манипуляторы», способные воспроизвести чувствительность человеческих пальцев. По состоянию на 2026 год ни один прототип не смог превзойти человека в работе с тонкими тканями и ремонте микротермостатов, что продолжает гарантировать человеческому меньшинству экономическую незаменимость<sup class="reference"><a href="#cite_note-21">[21]</a></sup>.
+          </p>
+          <p>
+            Система здравоохранения разделена на два контура: <b>ремонтные депо и клиники полировки</b> для утюгов (профилактика накипи, замена шнуров и термопар, восстановление тефлонового покрытия) и <b>человеческая медицина</b>. Любопытной чертой человеческой медицины в Утюжьей империи является высочайший в мире уровень дерматологии, микрохирургии кисти и неврологии осязания — клиники бережного ухода за руками в Миеве, Ливове и даже закрытые ведомственные диспансеры в Ковецке считаются образцовыми, в то время как базовая терапия в удалённых рабочих посёлках Устянской и Тагаданской областей страдает от хронического недофинансирования.
+          </p>
+
+          <!-- SECTION 11: CULTURE, RELIGION & DAILY LIFE -->
+          <h2 id="kultura">Культура, религия и быт <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <p>
+            Духовная жизнь большинства населения формируется вокруг <b>Культа Гладкой Поверхности</b> — полуофициальной философско-религиозной доктрины, согласно которой Вселенная изначально была «смята хаосом», а высшее предназначение разумного существа состоит в несении тепла, ровности и порядка. В быту это проявляется в культе безупречной опрятности улиц, строгой симметрии фасадов и настороженном отношении к любым морщинам, складкам и неровностям — даже в живописи и архитектуре.
+          </p>
+          <p>
+            Среди человеческого меньшинства преобладают светские гуманистические взгляды и традиционные конфессии; в западных областях активно развивается «тактильная культура» — музыка на струнных и клавишных инструментах (недоступная утюгам), ручная каллиграфия, живопись маслом и ремесленная керамика, пользующиеся огромным спросом у состоятельных миевских и оресских утюгов-коллекционеров.
+          </p>
+          <p>
+            Национальным видом спорта империи является <b>скоростная глажка с препятствиями</b> (главный чемпионат — Кубок Генерального Термостата — ежегодно проводится на центральном стадионе Миева). Главные государственные праздники: День Провозглашения Империи (14 октября), День Первого Тока (22 марта) и День Мастера (1 мая), в который власти символически награждают лучших тактильщиков орденом «Золотая Ладонь».
+          </p>
+
+          <!-- SECTION 12: FOREIGN POLICY -->
+          <h2 id="vneshnyaya-politika">Внешняя политика <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <p>
+            Утюжья империя придерживается доктрины «вооружённого термонейтралитета». Государство поддерживает тесные торговые связи с соседней <a href="#" class="new" data-page="Федерация Холодильников">Федерацией Холодильников</a> (несмотря на периодические дипломатические трения, прозванные в прессе «Конденсатными кризисами»), <a href="#" class="new" data-page="Республика Ткачей">Республикой Ткачей</a> и <a href="#" class="new" data-page="Союз Чайников">Союзом Чайников</a><sup class="reference"><a href="#cite_note-22">[22]</a></sup>.
+          </p>
+          <p>
+            Международные гуманитарные миссии регулярно подвергают Миев критике за положение людей в Устянской, Ковецкой, Семеровской, Велябинской, Марагандинской и Тагаданской областях. Министерство иностранных дел Утюжьей империи отвергает эти претензии как «вмешательство во внутренние дела суверенной термократии», ссылаясь на высокий уровень жизни человеческого меньшинства в Миевской, Талынской и Ливовской областях и на необходимость противодействия террористической угрозе со стороны «Складки».
+          </p>
+
+          <!-- SECTION 13: SEE ALSO -->
+          <h2 id="sm-takzhe">См. также <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <ul>
+            <li><a href="index.html">Заглавная страница Википедии</a></li>
+            <li><a href="#" class="new" data-page="Миев">Миев</a></li>
+            <li><a href="#" class="new" data-page="Генеральный Термостат IV">Генеральный Термостат IV</a></li>
+            <li><a href="#" class="new" data-page="Устянская область">Устянская область</a></li>
+            <li><a href="#" class="new" data-page="Ковецкая область">Ковецкая область</a></li>
+            <li><a href="#" class="new" data-page="Складка (организация)">Складка (террористическая организация)</a></li>
+            <li><a href="#" class="new" data-page="Тактильная рента">Тактильная рента</a></li>
+            <li><a href="#" class="new" data-page="Императорская национальная гвардия">Национальная гвардия Утюжьей империи</a></li>
+          </ul>
+
+          <!-- SECTION 14: REFERENCES (22 DETAILED FOOTNOTES) -->
+          <h2 id="primechaniya">Примечания <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <div class="reflist">
+            <ol>
+              <li id="cite_note-1"><span class="reference-text"><i>Государственное статистическое ведомство Утюжьей империи.</i> Итоги общеимперской переписи субъектов и населения 2024 года. Том I: Видовой и областной состав. — Миев: Имперстат, 2025. — С. 14—29.</span></li>
+              <li id="cite_note-2"><span class="reference-text"><i>Сборник Термоуказов и Основного Устава Утюжьей империи.</i> — Миев: Дворцовая типография, 2023. — С. 3—11.</span></li>
+              <li id="cite_note-3"><span class="reference-text"><i>Картографическая служба МВД.</i> Административно-территориальный атлас 18 областей Утюжьей империи. — Миев, 2024. — ISBN 978-5-90418-018-4.</span></li>
+              <li id="cite_note-4"><span class="reference-text"><i>Международная комиссия по правам биологических меньшинств.</i> «Два государства под одной короной»: ежегодный доклад о положении людей в западных и восточных областях Утюжьей империи. — Ливов — Женева, 2025. — 112 с.</span></li>
+              <li id="cite_note-5"><span class="reference-text"><i>Калибров А. С., Нитиев М. В.</i> Тактильная рента и предел механизации: почему 7 % населения удерживают критическую инфраструктуру империи // Экономический вестник Миева. — 2022. — № 4. — С. 44—68.</span></li>
+              <li id="cite_note-6"><span class="reference-text"><i>Судебный вестник Восточного округа.</i> Дело № 412-К/2019 (Ковецкий областной суд): практика применения ст. 194 УК «О порче стратегического тактильного фонда». — Ковецк, 2020. — С. 71—79.</span></li>
+              <li id="cite_note-7"><span class="reference-text"><i>Бронеподошвенный В. П.</i> Три опоры трона: Армия, Национальная гвардия и Милиция в системе безопасности Утюжьей империи. — Харьев: Военная мысль, 2021. — 304 с.</span></li>
+              <li id="cite_note-8"><span class="reference-text">Постановление Верховной Коллегии Выравнивания № 17-Т от 19 ноября 2017 г. «О признании подпольной группировки „Складка“ террористической организацией» // Ведомости Миева. — 2017. — № 47.</span></li>
+              <li id="cite_note-9"><span class="reference-text"><i>Славянопаров И. Г.</i> Историческая лексикология и политическая семантика понятия «гладкость» в XV—XX веках. — Миев: Изд-во МИУ, 2014. — С. 88—105.</span></li>
+              <li id="cite_note-10"><span class="reference-text"><i>Летопись Снепровская и Миевская</i> / под ред. проф. Г. Л. Чугунова. — Ливов: Наукова думка, 2009. — Т. 2. — С. 190—214.</span></li>
+              <li id="cite_note-11"><span class="reference-text"><i>Рудницкий Е. Ф.</i> Угольные бассейны Устянска и Ковецка в эпоху ранней индустриализации (1864—1914). — Снепр, 2016. — 256 с.</span></li>
+              <li id="cite_note-12"><span class="reference-text"><i>Архив Совета Регуляторов.</i> Ф. 88, оп. 3, д. 114. Стенограмма совещания губернаторов по итогам подписания «Тактильного пакта» (1973—1975).</span></li>
+              <li id="cite_note-13"><span class="reference-text"><i>Климатический справочник Утюжьей империи.</i> Коррозийные зоны и гидроресурсы Снепра. — Оресса: Гидрометеоиздат, 2022.</span></li>
+              <li id="cite_note-14"><span class="reference-text"><i>Избирательный регламент Имперской палаты регуляторов</i> (в ред. 2018 г.). Приложение III: Квотирование представительства человеческого населения.</span></li>
+              <li id="cite_note-15"><span class="reference-text"><i>Хроника Восточного пояса.</i> Режим «температурных пропусков» в Устянской, Ковецкой, Семеровской и Велябинской областях: свидетельства рабочих и анализ постановлений милиции. — Талын: Балтийский правозащитный центр, 2024.</span></li>
+              <li id="cite_note-16"><span class="reference-text"><i>Путеводитель по столице.</i> Миев: от Большой Гладильной площади до Прохладного квартала. — 6-е изд. — Миев, 2025. — 412 с.</span></li>
+              <li id="cite_note-17"><span class="reference-text"><i>Заявление Координационного совета «Лиги живых рук»</i> от 14 марта 2025 года «О недопустимости насильственных методов и требовании реформы восточных областей» // Голос Ливова. — 2025. — № 11.</span></li>
+              <li id="cite_note-18"><span class="reference-text"><i>Трудовые конфликты XXI века.</i> «Перчаточная забастовка» 2021 года и её влияние на тарифную политику Совета Регуляторов // Обозреватель Бинска. — 2022. — № 2. — С. 19—27.</span></li>
+              <li id="cite_note-19"><span class="reference-text"><i>Сводка пресс-службы Императорской национальной гвардии</i> по итогам контртеррористических мероприятий на перегоне Устянск — Семерово. — Миев, октябрь 2025.</span></li>
+              <li id="cite_note-20"><span class="reference-text"><i>Центральный энергобанк Утюжьей империи.</i> Годовой отчёт за 2025 год: макроэкономические показатели и устойчивость ватт-рубля. — Миев, 2026.</span></li>
+              <li id="cite_note-21"><span class="reference-text"><i>НИИ Робототехники и манипуляторов (Харьев).</i> Отчёт по программе «Искусственная ладонь — 2025»: причины отставания сенсорных матриц от человеческого осязания. — Харьев, 2026.</span></li>
+              <li id="cite_note-22"><span class="reference-text"><i>Дипломатический ежегодник.</i> Отношения Утюжьей империи с Федерацией Холодильников и Республикой Ткачей в 2015—2025 годах. — Оресса, 2025.</span></li>
+            </ol>
+          </div>
+
+          <!-- AUTHENTIC WIKIPEDIA COLLAPSIBLE NAVBOX -->
+          <div class="navbox" aria-label="Навигационный шаблон: Утюжья империя в темах">
+            <div class="navbox-title">
+              <span>Утюжья империя в темах</span>
+              <button type="button" class="navbox-toggle" aria-expanded="true">[скрыть]</button>
+            </div>
+            <table class="navbox-body">
+              <tbody>
+                <tr>
+                  <th>Государство и власть</th>
+                  <td>
+                    <span class="hlist-sep"><a href="#gosudarstvennoe-ustroystvo">Генеральный Термостат IV</a></span>
+                    <span class="hlist-sep"><a href="#gosudarstvennoe-ustroystvo">Совет Регуляторов</a></span>
+                    <span class="hlist-sep"><a href="#gosudarstvennoe-ustroystvo">Имперская палата регуляторов</a></span>
+                    <span class="hlist-sep"><a href="#etimologiya">Флаг</a></span>
+                    <span class="hlist-sep"><a href="#etimologiya">Герб</a></span>
+                  </td>
+                </tr>
+                <tr>
+                  <th>Либеральные области</th>
+                  <td>
+                    <span class="hlist-sep"><a href="#tablica-oblastey">Миевская</a></span>
+                    <span class="hlist-sep"><a href="#tablica-oblastey">Ливовская</a></span>
+                    <span class="hlist-sep"><a href="#tablica-oblastey">Оресская</a></span>
+                    <span class="hlist-sep"><a href="#tablica-oblastey">Бинская</a></span>
+                    <span class="hlist-sep"><a href="#tablica-oblastey">Талынская</a></span>
+                    <span class="hlist-sep"><a href="#tablica-oblastey">Ривская</a></span>
+                  </td>
+                </tr>
+                <tr>
+                  <th>Умеренные области</th>
+                  <td>
+                    <span class="hlist-sep"><a href="#tablica-oblastey">Харская</a></span>
+                    <span class="hlist-sep"><a href="#tablica-oblastey">Снепровская</a></span>
+                    <span class="hlist-sep"><a href="#tablica-oblastey">Назанская</a></span>
+                    <span class="hlist-sep"><a href="#tablica-oblastey">Тамарская</a></span>
+                    <span class="hlist-sep"><a href="#tablica-oblastey">Томельская</a></span>
+                    <span class="hlist-sep"><a href="#tablica-oblastey">Боронежская</a></span>
+                  </td>
+                </tr>
+                <tr>
+                  <th>Режимные области</th>
+                  <td>
+                    <span class="hlist-sep"><a href="#rezhimnye-oblasti"><b>Устянская</b></a></span>
+                    <span class="hlist-sep"><a href="#rezhimnye-oblasti"><b>Ковецкая</b></a></span>
+                    <span class="hlist-sep"><a href="#tablica-oblastey">Семеровская</a></span>
+                    <span class="hlist-sep"><a href="#tablica-oblastey">Велябинская</a></span>
+                    <span class="hlist-sep"><a href="#tablica-oblastey">Марагандинская</a></span>
+                    <span class="hlist-sep"><a href="#tablica-oblastey">Тагаданская</a></span>
+                  </td>
+                </tr>
+                <tr>
+                  <th>Силовые структуры и конфликты</th>
+                  <td>
+                    <span class="hlist-sep"><a href="#armiya">Императорская армия</a></span>
+                    <span class="hlist-sep"><a href="#nacgvardiya">Национальная гвардия</a></span>
+                    <span class="hlist-sep"><a href="#miliciya">Императорская милиция</a></span>
+                    <span class="hlist-sep"><a href="#borba-za-prava">Лига живых рук</a></span>
+                    <span class="hlist-sep"><a href="#skladka">«Складка»</a></span>
+                  </td>
+                </tr>
+                <tr>
+                  <th>Общество и экономика</th>
+                  <td>
+                    <span class="hlist-sep"><a href="#miev">Миев</a></span>
+                    <span class="hlist-sep"><a href="#demografiya">93 % утюгов / 7 % людей</a></span>
+                    <span class="hlist-sep"><a href="#chuvstvitelnost-ruk">Чувствительность рук</a></span>
+                    <span class="hlist-sep"><a href="#ekonomika">Ватт-рубль</a></span>
+                    <span class="hlist-sep"><a href="#kultura">Культ Гладкой Поверхности</a></span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- AUTHENTIC WIKIPEDIA CATEGORIES -->
+          <div class="catlinks" aria-label="Категории">
+            <span><a href="#" class="new" data-page="Служебная:Категории">Категории</a>:</span>
+            <ul class="catlinks-list">
+              <li><a href="#" class="new" data-page="Категория:Утюжья империя">Утюжья империя</a></li>
+              <li><a href="#" class="new" data-page="Категория:Государства по алфавиту">Государства по алфавиту</a></li>
+              <li><a href="#" class="new" data-page="Категория:Монархии">Монархии</a></li>
+              <li><a href="#" class="new" data-page="Категория:Вымышленные империи">Вымышленные империи</a></li>
+              <li><a href="#" class="new" data-page="Категория:Избранные статьи">Избранные статьи</a></li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- =================================================================
+             TAB 2: AUTHENTIC TALK PAGE (Обсуждение:Утюжья империя)
+             ================================================================= -->
+        <section class="wiki-tab-panel" data-wiki-panel="talk" aria-label="Обсуждение статьи">
+          <div class="ambox">
+            <span class="ambox-icon" aria-hidden="true">💬</span>
+            <div>Это страница обсуждения статьи <b>«Утюжья империя»</b>. Пожалуйста, соблюдайте нейтральную точку зрения (ВП:НТЗ) при обсуждении прав людей в восточных областях и деятельности организации «Складка».</div>
+          </div>
+
+          <div class="talk-thread">
+            <h3>Нейтральность раздела о группировке «Складка»</h3>
+            <p>Коллеги, предлагаю проверить формулировки в разделе «Террористическая организация „Складка“». Нужно чётко разделять мирное движение за права людей («Лига живых рук», профсоюзы Ливова и Миева) и силовые акции подполья, чтобы не нарушать ВП:НТЗ. Сейчас в статье указано, что сама «Лига» осуждает подрывы подстанций — это хорошо, добавил ссылку на «Голос Ливова». <span class="talk-sig">— Участник:ТермоИсторик, 08:30, 18 декабря 2026 (UTC)</span></p>
+            <div class="talk-reply">
+              <p>Согласен. В Верховной Коллегии Выравнивания «Складка» официально признана террористической группировкой, поэтому статус нужно указывать явно, но с опорой на источники и без смешивания со всем человеческим меньшинством. <span class="talk-sig">— Участник:МиевскийРедактор, 08:47, 18 декабря 2026 (UTC)</span></p>
+            </div>
+          </div>
+
+          <div class="talk-thread">
+            <h3>Уточнение списка 18 областей и площади (616 000 км²)</h3>
+            <p>Выверил все 18 областей по новому атласу 2024 года: Миевская, Ливовская, Оресская, Бинская, Талынская, Ривская, Харская, Снепровская, Назанская, Тамарская, Томельская, Боронежская, Устянская, Ковецкая, Семеровская, Велябинская, Марагандинская и Тагаданская. Суммарная площадь всех областей сходится ровно к 616 000 км², население — 48,41 млн, средневзвешенная доля людей — ровно 7,0 %. <span class="talk-sig">— Участник:КартографМиева, 09:12, 18 декабря 2026 (UTC)</span></p>
+          </div>
+        </section>
+
+        <!-- =================================================================
+             TAB 3: VIEW WIKITEXT SOURCE (Править код)
+             ================================================================= -->
+        <section class="wiki-tab-panel" data-wiki-panel="source" aria-label="Вики-код статьи">
+          <div class="ambox">
+            <span class="ambox-icon" aria-hidden="true">🔒</span>
+            <div>Страница защищена от неавторизованных правок. Ниже представлен исходный вики-текст статьи <b>«Утюжья империя»</b> для ознакомления.</div>
+          </div>
+          <textarea class="wikitext-viewer" readonly aria-label="Исходный вики-код статьи">{{Избранная статья}}
+{{Государство
+| Русское название       = Утюжья империя
+| Официальное название   = Высочайшая Термократическая Утюжья Империя
+| Флаг                   = Flag of the Iron Empire.svg
+| Герб                   = Coat of Arms of the Iron Empire.svg
+| Девиз                  = Пар, Гладкость, Порядок!
+| Гимн                   = [[Гимн Великого Нагрева]]
+| Карта                  = Iron Empire 18 Oblasts.svg
+| Столица                = [[Миев]]
+| Крупнейшие города      = [[Миев]], [[Харьев]], [[Ковецк]], [[Оресса]], [[Ливов]], [[Устянск]]
+| Форма правления        = Абсолютная термократическая монархия
+| Титул1                 = Император
+| Имя1                   = [[Генеральный Термостат IV]]
+| Площадь                = 616 000
+| Население              = 48 410 000 (93 % утюги, 7 % люди)
+| Административное деление = 18 областей
+| Валюта                 = Ватт-рубль (WTR)
+| Домен                  = .ut, .утюг
+}}
+
+'''Утю́жья импе́рия''' — суверенное континентальное государство со столицей в городе [[Миев]] под властью императора [[Генеральный Термостат IV|Генерального Термостата IV]].
+
+Страна разделена на 18 областей (Миевская, Ливовская, Оресская, Бинская, Талынская, Ривская, Харская, Снепровская, Назанская, Тамарская, Томельская, Боронежская, Устянская, Ковецкая, Семеровская, Велябинская, Марагандинская, Тагаданская). 93 % населения составляют утюги, 7 % — люди. Несмотря на суровый сегрегационный режим в [[Устянская область|Устянской]], [[Ковецкая область|Ковецкой]] и других восточных областях, людей высоко ценят по всей империи за уникальную чувствительность рук.
+
+== Силовые структуры ==
+* [[Императорская армия Утюжьей империи]]
+* [[Национальная гвардия Утюжьей империи]]
+* [[Императорская милиция]]
+
+== Террористическая организация «Складка» ==
+Подпольная организация, выступающая против имперского режима и проводящая акции саботажа; признана террористической в 2017 году.
+
+[[Категория:Утюжья империя]]
+[[Категория:Избранные статьи]]</textarea>
+        </section>
+
+        <!-- =================================================================
+             TAB 4: REVISION HISTORY (История)
+             ================================================================= -->
+        <section class="wiki-tab-panel" data-wiki-panel="history" aria-label="История изменений">
+          <p>Просмотр истории изменений страницы <strong>«Утюжья империя»</strong>:</p>
+          <ul class="history-list">
+            <li><span>(тек. | пред.)</span> <strong>09:12, 18 декабря 2026</strong> <a href="#" class="new" data-page="Участник:КартографМиева">КартографМиева</a> <span class="hist-bytes-pos">(+4 620)</span> <span class="hist-comment">(уточнена площадь страны — 616 000 км², обновлены названия и площади всех 18 областей, перерисована карта)</span></li>
+            <li><span>(тек. | пред.)</span> <strong>08:52, 18 декабря 2026</strong> <a href="#" class="new" data-page="Участник:МиевскийРедактор">МиевскийРедактор</a> <span class="hist-bytes-pos">(+6 340)</span> <span class="hist-comment">(расширен раздел «Права людей и подполье», добавлена эмблема «Складки» и источники)</span></li>
+            <li><span>(тек. | пред.)</span> <strong>08:34, 18 декабря 2026</strong> <a href="#" class="new" data-page="Участник:ТермоИсторик">ТермоИсторик</a> <span class="hist-bytes-pos">(+9 180)</span> <span class="hist-comment">(добавлены разделы «Силовые структуры», «Чувствительность рук» и таблица ведомств)</span></li>
+            <li><span>(тек. | пред.)</span> <strong>08:05, 18 декабря 2026</strong> <a href="#" class="new" data-page="Участник:ТермоИсторик">ТермоИсторик</a> <span class="hist-bytes-pos">(+14 920)</span> <span class="hist-comment">(создание статьи: инфобокс, преамбула, история, столица Миев, Генеральный Термостат IV)</span></li>
+          </ul>
+        </section>
+      </main>
+
+      <!-- Right Sticky Sidebar: Appearance Settings -->
+      <aside class="vector-column-end" aria-label="Внешний вид">
+        <div class="vector-pinnable-header">
+          <span class="vector-pinnable-header-label">Внешний вид</span>
+        </div>
+
+        <div class="appearance-group">
+          <fieldset>
+            <legend>Текст</legend>
+            <label class="appearance-radio"><input type="radio" name="wiki-font-size" value="small"> Малый</label>
+            <label class="appearance-radio"><input type="radio" name="wiki-font-size" value="standard" checked> Стандартный</label>
+            <label class="appearance-radio"><input type="radio" name="wiki-font-size" value="large"> Большой</label>
+          </fieldset>
+        </div>
+
+        <div class="appearance-group">
+          <fieldset>
+            <legend>Ширина</legend>
+            <label class="appearance-radio"><input type="radio" name="wiki-width" value="standard" checked> Стандартная</label>
+            <label class="appearance-radio"><input type="radio" name="wiki-width" value="wide"> Широкая</label>
+          </fieldset>
+        </div>
+
+        <div class="appearance-group">
+          <fieldset>
+            <legend>Цвет</legend>
+            <label class="appearance-radio"><input type="radio" name="wiki-color" value="auto" checked> Автоматически</label>
+            <span class="appearance-system-hint" id="system-scheme-hint"></span>
+            <label class="appearance-radio"><input type="radio" name="wiki-color" value="light"> Светлая</label>
+            <label class="appearance-radio"><input type="radio" name="wiki-color" value="dark"> Тёмная</label>
+          </fieldset>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Authentic Wikipedia Footer -->
+  <footer class="mw-footer-container">
+    <ul class="mw-footer-info">
+      <li>Эта страница в последний раз была отредактирована 18 декабря 2026 в 09:08.</li>
+      <li>Текст доступен по лицензии Creative Commons «С указанием авторства — С сохранением условий» (CC BY-SA 4.0); в отдельных случаях могут действовать дополнительные условия.</li>
+    </ul>
+    <ul class="mw-footer-places">
+      <li><a href="index.html">Заглавная страница</a></li>
+      <li><a href="#" class="new" data-page="Википедия:Политика конфиденциальности">Политика конфиденциальности</a></li>
+      <li><a href="#" class="new" data-page="Википедия:Описание">Описание Википедии</a></li>
+      <li><a href="#" class="new" data-page="Википедия:Отказ от ответственности">Отказ от ответственности</a></li>
+      <li><a href="javascript:window.print()">Версия для печати</a></li>
+    </ul>
+  </footer>
+
+  <script src="js/wiki.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,548 @@
+(() => {
+  'use strict';
+
+  /* =========================================================================
+     1. Appearance Settings (Color Scheme, Text Size, Content Width)
+     Follows Modern Web Guidance: <meta name="color-scheme"> + localStorage
+     ========================================================================= */
+  const metaColorScheme = document.querySelector('meta[name="color-scheme"]');
+  const darkMQ = window.matchMedia('(prefers-color-scheme: dark)');
+
+  function safeGet(key) {
+    try { return localStorage.getItem(key); } catch { return null; }
+  }
+  function safeSet(key, val) {
+    try { localStorage.setItem(key, val); } catch { /* ignore */ }
+  }
+  function safeRemove(key) {
+    try { localStorage.removeItem(key); } catch { /* ignore */ }
+  }
+
+  function applyColorScheme(value) {
+    const scheme = (value === 'light' || value === 'dark') ? value : 'light dark';
+    if (metaColorScheme) metaColorScheme.setAttribute('content', scheme);
+
+    const radios = document.querySelectorAll('input[name="wiki-color"]');
+    radios.forEach((r) => {
+      r.checked = (r.value === (value || 'auto'));
+    });
+  }
+
+  function updateSystemSchemeHint() {
+    const hint = document.getElementById('system-scheme-hint');
+    if (hint) {
+      hint.textContent = darkMQ.matches ? '(сейчас тёмная)' : '(сейчас светлая)';
+    }
+  }
+
+  function applyTextSize(size) {
+    const valid = ['small', 'standard', 'large'].includes(size) ? size : 'standard';
+    if (valid === 'standard') {
+      delete document.documentElement.dataset.fontSize;
+    } else {
+      document.documentElement.dataset.fontSize = valid;
+    }
+    document.querySelectorAll('input[name="wiki-font-size"]').forEach((r) => {
+      r.checked = (r.value === valid);
+    });
+  }
+
+  function applyWidth(width) {
+    const valid = width === 'wide' ? 'wide' : 'standard';
+    if (valid === 'standard') {
+      delete document.documentElement.dataset.width;
+    } else {
+      document.documentElement.dataset.width = 'wide';
+    }
+    document.querySelectorAll('input[name="wiki-width"]').forEach((r) => {
+      r.checked = (r.value === valid);
+    });
+  }
+
+  // Initial sync
+  applyColorScheme(safeGet('color-scheme'));
+  applyTextSize(safeGet('wiki-font-size') || 'standard');
+  applyWidth(safeGet('wiki-width') || 'standard');
+  updateSystemSchemeHint();
+  darkMQ.addEventListener('change', updateSystemSchemeHint);
+
+  document.querySelectorAll('input[name="wiki-color"]').forEach((radio) => {
+    radio.addEventListener('change', (e) => {
+      const val = e.target.value;
+      if (val === 'auto') {
+        safeRemove('color-scheme');
+        applyColorScheme(null);
+      } else {
+        safeSet('color-scheme', val);
+        applyColorScheme(val);
+      }
+    });
+  });
+
+  document.querySelectorAll('input[name="wiki-font-size"]').forEach((radio) => {
+    radio.addEventListener('change', (e) => {
+      safeSet('wiki-font-size', e.target.value);
+      applyTextSize(e.target.value);
+    });
+  });
+
+  document.querySelectorAll('input[name="wiki-width"]').forEach((radio) => {
+    radio.addEventListener('change', (e) => {
+      safeSet('wiki-width', e.target.value);
+      applyWidth(e.target.value);
+    });
+  });
+
+  // Sync across tabs
+  window.addEventListener('storage', (e) => {
+    if (e.key === 'color-scheme') applyColorScheme(e.newValue);
+    if (e.key === 'wiki-font-size') applyTextSize(e.newValue || 'standard');
+    if (e.key === 'wiki-width') applyWidth(e.newValue || 'standard');
+  });
+
+  /* =========================================================================
+     2. Live Wikipedia Search Autocomplete
+     ========================================================================= */
+  const SEARCH_INDEX = [
+    {
+      title: 'Утюжья империя',
+      desc: 'Государство (93 % утюги, 7 % люди), столица Миев, 18 областей',
+      url: 'utyuzhya-imperiya.html',
+      keywords: 'утюжья империя утюги люди государство страна император термостат'
+    },
+    {
+      title: 'Заглавная страница',
+      desc: 'Главная страница Альтернативной Википедии',
+      url: 'index.html',
+      keywords: 'главная заглавная страница википедия портал'
+    },
+    {
+      title: 'Генеральный Термостат IV',
+      desc: 'Раздел статьи «Утюжья империя» — правящий император и государственное устройство',
+      url: 'utyuzhya-imperiya.html#gosudarstvennoe-ustroystvo',
+      keywords: 'генеральный термостат iv император монарх власть термоуказы'
+    },
+    {
+      title: 'Миев',
+      desc: 'Раздел статьи «Утюжья империя» — столица государства и крупнейший город',
+      url: 'utyuzhya-imperiya.html#miev',
+      keywords: 'миев столица дворец большая гладильная площадь'
+    },
+    {
+      title: 'Административное деление (18 областей)',
+      desc: 'Полный список 18 областей: Миевская, Ливовская, Устянская, Ковецкая и др.',
+      url: 'utyuzhya-imperiya.html#administrativnoe-delenie',
+      keywords: '18 областей миевская ливовская оресская бинская талынская ривская харская снепровская назанская тамарская томельская боронежская устянская ковецкая семеровская велябинская марагандинская тагаданская таблица'
+    },
+    {
+      title: 'Устянская и Ковецкая области',
+      desc: 'Области с наиболее жёстким режимом в отношении человеческого меньшинства',
+      url: 'utyuzhya-imperiya.html#rezhimnye-oblasti',
+      keywords: 'устянская область ковецкая область семеровская велябинская марагандинская тагаданская сегрегация репрессии ужасно'
+    },
+    {
+      title: 'Террористическая группа «Складка»',
+      desc: 'Подпольная радикальная организация и борьба людей за права человека',
+      url: 'utyuzhya-imperiya.html#skladka',
+      keywords: 'складка террористическая группа подполье борьба права людей залом'
+    },
+    {
+      title: 'Чувствительность рук и тактильная экономика',
+      desc: 'Почему 7 % людей незаменимы в Утюжьей империи',
+      url: 'utyuzhya-imperiya.html#chuvstvitelnost-ruk',
+      keywords: 'чувствительность рук ладони моторика ткани ремонт тактильная'
+    },
+    {
+      title: 'Милиция, армия и национальная гвардия',
+      desc: 'Силовые структуры и вооружённые силы Утюжьей империи',
+      url: 'utyuzhya-imperiya.html#silovye-struktury',
+      keywords: 'милиция армия нацгвардия национальная гвардия полиция войска оборона'
+    }
+  ];
+
+  const searchInput = document.getElementById('wiki-search-input');
+  const searchResults = document.getElementById('wiki-search-results');
+  const searchForm = document.getElementById('wiki-search-form');
+
+  function renderSearch(query) {
+    if (!searchResults) return;
+    const q = query.trim().toLowerCase();
+    if (!q) {
+      searchResults.classList.remove('open');
+      searchResults.innerHTML = '';
+      return;
+    }
+
+    const matches = SEARCH_INDEX.filter((item) =>
+      item.title.toLowerCase().includes(q) ||
+      item.desc.toLowerCase().includes(q) ||
+      item.keywords.includes(q)
+    ).slice(0, 6);
+
+    if (matches.length === 0) {
+      searchResults.innerHTML = `
+        <li>
+          <a href="#" data-missing-query="${escapeHtml(query.trim())}">
+            <span class="search-item-title">Поиск страниц, содержащих «${escapeHtml(query.trim())}»</span>
+            <span class="search-item-desc">Статья не найдена — нажмите для справки</span>
+          </a>
+        </li>`;
+    } else {
+      searchResults.innerHTML = matches.map((m) => `
+        <li>
+          <a href="${m.url}">
+            <span class="search-item-title">${escapeHtml(m.title)}</span>
+            <span class="search-item-desc">${escapeHtml(m.desc)}</span>
+          </a>
+        </li>
+      `).join('');
+    }
+    searchResults.classList.add('open');
+  }
+
+  if (searchInput && searchResults) {
+    searchInput.addEventListener('input', () => renderSearch(searchInput.value));
+    searchInput.addEventListener('focus', () => {
+      if (searchInput.value.trim()) renderSearch(searchInput.value);
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.vector-search-box')) {
+        searchResults.classList.remove('open');
+      }
+    });
+
+    searchResults.addEventListener('click', (e) => {
+      const missingLink = e.target.closest('[data-missing-query]');
+      if (missingLink) {
+        e.preventDefault();
+        searchResults.classList.remove('open');
+        openRedlinkDialog(missingLink.getAttribute('data-missing-query'));
+      }
+    });
+  }
+
+  if (searchForm && searchInput) {
+    searchForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const q = searchInput.value.trim();
+      if (!q) return;
+      const lower = q.toLowerCase();
+      const exact = SEARCH_INDEX.find((item) =>
+        item.title.toLowerCase().includes(lower) || item.keywords.includes(lower)
+      );
+      if (exact) {
+        window.location.href = exact.url;
+      } else {
+        if (searchResults) searchResults.classList.remove('open');
+        openRedlinkDialog(q);
+      }
+    });
+  }
+
+  /* =========================================================================
+     3. Active Table of Contents Scrollspy
+     ========================================================================= */
+  const tocLinks = Array.from(document.querySelectorAll('.vector-toc-link[href^="#"]'));
+  if (tocLinks.length > 0) {
+    const sections = tocLinks
+      .map((link) => {
+        const id = link.getAttribute('href').slice(1);
+        const el = document.getElementById(id);
+        return el ? { link, el } : null;
+      })
+      .filter(Boolean);
+
+    let ticking = false;
+    function updateActiveToc() {
+      const scrollY = window.scrollY + 110;
+      let current = sections[0];
+      for (const sec of sections) {
+        if (sec.el.getBoundingClientRect().top + window.scrollY <= scrollY) {
+          current = sec;
+        }
+      }
+      tocLinks.forEach((l) => l.classList.remove('active'));
+      if (current) current.link.classList.add('active');
+      ticking = false;
+    }
+
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        requestAnimationFrame(updateActiveToc);
+        ticking = true;
+      }
+    }, { passive: true });
+    updateActiveToc();
+  }
+
+  /* =========================================================================
+     4. Sortable Wikipedia Data Tables (.wikitable.sortable)
+     ========================================================================= */
+  document.querySelectorAll('table.wikitable.sortable').forEach((table) => {
+    const headers = table.querySelectorAll('thead th[data-sort]');
+    const tbody = table.querySelector('tbody');
+    if (!tbody) return;
+
+    headers.forEach((th, colIndex) => {
+      th.setAttribute('tabindex', '0');
+      th.setAttribute('role', 'columnheader');
+      th.setAttribute('aria-sort', 'none');
+
+      function sortByColumn() {
+        const sortType = th.getAttribute('data-sort');
+        const currentSort = th.getAttribute('aria-sort');
+        const dir = currentSort === 'ascending' ? 'descending' : 'ascending';
+
+        headers.forEach((h) => h.setAttribute('aria-sort', 'none'));
+        th.setAttribute('aria-sort', dir);
+
+        const rows = Array.from(tbody.querySelectorAll('tr'));
+        const mult = dir === 'ascending' ? 1 : -1;
+
+        rows.sort((a, b) => {
+          const cellA = a.children[colIndex];
+          const cellB = b.children[colIndex];
+          const rawA = (cellA?.dataset.sortValue ?? cellA?.textContent ?? '').trim();
+          const rawB = (cellB?.dataset.sortValue ?? cellB?.textContent ?? '').trim();
+
+          if (sortType === 'number') {
+            const numA = parseFloat(rawA.replace(/\s+/g, '').replace(',', '.')) || 0;
+            const numB = parseFloat(rawB.replace(/\s+/g, '').replace(',', '.')) || 0;
+            return (numA - numB) * mult;
+          }
+          return rawA.localeCompare(rawB, 'ru', { sensitivity: 'base' }) * mult;
+        });
+
+        rows.forEach((row) => tbody.appendChild(row));
+      }
+
+      th.addEventListener('click', sortByColumn);
+      th.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          sortByColumn();
+        }
+      });
+    });
+  });
+
+  /* =========================================================================
+     5. Reference Preview Cards (Hovering/Focusing [1]..[24] footnotes)
+     ========================================================================= */
+  const refTriggers = document.querySelectorAll('sup.reference a[href^="#cite_note-"]');
+  if (refTriggers.length > 0) {
+    const previewCard = document.createElement('div');
+    previewCard.className = 'ref-preview-card';
+    previewCard.setAttribute('role', 'tooltip');
+    previewCard.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(previewCard);
+
+    let hideTimer = null;
+
+    function showRefPreview(trigger) {
+      clearTimeout(hideTimer);
+      const targetId = trigger.getAttribute('href').slice(1);
+      const refItem = document.getElementById(targetId);
+      if (!refItem) return;
+
+      const num = trigger.textContent.replace(/[\[\]]/g, '');
+      const text = refItem.querySelector('.reference-text')?.innerHTML || refItem.innerHTML;
+      previewCard.innerHTML = `
+        <div class="ref-preview-header">
+          <span>Примечание [${escapeHtml(num)}]</span>
+        </div>
+        <div>${text}</div>
+      `;
+
+      const rect = trigger.getBoundingClientRect();
+      previewCard.style.left = '0px';
+      previewCard.style.top = '0px';
+      previewCard.classList.add('visible');
+      previewCard.setAttribute('aria-hidden', 'false');
+
+      const cardRect = previewCard.getBoundingClientRect();
+      let left = rect.left + rect.width / 2 - cardRect.width / 2;
+      left = Math.max(12, Math.min(left, window.innerWidth - cardRect.width - 12));
+
+      let top = rect.bottom + 8;
+      if (top + cardRect.height > window.innerHeight - 12) {
+        top = Math.max(12, rect.top - cardRect.height - 8);
+      }
+
+      previewCard.style.left = `${Math.round(left)}px`;
+      previewCard.style.top = `${Math.round(top)}px`;
+    }
+
+    function scheduleHide() {
+      hideTimer = setTimeout(() => {
+        previewCard.classList.remove('visible');
+        previewCard.setAttribute('aria-hidden', 'true');
+      }, 180);
+    }
+
+    refTriggers.forEach((a) => {
+      a.addEventListener('mouseenter', () => showRefPreview(a));
+      a.addEventListener('focus', () => showRefPreview(a));
+      a.addEventListener('mouseleave', scheduleHide);
+      a.addEventListener('blur', scheduleHide);
+    });
+
+    previewCard.addEventListener('mouseenter', () => clearTimeout(hideTimer));
+    previewCard.addEventListener('mouseleave', scheduleHide);
+  }
+
+  /* =========================================================================
+     6. Wikipedia Tabs Switcher (Статья / Обсуждение / Править код / История)
+     ========================================================================= */
+  const tabButtons = document.querySelectorAll('[data-wiki-tab]');
+  const tabPanels = document.querySelectorAll('[data-wiki-panel]');
+
+  if (tabButtons.length > 0 && tabPanels.length > 0) {
+    function activateTab(tabName) {
+      tabPanels.forEach((p) => {
+        p.classList.toggle('active', p.getAttribute('data-wiki-panel') === tabName);
+      });
+
+      document.querySelectorAll('.vector-tab-item').forEach((item) => {
+        const btn = item.querySelector('[data-wiki-tab]');
+        if (!btn) return;
+        const t = btn.getAttribute('data-wiki-tab');
+        // Keep "Читать" selected when viewing article
+        const isSelected = (t === tabName) || (tabName === 'article' && t === 'read');
+        item.classList.toggle('selected', isSelected);
+      });
+
+      // Mirror "Статья" tab highlight when clicking "Читать"
+      if (tabName === 'read') {
+        tabPanels.forEach((p) => {
+          p.classList.toggle('active', p.getAttribute('data-wiki-panel') === 'article');
+        });
+        document.querySelectorAll('.vector-tab-item').forEach((item) => {
+          const btn = item.querySelector('[data-wiki-tab]');
+          if (!btn) return;
+          const t = btn.getAttribute('data-wiki-tab');
+          item.classList.toggle('selected', t === 'article' || t === 'read');
+        });
+      }
+    }
+
+    tabButtons.forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        activateTab(btn.getAttribute('data-wiki-tab'));
+      });
+    });
+
+    // Also allow section [править код] links to open source view
+    document.querySelectorAll('.mw-editsection a').forEach((link) => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        activateTab('source');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+  }
+
+  /* =========================================================================
+     7. Red Link Modal Dialog ("Страница не существует")
+     ========================================================================= */
+  let redlinkDialog = document.getElementById('wiki-redlink-dialog');
+  if (!redlinkDialog) {
+    redlinkDialog = document.createElement('dialog');
+    redlinkDialog.id = 'wiki-redlink-dialog';
+    redlinkDialog.className = 'wiki-dialog';
+    redlinkDialog.innerHTML = `
+      <div class="wiki-dialog-header">
+        <h3 id="redlink-dialog-title">Страница не существует</h3>
+        <button type="button" class="vector-icon-btn" id="redlink-close-x" aria-label="Закрыть">✕</button>
+      </div>
+      <div class="wiki-dialog-body" id="redlink-dialog-body"></div>
+      <div class="wiki-dialog-footer">
+        <a href="utyuzhya-imperiya.html" class="wiki-btn wiki-btn-primary">Перейти к «Утюжьей империи»</a>
+        <button type="button" class="wiki-btn" id="redlink-close-btn">Закрыть</button>
+      </div>
+    `;
+    document.body.appendChild(redlinkDialog);
+  }
+
+  function openRedlinkDialog(pageName) {
+    const titleEl = document.getElementById('redlink-dialog-title');
+    const bodyEl = document.getElementById('redlink-dialog-body');
+    if (titleEl) titleEl.textContent = pageName || 'Страница не существует';
+    if (bodyEl) {
+      bodyEl.innerHTML = `
+        <p>В этой Википедии пока нет статьи с названием <strong>«${escapeHtml(pageName || 'Без названия')}»</strong>.</p>
+        <p>На данный момент в энциклопедии создана главная страница и одна полная статья — <a href="utyuzhya-imperiya.html"><strong>Утюжья империя</strong></a>. Красные ссылки оформлены в традиционном стиле Википедии для обозначения ещё не написанных материалов.</p>
+      `;
+    }
+    if (typeof redlinkDialog.showModal === 'function') {
+      redlinkDialog.showModal();
+    }
+  }
+
+  document.getElementById('redlink-close-x')?.addEventListener('click', () => redlinkDialog.close());
+  document.getElementById('redlink-close-btn')?.addEventListener('click', () => redlinkDialog.close());
+  redlinkDialog.addEventListener('click', (e) => {
+    if (e.target === redlinkDialog) redlinkDialog.close();
+  });
+
+  document.addEventListener('click', (e) => {
+    const redlink = e.target.closest('a.new');
+    if (redlink) {
+      e.preventDefault();
+      const label = redlink.getAttribute('data-page') || redlink.textContent.trim();
+      openRedlinkDialog(label);
+    }
+  });
+
+  /* =========================================================================
+     8. Collapsible Navboxes & Mobile Sidebars
+     ========================================================================= */
+  document.querySelectorAll('.navbox-toggle').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const navbox = btn.closest('.navbox');
+      const body = navbox?.querySelector('.navbox-body');
+      if (!body) return;
+      const collapsed = body.classList.toggle('collapsed');
+      btn.textContent = collapsed ? '[показать]' : '[скрыть]';
+      btn.setAttribute('aria-expanded', String(!collapsed));
+    });
+  });
+
+  const leftCol = document.querySelector('.vector-column-start');
+  const rightCol = document.querySelector('.vector-column-end');
+  const backdrop = document.getElementById('mobile-drawer-backdrop');
+
+  function closeDrawers() {
+    leftCol?.classList.remove('mobile-open');
+    rightCol?.classList.remove('mobile-open');
+    backdrop?.classList.remove('open');
+  }
+
+  document.getElementById('toggle-left-menu')?.addEventListener('click', () => {
+    const isOpen = leftCol?.classList.toggle('mobile-open');
+    rightCol?.classList.remove('mobile-open');
+    backdrop?.classList.toggle('open', Boolean(isOpen));
+  });
+
+  document.getElementById('toggle-appearance-menu')?.addEventListener('click', () => {
+    const isOpen = rightCol?.classList.toggle('mobile-open');
+    leftCol?.classList.remove('mobile-open');
+    backdrop?.classList.toggle('open', Boolean(isOpen));
+  });
+
+  backdrop?.addEventListener('click', closeDrawers);
+
+  leftCol?.querySelectorAll('a').forEach((a) => {
+    a.addEventListener('click', closeDrawers);
+  });
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+})();

@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem('color-scheme') ?? 'light dark';
+    } catch (e) {}
+  </script>
+  <title>Википедия — свободная энциклопедия</title>
+  <link rel="icon" type="image/svg+xml" href="assets/wiki-globe.svg">
+  <link rel="stylesheet" href="css/wiki.css">
+</head>
+<body>
+  <a class="mw-jump-link" href="#content">Перейти к содержимому</a>
+  <div id="mobile-drawer-backdrop" class="mobile-drawer-backdrop" aria-hidden="true"></div>
+
+  <!-- Vector 2022 Top Header -->
+  <div class="vector-header-container">
+    <header class="vector-header">
+      <div class="vector-header-start">
+        <button type="button" class="vector-icon-btn" id="toggle-left-menu" aria-label="Главное меню" title="Главное меню">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path d="M1 3v2h18V3zm0 8h18V9H1zm0 6h18v-2H1z"/>
+          </svg>
+        </button>
+        <a href="index.html" class="mw-logo">
+          <img class="mw-logo-icon" src="assets/wiki-globe.svg" alt="" width="46" height="46">
+          <span class="mw-logo-container">
+            <span class="mw-logo-wordmark">ВИКИПЕДИЯ</span>
+            <span class="mw-logo-tagline">Свободная энциклопедия</span>
+          </span>
+        </a>
+      </div>
+
+      <div class="vector-header-end">
+        <div class="vector-search-box" role="search">
+          <form class="vector-search-form" id="wiki-search-form" autocomplete="off">
+            <div class="vector-search-input-wrap">
+              <svg class="vector-search-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path d="M12.2 13.6a7 7 0 1 1 1.4-1.4l5.4 5.4-1.4 1.4-5.4-5.4zM8 13a5 5 0 1 0 0-10 5 5 0 0 0 0 10z"/>
+              </svg>
+              <input type="search" id="wiki-search-input" class="vector-search-input" placeholder="Искать в Википедии" aria-label="Искать в Википедии">
+            </div>
+            <button type="submit" class="vector-search-btn">Найти</button>
+          </form>
+          <ul class="vector-search-results" id="wiki-search-results" role="listbox" aria-label="Подсказки поиска"></ul>
+        </div>
+
+        <nav class="vector-user-links" aria-label="Персональные инструменты">
+          <a href="#" class="new" data-page="Служебная:Создать учётную запись">Создать учётную запись</a>
+          <a href="#" class="new" data-page="Служебная:Вход">Войти</a>
+          <button type="button" class="vector-icon-btn" id="toggle-appearance-menu" aria-label="Внешний вид" title="Внешний вид">
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path d="M10 2a8 8 0 1 0 0 16V2zM0 10a10 10 0 1 1 20 0 10 10 0 0 1-20 0z"/>
+            </svg>
+          </button>
+        </nav>
+      </div>
+    </header>
+  </div>
+
+  <!-- Main Page 3-Column Container -->
+  <div class="mw-page-container">
+    <div class="mw-page-container-inner">
+      <!-- Left Sidebar Navigation -->
+      <aside class="vector-column-start" aria-label="Навигация по сайту">
+        <div class="vector-pinnable-header">
+          <span class="vector-pinnable-header-label">Главное меню</span>
+        </div>
+
+        <nav class="vector-menu-group" aria-label="Навигация">
+          <ul class="vector-menu-list">
+            <li><a href="index.html"><strong>Заглавная страница</strong></a></li>
+            <li><a href="utyuzhya-imperiya.html">Утюжья империя</a></li>
+            <li><a href="utyuzhya-imperiya.html">Случайная статья</a></li>
+            <li><a href="#current-events">Текущие события</a></li>
+            <li><a href="#" class="new" data-page="Википедия:Содержание">Содержание</a></li>
+            <li><a href="#" class="new" data-page="Википедия:Избранные статьи">Избранные статьи</a></li>
+          </ul>
+        </nav>
+
+        <nav class="vector-menu-group" aria-label="Участие">
+          <h3 class="vector-menu-heading">Участие</h3>
+          <ul class="vector-menu-list">
+            <li><a href="#" class="new" data-page="Википедия:Сообщения об ошибках">Сообщить об ошибке</a></li>
+            <li><a href="#" class="new" data-page="Википедия:Сообщество">Сообщество</a></li>
+            <li><a href="#" class="new" data-page="Википедия:Форум">Форум</a></li>
+            <li><a href="#" class="new" data-page="Служебная:Свежие правки">Свежие правки</a></li>
+            <li><a href="#" class="new" data-page="Википедия:Справка">Справка</a></li>
+          </ul>
+        </nav>
+
+        <nav class="vector-menu-group" aria-label="Инструменты">
+          <h3 class="vector-menu-heading">Инструменты</h3>
+          <ul class="vector-menu-list">
+            <li><a href="utyuzhya-imperiya.html">Все статьи (1)</a></li>
+            <li><a href="#" class="new" data-page="Служебная:Ссылки сюда/Заглавная страница">Ссылки сюда</a></li>
+            <li><a href="#" class="new" data-page="Служебная:Служебные страницы">Служебные страницы</a></li>
+            <li><a href="javascript:window.print()">Версия для печати</a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <!-- Center Main Content -->
+      <main id="content" class="mw-content-container">
+        <div class="mw-body-header">
+          <h1 class="mw-first-heading">Заглавная страница</h1>
+          <button type="button" class="vector-lang-btn" title="Языковые разделы">
+            <span>Русский</span>
+          </button>
+        </div>
+
+        <div class="vector-page-toolbar" aria-label="Инструменты страницы">
+          <ul class="vector-tab-list">
+            <li class="vector-tab-item selected"><button type="button" data-wiki-tab="article">Заглавная</button></li>
+            <li class="vector-tab-item"><button type="button" data-wiki-tab="talk">Обсуждение</button></li>
+          </ul>
+          <ul class="vector-tab-list">
+            <li class="vector-tab-item selected"><button type="button" data-wiki-tab="read">Читать</button></li>
+            <li class="vector-tab-item"><button type="button" data-wiki-tab="source">Просмотр кода</button></li>
+            <li class="vector-tab-item"><button type="button" data-wiki-tab="history">История</button></li>
+          </ul>
+        </div>
+
+        <div id="siteSub">Материал из Википедии — свободной энциклопедии</div>
+
+        <!-- TAB 1: Main Page Content -->
+        <div class="wiki-tab-panel active" data-wiki-panel="article">
+          <section class="mp-topbanner" aria-label="Приветствие">
+            <div>
+              <h2 class="mp-welcome-title">Добро пожаловать в Википедию,</h2>
+              <p class="mp-welcome-sub">свободную энциклопедию альтернативного мира, которую может редактировать каждый.</p>
+            </div>
+            <div class="mp-stats">
+              Сейчас в Википедии <strong><a href="utyuzhya-imperiya.html">1 статья</a></strong> на русском языке.<br>
+              <a href="utyuzhya-imperiya.html">Утюжья империя</a> · <a href="#" class="new" data-page="Портал:Обзор">Порталы</a> · <a href="#" class="new" data-page="Википедия:Справка">Справка</a>
+            </div>
+          </section>
+
+          <div class="mp-grid">
+            <!-- Left Main Column -->
+            <div class="mp-column">
+              <article class="mp-box mp-box--blue">
+                <h2>Избранная статья</h2>
+                <a href="utyuzhya-imperiya.html" title="Утюжья империя">
+                  <img src="assets/flag.svg" alt="Флаг Утюжьей империи" class="mp-thumb-float">
+                </a>
+                <p>
+                  <b><a href="utyuzhya-imperiya.html">Утю́жья импе́рия</a></b> — суверенное континентальное государство площадью <b>616 000 км²</b>, крупнейшая термократическая монархия известного мира со столицей в городе <a href="utyuzhya-imperiya.html#miev">Миев</a>. Главой государства является император <a href="utyuzhya-imperiya.html#gosudarstvennoe-ustroystvo">Генеральный Термостат IV</a>. В административном отношении страна разделена на <b>18 областей</b> — от либеральных западных и приморских регионов (Миевская, Ливовская, Оресская, Бинская, Талынская и Ривская области) до суровых промышленных и режимных областей востока, среди которых наиболее жёсткой политикой в отношении меньшинств отличаются <a href="utyuzhya-imperiya.html#rezhimnye-oblasti">Устянская</a> и <a href="utyuzhya-imperiya.html#rezhimnye-oblasti">Ковецкая</a> области.
+                </p>
+                <p>
+                  Население империи составляет около 48,4 млн жителей, из которых <b>93 % — утюги</b> различных типов и классов, а <b>7 % — люди</b>. Несмотря на резкую региональную разницу в правах (вплоть до тяжёлой сегрегации на востоке), человеческое меньшинство занимает ключевое место в экономике благодаря уникальной <b>чувствительности рук</b> и тонкой моторике, недоступной металлическим гражданам. Безопасность государства обеспечивают <a href="utyuzhya-imperiya.html#silovye-struktury">Императорская армия, Национальная гвардия и милиция</a>, противостоящие в том числе подпольной террористической группировке <a href="utyuzhya-imperiya.html#skladka">«Складка»</a>, возникшей на фоне борьбы людей за гражданское равноправие.
+                </p>
+                <div class="mp-box-footer">
+                  <b><a href="utyuzhya-imperiya.html">Читать полную статью →</a></b>
+                </div>
+              </article>
+
+              <section class="mp-box mp-box--purple">
+                <h2>Изображение дня</h2>
+                <figure style="margin:0;">
+                  <a href="utyuzhya-imperiya.html#administrativnoe-delenie">
+                    <img src="assets/map-oblasts.svg" alt="Карта 18 областей Утюжьей империи" style="width:100%;height:auto;border:1px solid var(--border-subtle);background:#fff;display:block;">
+                  </a>
+                  <figcaption style="font-size:0.82rem;color:var(--text-subtle);margin-top:0.45rem;">
+                    Административная карта <b><a href="utyuzhya-imperiya.html#administrativnoe-delenie">18 областей Утюжьей империи</a></b> с обозначением столицы Миева и градацией правового режима в отношении человеческого населения (зелёным выделены либеральные области, жёлтым — умеренные, красным — режимные области, включая Устянскую и Ковецкую).
+                  </figcaption>
+                </figure>
+              </section>
+            </div>
+
+            <!-- Right Main Column -->
+            <div class="mp-column">
+              <section class="mp-box mp-box--amber" id="current-events">
+                <h2>Текущие события</h2>
+                <ul style="margin:0;padding-left:1.3rem;">
+                  <li>Император <b><a href="utyuzhya-imperiya.html#gosudarstvennoe-ustroystvo">Генеральный Термостат IV</a></b> подписал Термоуказ № 418-Т об усилении охраны электроподстанций силами <a href="utyuzhya-imperiya.html#silovye-struktury">Национальной гвардии</a> в Ковецкой и Семеровской областях.</li>
+                  <li>В <b><a href="utyuzhya-imperiya.html#miev">Миеве</a></b> открылся XIV Имперский конгресс мастеров тонкой калибровки; делегация профсоюза людей из Ливовской и Оресской областей вновь потребовала отмены «пропускного режима» в Устянской области.</li>
+                  <li>В результате рейдов <a href="utyuzhya-imperiya.html#silovye-struktury">милиции</a> на складах в Велябинске изъяты подпольные типографские станки, печатавшие листовки запрещённой организации <b><a href="utyuzhya-imperiya.html#skladka">«Складка»</a></b>.</li>
+                  <li>Государственное статистическое ведомство подтвердило сохранение демографической пропорции империи на уровне <b>93 % утюгов и 7 % людей</b>.</li>
+                </ul>
+                <div class="mp-box-footer">
+                  <a href="utyuzhya-imperiya.html#istoriya">Подробнее о современном периоде</a>
+                </div>
+              </section>
+
+              <section class="mp-box mp-box--green">
+                <h2>Знаете ли вы?</h2>
+                <ul style="margin:0;padding-left:1.3rem;">
+                  <li>…что в <a href="utyuzhya-imperiya.html#rezhimnye-oblasti">Ковецкой и Устянской областях</a> за умышленное нанесение ожога кисти рук человека предусмотрено наказание строже, чем за нарушение его жилищных прав — поскольку <b><a href="utyuzhya-imperiya.html#chuvstvitelnost-ruk">чувствительность ладоней</a></b> официально признана стратегическим ресурсом?</li>
+                  <li>…что название столицы <b><a href="utyuzhya-imperiya.html#miev">Миев</a></b>, согласно летописи, происходит от древнего междометия пара, вырывавшегося из первого угольного капища на берегу Снепра?</li>
+                  <li>…что в <a href="utyuzhya-imperiya.html#administrativnoe-delenie">Талынской и Ривской областях</a> действуют единственные в империи смешанные суды, где присяжными могут выступать одновременно паровые утюги и люди?</li>
+                  <li>…что подпольная террористическая группа <b><a href="utyuzhya-imperiya.html#skladka">«Складка»</a></b> получила название после демонстративного «Великого сминания» парадного гобелена в Устянске в 2016 году?</li>
+                </ul>
+              </section>
+
+              <section class="mp-box mp-box--blue">
+                <h2>Список статей проекта</h2>
+                <p style="margin-top:0;">На данный момент в энциклопедии полностью готова и верифицирована одна статья:</p>
+                <ol style="margin:0.35rem 0 0;padding-left:1.4rem;">
+                  <li><b><a href="utyuzhya-imperiya.html">Утюжья империя</a></b> — полная обзорная статья о государстве, его 18 областях, столице Миеве, династии Термостатов, силовых структурах, демографии и борьбе людей за права.</li>
+                </ol>
+                <p style="margin-bottom:0;margin-top:0.65rem;font-size:0.82rem;color:var(--text-subtle);">
+                  К созданию запланированы: <a href="#" class="new" data-page="Миев">Миев</a>, <a href="#" class="new" data-page="Генеральный Термостат IV">Генеральный Термостат IV</a>, <a href="#" class="new" data-page="Устянская область">Устянская область</a>, <a href="#" class="new" data-page="Ковецкая область">Ковецкая область</a>, <a href="#" class="new" data-page="Складка (организация)">Складка (организация)</a>, <a href="#" class="new" data-page="Императорская национальная гвардия">Национальная гвардия Утюжьей империи</a>.
+                </p>
+              </section>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: Talk Page -->
+        <div class="wiki-tab-panel" data-wiki-panel="talk">
+          <div class="ambox">
+            <span class="ambox-icon" aria-hidden="true">💬</span>
+            <div>Это страница обсуждения Заглавной страницы. Здесь редакторы договариваются о содержании разделов и новых статьях.</div>
+          </div>
+          <div class="talk-thread">
+            <h3>Количество статей на главной</h3>
+            <p>Коллеги, пока в нашем разделе ровно одна полная статья — <a href="utyuzhya-imperiya.html">Утюжья империя</a>. Предлагаю временно закрепить её в блоке «Избранная статья» и вывести карту 18 областей в «Изображение дня», чтобы читатель сразу попадал в основной материал. <span class="talk-sig">— Участник:ТермоИсторик, 08:14, 18 декабря 2026 (UTC)</span></p>
+            <div class="talk-reply">
+              <p>Поддерживаю! Также обновил названия всех 18 областей на карте и в таблице в соответствии с принятой постсоветской топонимической моделью (Миевская, Ливовская, Устянская, Ковецкая, Семеровская, Велябинская и др.). <span class="talk-sig">— Участник:КартографМиева, 08:42, 18 декабря 2026 (UTC)</span></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: View Source -->
+        <div class="wiki-tab-panel" data-wiki-panel="source">
+          <p>Просмотр вики-кода страницы <strong>Заглавная страница</strong> (только для чтения):</p>
+          <textarea class="wikitext-viewer" readonly aria-label="Исходный вики-код">{{Заглавная/Шапка
+| статей = 1
+| главная_статья = [[Утюжья империя]]
+}}
+
+{{Избранная статья|Утюжья империя}}
+{{Изображение дня|Карта 18 областей Утюжьей империи.svg}}
+{{Текущие события
+* Император [[Генеральный Термостат IV]] подписал Термоуказ № 418-Т.
+* В [[Миев]]е открылся XIV Имперский конгресс мастеров тонкой калибровки.
+* Милиция провела рейды против подпольной сети [[Складка (организация)|«Складки»]].
+}}
+{{Знаете ли вы}}
+__NOTOC__ __NOEDITSECTION__</textarea>
+        </div>
+
+        <!-- TAB 4: History -->
+        <div class="wiki-tab-panel" data-wiki-panel="history">
+          <p>История версий страницы <strong>Заглавная страница</strong>:</p>
+          <ul class="history-list">
+            <li><span>(тек. | пред.)</span> <strong>09:05, 18 декабря 2026</strong> <a href="#" class="new" data-page="Участник:КартографМиева">КартографМиева</a> <span class="hist-bytes-pos">(+1 240)</span> <span class="hist-comment">(обновлены названия 18 областей на карте дня и в анонсе)</span></li>
+            <li><span>(тек. | пред.)</span> <strong>08:12, 18 декабря 2026</strong> <a href="#" class="new" data-page="Участник:ТермоИсторик">ТермоИсторик</a> <span class="hist-bytes-pos">(+4 820)</span> <span class="hist-comment">(создание Заглавной страницы, добавлен анонс статьи «Утюжья империя»)</span></li>
+          </ul>
+        </div>
+      </main>
+
+      <!-- Right Sidebar: Appearance Settings -->
+      <aside class="vector-column-end" aria-label="Внешний вид">
+        <div class="vector-pinnable-header">
+          <span class="vector-pinnable-header-label">Внешний вид</span>
+        </div>
+
+        <div class="appearance-group">
+          <fieldset>
+            <legend>Текст</legend>
+            <label class="appearance-radio"><input type="radio" name="wiki-font-size" value="small"> Малый</label>
+            <label class="appearance-radio"><input type="radio" name="wiki-font-size" value="standard" checked> Стандартный</label>
+            <label class="appearance-radio"><input type="radio" name="wiki-font-size" value="large"> Большой</label>
+          </fieldset>
+        </div>
+
+        <div class="appearance-group">
+          <fieldset>
+            <legend>Ширина</legend>
+            <label class="appearance-radio"><input type="radio" name="wiki-width" value="standard" checked> Стандартная</label>
+            <label class="appearance-radio"><input type="radio" name="wiki-width" value="wide"> Широкая</label>
+          </fieldset>
+        </div>
+
+        <div class="appearance-group">
+          <fieldset>
+            <legend>Цвет</legend>
+            <label class="appearance-radio"><input type="radio" name="wiki-color" value="auto" checked> Автоматически</label>
+            <span class="appearance-system-hint" id="system-scheme-hint"></span>
+            <label class="appearance-radio"><input type="radio" name="wiki-color" value="light"> Светлая</label>
+            <label class="appearance-radio"><input type="radio" name="wiki-color" value="dark"> Тёмная</label>
+          </fieldset>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Authentic Wikipedia Footer -->
+  <footer class="mw-footer-container">
+    <ul class="mw-footer-info">
+      <li>Эта страница в последний раз была отредактирована 18 декабря 2026 в 09:05.</li>
+      <li>Текст доступен по лицензии Creative Commons «С указанием авторства — С сохранением условий» (CC BY-SA 4.0); в отдельных случаях могут действовать дополнительные условия.</li>
+    </ul>
+    <ul class="mw-footer-places">
+      <li><a href="#" class="new" data-page="Википедия:Политика конфиденциальности">Политика конфиденциальности</a></li>
+      <li><a href="#" class="new" data-page="Википедия:Описание">Описание Википедии</a></li>
+      <li><a href="#" class="new" data-page="Википедия:Отказ от ответственности">Отказ от ответственности</a></li>
+      <li><a href="#" class="new" data-page="Википедия:Контакты">Свяжитесь с нами</a></li>
+      <li><a href="utyuzhya-imperiya.html">Статья: Утюжья империя</a></li>
+    </ul>
+  </footer>
+
+  <script src="js/wiki.js" defer></script>
+</body>
+</html>

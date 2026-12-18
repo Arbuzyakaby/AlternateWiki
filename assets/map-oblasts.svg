@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" role="img" aria-label="Карта 18 областей Утюжьей империи и правовой режим в отношении людей">
+  <defs>
+    <style>
+      .sea { fill: #d6e7f5; }
+      .border-ext { fill: #ecebe4; stroke: #b5b2a6; stroke-width: 1.2; }
+      .lib { fill: #b7dfb9; stroke: #3d5c40; stroke-width: 1.3; }
+      .mod { fill: #f5e2a8; stroke: #7d682f; stroke-width: 1.3; }
+      .sev { fill: #e8a5a5; stroke: #7c2d2d; stroke-width: 1.3; }
+      .label-num { font-family: Arial, sans-serif; font-size: 11px; font-weight: 700; fill: #1b222a; text-anchor: middle; }
+      .label-name { font-family: Arial, sans-serif; font-size: 9.5px; fill: #202122; text-anchor: middle; }
+      .sea-text { font-family: Georgia, serif; font-style: italic; font-size: 13px; fill: #4a6f91; letter-spacing: 1px; }
+      .cap-text { font-family: Arial, sans-serif; font-size: 11.5px; font-weight: 700; fill: #111; }
+      .legend-text { font-family: Arial, sans-serif; font-size: 10.5px; fill: #202122; }
+    </style>
+  </defs>
+
+  <!-- Ocean / Sea Background -->
+  <rect width="720" height="480" class="sea"/>
+  <text x="90" y="52" class="sea-text">Северное море</text>
+  <text x="580" y="428" class="sea-text">Южный залив</text>
+
+  <!-- Neighboring lands subtle silhouette -->
+  <path d="M 0 110 L 65 130 L 82 260 L 40 380 L 0 420 Z" class="border-ext"/>
+  <path d="M 655 0 L 720 0 L 720 280 L 665 250 L 642 125 Z" class="border-ext"/>
+
+  <!-- 18 Oblasts of the Iron Empire -->
+  <!-- Row 1 (North) -->
+  <!-- 5. Талынская (Liberal) -->
+  <polygon points="88,118 195,96 225,155 150,185 82,165" class="lib"/>
+  <!-- 6. Ривская (Liberal) -->
+  <polygon points="195,96 312,86 330,152 225,155" class="lib"/>
+  <!-- 11. Томельская (Moderate) -->
+  <polygon points="312,86 430,82 442,148 330,152" class="mod"/>
+  <!-- 13. Устянская (Severe) -->
+  <polygon points="430,82 552,92 544,168 442,148" class="sev"/>
+  <!-- 18. Тагаданская (Severe) -->
+  <polygon points="552,92 648,118 656,196 544,168" class="sev"/>
+
+  <!-- Row 2 (North-Center) -->
+  <!-- 4. Бинская (Liberal) -->
+  <polygon points="82,165 150,185 186,254 96,262 72,212" class="lib"/>
+  <!-- 1. Миевская (Liberal, Capital) -->
+  <polygon points="150,185 225,155 316,152 322,232 238,246 186,254" class="lib"/>
+  <!-- 7. Харская (Moderate) -->
+  <polygon points="316,152 442,148 452,226 322,232" class="mod"/>
+  <!-- 14. Ковецкая (Severe) -->
+  <polygon points="442,148 544,168 552,250 452,226" class="sev"/>
+  <!-- 15. Семеровская (Severe) -->
+  <polygon points="544,168 656,196 644,274 552,250" class="sev"/>
+
+  <!-- Row 3 (South-Center) -->
+  <!-- 2. Ливовская (Liberal) -->
+  <polygon points="96,262 186,254 238,246 244,328 134,338" class="lib"/>
+  <!-- 8. Снепровская (Moderate) -->
+  <polygon points="238,246 322,232 362,306 244,328" class="mod"/>
+  <!-- 12. Боронежская (Moderate) -->
+  <polygon points="322,232 452,226 462,306 362,306" class="mod"/>
+  <!-- 16. Велябинская (Severe) -->
+  <polygon points="452,226 552,250 546,334 462,306" class="sev"/>
+  <!-- 17. Марагандинская (Severe) -->
+  <polygon points="552,250 644,274 618,354 546,334" class="sev"/>
+
+  <!-- Row 4 (South) -->
+  <!-- 3. Оресская (Liberal) -->
+  <polygon points="134,338 244,328 282,398 176,408" class="lib"/>
+  <!-- 9. Назанская (Moderate) -->
+  <polygon points="244,328 362,306 426,388 282,398" class="mod"/>
+  <!-- 10. Тамарская (Moderate) -->
+  <polygon points="362,306 462,306 546,334 508,402 426,388" class="mod"/>
+
+  <!-- Main River (Река Снепр) -->
+  <path d="M 272 88 C 258 148, 232 190, 224 248 C 216 300, 198 348, 178 408"
+        fill="none" stroke="#4a89bd" stroke-width="2.4" stroke-linecap="round" opacity="0.75"/>
+
+  <!-- Oblast Numbers & Labels -->
+  <g>
+    <text x="158" y="142" class="label-num">5</text><text x="158" y="153" class="label-name">Талынская</text>
+    <text x="264" y="122" class="label-num">6</text><text x="264" y="133" class="label-name">Ривская</text>
+    <text x="378" y="118" class="label-num">11</text><text x="378" y="129" class="label-name">Томельская</text>
+    <text x="492" y="124" class="label-num">13</text><text x="492" y="135" class="label-name" font-weight="700">Устянская</text>
+    <text x="598" y="144" class="label-num">18</text><text x="598" y="155" class="label-name">Тагаданская</text>
+
+    <text x="122" y="218" class="label-num">4</text><text x="122" y="229" class="label-name">Бинская</text>
+    <text x="245" y="182" class="label-num">1</text><text x="245" y="225" class="label-name">Миевская</text>
+    <text x="384" y="190" class="label-num">7</text><text x="384" y="201" class="label-name">Харская</text>
+    <text x="498" y="200" class="label-num">14</text><text x="498" y="211" class="label-name" font-weight="700">Ковецкая</text>
+    <text x="600" y="224" class="label-num">15</text><text x="600" y="235" class="label-name">Семеровская</text>
+
+    <text x="168" y="294" class="label-num">2</text><text x="168" y="305" class="label-name">Ливовская</text>
+    <text x="294" y="282" class="label-num">8</text><text x="294" y="293" class="label-name">Снепровская</text>
+    <text x="394" y="268" class="label-num">12</text><text x="394" y="279" class="label-name">Боронежская</text>
+    <text x="502" y="288" class="label-num">16</text><text x="502" y="299" class="label-name">Велябинская</text>
+    <text x="592" y="302" class="label-num">17</text><text x="592" y="313" class="label-name">Марагандинская</text>
+
+    <text x="206" y="370" class="label-num">3</text><text x="206" y="381" class="label-name">Оресская</text>
+    <text x="342" y="358" class="label-num">9</text><text x="342" y="369" class="label-name">Назанская</text>
+    <text x="454" y="358" class="label-num">10</text><text x="454" y="369" class="label-name">Тамарская</text>
+  </g>
+
+  <!-- Capital City Star: МИЕВ -->
+  <g transform="translate(242 200)">
+    <polygon points="0,-7 2,-2 7,-2 3,1 4.5,6 0,3 -4.5,6 -3,1 -7,-2 -2,-2" fill="#b3191d" stroke="#ffffff" stroke-width="1"/>
+    <text x="11" y="4" class="cap-text">МИЕВ</text>
+  </g>
+
+  <!-- Legend Box -->
+  <g transform="translate(14 388)">
+    <rect width="318" height="78" rx="3" fill="#ffffff" fill-opacity="0.93" stroke="#a2a9b1" stroke-width="1"/>
+    <text x="10" y="17" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#202122">Правовой режим в отношении людей (18 областей):</text>
+    <rect x="10" y="25" width="14" height="11" class="lib"/><text x="30" y="34" class="legend-text">Либеральные области (1–6): равные права, профсоюзы</text>
+    <rect x="10" y="42" width="14" height="11" class="mod"/><text x="30" y="51" class="legend-text">Умеренные области (7–12): частичные ограничения</text>
+    <rect x="10" y="59" width="14" height="11" class="sev"/><text x="30" y="68" class="legend-text">Жёсткий режим (13–18): Устянская, Ковецкая и др.</text>
+  </g>
+</svg>

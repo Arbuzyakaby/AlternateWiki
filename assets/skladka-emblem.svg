@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 180" role="img" aria-label="Символика запрещённой группировки Складка">
+  <rect width="280" height="180" fill="#1f1f22"/>
+  <!-- Stylized crumpled fabric / jagged fold -->
+  <polygon points="36,138 78,42 122,116 164,34 202,114 244,48 228,144 176,122 140,148 94,120"
+           fill="none" stroke="#e03a3e" stroke-width="5.5" stroke-linejoin="miter"/>
+  <polygon points="56,128 84,64 122,126 164,54 198,124 230,72"
+           fill="none" stroke="#f0ece0" stroke-width="2.5" stroke-dasharray="6 4"/>
+  <!-- Stylized human palm outline subtly behind crease -->
+  <text x="140" y="166" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#f0ece0" letter-spacing="3">СКЛАДКА</text>
+  <rect x="6" y="6" width="268" height="168" fill="none" stroke="#555" stroke-width="1"/>
+</svg>

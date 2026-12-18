@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 250" role="img" aria-label="Диаграмма состава населения Утюжьей империи: 93% утюги, 7% люди">
+  <rect width="560" height="250" fill="#f8f9fa" stroke="#c8ccd1" stroke-width="1"/>
+  <text x="280" y="24" text-anchor="middle" font-family="Arial, sans-serif" font-size="13.5" font-weight="700" fill="#202122">Демографическая структура Утюжьей империи (перепись 2024 года)</text>
+
+  <!-- Donut chart on left -->
+  <g transform="translate(125 135)">
+    <circle r="60" fill="none" stroke="#3366cc" stroke-width="34" stroke-dasharray="203.6 377" stroke-dashoffset="0" transform="rotate(-90)"/>
+    <circle r="60" fill="none" stroke="#5b84d7" stroke-width="34" stroke-dasharray="90.5 377" stroke-dashoffset="-203.6" transform="rotate(-90)"/>
+    <circle r="60" fill="none" stroke="#3c4c63" stroke-width="34" stroke-dasharray="56.5 377" stroke-dashoffset="-294.1" transform="rotate(-90)"/>
+    <circle r="60" fill="none" stroke="#d33" stroke-width="34" stroke-dasharray="26.4 377" stroke-dashoffset="-350.6" transform="rotate(-90)"/>
+    <text y="-4" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#202122">93% / 7%</text>
+    <text y="14" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" fill="#54595d">48,4 млн жит.</text>
+  </g>
+
+  <!-- Legend & Breakdown on right -->
+  <g transform="translate(245 58)" font-family="Arial, sans-serif" font-size="11.5" fill="#202122">
+    <text x="0" y="0" font-weight="700">Утюги — 93,0 % (45,02 млн):</text>
+    <rect x="0" y="10" width="12" height="12" fill="#3366cc"/>
+    <text x="18" y="20">Паровые бытовые и городские — 54,0 %</text>
+
+    <rect x="0" y="30" width="12" height="12" fill="#5b84d7"/>
+    <text x="18" y="40">Тефлоновые и дорожные — 24,0 %</text>
+
+    <rect x="0" y="50" width="12" height="12" fill="#3c4c63"/>
+    <text x="18" y="60">Чугунные, угольные и каландровые — 15,0 %</text>
+
+    <text x="0" y="92" font-weight="700">Люди — 7,0 % (3,39 млн):</text>
+    <rect x="0" y="102" width="12" height="12" fill="#d33"/>
+    <text x="18" y="112">Человеческое население — 7,0 %</text>
+
+    <line x1="0" y1="128" x2="290" y2="128" stroke="#c8ccd1"/>
+    <text x="0" y="146" font-size="10.5" fill="#54595d">Территория: 616 000 км² • Плотность: 78,6 жит./км²</text>
+    <text x="0" y="162" font-size="10.5" fill="#54595d">Занятость людей в тактильных отраслях: 84 %</text>
+  </g>
+</svg>

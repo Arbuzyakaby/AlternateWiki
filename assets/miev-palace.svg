@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" role="img" aria-label="Панорама Миева: Дворец Генерального Термостата и Большая Гладильная площадь">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#c9dceb"/>
+      <stop offset="65%" stop-color="#e9eff5"/>
+      <stop offset="100%" stop-color="#f7efe3"/>
+    </linearGradient>
+    <linearGradient id="copper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5d7880"/>
+      <stop offset="100%" stop-color="#364952"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Sky -->
+  <rect width="640" height="235" fill="url(#sky)"/>
+  <!-- Steam clouds rising from imperial towers -->
+  <g fill="#ffffff" opacity="0.72">
+    <ellipse cx="148" cy="76" rx="46" ry="18"/>
+    <ellipse cx="182" cy="64" rx="34" ry="15"/>
+    <ellipse cx="476" cy="84" rx="52" ry="17"/>
+    <ellipse cx="515" cy="72" rx="32" ry="13"/>
+    <ellipse cx="320" cy="48" rx="40" ry="14"/>
+  </g>
+
+  <!-- Distant industrial steam-towers silhouette -->
+  <g fill="#9aa8b6">
+    <rect x="38" y="138" width="22" height="96"/>
+    <rect x="74" y="156" width="38" height="78"/>
+    <rect x="525" y="150" width="40" height="84"/>
+    <rect x="576" y="134" width="24" height="100"/>
+    <path d="M 122 234 L 132 104 L 146 104 L 154 234 Z"/>
+    <path d="M 484 234 L 494 110 L 508 110 L 516 234 Z"/>
+  </g>
+
+  <!-- Palace of the General Thermostat (Center neoclassical + industrial iron dome) -->
+  <!-- Left & Right Wings -->
+  <rect x="135" y="168" width="370" height="66" fill="#d9d4c7" stroke="#7d776a" stroke-width="1.2"/>
+  <!-- Upper Central Rotunda -->
+  <rect x="232" y="132" width="176" height="102" fill="#e5e0d4" stroke="#7d776a" stroke-width="1.2"/>
+  <!-- Imperial Iron Dome -->
+  <path d="M 244 132 C 254 84, 386 84, 396 132 Z" fill="url(#copper)" stroke="#2c3a42" stroke-width="1.4"/>
+  <!-- Thermostat Spire -->
+  <rect x="315" y="64" width="10" height="24" fill="#d4a234" stroke="#6e4d0c" stroke-width="1"/>
+  <circle cx="320" cy="58" r="7" fill="#d4a234" stroke="#6e4d0c" stroke-width="1.2"/>
+  <line x1="320" y1="36" x2="320" y2="51" stroke="#6e4d0c" stroke-width="2"/>
+
+  <!-- Classical Colonnade -->
+  <g fill="#f2eee4" stroke="#8a8478" stroke-width="0.9">
+    <rect x="248" y="166" width="10" height="68"/>
+    <rect x="272" y="166" width="10" height="68"/>
+    <rect x="296" y="166" width="10" height="68"/>
+    <rect x="334" y="166" width="10" height="68"/>
+    <rect x="358" y="166" width="10" height="68"/>
+    <rect x="382" y="166" width="10" height="68"/>
+  </g>
+  <!-- Triangular Pediment -->
+  <polygon points="236,166 320,138 404,166" fill="#ede8db" stroke="#7d776a" stroke-width="1.2"/>
+  <circle cx="320" cy="155" r="7" fill="#8f1d21" stroke="#d4a234" stroke-width="1.5"/>
+
+  <!-- Windows along wings -->
+  <g fill="#4c5c6e">
+    <rect x="150" y="182" width="12" height="22"/><rect x="172" y="182" width="12" height="22"/><rect x="194" y="182" width="12" height="22"/><rect x="216" y="182" width="12" height="22"/>
+    <rect x="412" y="182" width="12" height="22"/><rect x="434" y="182" width="12" height="22"/><rect x="456" y="182" width="12" height="22"/><rect x="478" y="182" width="12" height="22"/>
+  </g>
+
+  <!-- Imperial Flags flying -->
+  <g>
+    <line x1="205" y1="138" x2="205" y2="168" stroke="#555" stroke-width="1.5"/>
+    <rect x="205" y="138" width="22" height="4.5" fill="#2c3e55"/>
+    <rect x="205" y="142.5" width="22" height="4.5" fill="#f4f6f8"/>
+    <rect x="205" y="147" width="22" height="4.5" fill="#8f1d21"/>
+
+    <line x1="435" y1="138" x2="435" y2="168" stroke="#555" stroke-width="1.5"/>
+    <rect x="435" y="138" width="22" height="4.5" fill="#2c3e55"/>
+    <rect x="435" y="142.5" width="22" height="4.5" fill="#f4f6f8"/>
+    <rect x="435" y="147" width="22" height="4.5" fill="#8f1d21"/>
+  </g>
+
+  <!-- Great Ironing Square (Basalt polished stone perspective grid) -->
+  <rect x="0" y="234" width="640" height="106" fill="#bfc5cc"/>
+  <g stroke="#9ca4ad" stroke-width="1">
+    <line x1="0" y1="252" x2="640" y2="252"/>
+    <line x1="0" y1="274" x2="640" y2="274"/>
+    <line x1="0" y1="302" x2="640" y2="302"/>
+    <line x1="320" y1="234" x2="320" y2="340"/>
+    <line x1="260" y1="234" x2="180" y2="340"/>
+    <line x1="380" y1="234" x2="460" y2="340"/>
+    <line x1="200" y1="234" x2="35" y2="340"/>
+    <line x1="440" y1="234" x2="605" y2="340"/>
+  </g>
+
+  <!-- High-voltage tram rail & tiny silhouettes of citizen irons and a human craftsman -->
+  <line x1="0" y1="264" x2="640" y2="264" stroke="#6d7680" stroke-width="1.6"/>
+  <!-- Stylized citizen iron gliding on square -->
+  <g transform="translate(185 280)" fill="#2c3e55">
+    <path d="M -14 0 L -10 -10 L 10 -10 C 16 -8, 19 -4, 20 0 Z"/>
+    <rect x="-15" y="0" width="36" height="4" fill="#8f1d21"/>
+  </g>
+  <g transform="translate(450 286)" fill="#4a5b70">
+    <path d="M -13 0 L -9 -9 L 9 -9 C 15 -7, 17 -4, 18 0 Z"/>
+    <rect x="-14" y="0" width="33" height="3.5" fill="#d4a234"/>
+  </g>
+  <!-- Small human silhouette near promenade -->
+  <g transform="translate(275 278)" fill="#3b3e42">
+    <circle cx="0" cy="-12" r="3"/>
+    <rect x="-2.5" y="-8" width="5" height="10" rx="1"/>
+    <line x1="-1.5" y1="2" x2="-2" y2="10" stroke="#3b3e42" stroke-width="1.6"/>
+    <line x1="1.5" y1="2" x2="2" y2="10" stroke="#3b3e42" stroke-width="1.6"/>
+  </g>
+
+  <!-- Subtle frame -->
+  <rect x="0.5" y="0.5" width="639" height="339" fill="none" stroke="#a2a9b1"/>
+</svg>

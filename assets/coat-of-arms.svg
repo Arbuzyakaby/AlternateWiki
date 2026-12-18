@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 300" role="img" aria-label="Герб Утюжьей империи">
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f6de8c"/>
+      <stop offset="50%" stop-color="#d4a234"/>
+      <stop offset="100%" stop-color="#9e7117"/>
+    </linearGradient>
+    <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#dce3ea"/>
+      <stop offset="55%" stop-color="#9ba8b8"/>
+      <stop offset="100%" stop-color="#5d6a7a"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Imperial Mantle / Steam Plumes behind shield -->
+  <path d="M 130 35 C 72 45, 36 90, 42 162 C 47 212, 84 246, 130 260 C 176 246, 213 212, 218 162 C 224 90, 188 45, 130 35 Z"
+        fill="#7f191d" stroke="#d4a234" stroke-width="3"/>
+  <path d="M 130 44 C 82 54, 52 94, 57 158 C 61 200, 92 230, 130 242 C 168 230, 199 200, 203 158 C 208 94, 178 54, 130 44 Z"
+        fill="#f0ece0" stroke="#c5a15a" stroke-width="1.2"/>
+
+  <!-- Golden Thermostat Crown -->
+  <g transform="translate(130 36)">
+    <path d="M -32 14 L -38 -10 L -18 2 L 0 -18 L 18 2 L 38 -10 L 32 14 Z" fill="url(#gold)" stroke="#6e4d0c" stroke-width="1.6"/>
+    <rect x="-32" y="12" width="64" height="9" rx="2" fill="url(#gold)" stroke="#6e4d0c" stroke-width="1.4"/>
+    <circle cx="0" cy="-21" r="4" fill="#e6c367" stroke="#6e4d0c" stroke-width="1.2"/>
+    <circle cx="-38" cy="-12" r="3" fill="#e6c367" stroke="#6e4d0c" stroke-width="1"/>
+    <circle cx="38" cy="-12" r="3" fill="#e6c367" stroke="#6e4d0c" stroke-width="1"/>
+    <circle cx="-18" cy="16.5" r="2.2" fill="#8f1d21"/>
+    <circle cx="0" cy="16.5" r="2.6" fill="#2c3e55"/>
+    <circle cx="18" cy="16.5" r="2.2" fill="#8f1d21"/>
+  </g>
+
+  <!-- Central Heraldic Shield -->
+  <path d="M 76 74 L 184 74 L 184 156 C 184 200, 155 224, 130 236 C 105 224, 76 200, 76 156 Z"
+        fill="#24374d" stroke="url(#gold)" stroke-width="4.5"/>
+
+  <!-- Quarterly subtle division -->
+  <line x1="130" y1="78" x2="130" y2="232" stroke="#3a526e" stroke-width="1"/>
+  <line x1="80" y1="146" x2="180" y2="146" stroke="#3a526e" stroke-width="1"/>
+
+  <!-- Heraldic Golden Lightning Bolts (crossed) -->
+  <path d="M 92 92 L 168 202 M 168 92 L 92 202" stroke="#d4a234" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+
+  <!-- Imperial Iron (Profile) in center -->
+  <g transform="translate(130 152)">
+    <!-- Handle -->
+    <path d="M -30 -8 C -28 -30, -8 -36, 16 -30 L 34 -10 L 24 -8 L 10 -22 C -6 -26, -18 -22, -20 -8 Z"
+          fill="url(#gold)" stroke="#5b3e07" stroke-width="1.5"/>
+    <!-- Body -->
+    <path d="M -36 12 L -30 -8 L 28 -8 C 37 -4, 42 4, 44 12 Z"
+          fill="url(#steel)" stroke="#2c3e55" stroke-width="1.6"/>
+    <!-- Heated Soleplate -->
+    <path d="M -38 12 L 46 12 C 44 19, 36 22, 26 22 L -36 22 Z"
+          fill="#b3262a" stroke="#f6de8c" stroke-width="1.5"/>
+    <!-- Thermostat Dial -->
+    <circle cx="-4" cy="2" r="8" fill="#1c2735" stroke="#f6de8c" stroke-width="1.8"/>
+    <line x1="-4" y1="2" x2="1" y2="-3" stroke="#f6de8c" stroke-width="1.8" stroke-linecap="round"/>
+    <!-- Steam puffs below -->
+    <g fill="#ffffff" opacity="0.88">
+      <circle cx="-22" cy="32" r="4"/>
+      <circle cx="-6" cy="36" r="4.5"/>
+      <circle cx="11" cy="36" r="4.5"/>
+      <circle cx="27" cy="32" r="4"/>
+    </g>
+  </g>
+
+  <!-- 18 tiny gold stars around lower border (representing 18 oblasts) -->
+  <g fill="#f6de8c">
+    <circle cx="88" cy="86" r="1.7"/><circle cx="100" cy="86" r="1.7"/><circle cx="112" cy="86" r="1.7"/>
+    <circle cx="148" cy="86" r="1.7"/><circle cx="160" cy="86" r="1.7"/><circle cx="172" cy="86" r="1.7"/>
+    <circle cx="88" cy="100" r="1.7"/><circle cx="172" cy="100" r="1.7"/>
+    <circle cx="88" cy="114" r="1.7"/><circle cx="172" cy="114" r="1.7"/>
+    <circle cx="88" cy="128" r="1.7"/><circle cx="172" cy="128" r="1.7"/>
+    <circle cx="91" cy="186" r="1.7"/><circle cx="169" cy="186" r="1.7"/>
+    <circle cx="101" cy="204" r="1.7"/><circle cx="159" cy="204" r="1.7"/>
+    <circle cx="115" cy="218" r="1.7"/><circle cx="145" cy="218" r="1.7"/>
+  </g>
+
+  <!-- Motto Ribbon -->
+  <path d="M 30 258 Q 130 282 230 258 L 222 280 Q 130 302 38 280 Z" fill="#8f1d21" stroke="#d4a234" stroke-width="1.8"/>
+  <text x="130" y="279" text-anchor="middle" fill="#f7e4a3" font-family="Georgia, serif" font-size="11.5" font-weight="700" letter-spacing="0.8">ПАР • ГЛАДКОСТЬ • ПОРЯДОК</text>
+</svg>
