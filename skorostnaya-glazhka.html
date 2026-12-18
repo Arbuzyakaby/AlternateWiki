@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem('color-scheme') ?? 'light dark';
+    } catch (e) {}
+  </script>
+  <title>Скоростная глажка с препятствиями — Википедия</title>
+  <link rel="icon" type="image/svg+xml" href="assets/wiki-globe.svg">
+  <link rel="stylesheet" href="css/wiki.css">
+</head>
+<body>
+  <a class="mw-jump-link" href="#content">Перейти к содержимому</a>
+  <div id="mobile-drawer-backdrop" class="mobile-drawer-backdrop" aria-hidden="true"></div>
+
+  <div class="vector-header-container">
+    <header class="vector-header">
+      <div class="vector-header-start">
+        <button type="button" class="vector-icon-btn" id="toggle-left-menu" aria-label="Содержание и меню" title="Содержание и меню">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path d="M1 3v2h18V3zm0 8h18V9H1zm0 6h18v-2H1z"/>
+          </svg>
+        </button>
+        <a href="index.html" class="mw-logo">
+          <img class="mw-logo-icon" src="assets/wiki-globe.svg" alt="" width="46" height="46">
+          <span class="mw-logo-container">
+            <span class="mw-logo-wordmark">ВИКИПЕДИЯ</span>
+            <span class="mw-logo-tagline">Свободная энциклопедия</span>
+          </span>
+        </a>
+      </div>
+
+      <div class="vector-header-end">
+        <div class="vector-search-box" role="search">
+          <form class="vector-search-form" id="wiki-search-form" autocomplete="off">
+            <div class="vector-search-input-wrap">
+              <svg class="vector-search-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path d="M12.2 13.6a7 7 0 1 1 1.4-1.4l5.4 5.4-1.4 1.4-5.4-5.4zM8 13a5 5 0 1 0 0-10 5 5 0 0 0 0 10z"/>
+              </svg>
+              <input type="search" id="wiki-search-input" class="vector-search-input" placeholder="Искать в Википедии" aria-label="Искать в Википедии">
+            </div>
+            <button type="submit" class="vector-search-btn">Найти</button>
+          </form>
+          <ul class="vector-search-results" id="wiki-search-results" role="listbox" aria-label="Подсказки поиска"></ul>
+        </div>
+
+        <nav class="vector-user-links" aria-label="Персональные инструменты">
+          <a href="index.html">Заглавная</a>
+          <a href="utyuzhya-imperiya.html">Утюжья империя</a>
+          <a href="religiya-i-kultura-utyuzhey-imperii.html">Религия и культура</a>
+          <a href="vikiteka.html">Викитека</a>
+          <button type="button" class="vector-icon-btn" id="toggle-appearance-menu" aria-label="Внешний вид" title="Внешний вид">
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path d="M10 2a8 8 0 1 0 0 16V2zM0 10a10 10 0 1 1 20 0 10 10 0 0 1-20 0z"/>
+            </svg>
+          </button>
+        </nav>
+      </div>
+    </header>
+  </div>
+
+  <div class="mw-page-container">
+    <div class="mw-page-container-inner">
+      <aside class="vector-column-start" aria-label="Содержание статьи">
+        <div class="vector-pinnable-header">
+          <span class="vector-pinnable-header-label">Содержание</span>
+          <a href="index.html" class="vector-pinnable-btn" style="text-decoration:none;">Главная</a>
+        </div>
+        <nav aria-label="Оглавление">
+          <ul class="vector-toc-list">
+            <li class="vector-toc-list-item"><a class="vector-toc-link active" href="#top">Начало</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#istoriya">1 История и связь с культом</a></li>
+            <li class="vector-toc-list-item">
+              <a class="vector-toc-link" href="#pravila">2 Трасса, правила и оценка</a>
+              <ul class="vector-toc-sublist">
+                <li><a class="vector-toc-link" href="#klassy">2.1 Соревновательные классы</a></li>
+                <li><a class="vector-toc-link" href="#maly-perekal">2.2 «Малый перекал» и судейство людей</a></li>
+              </ul>
+            </li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#kubok">3 Кубок Генерального Термостата</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#regionalnye-shkoly">4 Региональные школы и климат</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#mezhdunarodny">5 Международные турниры и «конденсатные протесты»</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#krizis-2026">6 Сезон 2026 года и восстановление</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#sm-takzhe">7 См. также</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#primechaniya">8 Примечания</a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <main id="content" class="mw-content-container">
+        <div id="top" class="mw-body-header">
+          <h1 class="mw-first-heading">
+            Скоростная глажка с препятствиями
+            <span class="featured-star" title="Хорошая статья этой Википедии" aria-label="Хорошая статья">★</span>
+          </h1>
+          <button type="button" class="vector-lang-btn" title="Доступна на русском языке">
+            <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path d="M10 0a10 10 0 1 0 10 10A10 10 0 0 0 10 0zm6.93 6h-2.95a15.65 15.65 0 0 0-1.38-3.56A8.03 8.03 0 0 1 16.93 6zM10 2.04c.83 1.2 1.48 2.53 1.91 3.96H8.09c.43-1.43 1.08-2.76 1.91-3.96zM2.26 12A8.1 8.1 0 0 1 2 10c0-.69.09-1.36.26-2h3.38a16.4 16.4 0 0 0-.14 2c0 .68.05 1.35.14 2H2.26zm.81 2h2.95a15.65 15.65 0 0 0 1.38 3.56A8.03 8.03 0 0 1 3.07 14zm2.95-8H3.07a8.03 8.03 0 0 1 4.33-3.56A15.65 15.65 0 0 0 6.02 6zM10 17.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM12.34 12H7.66a14.4 14.4 0 0 1-.16-2c0-.69.06-1.36.16-2h4.68c.1.64.16 1.31.16 2s-.06 1.36-.16 2zm.25 5.56A15.65 15.65 0 0 0 13.98 14h2.95a8.03 8.03 0 0 1-4.34 3.56zM14.36 12c.09-.65.14-1.32.14-2s-.05-1.35-.14-2h3.38c.17.64.26 1.31.26 2s-.09 1.36-.26 2h-3.38z"/>
+            </svg>
+            <span>1 язык</span>
+          </button>
+        </div>
+
+        <div class="vector-page-toolbar" aria-label="Инструменты страницы">
+          <ul class="vector-tab-list">
+            <li class="vector-tab-item selected"><button type="button" data-wiki-tab="article">Статья</button></li>
+            <li class="vector-tab-item"><button type="button" data-wiki-tab="talk">Обсуждение</button></li>
+          </ul>
+          <ul class="vector-tab-list">
+            <li class="vector-tab-item selected"><button type="button" data-wiki-tab="read">Читать</button></li>
+            <li class="vector-tab-item"><button type="button" data-wiki-tab="source">Править код</button></li>
+            <li class="vector-tab-item"><button type="button" data-wiki-tab="history">История</button></li>
+          </ul>
+        </div>
+
+        <div id="siteSub">Материал из Википедии — свободной энциклопедии</div>
+
+        <article class="mw-parser-output wiki-tab-panel active" data-wiki-panel="article">
+          <div class="hatnote">
+            О культурном контексте, праздниках и других видах досуга (включая паровые регаты на Снепре) см.: <a href="religiya-i-kultura-utyuzhey-imperii.html#arhitektura-i-byt">Религия и культура Утюжьей империи</a>.
+          </div>
+
+          <table class="infobox" aria-label="Карточка: Скоростная глажка с препятствиями">
+            <tbody>
+              <tr>
+                <th colspan="2" class="infobox-above">
+                  Скоростная глажка с препятствиями
+                  <span class="infobox-subtitle">Национальный вид спорта <a href="utyuzhya-imperiya.html">Утюжьей империи</a></span>
+                </th>
+              </tr>
+              <tr>
+                <td colspan="2" class="infobox-map">
+                  <img src="assets/skorostnaya-glazhka.svg" alt="Схема трассы скоростной глажки с препятствиями">
+                  <div class="infobox-caption">Типовая 400-метровая чемпионская трасса: двойной шов, шёлковая зона, пуговичный слалом и линия тактильного контроля</div>
+                </td>
+              </tr>
+              <tr><th colspan="2" class="infobox-header">Сведения о виде спорта</th></tr>
+              <tr>
+                <th class="infobox-label">Статус</th>
+                <td>Национальный вид спорта</td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Руководящий орган</th>
+                <td>Имперская коллегия глажки и меры (Миев)</td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Первые правила</th>
+                <td>1878 год <span style="color:var(--text-subtle);">(первый угольный свод)</span>; ред. 1936 г.</td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Главный турнир</th>
+                <td><b>Кубок Генерального Термостата</b></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Дата финала</th>
+                <td>14 октября (<a href="religiya-i-kultura-utyuzhey-imperii.html#prazdniki">День Провозглашения Империи</a>)</td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Главная арена</th>
+                <td>Центральный стадион <a href="utyuzhya-imperiya.html#miev">Миева</a></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Критерии оценки</th>
+                <td>Скорость прохождения, гладкость полотна, отсутствие подпалин</td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Участие людей</th>
+                <td>Укладка полотен, калибровка и тактильное судейство финишной зоны</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <!-- LEAD -->
+          <p>
+            <b>Скоростна́я гла́жка с препя́тствиями</b> — главный национальный вид спорта <a href="utyuzhya-imperiya.html">Утюжьей империи</a>, представляющий собой зрелищные гонки утюгов по сложнейшим текстильным трассам. В зачёте одновременно оцениваются три показателя: <b>скорость прохождения</b>, <b>идеальная гладкость полотна</b> и <b>отсутствие подпалин</b><sup class="reference"><a href="#cite_note-1">[1]</a></sup>.
+          </p>
+          <p>
+            Возникнув в конце XIX века как цеховое состязание мастеров после объединения страны вокруг <a href="utyuzhya-imperiya.html#miev">Миева</a>, дисциплина быстро срослась с государственной этикой — <a href="religiya-i-kultura-utyuzhey-imperii.html#kult-gladkosti">Культом Гладкой Поверхности</a> и учением о <a href="protoutyug.html#bogoslovie">термостате души</a>. Главный турнир года — <b>Кубок Генерального Термостата</b> — в мирное время ежегодно проводился на центральном стадионе Миева в <a href="religiya-i-kultura-utyuzhey-imperii.html#prazdniki">День Провозглашения Империи</a> (14 октября) и собирал миллионы зрителей по всей стране<sup class="reference"><a href="#cite_note-2">[2]</a></sup>.
+          </p>
+
+          <!-- SECTION 1 -->
+          <h2 id="istoriya">История и связь с культом <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <p>
+            Первые задокументированные забеги на скорость состоялись в Миеве и <a href="utyuzhya-imperiya.html#tablica-oblastey">Ливове</a> в 1870-х годах на ярмарках, приуроченных к годовщинам коронации императора <b>Регулятора I</b> (1864). Изначально состязались угольные чугунные корпуса на длинных полосах сурового льна: победителем объявлялся тот, кто первым доходил до края стола, не просыпав золу. В 1878 году был издан первый свод правил, официально запретивший «искусственный поджог кромки» и закрепивший термин <i>скоростная глажка с препятствиями</i><sup class="reference"><a href="#cite_note-3">[3]</a></sup>.
+          </p>
+          <p>
+            Коренной перелом произошёл в годы <b>Великой электрификации</b> (1924—1938) при императоре <b>Генеральном Термостате I</b>. С появлением биметаллического терморегулятора, контактных шин на стадионах и паровых резервуаров трассы перестали быть прямолинейными: в регламент 1936 года ввели температурные зоны, пуговичный слалом и резкую смену тканей — от толстого брезента до тончайшего шёлка. Тогда же был учреждён <b>Кубок Генерального Термостата</b>.
+          </p>
+          <p>
+            После подписания <a href="vikiteka.html#taktilny-pakt"><b>«Тактильного пакта» 1973 года</b></a> роль людей в профессиональном спорте была закреплена законодательно: ни один официальный старт не мог быть сертифицирован без комиссии человеческих мастеров, отвечающих за натяжение эталонного полотна и финишную проверку микроворса<sup class="reference"><a href="#cite_note-4">[4]</a></sup>. В богословском смысле спорт прямо иллюстрирует триаду <a href="protoutyug.html#triada">Протоутюга</a>: мощь (<i>Пар</i>), самоконтроль (<i>Мера</i>) и безупречный результат (<i>Гладь</i>).
+          </p>
+
+          <!-- SECTION 2 -->
+          <h2 id="pravila">Трасса, правила и оценка <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <p>
+            Стандартная чемпионская дорожка имеет длину <b>400 метров</b> (в помещении и на коротком цикле — 100 метров) и укладывается на идеально выровненное теплоизолированное основание. По правилам Имперской коллегии глажки и меры дистанция делится на четыре обязательных сектора:
+          </p>
+          <ol>
+            <li><b>Двойной рубцовый шов</b> — серия искусственно созданных перепадов плотности и встречных складок, требующих устойчивого давления и ровного пара.</li>
+            <li><b>Шёлковая зона</b> — деликатный участок из многослойного шёлка с жёстким температурным потолком (<b>не выше 120 °C</b>). Участнику необходимо на ходу сбросить нагрев с рабочего максимума, иначе мгновенно возникает брак.</li>
+            <li><b>Пуговичный слалом</b> — лабиринт из закреплённых перламутровых и металлических пуговиц, где оценивается маневренность корпуса без срыва петель и задирания подошвы.</li>
+            <li><b>Финишный паровой спринт</b> — скоростная прямая из влажного полотна, завершающаяся зоной тактильного контроля.</li>
+          </ol>
+
+          <h3 id="klassy">Соревновательные классы <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h3>
+          <div tabindex="0" role="region" aria-labelledby="classes-caption" class="table-wrapper">
+            <table class="wikitable stackable">
+              <caption id="classes-caption">Основные зачётные классы в скоростной глажке с препятствиями</caption>
+              <thead>
+                <tr>
+                  <th>Класс</th>
+                  <th>Тип корпуса</th>
+                  <th>Особенности дистанции</th>
+                  <th>Где наиболее популярен</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row"><b>Чугунный классический</b></th>
+                  <td data-label="Тип">Массивные литые и винтажные корпуса</td>
+                  <td data-label="Особенности">Длинные плотные участки брезента и сукна, решающее значение имеет инерция массы.</td>
+                  <td data-label="Регионы">Устянская, Ковецкая, Велябинская области</td>
+                </tr>
+                <tr>
+                  <th scope="row"><b>Паровой открытый</b></th>
+                  <td data-label="Тип">Серийные паровые утюги с контактной шиной или резервуаром</td>
+                  <td data-label="Особенности">Самый зрелищный и скоростной класс; разрешён регламентированный выброс дистиллированного пара.</td>
+                  <td data-label="Регионы">Миев, Снепр, Харьев, Бинск</td>
+                </tr>
+                <tr>
+                  <th scope="row"><b>Тефлоновый спринт</b></th>
+                  <td data-label="Тип">Лёгкие современные корпуса с низкотемпературным покрытием</td>
+                  <td data-label="Особенности">Усложнённый пуговичный слалом и расширенная шёлковая зона (строжайший допуск по гладкости).</td>
+                  <td data-label="Регионы">Ливов, Оресса, Талын, Рива</td>
+                </tr>
+                <tr>
+                  <th scope="row"><b>Парная эстафета («Ткань и Ладонь»)</b></th>
+                  <td data-label="Тип">Команда из утюга-бегуна и человека-наводчика</td>
+                  <td data-label="Особенности">Демонстрационная западная дисциплина: мастер на бровке задаёт ритм и оперативно подаёт увлажнение.</td>
+                  <td data-label="Регионы">Ливовская, Оресская и Талынская области</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 id="maly-perekal">«Малый перекал» и судейство людей <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h3>
+          <p>
+            Поскольку оптические датчики и металлические щупы не улавливают раннее ослабление волокон и едва заметную желтизну на изнанке шёлка, окончательный вердикт выносит <b>тактильная комиссия мастеров</b> — специально сертифицированные судьи-люди, опирающиеся на уникальную <a href="utyuzhya-imperiya.html#chuvstvitelnost-ruk">чувствительность рук</a><sup class="reference"><a href="#cite_note-4">[4]</a></sup>.
+          </p>
+          <p>
+            Любое пожелтение или оплавление нити размером более 2 мм в спортивном регламенте именуется <b>«малым перекалом»</b> — прямая отсылка к богословскому понятию <i>перекала</i> из <a href="vikiteka.html#kniga-pervogo-zhara">«Книги Первого Жара»</a>. Нарушение карается мгновенным обнулением заезда и снятием участника с этапа, даже если он показал рекордное время. В случае спорной дисквалификации в дистиллятных салонах Миева и Ливова неделями идут ожесточённые дискуссии о «человеческой ошибке» и «тефлоновом заговоре».
+          </p>
+
+          <!-- SECTION 3 -->
+          <h2 id="kubok">Кубок Генерального Термостата <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <p>
+            <b>Кубок Генерального Термостата</b> — высший ежегодный трофей империи, разыгрываемый в многоэтапной серии с апреля по октябрь. Финал традиционно назначается на <b>14 октября</b> (День Провозглашения Империи) на центральном стадионе Миева сразу после военного парада на Большой Гладильной площади<sup class="reference"><a href="#cite_note-2">[2]</a></sup>.
+          </p>
+          <p>
+            Победителю вручается переходящая серебряно-латунная чаша, стилизованная под старинный биметаллический регулятор, а главный мастер-подготовщик чемпионской трассы нередко выдвигается на награждение орденом <b>«Золотая Ладонь»</b> в День Мастера (1 мая). Рекордная аудитория трансляций в предкризисные 2023—2025 годы оценивалась более чем в 28 млн зрителей во всех 18 областях. Помимо скоростной глажки, крупной зрительской популярностью пользуются летние <b>паровые регаты на Снепре</b>, однако по престижу и ставкам они уступают Кубку.
+          </p>
+
+          <!-- SECTION 4 -->
+          <h2 id="regionalnye-shkoly">Региональные школы и климат <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <p>
+            Климатические различия <a href="utyuzhya-imperiya.html#geografiya">Утюжьей империи</a> напрямую сформировали три национальные школы<sup class="reference"><a href="#cite_note-3">[3]</a></sup>:
+          </p>
+          <ul>
+            <li><b>Приморская школа (Оресса, Талын, Рива):</b> высокая влажность воздуха у Северного моря и Южного залива естественным образом смягчает полотно, но требует безупречной антикоррозийной обработки подошв. Команды приморья доминируют в «тефлоновом спринте» и парных эстафетах.</li>
+            <li><b>Столичная и центральная школа (Миев, Снепр, Харьев, Бинск):</b> сбалансированная тактика с упором на паровой открытый класс и точный переход от рубцового шва к шёлковой зоне.</li>
+            <li><b>Восточная школа (Ковецк, Устянск, Велябинск, Семеровск):</b> засушливый континентальный климат требует повышенного запаса дистиллированной воды (закупаемой на промышленных станциях дистилляции). Местные арены славятся жесточайшей жёсткостью брезентовых секций; в этих областях парная эстафета «Ткань и Ладонь» с участием людей на дорожке долгое время не проводилась по причинам региональной сегрегации.</li>
+          </ul>
+
+          <!-- SECTION 5 -->
+          <h2 id="mezhdunarodny">Международные турниры и «конденсатные протесты» <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <p>
+            Выставочные этапы скоростной глажки проходят с участием наблюдателей и поставщиков из соседних держав<sup class="reference"><a href="#cite_note-5">[5]</a></sup>:
+          </p>
+          <ul>
+            <li><b><a href="#" class="new" data-page="Республика Ткачей">Республика Ткачей</a></b> — традиционный поставщик эталонных шёлковых и сложнопереплетённых полотен для финалов в Миеве; качество её тканей задаёт мировой стандарт сложности.</li>
+            <li><b><a href="#" class="new" data-page="Союз Чайников">Союз Чайников</a></b> — участвует в разработке регламента резервуаров и качества дистиллята для парового открытого класса.</li>
+            <li><b><a href="#" class="new" data-page="Федерация Холодильников">Федерация Холодильников</a></b> — регулярный источник дипломатических трений вокруг правил охлаждения шёлковой зоны: в 2021 и 2024 годах миевская пресса прозвала споры о лишнем конденсате на полотне <i>«малыми конденсатными протестами»</i>.</li>
+          </ul>
+
+          <!-- SECTION 6 -->
+          <h2 id="krizis-2026">Сезон 2026 года и восстановление <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <p>
+            Кризис <a href="vosstanie-v-kovecke-i-ustyanske.html">2026 года</a> впервые с 1940-х годов полностью сорвал розыгрыш Кубка Генерального Термостата. Весенние отборочные этапы в Ковецке и Устянске были отменены после начала мятежа и появления «цехов утилизации», а летнее провозглашение <a href="ravnaya-narodnaya-respublika.html">Равной Народной Республики</a> и блокада столицы сделали проведение традиционного финала 14 октября на центральном стадионе Миева невозможным. При этом в приморских областях (Оресса, Талын) и в Ливове прошли скромные благотворительные забеги, сборы от которых направлялись беженцам и на помощь пострадавшим от <a href="incident-v-gorenupole.html">инцидента в Горенуполе</a><sup class="reference"><a href="#cite_note-6">[6]</a></sup>.
+          </p>
+          <p>
+            После завершения <a href="vtoroy-shturm-mieva.html">Второго штурма Миева</a> (26 декабря 2026) Имперская коллегия глажки и меры объявила о намерении возродить Кубок в сезоне 2027 года под лозунгом примирения всех 18 областей и впервые включить парную эстафету «Ткань и Ладонь» в официальную показательную программу столичного финала.
+          </p>
+
+          <!-- SECTION 7 -->
+          <h2 id="sm-takzhe">См. также <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <ul>
+            <li><a href="religiya-i-kultura-utyuzhey-imperii.html">Религия и культура Утюжьей империи</a></li>
+            <li><a href="utyuzhya-imperiya.html">Утюжья империя</a></li>
+            <li><a href="protoutyug.html">Протоутюг</a></li>
+            <li><a href="paro-slavyanskiy-yazyk.html">Паро-славянский язык</a></li>
+            <li><a href="vikiteka.html#taktilny-pakt">«Тактильный пакт» 1973 года (в Викитеке)</a></li>
+          </ul>
+
+          <!-- SECTION 8 -->
+          <h2 id="primechaniya">Примечания <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <div class="reflist">
+            <ol>
+              <li id="cite_note-1"><span class="reference-text"><i>Имперская коллегия глажки и меры.</i> Официальный свод правил скоростной глажки с препятствиями. Ред. 2022 года. — Миев, 2022.</span></li>
+              <li id="cite_note-2"><span class="reference-text"><i>Путеводитель по столице.</i> Миев: от Большой Гладильной площади до Прохладного квартала. — 6-е изд. — Миев, 2025.</span></li>
+              <li id="cite_note-3"><span class="reference-text"><i>Паробегов А. В.</i> Полтора века на полотне: история Кубка Генерального Термостата и региональных школ (1878—2025). — Оресса: Морской вестник, 2025. — 296 с.</span></li>
+              <li id="cite_note-4"><span class="reference-text"><i>Ладонев А. П., Ткачёв М. В.</i> Очерки «тактильной культуры»: музыка, каллиграфия и ремесленное искусство человеческого меньшинства. — Ливов: Свободная мысль, 2023. — С. 192—210.</span></li>
+              <li id="cite_note-5"><span class="reference-text"><i>Дипломатический ежегодник.</i> Отношения Утюжьей империи с Федерацией Холодильников и Республикой Ткачей в 2015—2025 годах. — Оресса, 2025.</span></li>
+              <li id="cite_note-6"><span class="reference-text"><i>Ткачёв М. В.</i> Осенне-зимний Миев: энергетика, быт и культурная жизнь в кольце блокады. — Ливов: Новая хроника, 2026.</span></li>
+            </ol>
+          </div>
+
+          <div class="navbox" aria-label="Навигационный шаблон: Утюжья империя">
+            <div class="navbox-title">
+              <span><a href="utyuzhya-imperiya.html">Утюжья империя</a> — культура, религия, язык и спорт</span>
+              <button type="button" class="navbox-toggle" aria-expanded="true">[скрыть]</button>
+            </div>
+            <table class="navbox-body">
+              <tbody>
+                <tr>
+                  <th>Государство, культура и первоисточники</th>
+                  <td>
+                    <span class="hlist-sep"><a href="utyuzhya-imperiya.html">Утюжья империя</a></span>
+                    <span class="hlist-sep"><a href="religiya-i-kultura-utyuzhey-imperii.html">Религия и культура</a></span>
+                    <span class="hlist-sep"><a href="protoutyug.html">Протоутюг</a></span>
+                    <span class="hlist-sep"><a href="paro-slavyanskiy-yazyk.html">Паро-славянский язык</a></span>
+                    <span class="hlist-sep"><b>Скоростная глажка с препятствиями</b></span>
+                    <span class="hlist-sep"><a href="vikiteka.html"><b>Викитека (архив документов)</b></a></span>
+                  </td>
+                </tr>
+                <tr>
+                  <th>Кризис 2026 года и силовые ведомства</th>
+                  <td>
+                    <span class="hlist-sep"><a href="vosstanie-v-kovecke-i-ustyanske.html">Восстание 2026 года</a></span>
+                    <span class="hlist-sep"><a href="ravnaya-narodnaya-respublika.html">Равная Народная Республика</a></span>
+                    <span class="hlist-sep"><a href="vtoroy-shturm-mieva.html">Второй штурм Миева</a></span>
+                    <span class="hlist-sep"><a href="incident-v-gorenupole.html">Инцидент в Горенуполе</a></span>
+                    <span class="hlist-sep"><a href="vooruzhennye-sily-utyuzhey-imperii.html">Армия</a></span>
+                    <span class="hlist-sep"><a href="nacionalnaya-gvardiya-utyuzhey-imperii.html">Нацгвардия</a></span>
+                    <span class="hlist-sep"><a href="miliciya-utyuzhey-imperii.html">Милиция</a></span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="catlinks" aria-label="Категории">
+            <span><a href="#" class="new" data-page="Служебная:Категории">Категории</a>:</span>
+            <ul class="catlinks-list">
+              <li><a href="#" class="new" data-page="Категория:Спорт в Утюжьей империи">Спорт в Утюжьей империи</a></li>
+              <li><a href="#" class="new" data-page="Категория:Культура Утюжьей империи">Культура Утюжьей империи</a></li>
+              <li><a href="#" class="new" data-page="Категория:Утюжья империя">Утюжья империя</a></li>
+            </ul>
+          </div>
+        </article>
+
+        <section class="wiki-tab-panel" data-wiki-panel="talk" aria-label="Обсуждение статьи">
+          <div class="ambox"><span class="ambox-icon" aria-hidden="true">💬</span><div>Это страница обсуждения статьи <b>«Скоростная глажка с препятствиями»</b>.</div></div>
+          <div class="talk-thread">
+            <h3>Соответствие канону и сезон 2026 года</h3>
+            <p>Сверил даты финала Кубка Генерального Термостата (14 октября, центральный стадион Миева), критерии оценки (скорость, гладкость, отсутствие подпалин) и роль тактильного контроля людей со статьями <a href="utyuzhya-imperiya.html">«Утюжья империя»</a> и <a href="religiya-i-kultura-utyuzhey-imperii.html">«Религия и культура»</a>. Отдельно уточнил, что в 2026 году традиционный столичный финал не состоялся из-за кризиса и блокады. <span class="talk-sig">— Участник:ТермоИсторик, 22:42, 18 декабря 2026 (UTC)</span></p>
+          </div>
+        </section>
+
+        <section class="wiki-tab-panel" data-wiki-panel="source" aria-label="Вики-код статьи">
+          <textarea class="wikitext-viewer" readonly aria-label="Исходный вики-код">{{Вид спорта
+| название = Скоростная глажка с препятствиями
+| орган = Имперская коллегия глажки и меры
+| турнир = Кубок Генерального Термостата
+| дата_финала = 14 октября
+| арена = Центральный стадион [[Миев]]а
+}}
+'''Скоростна́я гла́жка с препя́тствиями''' — главный национальный вид спорта [[Утюжья империя|Утюжьей империи]]. Оцениваются скорость прохождения, идеальная гладкость полотна и отсутствие подпалин.
+[[Категория:Спорт в Утюжьей империи]]
+[[Категория:Культура Утюжьей империи]]</textarea>
+        </section>
+
+        <section class="wiki-tab-panel" data-wiki-panel="history" aria-label="История изменений">
+          <ul class="history-list">
+            <li><span>(тек. | пред.)</span> <strong>22:42, 18 декабря 2026</strong> <a href="#" class="new" data-page="Участник:ТермоИсторик">ТермоИсторик</a> <span class="hist-bytes-pos">(+16 980)</span> <span class="hist-comment">(создание статьи: история, правила, 4 сектора трассы, классы, тактильное судейство, Кубок Генерального Термостата, региональные школы и сезон 2026 года)</span></li>
+          </ul>
+        </section>
+      </main>
+
+      <aside class="vector-column-end" aria-label="Внешний вид">
+        <div class="vector-pinnable-header"><span class="vector-pinnable-header-label">Внешний вид</span></div>
+        <div class="appearance-group"><fieldset><legend>Текст</legend><label class="appearance-radio"><input type="radio" name="wiki-font-size" value="small"> Малый</label><label class="appearance-radio"><input type="radio" name="wiki-font-size" value="standard" checked> Стандартный</label><label class="appearance-radio"><input type="radio" name="wiki-font-size" value="large"> Большой</label></fieldset></div>
+        <div class="appearance-group"><fieldset><legend>Ширина</legend><label class="appearance-radio"><input type="radio" name="wiki-width" value="standard" checked> Стандартная</label><label class="appearance-radio"><input type="radio" name="wiki-width" value="wide"> Широкая</label></fieldset></div>
+        <div class="appearance-group"><fieldset><legend>Цвет</legend><label class="appearance-radio"><input type="radio" name="wiki-color" value="auto" checked> Автоматически</label><span class="appearance-system-hint" id="system-scheme-hint"></span><label class="appearance-radio"><input type="radio" name="wiki-color" value="light"> Светлая</label><label class="appearance-radio"><input type="radio" name="wiki-color" value="dark"> Тёмная</label></fieldset></div>
+      </aside>
+    </div>
+  </div>
+
+  <footer class="mw-footer-container">
+    <ul class="mw-footer-info">
+      <li>Эта страница в последний раз была отредактирована 18 декабря 2026 в 22:42.</li>
+      <li>Текст доступен по лицензии Creative Commons «С указанием авторства — С сохранением условий» (CC BY-SA 4.0).</li>
+    </ul>
+    <ul class="mw-footer-places">
+      <li><a href="index.html">Заглавная страница</a></li>
+      <li><a href="utyuzhya-imperiya.html">Утюжья империя</a></li>
+      <li><a href="religiya-i-kultura-utyuzhey-imperii.html">Религия и культура</a></li>
+      <li><a href="paro-slavyanskiy-yazyk.html">Паро-славянский язык</a></li>
+      <li><a href="javascript:window.print()">Версия для печати</a></li>
+    </ul>
+  </footer>
+  <script src="js/wiki.js" defer></script>
+</body>
+</html>

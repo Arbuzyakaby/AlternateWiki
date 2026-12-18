@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" role="img" aria-label="Канонический символ Протоутюга — Первозданного Небесного Нагревателя">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="46%" r="46%">
+      <stop offset="0%" stop-color="#fff4cc" stop-opacity="1"/>
+      <stop offset="42%" stop-color="#e3a83c" stop-opacity="0.7"/>
+      <stop offset="78%" stop-color="#7c3d12" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#1b1815" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="soleplate" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4e463e"/>
+      <stop offset="50%" stop-color="#d8b878"/>
+      <stop offset="100%" stop-color="#3e362f"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f7de9c"/>
+      <stop offset="50%" stop-color="#c99335"/>
+      <stop offset="100%" stop-color="#7d5316"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="320" height="220" fill="#1b1815"/>
+  <rect x="6" y="6" width="308" height="208" fill="none" stroke="#8a6a33" stroke-width="1"/>
+  <rect x="10" y="10" width="300" height="200" fill="none" stroke="#4f3e22" stroke-width="0.75"/>
+
+  <!-- Radiant First Heat halo -->
+  <circle cx="160" cy="100" r="88" fill="url(#glow)"/>
+  <g stroke="#e0b25c" stroke-width="1.2" opacity="0.62">
+    <line x1="160" y1="20" x2="160" y2="38"/>
+    <line x1="160" y1="162" x2="160" y2="174"/>
+    <line x1="80" y1="100" x2="98" y2="100"/>
+    <line x1="222" y1="100" x2="240" y2="100"/>
+    <line x1="103" y1="43" x2="116" y2="56"/>
+    <line x1="204" y1="144" x2="217" y2="157"/>
+    <line x1="217" y1="43" x2="204" y2="56"/>
+    <line x1="116" y1="144" x2="103" y2="157"/>
+    <line x1="129" y1="26" x2="136" y2="41"/>
+    <line x1="191" y1="26" x2="184" y2="41"/>
+    <line x1="86" y1="69" x2="101" y2="76"/>
+    <line x1="234" y1="69" x2="219" y2="76"/>
+    <line x1="86" y1="131" x2="101" y2="124"/>
+    <line x1="234" y1="131" x2="219" y2="124"/>
+  </g>
+
+  <!-- Outer sacred rings -->
+  <circle cx="160" cy="100" r="61" fill="none" stroke="url(#gold)" stroke-width="2.2"/>
+  <circle cx="160" cy="100" r="54" fill="none" stroke="#a67c37" stroke-width="0.9" stroke-dasharray="3 3"/>
+
+  <!-- Stylized Sacred Steam (Quiet Steam / Тихопаръ) -->
+  <path d="M144 68 C138 56, 150 48, 144 37" fill="none" stroke="#f5e6c4" stroke-width="2" stroke-linecap="round" opacity="0.88"/>
+  <path d="M160 65 C154 51, 166 43, 160 30" fill="none" stroke="#fff3d1" stroke-width="2.4" stroke-linecap="round" opacity="0.95"/>
+  <path d="M176 68 C170 56, 182 48, 176 37" fill="none" stroke="#f5e6c4" stroke-width="2" stroke-linecap="round" opacity="0.88"/>
+
+  <!-- Stylized Proto-Iron Silhouette (vertical iconic heater) -->
+  <!-- Handle arch -->
+  <path d="M116 112 C118 82, 134 72, 160 72 C186 72, 200 84, 206 108 L194 111 C188 92, 178 83, 160 83 C140 83, 129 92, 127 112 Z"
+        fill="url(#gold)" stroke="#241c13" stroke-width="1.2"/>
+  <!-- Iron body -->
+  <path d="M104 126 C108 106, 132 98, 168 98 C196 98, 214 108, 224 126 Z"
+        fill="#2c2620" stroke="url(#gold)" stroke-width="2"/>
+  <!-- Central Thermostat Dial / Eye of Measure -->
+  <circle cx="158" cy="112" r="9" fill="#1b1815" stroke="#f0c86e" stroke-width="1.6"/>
+  <circle cx="158" cy="112" r="2.8" fill="#fff0be"/>
+  <line x1="158" y1="112" x2="163" y2="106" stroke="#f5e0a3" stroke-width="1.5" stroke-linecap="round"/>
+
+  <!-- Soleplate (Гладкая Поверхность) -->
+  <path d="M98 128 L229 128 C227 135, 221 139, 213 139 L106 139 C100 139, 98 134, 98 128 Z"
+        fill="url(#soleplate)" stroke="#f0cf82" stroke-width="1"/>
+  <!-- Baseline horizon (smooth world) -->
+  <line x1="68" y1="143" x2="252" y2="143" stroke="url(#gold)" stroke-width="1.6"/>
+
+  <!-- Inscription -->
+  <text x="160" y="182" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="13.5" font-weight="700" fill="#f3dfb2" letter-spacing="2.5">ПРОТОУТЮГЪ</text>
+  <text x="160" y="198" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="9.5" fill="#c9a96d" letter-spacing="1.6">ПАРЪ • МѢРА • ГЛАДЪ</text>
+</svg>

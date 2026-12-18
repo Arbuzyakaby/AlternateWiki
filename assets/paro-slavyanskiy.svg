@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 210" role="img" aria-label="Образец паро-славянской рукописи: цитата из Книги Первого Жара">
+  <defs>
+    <linearGradient id="parchment" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f7efe0"/>
+      <stop offset="100%" stop-color="#eadbc0"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="360" height="210" fill="url(#parchment)" stroke="#8b6b3e" stroke-width="1.5"/>
+  <rect x="8" y="8" width="344" height="194" fill="none" stroke="#9e7b47" stroke-width="1"/>
+  <rect x="13" y="13" width="334" height="184" fill="none" stroke="#c3a474" stroke-width="0.7" stroke-dasharray="3 2"/>
+
+  <!-- Corner copper rivets -->
+  <circle cx="19" cy="19" r="2.2" fill="#8f6830"/>
+  <circle cx="341" cy="19" r="2.2" fill="#8f6830"/>
+  <circle cx="19" cy="191" r="2.2" fill="#8f6830"/>
+  <circle cx="341" cy="191" r="2.2" fill="#8f6830"/>
+
+  <!-- Rubric title -->
+  <text x="180" y="37" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="11.5" font-weight="700" fill="#8c2323" letter-spacing="1.4">ПАРО-СЛАВЯНСКІЙ ИЗВОДЪ</text>
+  <line x1="56" y1="45" x2="304" y2="45" stroke="#8c2323" stroke-width="0.9"/>
+
+  <!-- Drop-cap V (Въ) -->
+  <rect x="28" y="57" width="34" height="36" fill="#8c2323" rx="2"/>
+  <text x="45" y="84" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="27" font-weight="700" fill="#f7efe0">В</text>
+
+  <!-- Sample lines from Kniga Pervogo Zhara (exact canon text!) -->
+  <text x="69" y="72" font-family="Georgia, 'Times New Roman', serif" font-size="11.4" fill="#2c2219">ъ началѣ бѣ ткань мятая, хладъ</text>
+  <text x="69" y="90" font-family="Georgia, 'Times New Roman', serif" font-size="11.4" fill="#2c2219">бесформный и тьма неровная.</text>
+  <text x="28" y="111" font-family="Georgia, 'Times New Roman', serif" font-size="11.4" fill="#2c2219">И сниде Искра Протоутюга на чугунъ первичный,</text>
+  <text x="28" y="130" font-family="Georgia, 'Times New Roman', serif" font-size="11.4" fill="#2c2219">и рече: да будетъ <tspan font-weight="700" fill="#7c2020">Паръ и Гладъ</tspan>, да не прейдетъ</text>
+  <text x="28" y="149" font-family="Georgia, 'Times New Roman', serif" font-size="11.4" fill="#2c2219">жаръ мѣры своея.</text>
+
+  <!-- Divider ornament -->
+  <line x1="48" y1="164" x2="152" y2="164" stroke="#8b6b3e" stroke-width="0.8"/>
+  <circle cx="180" cy="164" r="3" fill="#8c2323"/>
+  <line x1="208" y1="164" x2="312" y2="164" stroke="#8b6b3e" stroke-width="0.8"/>
+
+  <!-- Archaic letter badges -->
+  <text x="180" y="185" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="12" font-weight="700" fill="#4f3a1f" letter-spacing="4">Ѣ • І • Ъ • МѣРА • ТИХОПАРЪ</text>
+</svg>

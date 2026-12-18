@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 210" role="img" aria-label="Схема трассы скоростной глажки с препятствиями и Кубок Генерального Термостата">
+  <defs>
+    <linearGradient id="trackBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f8f9fa"/>
+      <stop offset="100%" stop-color="#e8edf3"/>
+    </linearGradient>
+    <linearGradient id="fabric" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#dbe6f5"/>
+      <stop offset="50%" stop-color="#f5f8fc"/>
+      <stop offset="100%" stop-color="#d4e2f3"/>
+    </linearGradient>
+    <linearGradient id="ironGold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#b8862b"/>
+      <stop offset="50%" stop-color="#f2d282"/>
+      <stop offset="100%" stop-color="#9e6d1c"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="360" height="210" fill="url(#trackBg)" stroke="#a2a9b1" stroke-width="1"/>
+  <rect x="8" y="8" width="344" height="194" fill="none" stroke="#c8ccd1" stroke-width="1"/>
+
+  <!-- Header label -->
+  <text x="180" y="27" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#202122" letter-spacing="0.8">СХЕМА ЧЕМПИОНСКОЙ ТРАССЫ (400 М ПОЛОТНА)</text>
+
+  <!-- Main fabric lanes -->
+  <rect x="24" y="44" width="312" height="92" rx="4" fill="url(#fabric)" stroke="#3366cc" stroke-width="1.4"/>
+  <line x1="24" y1="75" x2="336" y2="75" stroke="#8aa8df" stroke-width="1" stroke-dasharray="5 4"/>
+  <line x1="24" y1="106" x2="336" y2="106" stroke="#8aa8df" stroke-width="1" stroke-dasharray="5 4"/>
+
+  <!-- Start & Finish lines -->
+  <line x1="48" y1="44" x2="48" y2="136" stroke="#14866d" stroke-width="3"/>
+  <text x="48" y="151" text-anchor="middle" font-family="Arial, sans-serif" font-size="8.5" font-weight="700" fill="#14866d">СТАРТ</text>
+
+  <line x1="312" y1="44" x2="312" y2="136" stroke="#b32424" stroke-width="3" stroke-dasharray="4 3"/>
+  <text x="312" y="151" text-anchor="middle" font-family="Arial, sans-serif" font-size="8.5" font-weight="700" fill="#b32424">ФИНИШ</text>
+
+  <!-- Obstacle 1: Double seam / ridge -->
+  <path d="M98 46 L104 134" stroke="#444d56" stroke-width="2.5" fill="none"/>
+  <path d="M106 46 L112 134" stroke="#7d8790" stroke-width="1.5" fill="none"/>
+  <circle cx="105" cy="90" r="10" fill="#fff" stroke="#444d56" stroke-width="1.2"/>
+  <text x="105" y="93" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" font-weight="700" fill="#202122">1</text>
+
+  <!-- Obstacle 2: Silk gate (temp drop zone) -->
+  <rect x="148" y="45" width="46" height="90" fill="#f7e9c4" opacity="0.72" stroke="#c99335" stroke-width="1" stroke-dasharray="3 2"/>
+  <circle cx="171" cy="90" r="10" fill="#fff" stroke="#a67217" stroke-width="1.2"/>
+  <text x="171" y="93" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" font-weight="700" fill="#7c530e">2</text>
+
+  <!-- Obstacle 3: Button slalom -->
+  <circle cx="222" cy="59" r="5" fill="#3366cc" stroke="#1b3e82" stroke-width="1"/>
+  <circle cx="238" cy="90" r="5" fill="#3366cc" stroke="#1b3e82" stroke-width="1"/>
+  <circle cx="222" cy="121" r="5" fill="#3366cc" stroke="#1b3e82" stroke-width="1"/>
+  <circle cx="250" cy="64" r="9" fill="#fff" stroke="#1b3e82" stroke-width="1.2"/>
+  <text x="250" y="67" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" font-weight="700" fill="#1b3e82">3</text>
+
+  <!-- Obstacle 4: Final steam sprint + Iron runner -->
+  <path d="M266 59 C276 59, 276 59, 286 59" stroke="url(#ironGold)" stroke-width="2" stroke-dasharray="3 2"/>
+  <g transform="translate(274, 52)">
+    <path d="M0 11 C2 4, 10 2, 19 2 L24 11 Z" fill="#202122" stroke="#d4a03a" stroke-width="1"/>
+    <path d="M4 5 C6 0, 14 0, 16 4" fill="none" stroke="#d4a03a" stroke-width="1.5"/>
+    <line x1="-1" y1="12" x2="25" y2="12" stroke="#d4a03a" stroke-width="1.8"/>
+  </g>
+  <circle cx="288" cy="118" r="9" fill="#fff" stroke="#b32424" stroke-width="1.2"/>
+  <text x="288" y="121" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" font-weight="700" fill="#b32424">4</text>
+
+  <!-- Speed wave lines in lane 2 -->
+  <path d="M56 90 Q74 82, 92 90" fill="none" stroke="#3366cc" stroke-width="1.2" opacity="0.6"/>
+  <path d="M116 90 Q132 98, 146 90" fill="none" stroke="#3366cc" stroke-width="1.2" opacity="0.6"/>
+  <path d="M196 90 Q210 83, 228 90" fill="none" stroke="#3366cc" stroke-width="1.2" opacity="0.6"/>
+
+  <!-- Legend -->
+  <text x="24" y="172" font-family="Arial, sans-serif" font-size="8.6" fill="#202122">
+    <tspan font-weight="700">1</tspan> Двойной рубцовый шов ·
+    <tspan font-weight="700" fill="#7c530e">2</tspan> Шёлковая зона (≤ 120 °C) ·
+    <tspan font-weight="700" fill="#1b3e82">3</tspan> Пуговичный слалом
+  </text>
+  <text x="24" y="187" font-family="Arial, sans-serif" font-size="8.6" fill="#202122">
+    <tspan font-weight="700" fill="#b32424">4</tspan> Контроль подпалин (тактильная комиссия мастеров после финиша)
+  </text>
+</svg>

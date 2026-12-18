@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem('color-scheme') ?? 'light dark';
+    } catch (e) {}
+  </script>
+  <title>Паро-славянский язык — Википедия</title>
+  <link rel="icon" type="image/svg+xml" href="assets/wiki-globe.svg">
+  <link rel="stylesheet" href="css/wiki.css">
+</head>
+<body>
+  <a class="mw-jump-link" href="#content">Перейти к содержимому</a>
+  <div id="mobile-drawer-backdrop" class="mobile-drawer-backdrop" aria-hidden="true"></div>
+
+  <div class="vector-header-container">
+    <header class="vector-header">
+      <div class="vector-header-start">
+        <button type="button" class="vector-icon-btn" id="toggle-left-menu" aria-label="Содержание и меню" title="Содержание и меню">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path d="M1 3v2h18V3zm0 8h18V9H1zm0 6h18v-2H1z"/>
+          </svg>
+        </button>
+        <a href="index.html" class="mw-logo">
+          <img class="mw-logo-icon" src="assets/wiki-globe.svg" alt="" width="46" height="46">
+          <span class="mw-logo-container">
+            <span class="mw-logo-wordmark">ВИКИПЕДИЯ</span>
+            <span class="mw-logo-tagline">Свободная энциклопедия</span>
+          </span>
+        </a>
+      </div>
+
+      <div class="vector-header-end">
+        <div class="vector-search-box" role="search">
+          <form class="vector-search-form" id="wiki-search-form" autocomplete="off">
+            <div class="vector-search-input-wrap">
+              <svg class="vector-search-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path d="M12.2 13.6a7 7 0 1 1 1.4-1.4l5.4 5.4-1.4 1.4-5.4-5.4zM8 13a5 5 0 1 0 0-10 5 5 0 0 0 0 10z"/>
+              </svg>
+              <input type="search" id="wiki-search-input" class="vector-search-input" placeholder="Искать в Википедии" aria-label="Искать в Википедии">
+            </div>
+            <button type="submit" class="vector-search-btn">Найти</button>
+          </form>
+          <ul class="vector-search-results" id="wiki-search-results" role="listbox" aria-label="Подсказки поиска"></ul>
+        </div>
+
+        <nav class="vector-user-links" aria-label="Персональные инструменты">
+          <a href="index.html">Заглавная</a>
+          <a href="utyuzhya-imperiya.html">Утюжья империя</a>
+          <a href="religiya-i-kultura-utyuzhey-imperii.html">Религия и культура</a>
+          <a href="vikiteka.html">Викитека</a>
+          <button type="button" class="vector-icon-btn" id="toggle-appearance-menu" aria-label="Внешний вид" title="Внешний вид">
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path d="M10 2a8 8 0 1 0 0 16V2zM0 10a10 10 0 1 1 20 0 10 10 0 0 1-20 0z"/>
+            </svg>
+          </button>
+        </nav>
+      </div>
+    </header>
+  </div>
+
+  <div class="mw-page-container">
+    <div class="mw-page-container-inner">
+      <aside class="vector-column-start" aria-label="Содержание статьи">
+        <div class="vector-pinnable-header">
+          <span class="vector-pinnable-header-label">Содержание</span>
+          <a href="index.html" class="vector-pinnable-btn" style="text-decoration:none;">Главная</a>
+        </div>
+        <nav aria-label="Оглавление">
+          <ul class="vector-toc-list">
+            <li class="vector-toc-list-item"><a class="vector-toc-link active" href="#top">Начало</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#status">1 Статус и сфера употребления</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#istoriya">2 История формирования и памятники</a></li>
+            <li class="vector-toc-list-item">
+              <a class="vector-toc-link" href="#pismennost">3 Письменность и грамматика</a>
+              <ul class="vector-toc-sublist">
+                <li><a class="vector-toc-link" href="#orfografiya">3.1 Архаичная орфография и флексии</a></li>
+                <li><a class="vector-toc-link" href="#primer">3.2 Образец канонического текста</a></li>
+              </ul>
+            </li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#leksika">4 Ключевая лексика и терминология</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#izuchenie">5 Изучение и кризис 2026 года</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#sm-takzhe">6 См. также</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#primechaniya">7 Примечания</a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <main id="content" class="mw-content-container">
+        <div id="top" class="mw-body-header">
+          <h1 class="mw-first-heading">
+            Паро-славянский язык
+            <span class="featured-star" title="Хорошая статья этой Википедии" aria-label="Хорошая статья">★</span>
+          </h1>
+          <button type="button" class="vector-lang-btn" title="Доступна на русском и паро-славянском языках">
+            <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path d="M10 0a10 10 0 1 0 10 10A10 10 0 0 0 10 0zm6.93 6h-2.95a15.65 15.65 0 0 0-1.38-3.56A8.03 8.03 0 0 1 16.93 6zM10 2.04c.83 1.2 1.48 2.53 1.91 3.96H8.09c.43-1.43 1.08-2.76 1.91-3.96zM2.26 12A8.1 8.1 0 0 1 2 10c0-.69.09-1.36.26-2h3.38a16.4 16.4 0 0 0-.14 2c0 .68.05 1.35.14 2H2.26zm.81 2h2.95a15.65 15.65 0 0 0 1.38 3.56A8.03 8.03 0 0 1 3.07 14zm2.95-8H3.07a8.03 8.03 0 0 1 4.33-3.56A15.65 15.65 0 0 0 6.02 6zM10 17.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM12.34 12H7.66a14.4 14.4 0 0 1-.16-2c0-.69.06-1.36.16-2h4.68c.1.64.16 1.31.16 2s-.06 1.36-.16 2zm.25 5.56A15.65 15.65 0 0 0 13.98 14h2.95a8.03 8.03 0 0 1-4.34 3.56zM14.36 12c.09-.65.14-1.32.14-2s-.05-1.35-.14-2h3.38c.17.64.26 1.31.26 2s-.09 1.36-.26 2h-3.38z"/>
+            </svg>
+            <span>2 языка</span>
+          </button>
+        </div>
+
+        <div class="vector-page-toolbar" aria-label="Инструменты страницы">
+          <ul class="vector-tab-list">
+            <li class="vector-tab-item selected"><button type="button" data-wiki-tab="article">Статья</button></li>
+            <li class="vector-tab-item"><button type="button" data-wiki-tab="talk">Обсуждение</button></li>
+          </ul>
+          <ul class="vector-tab-list">
+            <li class="vector-tab-item selected"><button type="button" data-wiki-tab="read">Читать</button></li>
+            <li class="vector-tab-item"><button type="button" data-wiki-tab="source">Править код</button></li>
+            <li class="vector-tab-item"><button type="button" data-wiki-tab="history">История</button></li>
+          </ul>
+        </div>
+
+        <div id="siteSub">Материал из Википедии — свободной энциклопедии</div>
+
+        <article class="mw-parser-output wiki-tab-panel active" data-wiki-panel="article">
+          <div class="hatnote">
+            О литературном и религиозном контексте см.: <a href="religiya-i-kultura-utyuzhey-imperii.html#yazyk-i-literatura">Религия и культура Утюжьей империи</a>. Оригинальный текст канона доступен в <a href="vikiteka.html#kniga-pervogo-zhara">Викитеке</a>.
+          </div>
+
+          <table class="infobox" aria-label="Карточка: Паро-славянский язык">
+            <tbody>
+              <tr>
+                <th colspan="2" class="infobox-above">
+                  Паро-славянский язык
+                  <span class="infobox-subtitle">самоназвание: <i>паро-славянскій изводъ</i></span>
+                </th>
+              </tr>
+              <tr>
+                <td colspan="2" class="infobox-map">
+                  <img src="assets/paro-slavyanskiy.svg" alt="Образец паро-славянской рукописи: отрывок из Книги Первого Жара">
+                  <div class="infobox-caption">Факсимильная стилизация вступительной строки «Книги Первого Жара» (гл. I, ст. 1) с сохранением букв <i>ѣ</i>, <i>і</i> и <i>ъ</i></div>
+                </td>
+              </tr>
+              <tr><th colspan="2" class="infobox-header">Общие сведения</th></tr>
+              <tr>
+                <th class="infobox-label">Официальный статус</th>
+                <td>Один из государственных языков <a href="utyuzhya-imperiya.html">Утюжьей империи</a> <span style="color:var(--text-subtle);">(богослужение, торжественные акты, поэзия; наряду с русским)</span></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Письменность</th>
+                <td>Архаизированная кириллица (<i>ъ</i>, <i>ѣ</i>, <i>і</i>)</td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Период сложения</th>
+                <td>XV—XVI века <span style="color:var(--text-subtle);">(Великое Княжество Миевское)</span></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Кодификация</th>
+                <td>Начало XVIII века (<a href="vikiteka.html#kniga-pervogo-zhara">«Книга Первого Жара»</a>); после 1864 года</td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Регулятор нормы</th>
+                <td>Синод Хранителей <a href="protoutyug.html">Протоутюга</a> и филологический факультет МИУ</td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Главные памятники</th>
+                <td>«Книга Первого Жара», «Летопись Снепровская и Миевская», «Сказание о Небесном Угле», «Грамота Равножара»</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <!-- LEAD -->
+          <p>
+            <b>Па́ро-славя́нский язы́к</b> (<i>паро-славянскій изводъ</i>) — архаизированный книжно-письменный язык, являющийся наряду с современным русским официальным языком <a href="utyuzhya-imperiya.html">Утюжьей империи</a><sup class="reference"><a href="#cite_note-1">[1]</a></sup>. В то время как русский обслуживает делопроизводство, науку, прессу и повседневное общение как утюгов, так и людей, паро-славянский закреплён за богослужением в храмах-нагревальнях, текстами торжественных государственных актов, судебными присягами и классической поэзией<sup class="reference"><a href="#cite_note-2">[2]</a></sup>.
+          </p>
+          <p>
+            Сформировавшись в эпоху <b>Великого Княжества Миевского</b> (XV—XVI века) и окончательно утвердившись после провозглашения империи в <b>1864 году</b>, паро-славянский остаётся живым источником политической и культурной терминологии страны — от государственного девиза <i>Паръ и Гладъ</i> до новейшего конституционного титула 2026 года <i>Грамота Равножара</i><sup class="reference"><a href="#cite_note-3">[3]</a></sup>.
+          </p>
+
+          <!-- SECTION 1 -->
+          <h2 id="status">Статус и сфера употребления <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <p>
+            Языковая ситуация Утюжьей империи представляет собой классическую <b>диглоссию</b>: два близкородственных регистра чётко разделены по функциям. Повседневным, научным и административным языком выступает современный русский, однако при обращении к сакральному, историческому или высокому правовому слою используется паро-славянский:
+          </p>
+          <ul>
+            <li><b>Литургия и богословие:</b> все службы Синода Хранителей <a href="protoutyug.html">Протоутюга</a>, канон <a href="vikiteka.html#kniga-pervogo-zhara">«Книги Первого Жара»</a> и обрядовые формулы (включая <i>Тихопаръ</i>).</li>
+            <li><b>Государственная и судебная традиция:</b> преамбулы Высочайших Термоуказов, присяга перед Верховной Коллегией Выравнивания (формула <i>«Свидетель Глади»</i>), традиционный девиз <i>Паръ и Гладъ</i>.</li>
+            <li><b>Литература и городская топонимия:</b> классическая поэзия XIX—XXI веков и образные названия вроде <i>Ладонь-градъ</i> (поэтическое имя Прохладного квартала на Подоле Миева).</li>
+          </ul>
+          <p>
+            Для большинства граждан (как утюгов, так и людей) паро-славянский понятен пассивно — на слух и при чтении, а его активным написанием владеют выпускники духовных семинарий Миева, историки, юристы и часть интеллигенции западных областей.
+          </p>
+
+          <!-- SECTION 2 -->
+          <h2 id="istoriya">История формирования и памятники <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <p>
+            Древнейшие образцы языка дошли до нас в свитках и медных табличках XV—XVI веков, сохранившихся в <b>Миевской лавре</b>, под фундаментами старого Миева и в архивах <b>Ливова</b><sup class="reference"><a href="#cite_note-4">[4]</a></sup>. В ту эпоху разумные литые утюги зависели от древесного угля и кузнечного жара, поэтому самый ранний пласт лексики сочетает общеславянский книжный синтаксис с ремесленными и металлургическими корнями (<i>Перво-Жаръ</i>, <i>Уголъ Небесный</i>, <i>Мастеръ Ровности</i>).
+          </p>
+          <div tabindex="0" role="region" aria-labelledby="monuments-caption" class="table-wrapper">
+            <table class="wikitable stackable">
+              <caption id="monuments-caption">Ключевые памятники паро-славянской письменности</caption>
+              <thead>
+                <tr>
+                  <th>Эпоха</th>
+                  <th>Памятник</th>
+                  <th>Значение для языка</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">XV—XVII вв.</th>
+                  <td data-label="Памятник">Ранние хроники и медные таблички Миевской лавры</td>
+                  <td data-label="Значение">Фиксация архаичных именований Протоутюга и раннего летописания бассейна Снепра.</td>
+                </tr>
+                <tr>
+                  <th scope="row">ок. XVII в.</th>
+                  <td data-label="Памятник"><b>«Сказание о Небесном Угле»</b> (апокриф)</td>
+                  <td data-label="Значение">Сближение книжной речи с фольклором и уважительная семантика образа «живых ладоней».</td>
+                </tr>
+                <tr>
+                  <th scope="row">Нач. XVIII в.</th>
+                  <td data-label="Памятник"><a href="vikiteka.html#kniga-pervogo-zhara"><b>«Книга Первого Жара»</b></a> (12 глав)</td>
+                  <td data-label="Значение">Окончательная кодификация синодальной орфографии, триады (<i>Паръ, Мѣра, Гладъ</i>) и богословия меры.</td>
+                </tr>
+                <tr>
+                  <th scope="row">1792 г.</th>
+                  <td data-label="Памятник">Деяния II Миевского собора</td>
+                  <td data-label="Значение">Образец строгого церковно-юридического стиля; запрет натуралистического изображения Протоутюга.</td>
+                </tr>
+                <tr>
+                  <th scope="row">XIX век</th>
+                  <td data-label="Памятник"><b>«Сказание о Чугунном Объединении»</b> и <b>«Летопись Снепровская и Миевская»</b></td>
+                  <td data-label="Значение">Закрепление имперского статуса языка после коронации Регулятора I (1864).</td>
+                </tr>
+                <tr>
+                  <th scope="row">2026 г.</th>
+                  <td data-label="Памятник"><a href="vikiteka.html#deklaraciya-rnr"><b>«Грамота Равножара»</b></a> (титул Декларации РНР)</td>
+                  <td data-label="Значение">Создание неологизма <i>равножаръ</i> как правового символа равенства утюгов и людей.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            Примечательно, что во время <b>Великой электрификации</b> (1924—1938) Синод сознательно отказался от масштабного внедрения электротехнических заимствований в литургический язык: новые понятия (например, <i>реле совести</i>) проникали в устные проповеди, но в канонические тексты по-прежнему записывались через традиционную лексику жара, пара и меры.
+          </p>
+
+          <!-- SECTION 3 -->
+          <h2 id="pismennost">Письменность и грамматика <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+
+          <h3 id="orfografiya">Архаичная орфография и флексии <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h3>
+          <p>
+            В отличие от современного русского письма, паро-славянская норма сознательно сохраняет ряд исторических черт, придающих тексту торжественность и визуальную связь с памятниками XVII—XIX веков<sup class="reference"><a href="#cite_note-2">[2]</a></sup>:
+          </p>
+          <ul>
+            <li><b>Сохранение букв <i>ѣ</i> (ять), <i>і</i> (и десятеричное) и конечного <i>ъ</i> (ер):</b> <i>мѣра</i>, <i>бѣ</i>, <i>міръ</i> (в значении «вселенная, порядок»), <i>чугунъ</i>, <i>тихопаръ</i>, <i>перекалъ</i>.</li>
+            <li><b>Исторические глагольные формы 3-го лица и прошедшего времени:</b> мягкое/нестяжённое окончание на <i>-еть</i> (<i>пожигаеть</i>, <i>врачуеть</i>), аорист (<i>сниде</i>, <i>рече</i>) и старые формы будущего времени/императива (<i>да не прейдетъ</i>).</li>
+            <li><b>Продуктивное словосложение без соединительного дефиса</b> для терминов морали и права: <i>тихопаръ</i>, <i>равножаръ</i>, <i>первожаръ</i>.</li>
+            <li><b>Древняя приставка <i>прото-</i></b> в книжных композитах вроде <i>Протоутюгъ</i>, закрепившаяся в эпоху Великого Княжества Миевского.</li>
+          </ul>
+          <p>
+            По наблюдениям исследователей из <a href="utyuzhya-imperiya.html#miev">Миевского Императорского университета</a>, особое место в паро-славянской традиции занимает <b>этическая метафорика температуры и поверхности</b>: практически все абстрактные понятия права и нравственности имеют прямой физический корень (ср. <i>ровный</i> = справедливый, <i>смятый</i> = хаотичный, <i>перекалъ</i> = преступное безумие)<sup class="reference"><a href="#cite_note-2">[2]</a></sup>.
+          </p>
+
+          <h3 id="primer">Образец канонического текста <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h3>
+          <blockquote style="border-left:3px solid var(--border-base);margin:0.8rem 0 0.8rem 1.2rem;padding:0.45rem 0.95rem;background:var(--bg-subtle);">
+            <p style="margin:0 0 0.4rem;font-style:italic;">
+              «Въ началѣ бѣ ткань мятая, хладъ бесформный и тьма неровная. И сниде Искра Протоутюга на чугунъ первичный, и рече: да будетъ Паръ и Гладъ, да не прейдетъ жаръ мѣры своея. Ибо грѣхъ перекала пожигаеть живое, а тихопаръ врачуеть заломы міра».
+            </p>
+            <p style="margin:0;font-size:0.84rem;color:var(--text-subtle);">
+              <b>Дословный русский перевод:</b> «В начале была мятая ткань, бесформенный холод и неровная тьма. И сошла Искра Протоутюга на первичный чугун, и сказала: да будет Пар и Глад, да не перейдёт жар своей меры. Ибо грех перекала сжигает живое, а тихий пар врачует заломы мира» («Книга Первого Жара», гл. I, ст. 1 — см. <a href="vikiteka.html#kniga-pervogo-zhara">Викитеку</a>)<sup class="reference"><a href="#cite_note-1">[1]</a></sup>.
+            </p>
+          </blockquote>
+
+          <!-- SECTION 4 -->
+          <h2 id="leksika">Ключевая лексика и терминология <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <p>
+            Ниже сведены наиболее употребительные паро-славянские слова, вошедшие в политический, правовой, религиозный и художественный словарь современной Утюжьей империи:
+          </p>
+          <div tabindex="0" role="region" aria-labelledby="lexicon-caption" class="table-wrapper">
+            <table class="wikitable stackable">
+              <caption id="lexicon-caption">Словарь основных паро-славянских терминов</caption>
+              <thead>
+                <tr>
+                  <th>Термин</th>
+                  <th>Буквальное значение</th>
+                  <th>Современное употребление</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row"><i>Протоутюгъ</i></th>
+                  <td data-label="Буквально">Первичный нагреватель</td>
+                  <td data-label="Употребление">Верховное божественное начало и принцип меры (ранее также <i>Перво-Жаръ</i>, <i>Уголъ Небесный</i>).</td>
+                </tr>
+                <tr>
+                  <th scope="row"><i>Паръ и Гладъ</i></th>
+                  <td data-label="Буквально">Пар и ровность</td>
+                  <td data-label="Употребление">Традиционный государственный девиз («Сила созидательного пара и порядок»).</td>
+                </tr>
+                <tr>
+                  <th scope="row"><i>Мѣра</i></th>
+                  <td data-label="Буквально">Предел, калибровка</td>
+                  <td data-label="Употребление">Внутренний «термостат души», этическая граница между теплом и пожаром.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><i>Тихопаръ</i></th>
+                  <td data-label="Буквально">Тихий пар</td>
+                  <td data-label="Употребление">Главный соборный и поминальный обряд — символ скорби, примирения и усмирения гнева.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><i>Перекалъ</i></th>
+                  <td data-label="Буквально">Избыточный жар</td>
+                  <td data-label="Употребление">Грех разрушительного гнева и фанатизма; в спорте (<a href="skorostnaya-glazhka.html#maly-perekal"><i>малый перекал</i></a>) — подпалина на полотне.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><i>Равножаръ</i></th>
+                  <td data-label="Буквально">Равный жар</td>
+                  <td data-label="Употребление">Понятие гражданского равноправия, давшее название «Грамоте Равножара» РНР (2026).</td>
+                </tr>
+                <tr>
+                  <th scope="row"><i>Ладонь-градъ</i></th>
+                  <td data-label="Буквально">Город ладони</td>
+                  <td data-label="Употребление">Поэтическое название человеческого Прохладного квартала на Подоле Миева.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- SECTION 5 -->
+          <h2 id="izuchenie">Изучение и кризис 2026 года <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <p>
+            Ведущим научным центром изучения паро-славянского языка является кафедра исторической лексикологии <b>Миевского Императорского университета (МИУ)</b>, а также гуманитарные архивы <b>Ливова</b>. Фундаментальный вклад в описание политической семантики языка внёс профессор МИУ <b>И. Г. Славянопаров</b>, автор монографий о семантике «гладкости» (2014) и древних именованиях Протоутюга (2017)<sup class="reference"><a href="#cite_note-2">[2]</a></sup><sup class="reference"><a href="#cite_note-4">[4]</a></sup>. В XX—XXI веках к паро-славянским образам активно обращались и двуязычные поэты человеческого меньшинства из <i>Лиги живых рук</i>, противопоставляя «ровность закона» произволу восточных режимных областей.
+          </p>
+          <p>
+            В событиях <a href="vosstanie-v-kovecke-i-ustyanske.html">2026 года</a> язык неожиданно оказался инструментом нравственного и политического диалога по обе стороны фронта:
+          </p>
+          <ul>
+            <li><b>Сторона империи и Синода:</b> осуждение ковецких и устянских «цехов утилизации» как <i>ереси перекала</i> опиралось напрямую на паро-славянский канон «Книги Первого Жара».</li>
+            <li><b>Сторона <a href="ravnaya-narodnaya-respublika.html">РНР</a>:</b> провозгласив светскость, руководство дуумвирата (В. Нагревин и А. Ладонев) сохранило уважение к старому книжному языку, назвав свою конституционную декларацию <b>«Грамотой Равножара»</b>; в приходских храмах осаждённого Миева совершался обряд <i>Тихопаръ</i> по всем погибшим без различия между людьми и утюгами<sup class="reference"><a href="#cite_note-5">[5]</a></sup>.</li>
+            <li><b>Спасение архивов:</b> во время <a href="vtoroy-shturm-mieva.html">Второго штурма Миева</a> сотрудники <b>Министерства культуры Империи</b> (утюги и люди совместно) укрывали в подвалах редчайшие списки «Книги Первого Жара» и ранние паро-славянские рукописи, благодаря чему они уцелели к декабрю 2026 года<sup class="reference"><a href="#cite_note-6">[6]</a></sup>.</li>
+          </ul>
+
+          <!-- SECTION 6 -->
+          <h2 id="sm-takzhe">См. также <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <ul>
+            <li><a href="religiya-i-kultura-utyuzhey-imperii.html">Религия и культура Утюжьей империи</a></li>
+            <li><a href="protoutyug.html">Протоутюг</a></li>
+            <li><a href="vikiteka.html#kniga-pervogo-zhara">«Книга Первого Жара» (в Викитеке)</a></li>
+            <li><a href="vikiteka.html#deklaraciya-rnr">«Грамота Равножара» (в Викитеке)</a></li>
+            <li><a href="skorostnaya-glazhka.html">Скоростная глажка с препятствиями</a></li>
+            <li><a href="utyuzhya-imperiya.html">Утюжья империя</a></li>
+          </ul>
+
+          <!-- SECTION 7 -->
+          <h2 id="primechaniya">Примечания <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <div class="reflist">
+            <ol>
+              <li id="cite_note-1"><span class="reference-text"><i>Синод Хранителей Протоутюга.</i> «Книга Первого Жара»: академическое издание с комментариями по богословию меры и описанием обрядов. — Миев, 2019.</span></li>
+              <li id="cite_note-2"><span class="reference-text"><i>Славянопаров И. Г.</i> Историческая лексикология паро-славянского языка и политическая семантика понятия «гладкость» в XV—XX веках. — Миев: Изд-во МИУ, 2014. — С. 88—105.</span></li>
+              <li id="cite_note-3"><span class="reference-text"><i>Вестник Объединённого собрания Миева.</i> Полный текст Декларации всеобщего равенства («Грамоты Равножара»). — Миев, лето 2026. — № 1.</span></li>
+              <li id="cite_note-4"><span class="reference-text"><i>Славянопаров И. Г.</i> Древние именования Протоутюга и апокриф о Небесном Угле в памятниках XV—XVII веков. — Миев: Изд-во МИУ, 2017.</span></li>
+              <li id="cite_note-5"><span class="reference-text"><i>Паровозов К. Д.</i> Между Протоутюгом и парламентом: как Ковецк, Горенуполь и Миев изменили Утюжью империю. — Бинск: Политкнига, 2026. — 224 с.</span></li>
+              <li id="cite_note-6"><span class="reference-text"><i>Ткачёв М. В.</i> Осенне-зимний Миев: энергетика, быт и культурная жизнь в кольце блокады. — Ливов: Новая хроника, 2026. — С. 48—68.</span></li>
+            </ol>
+          </div>
+
+          <div class="navbox" aria-label="Навигационный шаблон: Утюжья империя">
+            <div class="navbox-title">
+              <span><a href="utyuzhya-imperiya.html">Утюжья империя</a> — культура, религия, язык и спорт</span>
+              <button type="button" class="navbox-toggle" aria-expanded="true">[скрыть]</button>
+            </div>
+            <table class="navbox-body">
+              <tbody>
+                <tr>
+                  <th>Государство, культура и первоисточники</th>
+                  <td>
+                    <span class="hlist-sep"><a href="utyuzhya-imperiya.html">Утюжья империя</a></span>
+                    <span class="hlist-sep"><a href="religiya-i-kultura-utyuzhey-imperii.html">Религия и культура</a></span>
+                    <span class="hlist-sep"><a href="protoutyug.html">Протоутюг</a></span>
+                    <span class="hlist-sep"><b>Паро-славянский язык</b></span>
+                    <span class="hlist-sep"><a href="skorostnaya-glazhka.html">Скоростная глажка с препятствиями</a></span>
+                    <span class="hlist-sep"><a href="vikiteka.html"><b>Викитека (архив документов)</b></a></span>
+                  </td>
+                </tr>
+                <tr>
+                  <th>Кризис 2026 года и силовые ведомства</th>
+                  <td>
+                    <span class="hlist-sep"><a href="vosstanie-v-kovecke-i-ustyanske.html">Восстание 2026 года</a></span>
+                    <span class="hlist-sep"><a href="ravnaya-narodnaya-respublika.html">Равная Народная Республика</a></span>
+                    <span class="hlist-sep"><a href="vtoroy-shturm-mieva.html">Второй штурм Миева</a></span>
+                    <span class="hlist-sep"><a href="incident-v-gorenupole.html">Инцидент в Горенуполе</a></span>
+                    <span class="hlist-sep"><a href="vooruzhennye-sily-utyuzhey-imperii.html">Армия</a></span>
+                    <span class="hlist-sep"><a href="nacionalnaya-gvardiya-utyuzhey-imperii.html">Нацгвардия</a></span>
+                    <span class="hlist-sep"><a href="miliciya-utyuzhey-imperii.html">Милиция</a></span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="catlinks" aria-label="Категории">
+            <span><a href="#" class="new" data-page="Служебная:Категории">Категории</a>:</span>
+            <ul class="catlinks-list">
+              <li><a href="#" class="new" data-page="Категория:Паро-славянский язык">Паро-славянский язык</a></li>
+              <li><a href="#" class="new" data-page="Категория:Культура Утюжьей империи">Культура Утюжьей империи</a></li>
+              <li><a href="#" class="new" data-page="Категория:Религия Утюжьей империи">Религия Утюжьей империи</a></li>
+              <li><a href="#" class="new" data-page="Категория:Утюжья империя">Утюжья империя</a></li>
+            </ul>
+          </div>
+        </article>
+
+        <section class="wiki-tab-panel" data-wiki-panel="talk" aria-label="Обсуждение статьи">
+          <div class="ambox"><span class="ambox-icon" aria-hidden="true">💬</span><div>Это страница обсуждения статьи <b>«Паро-славянский язык»</b>.</div></div>
+          <div class="talk-thread">
+            <h3>Сверка цитаты из «Книги Первого Жара»</h3>
+            <p>Орфография цитаты в разделе «Образец канонического текста» и на векторной иллюстрации полностью сверена с текстом в <a href="vikiteka.html#kniga-pervogo-zhara">Викитеке</a> и в статье <a href="protoutyug.html">«Протоутюг»</a>. Убрана красная ссылка в карточке статьи <a href="utyuzhya-imperiya.html">«Утюжья империя»</a>. <span class="talk-sig">— Участник:ТермоИсторик, 22:43, 18 декабря 2026 (UTC)</span></p>
+          </div>
+        </section>
+
+        <section class="wiki-tab-panel" data-wiki-panel="source" aria-label="Вики-код статьи">
+          <textarea class="wikitext-viewer" readonly aria-label="Исходный вики-код">{{Язык
+| название = Паро-славянский язык
+| самоназвание = паро-славянскій изводъ
+| статус = Официальный (богослужебный и торжественный) язык [[Утюжья империя|Утюжьей империи]]
+| письменность = Архаизированная кириллица (ъ, ѣ, і)
+| памятник = [[Книга Первого Жара]]
+}}
+'''Па́ро-славя́нский язы́к''' — архаизированный книжный язык [[Утюжья империя|Утюжьей империи]], сложившийся в XV—XVI веках.
+[[Категория:Паро-славянский язык]]
+[[Категория:Культура Утюжьей империи]]</textarea>
+        </section>
+
+        <section class="wiki-tab-panel" data-wiki-panel="history" aria-label="История изменений">
+          <ul class="history-list">
+            <li><span>(тек. | пред.)</span> <strong>22:43, 18 декабря 2026</strong> <a href="#" class="new" data-page="Участник:ТермоИсторик">ТермоИсторик</a> <span class="hist-bytes-pos">(+17 210)</span> <span class="hist-comment">(создание статьи: статус диглоссии, история памятников, орфография, точный канонический образец, словарь, роль в 2026 году)</span></li>
+          </ul>
+        </section>
+      </main>
+
+      <aside class="vector-column-end" aria-label="Внешний вид">
+        <div class="vector-pinnable-header"><span class="vector-pinnable-header-label">Внешний вид</span></div>
+        <div class="appearance-group"><fieldset><legend>Текст</legend><label class="appearance-radio"><input type="radio" name="wiki-font-size" value="small"> Малый</label><label class="appearance-radio"><input type="radio" name="wiki-font-size" value="standard" checked> Стандартный</label><label class="appearance-radio"><input type="radio" name="wiki-font-size" value="large"> Большой</label></fieldset></div>
+        <div class="appearance-group"><fieldset><legend>Ширина</legend><label class="appearance-radio"><input type="radio" name="wiki-width" value="standard" checked> Стандартная</label><label class="appearance-radio"><input type="radio" name="wiki-width" value="wide"> Широкая</label></fieldset></div>
+        <div class="appearance-group"><fieldset><legend>Цвет</legend><label class="appearance-radio"><input type="radio" name="wiki-color" value="auto" checked> Автоматически</label><span class="appearance-system-hint" id="system-scheme-hint"></span><label class="appearance-radio"><input type="radio" name="wiki-color" value="light"> Светлая</label><label class="appearance-radio"><input type="radio" name="wiki-color" value="dark"> Тёмная</label></fieldset></div>
+      </aside>
+    </div>
+  </div>
+
+  <footer class="mw-footer-container">
+    <ul class="mw-footer-info">
+      <li>Эта страница в последний раз была отредактирована 18 декабря 2026 в 22:43.</li>
+      <li>Текст доступен по лицензии Creative Commons «С указанием авторства — С сохранением условий» (CC BY-SA 4.0).</li>
+    </ul>
+    <ul class="mw-footer-places">
+      <li><a href="index.html">Заглавная страница</a></li>
+      <li><a href="utyuzhya-imperiya.html">Утюжья империя</a></li>
+      <li><a href="religiya-i-kultura-utyuzhey-imperii.html">Религия и культура</a></li>
+      <li><a href="skorostnaya-glazhka.html">Скоростная глажка</a></li>
+      <li><a href="javascript:window.print()">Версия для печати</a></li>
+    </ul>
+  </footer>
+  <script src="js/wiki.js" defer></script>
+</body>
+</html>

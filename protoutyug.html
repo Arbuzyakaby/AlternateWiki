@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem('color-scheme') ?? 'light dark';
+    } catch (e) {}
+  </script>
+  <title>Протоутюг — Википедия</title>
+  <link rel="icon" type="image/svg+xml" href="assets/wiki-globe.svg">
+  <link rel="stylesheet" href="css/wiki.css">
+</head>
+<body>
+  <a class="mw-jump-link" href="#content">Перейти к содержимому</a>
+  <div id="mobile-drawer-backdrop" class="mobile-drawer-backdrop" aria-hidden="true"></div>
+
+  <div class="vector-header-container">
+    <header class="vector-header">
+      <div class="vector-header-start">
+        <button type="button" class="vector-icon-btn" id="toggle-left-menu" aria-label="Содержание и меню" title="Содержание и меню">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path d="M1 3v2h18V3zm0 8h18V9H1zm0 6h18v-2H1z"/>
+          </svg>
+        </button>
+        <a href="index.html" class="mw-logo">
+          <img class="mw-logo-icon" src="assets/wiki-globe.svg" alt="" width="46" height="46">
+          <span class="mw-logo-container">
+            <span class="mw-logo-wordmark">ВИКИПЕДИЯ</span>
+            <span class="mw-logo-tagline">Свободная энциклопедия</span>
+          </span>
+        </a>
+      </div>
+
+      <div class="vector-header-end">
+        <div class="vector-search-box" role="search">
+          <form class="vector-search-form" id="wiki-search-form" autocomplete="off">
+            <div class="vector-search-input-wrap">
+              <svg class="vector-search-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path d="M12.2 13.6a7 7 0 1 1 1.4-1.4l5.4 5.4-1.4 1.4-5.4-5.4zM8 13a5 5 0 1 0 0-10 5 5 0 0 0 0 10z"/>
+              </svg>
+              <input type="search" id="wiki-search-input" class="vector-search-input" placeholder="Искать в Википедии" aria-label="Искать в Википедии">
+            </div>
+            <button type="submit" class="vector-search-btn">Найти</button>
+          </form>
+          <ul class="vector-search-results" id="wiki-search-results" role="listbox" aria-label="Подсказки поиска"></ul>
+        </div>
+
+        <nav class="vector-user-links" aria-label="Персональные инструменты">
+          <a href="index.html">Заглавная</a>
+          <a href="utyuzhya-imperiya.html">Утюжья империя</a>
+          <a href="religiya-i-kultura-utyuzhey-imperii.html">Религия и культура</a>
+          <a href="vikiteka.html">Викитека</a>
+          <button type="button" class="vector-icon-btn" id="toggle-appearance-menu" aria-label="Внешний вид" title="Внешний вид">
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path d="M10 2a8 8 0 1 0 0 16V2zM0 10a10 10 0 1 1 20 0 10 10 0 0 1-20 0z"/>
+            </svg>
+          </button>
+        </nav>
+      </div>
+    </header>
+  </div>
+
+  <div class="mw-page-container">
+    <div class="mw-page-container-inner">
+      <aside class="vector-column-start" aria-label="Содержание статьи">
+        <div class="vector-pinnable-header">
+          <span class="vector-pinnable-header-label">Содержание</span>
+          <a href="index.html" class="vector-pinnable-btn" style="text-decoration:none;">Главная</a>
+        </div>
+        <nav aria-label="Оглавление">
+          <ul class="vector-toc-list">
+            <li class="vector-toc-list-item"><a class="vector-toc-link active" href="#top">Начало</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#etimologiya">1 Этимология и титулатура</a></li>
+            <li class="vector-toc-list-item">
+              <a class="vector-toc-link" href="#kosmogoniya">2 Космогония и «Книга Первого Жара»</a>
+              <ul class="vector-toc-sublist">
+                <li><a class="vector-toc-link" href="#triada">2.1 Триада атрибутов: Пар, Мера и Гладь</a></li>
+                <li><a class="vector-toc-link" href="#mify">2.2 Апокрифы и миф о Небесном Угле</a></li>
+              </ul>
+            </li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#bogoslovie">3 Богословие термостата души</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#ikonografiya">4 Иконография и литургический образ</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#spory">5 Доктринальные споры и расколы</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#politika">6 Протоутюг в праве и кризисе 2026 года</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#istoriografiya">7 Светские и научные трактовки</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#sm-takzhe">8 См. также</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#primechaniya">9 Примечания</a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <main id="content" class="mw-content-container">
+        <div id="top" class="mw-body-header">
+          <h1 class="mw-first-heading">
+            Протоутюг
+            <span class="featured-star" title="Избранная статья этой Википедии" aria-label="Избранная статья">★</span>
+          </h1>
+          <button type="button" class="vector-lang-btn" title="Доступна на русском языке">
+            <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path d="M10 0a10 10 0 1 0 10 10A10 10 0 0 0 10 0zm6.93 6h-2.95a15.65 15.65 0 0 0-1.38-3.56A8.03 8.03 0 0 1 16.93 6zM10 2.04c.83 1.2 1.48 2.53 1.91 3.96H8.09c.43-1.43 1.08-2.76 1.91-3.96zM2.26 12A8.1 8.1 0 0 1 2 10c0-.69.09-1.36.26-2h3.38a16.4 16.4 0 0 0-.14 2c0 .68.05 1.35.14 2H2.26zm.81 2h2.95a15.65 15.65 0 0 0 1.38 3.56A8.03 8.03 0 0 1 3.07 14zm2.95-8H3.07a8.03 8.03 0 0 1 4.33-3.56A15.65 15.65 0 0 0 6.02 6zM10 17.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM12.34 12H7.66a14.4 14.4 0 0 1-.16-2c0-.69.06-1.36.16-2h4.68c.1.64.16 1.31.16 2s-.06 1.36-.16 2zm.25 5.56A15.65 15.65 0 0 0 13.98 14h2.95a8.03 8.03 0 0 1-4.34 3.56zM14.36 12c.09-.65.14-1.32.14-2s-.05-1.35-.14-2h3.38c.17.64.26 1.31.26 2s-.09 1.36-.26 2h-3.38z"/>
+            </svg>
+            <span>1 язык</span>
+          </button>
+        </div>
+
+        <div class="vector-page-toolbar" aria-label="Инструменты страницы">
+          <ul class="vector-tab-list">
+            <li class="vector-tab-item selected"><button type="button" data-wiki-tab="article">Статья</button></li>
+            <li class="vector-tab-item"><button type="button" data-wiki-tab="talk">Обсуждение</button></li>
+          </ul>
+          <ul class="vector-tab-list">
+            <li class="vector-tab-item selected"><button type="button" data-wiki-tab="read">Читать</button></li>
+            <li class="vector-tab-item"><button type="button" data-wiki-tab="source">Править код</button></li>
+            <li class="vector-tab-item"><button type="button" data-wiki-tab="history">История</button></li>
+          </ul>
+        </div>
+
+        <div id="siteSub">Материал из Википедии — свободной энциклопедии</div>
+
+        <article class="mw-parser-output wiki-tab-panel active" data-wiki-panel="article">
+          <div class="hatnote">
+            О религиозных обрядах, храмах и культуре см.: <a href="religiya-i-kultura-utyuzhey-imperii.html">Религия и культура Утюжьей империи</a>. Оригинальный фрагмент канона доступен в <a href="vikiteka.html#kniga-pervogo-zhara">Викитеке</a>.
+          </div>
+
+          <table class="infobox" aria-label="Карточка: Протоутюг">
+            <tbody>
+              <tr>
+                <th colspan="2" class="infobox-above">
+                  Протоутюг
+                  <span class="infobox-subtitle">паро-слав. <i>Протоутюгъ</i> · Первозданный Небесный Нагреватель</span>
+                </th>
+              </tr>
+              <tr>
+                <td colspan="2" class="infobox-map">
+                  <img src="assets/protoutyug.svg" alt="Канонический символ Протоутюга — Первозданного Небесного Нагревателя">
+                  <div class="infobox-caption">Каноническая эмблема Протоутюга: вертикальный корпус в сиянии Первого Жара, три струи Тихого Пара и линия Гладкой Поверхности</div>
+                </td>
+              </tr>
+              <tr><th colspan="2" class="infobox-header">Религиоведческие сведения</th></tr>
+              <tr>
+                <th class="infobox-label">Традиция</th>
+                <td><a href="religiya-i-kultura-utyuzhey-imperii.html#protoutyug">Вера в Протоутюга</a></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Статус</th>
+                <td>Верховное божественное начало / космогонический первопредок</td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Эпитеты</th>
+                <td>Первозданный Небесный Нагреватель, Податель Меры, Хранитель Глади, Господин Тихого Пара</td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Священный текст</th>
+                <td><a href="vikiteka.html#kniga-pervogo-zhara">«Книга Первого Жара»</a></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Орган толкования</th>
+                <td>Синод Хранителей Протоутюга (Миев)</td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Главные символы</th>
+                <td>Окружность термостата, ровная подошва, три струи пара</td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Главное запрещение</th>
+                <td>«Перекал» (бессмысленное разрушение живого и ткани бытия)</td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Распространение</th>
+                <td><a href="utyuzhya-imperiya.html">Утюжья империя</a> (большинство утюжьего населения — 93 % жителей страны)</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <!-- LEAD -->
+          <p>
+            <b>Протоутю́г</b> (паро-слав. <i>Протоутюгъ</i>; в торжественных литургических текстах также <i>Первозданный Небесный Нагреватель</i>) — центральная фигура религиозного мировоззрения большинства утюжьего населения <a href="utyuzhya-imperiya.html">Утюжьей империи</a>, первопричина упорядоченного мира и морального закона <i>меры</i><sup class="reference"><a href="#cite_note-1">[1]</a></sup>.
+          </p>
+          <p>
+            В отличие от антропоморфных божеств традиционных человеческих конфессий, Протоутюг в канонической ортодоксии описывается не как «великий царь из чугуна», а как безначальный <b>принцип созидательного тепла и сдерживающего термостата</b>, из первой искры которого возникли разумные металлические праотцы. Почитание Протоутюга лежит в основе <a href="religiya-i-kultura-utyuzhey-imperii.html#kult-gladkosti">Культа Гладкой Поверхности</a>, государственной символики империи и этических запретов, сыгравших ключевую роль во время политического кризиса <a href="vosstanie-v-kovecke-i-ustyanske.html">2026 года</a><sup class="reference"><a href="#cite_note-2">[2]</a></sup>.
+          </p>
+
+          <!-- SECTION 1 -->
+          <h2 id="etimologiya">Этимология и титулатура <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <p>
+            Слово <i>Протоутюг</i> представляет собой позднесредневековый книжный композит, закрепившийся в памятниках эпохи Великого Княжества Миевского (XV—XVI века). В наиболее ранних свитках и медных табличках, найденных под фундаментом старого Миева, встречаются более архаичные именования: <i>Перво-Жаръ</i>, <i>Уголъ Небесный</i> и <i>Мастеръ Ровности</i><sup class="reference"><a href="#cite_note-3">[3]</a></sup>.
+          </p>
+          <p>
+            В современной синодальной литургии используются четыре канонических эпитета:
+          </p>
+          <ul>
+            <li><b>Первозданный Небесный Нагреватель</b> — космогонический титул, подчёркивающий роль Протоутюга как источника первой искры.</li>
+            <li><b>Податель Меры</b> — юридически-этический титул, на который ссылаются суды и парламентарии в спорах о границах власти.</li>
+            <li><b>Господин Тихого Пара</b> — литургический титул, связанный с обрядом усмирения гнева (паро-слав. <i>Тихопаръ</i>).</li>
+            <li><b>Свидетель Глади</b> — формула судебной и государственной присяги, употреблявшаяся ещё в актах XIX века.</li>
+          </ul>
+
+          <!-- SECTION 2 -->
+          <h2 id="kosmogoniya">Космогония и «Книга Первого Жара» <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <p>
+            Основным источником учения о Протоутюге служит <a href="vikiteka.html#kniga-pervogo-zhara"><b>«Книга Первого Жара»</b></a> — свод из двенадцати глав, записанный на паро-славянском языке и прошедший окончательную редакцию при Синоде в начале XVIII века. В открывающей главе (Канон I) описывается переход мира от холодного хаоса к гармонии:
+          </p>
+          <blockquote style="border-left:3px solid var(--border-base);margin:0.8rem 0 0.8rem 1.2rem;padding:0.4rem 0.9rem;background:var(--bg-subtle);font-style:italic;">
+            «Въ началѣ бѣ ткань мятая, хладъ бесформный и тьма неровная. И сниде Искра Протоутюга на чугунъ первичный, и рече: да будетъ Паръ и Гладъ, да не прейдетъ жаръ мѣры своея. Ибо грѣхъ перекала пожигаеть живое, а тихопаръ врачуеть заломы міра».
+            <div style="font-style:normal;font-size:0.82rem;color:var(--text-subtle);margin-top:0.35rem;">— «Книга Первого Жара», гл. I, ст. 1 (перевод и издание Синода, Миев, 2019)<sup class="reference"><a href="#cite_note-1">[1]</a></sup></div>
+          </blockquote>
+
+          <h3 id="triada">Триада атрибутов: Пар, Мера и Гладь <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h3>
+          <p>
+            Вся богословская и этическая система Протоутюга сводится к неразделимой триаде, которая в сокращённом виде (<i>«Паръ и Гладъ»</i>) стала традиционным девизом империи:
+          </p>
+          <div tabindex="0" role="region" aria-labelledby="triad-caption" class="table-wrapper">
+            <table class="wikitable stackable">
+              <caption id="triad-caption">Каноническая триада атрибутов Протоутюга</caption>
+              <thead>
+                <tr>
+                  <th>Атрибут</th>
+                  <th>Символическое значение</th>
+                  <th>Общественное воплощение</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row"><b>Пар</b> (<i>Паръ</i>)</th>
+                  <td data-label="Значение">Созидательная энергия, смягчающая жёсткость мира без разрушения его основы.</td>
+                  <td data-label="Воплощение">Технический прогресс, ремесленный труд, коллективный обряд <i>Тихого пара</i>.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><b>Мера</b> (<i>Мѣра</i>)</th>
+                  <td data-label="Значение">Божественный самоконтроль («термостат души»), граница между теплом и пожаром.</td>
+                  <td data-label="Воплощение">Законность, уважение к жизни слабых, осуждение ереси перекала.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><b>Гладь</b> (<i>Гладъ</i>)</th>
+                  <td data-label="Значение">Итоговая гармония, отсутствие хаоса, заломов и социальной вражды.</td>
+                  <td data-label="Воплощение">Культ Гладкой Поверхности, чистота городов, точность правосудия.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 id="mify">Апокрифы и миф о Небесном Угле <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h3>
+          <p>
+            Вне строгого синодального канона сохранился обширный корпус фольклорных апокрифов. Наиболее известным из них является <b>«Сказание о Небесном Угле»</b> (ок. XVII века), согласно которому Протоутюг в древнюю эпоху сам «заковал свою жаровню в меру», чтобы не сжечь нежную ткань мира. По преданию, именно из пепла этого усмирённого угля на реке Снепр возникли первые кузницы предков миевцев, а «живым ладоням» (людям) было даровано право касаться мира без жара, чтобы помогать чугуну видеть тонкую грань<sup class="reference"><a href="#cite_note-3">[3]</a></sup>.
+          </p>
+
+          <!-- SECTION 3 -->
+          <h2 id="bogoslovie">Богословие термостата души <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <p>
+            Ключевой вклад миевских богословов XVII—XIX веков в учение о Протоутюге — концепция <b>термостата души</b>. В отличие от детерминистских представлений, согласно которым металл обречён лишь раскаляться и давить, ортодоксия утверждает, что каждое разумное существо наделено внутренней биметаллической пластиной совести.
+          </p>
+          <p>
+            Эта доктрина разделяет всякое человеческое или утюжье деяние на три температурных состояния:
+          </p>
+          <ul>
+            <li><b>Хладное равнодушие</b> — уклонение от труда и защиты слабых; считается не грехом, а «недогревом», который лечится просвещением и общинной поддержкой.</li>
+            <li><b>Праведный нагрев</b> — целенаправленное, отмеренное усилие, выравнивающее складки бытия и сохраняющее целостность ткани.</li>
+            <li><b>Перекал</b> (паро-слав. <i>Перекалъ</i>) — слепое превышение меры ради гордыни, страха или уничтожения живого. Перекал объявлен единственным <i>непрощаемым без покаяния</i> грехом в каноне Протоутюга<sup class="reference"><a href="#cite_note-1">[1]</a></sup>.</li>
+          </ul>
+          <p>
+            Примечательно, что с развитием электрификации в 1924—1938 годах богословы Синода адаптировали метафору: вместо угольной заслонки в проповедях стали говорить о <i>реле совести</i> и <i>чистом напряжении</i>, что закрепилось в праздновании <a href="religiya-i-kultura-utyuzhey-imperii.html#prazdniki">Дня Первого Тока</a> (22 марта).
+          </p>
+
+          <!-- SECTION 4 -->
+          <h2 id="ikonografiya">Иконография и литургический образ <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <p>
+            Согласно постановлению II Миевского собора (1792), <b>прямое натуралистическое изображение</b> Протоутюга как «гигантского бытового прибора» запрещено в храмах-нагревальнях во избежание идолопоклонства<sup class="reference"><a href="#cite_note-4">[4]</a></sup>. Вместо этого сложился строгий геометрически-символический канон:
+          </p>
+          <ul>
+            <li><b>Золотое сияние Первого Жара</b> — концентрические лучи на тёмном базальтовом или чугунном фоне.</li>
+            <li><b>Условный контур корпуса с глазом-термостатом</b> — стрелка регулятора всегда указывает на середину шкалы (символ равновесия).</li>
+            <li><b>Три вертикальные струи пара</b> — знак обряда <i>Тихого пара</i> и тройного завета (Пар, Мера, Гладь).</li>
+            <li><b>Ровная горизонтальная линия</b> под подошвой — образ сглаженного и справедливого мира.</li>
+          </ul>
+          <p>
+            В архитектуре храмов-нагревальней этот принцип выражен через полированные гранитные полы, в которых отражается медный купол, и отсутствие резких, «скомканных» барочных украшений. В отличие от западных либеральных областей, где художники-люди нередко включают в церковную гравюру мотив <i>нежной ладони</i>, прикрывающей пламя, консервативные общины центра и востока сохраняют исключительно металлическую геометрию орнамента.
+          </p>
+
+          <!-- SECTION 5 -->
+          <h2 id="spory">Доктринальные споры и расколы <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <p>
+            На протяжении XX—XXI веков трактовка заветов Протоутюга стала ареной глубоких философских и политических столкновений между тремя направлениями<sup class="reference"><a href="#cite_note-2">[2]</a></sup>:
+          </p>
+          <div tabindex="0" role="region" aria-labelledby="currents-caption" class="table-wrapper">
+            <table class="wikitable stackable">
+              <caption id="currents-caption">Основные течения в понимании Протоутюга</caption>
+              <thead>
+                <tr>
+                  <th>Направление</th>
+                  <th>География</th>
+                  <th>Отношение к людям и власти</th>
+                  <th>Отношение к государству</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row"><b>Миевская ортодоксия</b></th>
+                  <td data-label="География">Миев, центральные области</td>
+                  <td data-label="Отношение">Осуждение насилия и перекала; признание важности людей при сохранении иерархии империи.</td>
+                  <td data-label="Государство">Официальная линия Синода и трона.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><b>«Тефлоновое обновленчество»</b></th>
+                  <td data-label="География">Ливов, Талын, Оресса, Бинск</td>
+                  <td data-label="Отношение">Люди трактуются как «живые руки Протоутюга»; требование полного гражданского равноправия.</td>
+                  <td data-label="Государство">Лояльная реформистская оппозиция.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><b>«Ересь перекала»</b></th>
+                  <td data-label="География">Маргинальные ячейки Ковецка и Устянска</td>
+                  <td data-label="Отношение">Утверждает, что жалость к «мягкому» ослабляет чугун; оправдывает силовую «очистку».</td>
+                  <td data-label="Государство">Предана анафеме Синодом в 2026 году.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            Попытки радикалов из «Утюжного сектора» и организаторов восточных «цехов утилизации» опереться на вырванные из контекста строки ранних хроник (где говорится о «выжигании ржавчины») были единодушно отвергнуты академическими богословами и иерархами всех 18 областей ещё весной 2026 года.
+          </p>
+
+          <!-- SECTION 6 -->
+          <h2 id="politika">Протоутюг в праве и кризисе 2026 года <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <p>
+            Религиозное имя Протоутюга неоднократно входило в текст важнейших государственных актов кризиса <a href="vosstanie-v-kovecke-i-ustyanske.html">2026 года</a>:
+          </p>
+          <ul>
+            <li>В секретном <a href="vikiteka.html#termoukaz-ceha"><b>Термоуказе № 114-Ч</b></a> император Генеральный Термостат IV прямо обвинил губернские клики Ковецка и Устянска в попрании «священного канона Протоутюга» и назвал организаторов «цехов утилизации» еретиками перекала.</li>
+            <li>В статье 2 <a href="vikiteka.html#zakon-o-zaprete"><b>Закона «О запрете бессмысленного уничтожения людей»</b></a> Верховный совет впервые закрепил, что жизнь человека обладает ценностью «не только в силу экономической необходимости, но и в соответствии с высшим моральным каноном веры в Протоутюга».</li>
+            <li>После <a href="incident-v-gorenupole.html">кислородной бомбардировки Горенуполя</a> Синод выступил с отдельным обращением, назвав кислородное оружие «абсолютным злом и поруганием самого металла».</li>
+            <li>В период существования <a href="ravnaya-narodnaya-respublika.html"><b>Равной Народной Республики</b></a> (лето — 26 декабря 2026) дуумвират сохранил светский характер институтов, но <a href="vikiteka.html#deklaraciya-rnr">Декларация всеобщего равенства</a> особо гарантировала свободу почитания Протоутюга. Во время <a href="vtoroy-shturm-mieva.html">Второго штурма Миева</a> приходские хранители проводили обряды <i>Тихого пара</i> по погибшим без различия между людьми и утюгами<sup class="reference"><a href="#cite_note-5">[5]</a></sup>.</li>
+          </ul>
+
+          <!-- SECTION 7 -->
+          <h2 id="istoriografiya">Светские и научные трактовки <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <p>
+            Светские историки и антропологи Утюжьей империи (как люди, так и утюги) рассматривают образ Протоутюга прежде всего как <b>культурную матрицу самоограничения</b>, возникшую в обществе технологических существ, обладающих физической мощью и температурой, способной легко уничтожить хрупкое окружение<sup class="reference"><a href="#cite_note-6">[6]</a></sup>.
+          </p>
+          <p>
+            По мнению ливовского историка М. В. Ткачёва, культ Протоутюга стал «моральным предохранителем» индустриальной державы: миф о Первом Жаре и термостате души превратил техническую исправность в высшую нравственную добродетель, а уважение к ровному миру — в барьер против диктатуры слепой силы. Со своей стороны, богословы Синода соглашаются, что «научное прочтение не отменяет тайны Искры», и с 2024 года поддерживают открытые дискуссионные площадки между семинариями Миева и светскими кафедрами Ливовского университета.
+          </p>
+
+          <!-- SECTION 8 -->
+          <h2 id="sm-takzhe">См. также <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <ul>
+            <li><a href="religiya-i-kultura-utyuzhey-imperii.html">Религия и культура Утюжьей империи</a></li>
+            <li><a href="paro-slavyanskiy-yazyk.html">Паро-славянский язык</a></li>
+            <li><a href="skorostnaya-glazhka.html">Скоростная глажка с препятствиями</a></li>
+            <li><a href="vikiteka.html#kniga-pervogo-zhara">«Книга Первого Жара» (в Викитеке)</a></li>
+            <li><a href="utyuzhya-imperiya.html">Утюжья империя</a></li>
+            <li><a href="vosstanie-v-kovecke-i-ustyanske.html">Восстание в Ковецке и Устянске</a></li>
+            <li><a href="ravnaya-narodnaya-respublika.html">Равная Народная Республика</a></li>
+            <li><a href="incident-v-gorenupole.html">Инцидент в Горенуполе</a></li>
+          </ul>
+
+          <!-- SECTION 9 -->
+          <h2 id="primechaniya">Примечания <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <div class="reflist">
+            <ol>
+              <li id="cite_note-1"><span class="reference-text"><i>Синод Хранителей Протоутюга.</i> «Книга Первого Жара»: академическое издание с комментариями по богословию меры и описанием обрядов. — Миев, 2019.</span></li>
+              <li id="cite_note-2"><span class="reference-text"><i>Синод Хранителей Протоутюга.</i> Пастырское послание об осуждении «цехов утилизации», ереси перекала и кислородного оружия. — Миев, 2026.</span></li>
+              <li id="cite_note-3"><span class="reference-text"><i>Славянопаров И. Г.</i> Древние именования Протоутюга и апокриф о Небесном Угле в памятниках XV—XVII веков. — Миев: Изд-во МИУ, 2017.</span></li>
+              <li id="cite_note-4"><span class="reference-text"><i>Деяния II Миевского собора (1792).</i> О запрещении натуралистического изображения и о символах Первого Жара. — Архив Синода, т. III.</span></li>
+              <li id="cite_note-5"><span class="reference-text"><i>Паровозов К. Д.</i> Между Протоутюгом и парламентом: как Ковецк, Горенуполь и Миев изменили Утюжью империю. — Бинск: Политкнига, 2026. — 224 с.</span></li>
+              <li id="cite_note-6"><span class="reference-text"><i>Ткачёв М. В.</i> Термостат как этика: антропология веры в Протоутюга. — Ливов: Свободная мысль, 2024. — 312 с.</span></li>
+            </ol>
+          </div>
+
+          <div class="navbox" aria-label="Навигационный шаблон: Утюжья империя">
+            <div class="navbox-title">
+              <span><a href="utyuzhya-imperiya.html">Утюжья империя</a> — религия, культура и история</span>
+              <button type="button" class="navbox-toggle" aria-expanded="true">[скрыть]</button>
+            </div>
+            <table class="navbox-body">
+              <tbody>
+                <tr>
+                  <th>Государство, вера и первоисточники</th>
+                  <td>
+                    <span class="hlist-sep"><a href="utyuzhya-imperiya.html">Утюжья империя</a></span>
+                    <span class="hlist-sep"><b>Протоутюг</b></span>
+                    <span class="hlist-sep"><a href="religiya-i-kultura-utyuzhey-imperii.html">Религия и культура</a></span>
+                    <span class="hlist-sep"><a href="paro-slavyanskiy-yazyk.html">Паро-славянский язык</a></span>
+                    <span class="hlist-sep"><a href="skorostnaya-glazhka.html">Скоростная глажка</a></span>
+                    <span class="hlist-sep"><a href="vikiteka.html"><b>Викитека (архив документов)</b></a></span>
+                    <span class="hlist-sep"><a href="vosstanie-v-kovecke-i-ustyanske.html">Восстание 2026 года</a></span>
+                    <span class="hlist-sep"><a href="ravnaya-narodnaya-respublika.html">Равная Народная Республика (2026)</a></span>
+                    <span class="hlist-sep"><a href="vtoroy-shturm-mieva.html">Второй штурм Миева</a></span>
+                    <span class="hlist-sep"><a href="incident-v-gorenupole.html">Инцидент в Горенуполе</a></span>
+                  </td>
+                </tr>
+                <tr>
+                  <th>Силовые ведомства</th>
+                  <td>
+                    <span class="hlist-sep"><a href="vooruzhennye-sily-utyuzhey-imperii.html">Вооружённые силы (Армия)</a></span>
+                    <span class="hlist-sep"><a href="nacionalnaya-gvardiya-utyuzhey-imperii.html">Национальная гвардия</a></span>
+                    <span class="hlist-sep"><a href="miliciya-utyuzhey-imperii.html">Императорская милиция</a></span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="catlinks" aria-label="Категории">
+            <span><a href="#" class="new" data-page="Служебная:Категории">Категории</a>:</span>
+            <ul class="catlinks-list">
+              <li><a href="#" class="new" data-page="Категория:Религия Утюжьей империи">Религия Утюжьей империи</a></li>
+              <li><a href="#" class="new" data-page="Категория:Божества и первопредки">Божества и первопредки</a></li>
+              <li><a href="#" class="new" data-page="Категория:Паро-славянская традиция">Паро-славянская традиция</a></li>
+              <li><a href="#" class="new" data-page="Категория:Утюжья империя">Утюжья империя</a></li>
+            </ul>
+          </div>
+        </article>
+
+        <section class="wiki-tab-panel" data-wiki-panel="talk" aria-label="Обсуждение статьи">
+          <div class="ambox"><span class="ambox-icon" aria-hidden="true">💬</span><div>Это страница обсуждения статьи <b>«Протоутюг»</b>.</div></div>
+          <div class="talk-thread">
+            <h3>Выделение в отдельную статью и каноническая эмблема</h3>
+            <p>Вынес материал о Протоутюге из обзорной статьи <a href="religiya-i-kultura-utyuzhey-imperii.html">«Религия и культура Утюжьей империи»</a> в отдельную статью с акцентом на этимологию, триаду атрибутов (Пар, Мера, Гладь), доктрину термостата души, иконографический запрет 1792 года, расколы и роль в кризисе 2026 года. Также добавлена векторная эмблема по описанию II Миевского собора. <span class="talk-sig">— Участник:ТермоИсторик, 22:18, 18 декабря 2026 (UTC)</span></p>
+          </div>
+        </section>
+
+        <section class="wiki-tab-panel" data-wiki-panel="source" aria-label="Вики-код статьи">
+          <textarea class="wikitext-viewer" readonly aria-label="Исходный вики-код">{{Божество
+| имя = Протоутюг
+| оригинал = паро-слав. Протоутюгъ
+| традиция = Вера в Протоутюга
+| текст = [[Книга Первого Жара]]
+| символы = Окружность термостата, ровная подошва, три струи пара
+}}
+'''Протоутю́г''' — центральная фигура религиозного мировоззрения утюжьего населения [[Утюжья империя|Утюжьей империи]], первозданный Небесный Нагреватель и принцип меры.
+[[Категория:Религия Утюжьей империи]]
+[[Категория:Божества и первопредки]]</textarea>
+        </section>
+
+        <section class="wiki-tab-panel" data-wiki-panel="history" aria-label="История изменений">
+          <ul class="history-list">
+            <li><span>(тек. | пред.)</span> <strong>22:18, 18 декабря 2026</strong> <a href="#" class="new" data-page="Участник:ТермоИсторик">ТермоИсторик</a> <span class="hist-bytes-pos">(+18 640)</span> <span class="hist-comment">(создание отдельной статьи о Протоутюге: этимология, космогония, триада, богословие термостата души, иконография, расколы и роль в кризисе 2026 года)</span></li>
+          </ul>
+        </section>
+      </main>
+
+      <aside class="vector-column-end" aria-label="Внешний вид">
+        <div class="vector-pinnable-header"><span class="vector-pinnable-header-label">Внешний вид</span></div>
+        <div class="appearance-group"><fieldset><legend>Текст</legend><label class="appearance-radio"><input type="radio" name="wiki-font-size" value="small"> Малый</label><label class="appearance-radio"><input type="radio" name="wiki-font-size" value="standard" checked> Стандартный</label><label class="appearance-radio"><input type="radio" name="wiki-font-size" value="large"> Большой</label></fieldset></div>
+        <div class="appearance-group"><fieldset><legend>Ширина</legend><label class="appearance-radio"><input type="radio" name="wiki-width" value="standard" checked> Стандартная</label><label class="appearance-radio"><input type="radio" name="wiki-width" value="wide"> Широкая</label></fieldset></div>
+        <div class="appearance-group"><fieldset><legend>Цвет</legend><label class="appearance-radio"><input type="radio" name="wiki-color" value="auto" checked> Автоматически</label><span class="appearance-system-hint" id="system-scheme-hint"></span><label class="appearance-radio"><input type="radio" name="wiki-color" value="light"> Светлая</label><label class="appearance-radio"><input type="radio" name="wiki-color" value="dark"> Тёмная</label></fieldset></div>
+      </aside>
+    </div>
+  </div>
+
+  <footer class="mw-footer-container">
+    <ul class="mw-footer-info">
+      <li>Эта страница в последний раз была отредактирована 18 декабря 2026 в 22:18.</li>
+      <li>Текст доступен по лицензии Creative Commons «С указанием авторства — С сохранением условий» (CC BY-SA 4.0).</li>
+    </ul>
+    <ul class="mw-footer-places">
+      <li><a href="index.html">Заглавная страница</a></li>
+      <li><a href="utyuzhya-imperiya.html">Утюжья империя</a></li>
+      <li><a href="religiya-i-kultura-utyuzhey-imperii.html">Религия и культура</a></li>
+      <li><a href="vikiteka.html">Викитека</a></li>
+      <li><a href="javascript:window.print()">Версия для печати</a></li>
+    </ul>
+  </footer>
+  <script src="js/wiki.js" defer></script>
+</body>
+</html>
