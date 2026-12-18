@@ -1284,6 +1284,101 @@ sup.reference a {
   justify-content: space-between;
 }
 
+/* Wikipedia Page Preview Hovercard (like MediaWiki Popups) */
+.wiki-page-preview {
+  position: fixed;
+  z-index: 260;
+  width: min(430px, calc(100vw - 24px));
+  display: flex;
+  align-items: stretch;
+  background-color: var(--bg-page);
+  color: var(--text-base);
+  border: 1px solid var(--border-base);
+  border-radius: 3px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(6px);
+  text-decoration: none;
+}
+
+.wiki-page-preview.visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .wiki-page-preview {
+    transition: opacity 0.18s ease, transform 0.18s ease;
+  }
+}
+
+.wiki-page-preview-body {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0.8rem 0.95rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.32rem;
+}
+
+.wiki-page-preview-title {
+  font-weight: 700;
+  font-size: 0.9rem;
+  line-height: 1.25;
+  color: var(--text-base);
+}
+
+.wiki-page-preview-text {
+  font-size: 0.8rem;
+  line-height: 1.48;
+  color: var(--text-base);
+  margin: 0;
+}
+
+.wiki-page-preview-meta {
+  margin-top: auto;
+  padding-top: 0.25rem;
+  font-size: 0.72rem;
+  color: var(--text-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.wiki-page-preview-cta {
+  color: var(--link-color);
+  font-weight: 600;
+}
+
+.wiki-page-preview-thumb {
+  width: 132px;
+  flex-shrink: 0;
+  background-color: var(--bg-surface);
+  border-left: 1px solid var(--border-divider);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem;
+}
+
+.wiki-page-preview-thumb img {
+  width: 100%;
+  height: auto;
+  max-height: 138px;
+  object-fit: contain;
+  display: block;
+}
+
+@media (max-width: 480px) {
+  .wiki-page-preview-thumb {
+    display: none;
+  }
+}
+
 /* ==========================================================================
    Navbox, Categories & Wikipedia Footer
    ========================================================================== */

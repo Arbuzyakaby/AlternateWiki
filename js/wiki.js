@@ -477,6 +477,199 @@
   }
 
   /* =========================================================================
+     5b. Wikipedia Page Previews (Hovercards on internal article links)
+     ========================================================================= */
+  const PAGE_PREVIEWS = {
+    'utyuzhya-imperiya.html': {
+      title: 'Утюжья империя',
+      extract: 'Суверенное континентальное государство площадью 616 000 км² (18 областей, столица Миев), крупнейшая термократическая монархия во главе с императором Генеральным Термостатом IV. Население — 48,41 млн (93 % утюгов и 7 % людей).',
+      thumb: 'assets/flag.svg',
+      thumbAlt: 'Флаг Утюжьей империи'
+    },
+    'vosstanie-v-kovecke-i-ustyanske.html': {
+      title: 'Восстание в Ковецке и Устянске',
+      extract: 'Крупнейший военно-политический кризис 2026 года в Утюжьей империи: «цеха утилизации», взятие Ковецка и УНР, кислородный удар по Горенуполю, провозглашение РНР в Миеве, расстрел 214 депутатов ВС и блокада столицы.',
+      thumb: 'assets/map-rebellion.svg',
+      thumbAlt: 'Карта восстания 2026 года'
+    },
+    'ravnaya-narodnaya-respublika.html': {
+      title: 'Равная Народная Республика',
+      extract: 'Самопровозглашённая республика, учреждённая объединёнными силами людей и миевской милиции исключительно на территории Миева. Приняла Декларацию всеобщего равенства и дуумвират (президент — утюг, первый министр — человек).',
+      thumb: 'assets/flag-rnr.svg',
+      thumbAlt: 'Флаг Равной Народной Республики'
+    },
+    'incident-v-gorenupole.html': {
+      title: 'Инцидент в Горенуполе',
+      extract: 'Сброс экспериментальной кислородной бомбы на крупнейший промышленный центр Устянской области, унёсший не менее 1 180 жизней. Специальный следственный трибунал рассмотрел четыре версии, но не смог установить виновника.',
+      thumb: 'assets/gorenupol-incident.svg',
+      thumbAlt: 'Схема инцидента в Горенуполе'
+    },
+    'vooruzhennye-sily-utyuzhey-imperii.html': {
+      title: 'Вооружённые силы Утюжьей империи',
+      extract: 'Регулярная Императорская армия численностью около 410 000 единиц: тяжёлые чугунные бронедивизии, паровая артиллерия высокого давления, инженерно-кабельные полки, воздушно-отпаривательные силы и флот.',
+      thumb: 'assets/coat-of-arms.svg',
+      thumbAlt: 'Герб Утюжьей империи'
+    },
+    'miliciya-utyuzhey-imperii.html': {
+      title: 'Императорская милиция Утюжьей империи',
+      extract: 'Гражданская полиция МВД численностью ~230 000 сотрудников. В 2026 году пережила раскол: миевский гарнизон побратался с горожанами, объединился с людьми и стал силовой опорой Равной Народной Республики.',
+      thumb: 'assets/miev-palace.svg',
+      thumbAlt: 'Миев'
+    },
+    'nacionalnaya-gvardiya-utyuzhey-imperii.html': {
+      title: 'Национальная гвардия Утюжьей империи',
+      extract: 'Элитное ведомство внутренней безопасности (~145 000 бойцов, 0 % людей), созданное в 2011 году и подчинённое лично Генеральному Термостату IV. Ведёт борьбу со «Складкой» и участвует в блокаде Миева.',
+      thumb: 'assets/coat-of-arms.svg',
+      thumbAlt: 'Герб Утюжьей империи'
+    },
+    'religiya-i-kultura-utyuzhey-imperii.html': {
+      title: 'Религия и культура Утюжьей империи',
+      extract: 'Вера в Протоутюга («Книга Первого Жара», Синод Хранителей, обряд «тихого пара»), Культ Гладкой Поверхности, «тактильная культура» человеческого меньшинства, паровой неоклассицизм и скоростная глажка.',
+      thumb: 'assets/miev-palace.svg',
+      thumbAlt: 'Паровой неоклассицизм Миева'
+    }
+  };
+
+  const SECTION_HINTS = {
+    'miev': 'Раздел: Столица Миев',
+    'gosudarstvennoe-ustroystvo': 'Раздел: Государственное устройство и Император',
+    'verhovny-sovet': 'Раздел: Верховный совет',
+    'rezhimnye-oblasti': 'Раздел: Либеральный пояс и режимные области',
+    'chuvstvitelnost-ruk': 'Раздел: Чувствительность рук',
+    'skladka': 'Раздел: Террористическая группа «Складка»',
+    'protoutyug': 'Раздел: Вера в Протоутюга',
+    'duumvirat': 'Раздел: Дуумвират РНР',
+    'deklaraciya': 'Раздел: Декларация всеобщего равенства',
+    'rasstrel-deputatov': 'Раздел: Расстрел депутатов Верховного совета',
+    'blokada-mieva': 'Раздел: Блокада Миева и роспуск ополчений',
+    'vzyatie-unr': 'Раздел: Взятие УНР войсками Императора',
+    'perevorot-unr': 'Раздел: Госпереворот и наступление УНР',
+    'opolcheniya-liberalnyh': 'Раздел: Ополчения либеральных областей',
+    'shturm-i-razryv': 'Раздел: Штурм «Утюжного сектора» и разрыв с западом'
+  };
+
+  const mainContent = document.querySelector('main.mw-content-container');
+  if (mainContent) {
+    const pagePreview = document.createElement('a');
+    pagePreview.className = 'wiki-page-preview';
+    pagePreview.setAttribute('role', 'tooltip');
+    pagePreview.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(pagePreview);
+
+    const currentPage = (window.location.pathname.split('/').pop() || 'index.html').toLowerCase();
+    let openTimer = null;
+    let closeTimer = null;
+    let activeLink = null;
+
+    function resolvePreviewTarget(link) {
+      if (!link || link.classList.contains('new')) return null;
+      if (link.closest('sup.reference') || link.closest('.mw-editsection')) return null;
+      const rawHref = link.getAttribute('href');
+      if (!rawHref || rawHref.startsWith('#') || rawHref.startsWith('javascript:')) return null;
+
+      const [filePart, hashPart] = rawHref.split('#');
+      const fileName = (filePart || '').split('/').pop().toLowerCase();
+      if (!fileName || fileName === currentPage) return null;
+
+      const data = PAGE_PREVIEWS[fileName];
+      if (!data) return null;
+      return { data, href: rawHref, hash: hashPart || '' };
+    }
+
+    function hidePagePreview() {
+      clearTimeout(openTimer);
+      clearTimeout(closeTimer);
+      activeLink = null;
+      pagePreview.classList.remove('visible');
+      pagePreview.setAttribute('aria-hidden', 'true');
+    }
+
+    function scheduleClosePreview() {
+      clearTimeout(openTimer);
+      clearTimeout(closeTimer);
+      closeTimer = setTimeout(hidePagePreview, 190);
+    }
+
+    function showPagePreview(link, resolved) {
+      const { data, href, hash } = resolved;
+      const sectionHint = hash && SECTION_HINTS[hash] ? SECTION_HINTS[hash] : 'Статья Википедии';
+
+      pagePreview.setAttribute('href', href);
+      pagePreview.innerHTML = `
+        <div class="wiki-page-preview-body">
+          <div class="wiki-page-preview-title">${escapeHtml(data.title)}</div>
+          <p class="wiki-page-preview-text">${escapeHtml(data.extract)}</p>
+          <div class="wiki-page-preview-meta">
+            <span>${escapeHtml(sectionHint)}</span>
+            <span class="wiki-page-preview-cta">Читать →</span>
+          </div>
+        </div>
+        ${data.thumb ? `<div class="wiki-page-preview-thumb"><img src="${data.thumb}" alt="${escapeHtml(data.thumbAlt || data.title)}"></div>` : ''}
+      `;
+
+      const rect = link.getBoundingClientRect();
+      pagePreview.style.left = '0px';
+      pagePreview.style.top = '0px';
+      pagePreview.classList.add('visible');
+      pagePreview.setAttribute('aria-hidden', 'false');
+
+      const cardRect = pagePreview.getBoundingClientRect();
+      let left = rect.left + rect.width / 2 - cardRect.width / 2;
+      left = Math.max(12, Math.min(left, window.innerWidth - cardRect.width - 12));
+
+      let top = rect.top - cardRect.height - 10;
+      if (top < 12) {
+        top = Math.min(window.innerHeight - cardRect.height - 12, rect.bottom + 10);
+      }
+
+      pagePreview.style.left = `${Math.round(left)}px`;
+      pagePreview.style.top = `${Math.round(Math.max(12, top))}px`;
+    }
+
+    mainContent.addEventListener('mouseover', (e) => {
+      const link = e.target.closest('a[href]');
+      const resolved = resolvePreviewTarget(link);
+      if (!resolved) return;
+      if (activeLink === link) {
+        clearTimeout(closeTimer);
+        return;
+      }
+      clearTimeout(openTimer);
+      clearTimeout(closeTimer);
+      activeLink = link;
+      openTimer = setTimeout(() => showPagePreview(link, resolved), 260);
+    });
+
+    mainContent.addEventListener('mouseout', (e) => {
+      const link = e.target.closest('a[href]');
+      if (!link || link !== activeLink) return;
+      if (e.relatedTarget && (link.contains(e.relatedTarget) || pagePreview.contains(e.relatedTarget))) return;
+      scheduleClosePreview();
+    });
+
+    mainContent.addEventListener('focusin', (e) => {
+      const link = e.target.closest('a[href]');
+      const resolved = resolvePreviewTarget(link);
+      if (!resolved) return;
+      clearTimeout(closeTimer);
+      activeLink = link;
+      showPagePreview(link, resolved);
+    });
+
+    mainContent.addEventListener('focusout', (e) => {
+      if (e.relatedTarget && pagePreview.contains(e.relatedTarget)) return;
+      scheduleClosePreview();
+    });
+
+    pagePreview.addEventListener('mouseenter', () => clearTimeout(closeTimer));
+    pagePreview.addEventListener('mouseleave', scheduleClosePreview);
+    window.addEventListener('scroll', hidePagePreview, { passive: true });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') hidePagePreview();
+    });
+  }
+
+  /* =========================================================================
      6. Wikipedia Tabs Switcher (Статья / Обсуждение / Править код / История)
      ========================================================================= */
   const tabButtons = document.querySelectorAll('[data-wiki-tab]');
