@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem('color-scheme') ?? 'light dark';
+    } catch (e) {}
+  </script>
+  <title>Императорская милиция Утюжьей империи — Википедия</title>
+  <link rel="icon" type="image/svg+xml" href="assets/wiki-globe.svg">
+  <link rel="stylesheet" href="css/wiki.css">
+</head>
+<body>
+  <a class="mw-jump-link" href="#content">Перейти к содержимому</a>
+  <div id="mobile-drawer-backdrop" class="mobile-drawer-backdrop" aria-hidden="true"></div>
+
+  <!-- Vector 2022 Top Header -->
+  <div class="vector-header-container">
+    <header class="vector-header">
+      <div class="vector-header-start">
+        <button type="button" class="vector-icon-btn" id="toggle-left-menu" aria-label="Содержание и меню" title="Содержание и меню">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path d="M1 3v2h18V3zm0 8h18V9H1zm0 6h18v-2H1z"/>
+          </svg>
+        </button>
+        <a href="index.html" class="mw-logo">
+          <img class="mw-logo-icon" src="assets/wiki-globe.svg" alt="" width="46" height="46">
+          <span class="mw-logo-container">
+            <span class="mw-logo-wordmark">ВИКИПЕДИЯ</span>
+            <span class="mw-logo-tagline">Свободная энциклопедия</span>
+          </span>
+        </a>
+      </div>
+
+      <div class="vector-header-end">
+        <div class="vector-search-box" role="search">
+          <form class="vector-search-form" id="wiki-search-form" autocomplete="off">
+            <div class="vector-search-input-wrap">
+              <svg class="vector-search-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path d="M12.2 13.6a7 7 0 1 1 1.4-1.4l5.4 5.4-1.4 1.4-5.4-5.4zM8 13a5 5 0 1 0 0-10 5 5 0 0 0 0 10z"/>
+              </svg>
+              <input type="search" id="wiki-search-input" class="vector-search-input" placeholder="Искать в Википедии" aria-label="Искать в Википедии">
+            </div>
+            <button type="submit" class="vector-search-btn">Найти</button>
+          </form>
+          <ul class="vector-search-results" id="wiki-search-results" role="listbox" aria-label="Подсказки поиска"></ul>
+        </div>
+
+        <nav class="vector-user-links" aria-label="Персональные инструменты">
+          <a href="index.html">Заглавная</a>
+          <a href="utyuzhya-imperiya.html">Утюжья империя</a>
+          <a href="ravnaya-narodnaya-respublika.html">РНР (Миев)</a>
+          <button type="button" class="vector-icon-btn" id="toggle-appearance-menu" aria-label="Внешний вид" title="Внешний вид">
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path d="M10 2a8 8 0 1 0 0 16V2zM0 10a10 10 0 1 1 20 0 10 10 0 0 1-20 0z"/>
+            </svg>
+          </button>
+        </nav>
+      </div>
+    </header>
+  </div>
+
+  <div class="mw-page-container">
+    <div class="mw-page-container-inner">
+      <aside class="vector-column-start" aria-label="Содержание статьи">
+        <div class="vector-pinnable-header">
+          <span class="vector-pinnable-header-label">Содержание</span>
+          <a href="index.html" class="vector-pinnable-btn" style="text-decoration:none;">Главная</a>
+        </div>
+        <nav aria-label="Оглавление">
+          <ul class="vector-toc-list">
+            <li class="vector-toc-list-item"><a class="vector-toc-link active" href="#top">Начало</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#istoriya">1 История создания и функции</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#sluzhby">2 Основные подразделения и снаряжение</a></li>
+            <li class="vector-toc-list-item">
+              <a class="vector-toc-link" href="#dve-milicii">3 Региональный контраст: запад и восток</a>
+              <ul class="vector-toc-sublist">
+                <li><a class="vector-toc-link" href="#zapadnaya-miliciya">3.1 Смешанная милиция либеральных областей</a></li>
+                <li><a class="vector-toc-link" href="#vostochnaya-miliciya">3.2 Режимный надзор на востоке</a></li>
+              </ul>
+            </li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#raskol-2026">4 Раскол 2026 года и роль в Миеве</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#sm-takzhe">5 См. также</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#primechaniya">6 Примечания</a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <main id="content" class="mw-content-container">
+        <div id="top" class="mw-body-header">
+          <h1 class="mw-first-heading">
+            Императорская милиция Утюжьей империи
+            <span class="featured-star" title="Хорошая статья этой Википедии" aria-label="Хорошая статья">★</span>
+          </h1>
+          <button type="button" class="vector-lang-btn" title="Доступна на русском языке">
+            <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path d="M10 0a10 10 0 1 0 10 10A10 10 0 0 0 10 0zm6.93 6h-2.95a15.65 15.65 0 0 0-1.38-3.56A8.03 8.03 0 0 1 16.93 6zM10 2.04c.83 1.2 1.48 2.53 1.91 3.96H8.09c.43-1.43 1.08-2.76 1.91-3.96zM2.26 12A8.1 8.1 0 0 1 2 10c0-.69.09-1.36.26-2h3.38a16.4 16.4 0 0 0-.14 2c0 .68.05 1.35.14 2H2.26zm.81 2h2.95a15.65 15.65 0 0 0 1.38 3.56A8.03 8.03 0 0 1 3.07 14zm2.95-8H3.07a8.03 8.03 0 0 1 4.33-3.56A15.65 15.65 0 0 0 6.02 6zM10 17.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM12.34 12H7.66a14.4 14.4 0 0 1-.16-2c0-.69.06-1.36.16-2h4.68c.1.64.16 1.31.16 2s-.06 1.36-.16 2zm.25 5.56A15.65 15.65 0 0 0 13.98 14h2.95a8.03 8.03 0 0 1-4.34 3.56zM14.36 12c.09-.65.14-1.32.14-2s-.05-1.35-.14-2h3.38c.17.64.26 1.31.26 2s-.09 1.36-.26 2h-3.38z"/>
+            </svg>
+            <span>1 язык</span>
+          </button>
+        </div>
+
+        <div class="vector-page-toolbar" aria-label="Инструменты страницы">
+          <ul class="vector-tab-list">
+            <li class="vector-tab-item selected"><button type="button" data-wiki-tab="article">Статья</button></li>
+            <li class="vector-tab-item"><button type="button" data-wiki-tab="talk">Обсуждение</button></li>
+          </ul>
+          <ul class="vector-tab-list">
+            <li class="vector-tab-item selected"><button type="button" data-wiki-tab="read">Читать</button></li>
+            <li class="vector-tab-item"><button type="button" data-wiki-tab="source">Править код</button></li>
+            <li class="vector-tab-item"><button type="button" data-wiki-tab="history">История</button></li>
+          </ul>
+        </div>
+
+        <div id="siteSub">Материал из Википедии — свободной энциклопедии</div>
+
+        <article class="mw-parser-output wiki-tab-panel active" data-wiki-panel="article">
+          <div class="hatnote">
+            О других силовых структурах см. <a href="vooruzhennye-sily-utyuzhey-imperii.html">Вооружённые силы Утюжьей империи</a> и <a href="nacionalnaya-gvardiya-utyuzhey-imperii.html">Национальная гвардия Утюжьей империи</a>.
+          </div>
+
+          <table class="infobox" aria-label="Карточка: Императорская милиция Утюжьей империи">
+            <tbody>
+              <tr>
+                <th colspan="2" class="infobox-above">
+                  Императорская милиция
+                  <span class="infobox-subtitle">Гражданская полиция МВД Утюжьей империи</span>
+                </th>
+              </tr>
+              <tr><th colspan="2" class="infobox-header">Общие сведения</th></tr>
+              <tr>
+                <th class="infobox-label">Дата основания</th>
+                <td>1929 год <span style="color:var(--text-subtle);">(в ходе Великой электрификации)</span></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Ведомство</th>
+                <td>Министерство внутренних дел Утюжьей империи</td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Численность</th>
+                <td>около <b>230 000</b> сотрудников<sup class="reference"><a href="#cite_note-1">[1]</a></sup></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Участие людей</th>
+                <td>около 3,5 % <span style="color:var(--text-subtle);">(только в 6 западных областях; в Миеве с 2026 г. — в союзе с народными дружинами)</span></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Статус в 2026 г.</th>
+                <td><b>Фактический раскол:</b> миевский гарнизон стал силовым ядром <a href="ravnaya-narodnaya-respublika.html">РНР</a>; областные управления подчиняются МВД</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <!-- LEAD -->
+          <p>
+            <b>Импера́торская мили́ция Утю́жьей импе́рии</b> — единая система гражданских правоохранительных органов <a href="utyuzhya-imperiya.html">Утюжьей империи</a> в ведении Министерства внутренних дел, насчитывающая около <b>230 000 сотрудников</b><sup class="reference"><a href="#cite_note-1">[1]</a></sup>. Милиция отвечает за охрану общественного порядка, уголовный розыск, безопасность на высоковольтных проспектах и пресечение чёрного рынка запчастей и нагревательных спиралей.
+          </p>
+          <p>
+            Уникальной чертой ведомства является глубокий региональный разрыв между «мягкой» смешанной милицией шести либеральных областей и жёсткой режимной милицией востока. В 2026 году именно столичный гарнизон милиции в <a href="utyuzhya-imperiya.html#miev">Миеве</a> оказался в эпицентре политического перелома: после боёв с «Утюжным сектором», массовых братаний с горожанами и совместного разгрома «Складки» миевская милиция объединилась с людьми и провозгласила <a href="ravnaya-narodnaya-respublika.html"><b>Равную Народную Республику (РНР)</b></a><sup class="reference"><a href="#cite_note-2">[2]</a></sup>.
+          </p>
+
+          <!-- SECTION 1 -->
+          <h2 id="istoriya">История создания и функции <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <p>
+            Императорская милиция была учреждена в 1929 году при Генеральном Термостате I в разгар <b>Великой электрификации</b>. С появлением густой сети городских контактных шин и высоковольтных проспектов старые муниципальные угольные стражи перестали справляться с новыми вызовами — кражами медного кабеля, нелегальными врезками в электросети и столкновениями на перегруженных перекрёстках<sup class="reference"><a href="#cite_note-1">[1]</a></sup>.
+          </p>
+          <p>
+            К 2020-м годам круг обязанностей милиции включал:
+          </p>
+          <ul>
+            <li>Патрулирование городов, охрану общественного порядка и предотвращение бытовых «перекалов» и пожаров.</li>
+            <li>Уголовный розыск, включая расследование хищений редких тефлоновых комплектующих, вольфрамовых спиралей и контрабанды дистиллята.</li>
+            <li>Регулирование движения на высоковольтных проспектах и трамвайно-контактных линиях.</li>
+            <li>Картографический и паспортный учёт (в восточных областях — контроль за системой «температурных пропусков»)<sup class="reference"><a href="#cite_note-3">[3]</a></sup>.</li>
+          </ul>
+
+          <!-- SECTION 2 -->
+          <h2 id="sluzhby">Основные подразделения и снаряжение <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <p>
+            Сотрудники патрульно-постовой службы — преимущественно мобильные паровые и тефлоновые утюги с сине-серебристой маркировкой корпуса — оснащаются диэлектрическими жезлами, сигнальными проблесковыми маячками на ручке, средствами экстренного охлаждения (водяными брандспойтами для усмирения перегретых нарушителей) и портативными рациями. В отличие от <a href="nacionalnaya-gvardiya-utyuzhey-imperii.html">Национальной гвардии</a>, милиция не располагает тяжёлой бронетехникой и паровой артиллерией.
+          </p>
+          <p>
+            Особым подразделением является <b>Криминалистическая служба МВД</b>, где наиболее ценятся специалисты-люди: только человеческая <a href="utyuzhya-imperiya.html#chuvstvitelnost-ruk">чувствительность рук</a> позволяет снимать микроследы с хрупких тканей, вскрывать миниатюрные замки и проводить баллистико-термическую экспертизу тонких улик.
+          </p>
+
+          <!-- SECTION 3 -->
+          <h2 id="dve-milicii">Региональный контраст: запад и восток <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+
+          <h3 id="zapadnaya-miliciya">Смешанная милиция либеральных областей <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h3>
+          <p>
+            В шести либеральных областях (Миевской, Ливовской, Оресской, Бинской, Талынской и Ривской) действуют смешанные подразделения, где наряду с утюгами служат следователи-криминалисты, оперативники и участковые из числа людей (около 3,5 % от всего штата ведомства). Западная милиция тесно взаимодействует с муниципальными думами и профсоюзами и традиционно пользовалась высоким доверием горожан.
+          </p>
+
+          <h3 id="vostochnaya-miliciya">Режимный надзор на востоке <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h3>
+          <p>
+            В шести режимных областях (Устянской, Ковецкой, Семеровской, Велябинской, Марагандинской и Тагаданской) люди к службе в милиции не допускаются. Восточные управления МВД комплектуются преимущественно тяжёлыми чугунными утюгами и выполняют функции административного надзора: проверяют «температурные пропуска» после 21:00, контролируют прописку в рабочих слободах и пресекают несанкционированные собрания<sup class="reference"><a href="#cite_note-3">[3]</a></sup>. В начале 2026 года часть арсеналов ковецкой и устянской милиции была захвачена мятежниками КНР и УНР.
+          </p>
+
+          <!-- SECTION 4 -->
+          <h2 id="raskol-2026">Раскол 2026 года и роль в Миеве <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <p>
+            События <a href="vosstanie-v-kovecke-i-ustyanske.html">2026 года</a> привели к беспрецедентному расколу в истории Императорской милиции<sup class="reference"><a href="#cite_note-2">[2]</a></sup>:
+          </p>
+          <ol>
+            <li><b>Бои с «Утюжным сектором» и братания:</b> пока армия и Нацгвардия воевали под Ковецком, миевская милиция в одиночку встала на защиту Верховного совета и Прохладного квартала от радикалов «Утюжного сектора». На баррикадах Большой Гладильной площади произошли массовые братания милиционеров с горожанами и людьми-ремонтниками.</li>
+            <li><b>Совместный отпор «Складке»:</b> при прорыве террористической группировки «Складка» в столицу милиционеры сражались плечом к плечу с вооружёнными дружинами легальных людей.</li>
+            <li><b>Провозглашение РНР и оборона в блокаде:</b> узнав о марше потрясённого Императора на столицу, миевская милиция и люди провозгласили <a href="ravnaya-narodnaya-respublika.html"><b>Равную Народную Республику</b></a> в границах Миева. Представитель столичной милиции и утюжьего большинства занял пост Президента-утюга в дуумвирате, а объединённая милиция Миева стала ядром обороны города в условиях <a href="vosstanie-v-kovecke-i-ustyanske.html#blokada-mieva">блокады</a> и успешно отразила повторный штурм «Утюжного сектора»<sup class="reference"><a href="#cite_note-4">[4]</a></sup>.</li>
+          </ol>
+          <p>
+            При этом областные управления милиции в остальных 17 областях империи сохранили подчинение МВД и императорскому центру (в либеральных областях милиция временно координировалась с областными ополчениями до их роспуска).
+          </p>
+
+          <!-- SECTION 5 -->
+          <h2 id="sm-takzhe">См. также <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <ul>
+            <li><a href="utyuzhya-imperiya.html">Утюжья империя</a></li>
+            <li><a href="vooruzhennye-sily-utyuzhey-imperii.html">Вооружённые силы Утюжьей империи</a></li>
+            <li><a href="nacionalnaya-gvardiya-utyuzhey-imperii.html">Национальная гвардия Утюжьей империи</a></li>
+            <li><a href="ravnaya-narodnaya-respublika.html">Равная Народная Республика</a></li>
+            <li><a href="vosstanie-v-kovecke-i-ustyanske.html">Восстание в Ковецке и Устянске</a></li>
+          </ul>
+
+          <!-- SECTION 6 -->
+          <h2 id="primechaniya">Примечания <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <div class="reflist">
+            <ol>
+              <li id="cite_note-1"><span class="reference-text"><i>Бронеподошвенный В. П.</i> Три опоры трона: Армия, Национальная гвардия и Милиция. — Харьев, 2021.</span></li>
+              <li id="cite_note-2"><span class="reference-text"><i>Городской архив МВД по Миевской области.</i> Боевые журналы объединённых отрядов милиции и гражданских дружин Прохладного квартала. — Миев, 2026.</span></li>
+              <li id="cite_note-3"><span class="reference-text"><i>Хроника Восточного пояса.</i> Режим «температурных пропусков» и практика восточных управлений милиции. — Талын, 2024.</span></li>
+              <li id="cite_note-4"><span class="reference-text"><i>Миевская правда.</i> Оборона осаждённого Миева и отражение повторного штурма «Утюжного сектора» // Миевская правда. — 2026. — № 99.</span></li>
+            </ol>
+          </div>
+
+          <div class="navbox" aria-label="Навигационный шаблон: Утюжья империя">
+            <div class="navbox-title">
+              <span><a href="utyuzhya-imperiya.html">Утюжья империя</a> — силовые структуры и общество</span>
+              <button type="button" class="navbox-toggle" aria-expanded="true">[скрыть]</button>
+            </div>
+            <table class="navbox-body">
+              <tbody>
+                <tr>
+                  <th>Силовые ведомства</th>
+                  <td>
+                    <span class="hlist-sep"><a href="vooruzhennye-sily-utyuzhey-imperii.html">Вооружённые силы (Армия)</a></span>
+                    <span class="hlist-sep"><a href="nacionalnaya-gvardiya-utyuzhey-imperii.html">Национальная гвардия</a></span>
+                    <span class="hlist-sep"><b>Императорская милиция</b></span>
+                  </td>
+                </tr>
+                <tr>
+                  <th>Государство, вера и события</th>
+                  <td>
+                    <span class="hlist-sep"><a href="utyuzhya-imperiya.html">Утюжья империя</a></span>
+                    <span class="hlist-sep"><a href="religiya-i-kultura-utyuzhey-imperii.html">Религия и культура</a></span>
+                    <span class="hlist-sep"><a href="vosstanie-v-kovecke-i-ustyanske.html">Восстание 2026 года</a></span>
+                    <span class="hlist-sep"><a href="ravnaya-narodnaya-respublika.html">Равная Народная Республика</a></span>
+                    <span class="hlist-sep"><a href="incident-v-gorenupole.html">Инцидент в Горенуполе</a></span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="catlinks" aria-label="Категории">
+            <span><a href="#" class="new" data-page="Служебная:Категории">Категории</a>:</span>
+            <ul class="catlinks-list">
+              <li><a href="#" class="new" data-page="Категория:Правоохранительные органы Утюжьей империи">Правоохранительные органы Утюжьей империи</a></li>
+              <li><a href="#" class="new" data-page="Категория:Утюжья империя">Утюжья империя</a></li>
+              <li><a href="#" class="new" data-page="Категория:Равная Народная Республика">Равная Народная Республика</a></li>
+            </ul>
+          </div>
+        </article>
+
+        <section class="wiki-tab-panel" data-wiki-panel="talk" aria-label="Обсуждение статьи">
+          <div class="ambox"><span class="ambox-icon" aria-hidden="true">💬</span><div>Это страница обсуждения статьи <b>«Императорская милиция Утюжьей империи»</b>.</div></div>
+          <div class="talk-thread"><h3>Раскол ведомства в 2026 году</h3><p>Добавил подробное описание перехода миевского гарнизона на сторону РНР при сохранении лояльности остальных областных управлений МВД. <span class="talk-sig">— Участник:МиевскийРедактор, 14:07, 18 декабря 2026 (UTC)</span></p></div>
+        </section>
+
+        <section class="wiki-tab-panel" data-wiki-panel="source" aria-label="Вики-код статьи">
+          <textarea class="wikitext-viewer" readonly aria-label="Исходный вики-код">{{Ведомство
+| название    = Императорская милиция Утюжьей империи
+| основано    = 1929
+| численность = 230 000
+| подчинение  = МВД Утюжьей империи
+}}
+'''Императорская милиция''' — гражданская полиция [[Утюжья империя|Утюжьей империи]].
+[[Категория:Правоохранительные органы Утюжьей империи]]</textarea>
+        </section>
+
+        <section class="wiki-tab-panel" data-wiki-panel="history" aria-label="История изменений">
+          <ul class="history-list">
+            <li><span>(тек. | пред.)</span> <strong>14:07, 18 декабря 2026</strong> <a href="#" class="new" data-page="Участник:МиевскийРедактор">МиевскийРедактор</a> <span class="hist-bytes-pos">(+14 980)</span> <span class="hist-comment">(создание развёрнутой статьи об Императорской милиции)</span></li>
+          </ul>
+        </section>
+      </main>
+
+      <aside class="vector-column-end" aria-label="Внешний вид">
+        <div class="vector-pinnable-header"><span class="vector-pinnable-header-label">Внешний вид</span></div>
+        <div class="appearance-group"><fieldset><legend>Текст</legend><label class="appearance-radio"><input type="radio" name="wiki-font-size" value="small"> Малый</label><label class="appearance-radio"><input type="radio" name="wiki-font-size" value="standard" checked> Стандартный</label><label class="appearance-radio"><input type="radio" name="wiki-font-size" value="large"> Большой</label></fieldset></div>
+        <div class="appearance-group"><fieldset><legend>Ширина</legend><label class="appearance-radio"><input type="radio" name="wiki-width" value="standard" checked> Стандартная</label><label class="appearance-radio"><input type="radio" name="wiki-width" value="wide"> Широкая</label></fieldset></div>
+        <div class="appearance-group"><fieldset><legend>Цвет</legend><label class="appearance-radio"><input type="radio" name="wiki-color" value="auto" checked> Автоматически</label><span class="appearance-system-hint" id="system-scheme-hint"></span><label class="appearance-radio"><input type="radio" name="wiki-color" value="light"> Светлая</label><label class="appearance-radio"><input type="radio" name="wiki-color" value="dark"> Тёмная</label></fieldset></div>
+      </aside>
+    </div>
+  </div>
+
+  <footer class="mw-footer-container">
+    <ul class="mw-footer-info">
+      <li>Эта страница в последний раз была отредактирована 18 декабря 2026 в 14:07.</li>
+      <li>Текст доступен по лицензии Creative Commons «С указанием авторства — С сохранением условий» (CC BY-SA 4.0).</li>
+    </ul>
+    <ul class="mw-footer-places">
+      <li><a href="index.html">Заглавная страница</a></li>
+      <li><a href="utyuzhya-imperiya.html">Утюжья империя</a></li>
+      <li><a href="vooruzhennye-sily-utyuzhey-imperii.html">Вооружённые силы</a></li>
+      <li><a href="nacionalnaya-gvardiya-utyuzhey-imperii.html">Национальная гвардия</a></li>
+      <li><a href="javascript:window.print()">Версия для печати</a></li>
+    </ul>
+  </footer>
+  <script src="js/wiki.js" defer></script>
+</body>
+</html>

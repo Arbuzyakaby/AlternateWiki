@@ -171,10 +171,28 @@
       keywords: 'верховный совет закон запрет бессмысленного уничтожения людей парламент'
     },
     {
-      title: 'Вера в Протоутюга',
-      desc: 'Религия Утюжьей империи и Культ Гладкой Поверхности',
-      url: 'utyuzhya-imperiya.html#protoutyug',
-      keywords: 'протоутюг вера религия культ гладкой поверхности синод'
+      title: 'Религия и культура Утюжьей империи',
+      desc: 'Вера в Протоутюга, Культ Гладкой Поверхности, «тактильная культура» людей, спорт и праздники',
+      url: 'religiya-i-kultura-utyuzhey-imperii.html',
+      keywords: 'протоутюг вера религия культура культ гладкой поверхности синод книга первого жара праздники спорт'
+    },
+    {
+      title: 'Вооружённые силы Утюжьей империи',
+      desc: 'Императорская армия (410 тыс.): чугунные бронедивизии, паровая артиллерия, кабельные полки и кампания 2026 года',
+      url: 'vooruzhennye-sily-utyuzhey-imperii.html',
+      keywords: 'вооруженные силы вс армия императорская бронедивизии артиллерия кабельные полки флот вос'
+    },
+    {
+      title: 'Императорская милиция Утюжьей империи',
+      desc: 'Гражданская полиция МВД (230 тыс.), контраст запада и востока и раскол 2026 года в Миеве',
+      url: 'miliciya-utyuzhey-imperii.html',
+      keywords: 'милиция полиция мвд правопорядок криминалисты раскол миевская милиция'
+    },
+    {
+      title: 'Национальная гвардия Утюжьей империи',
+      desc: 'Элитное ведомство при Императоре (145 тыс., 0 % людей), 1-я Миевская и 4-я Ковецкая бригады',
+      url: 'nacionalnaya-gvardiya-utyuzhey-imperii.html',
+      keywords: 'национальная гвардия нацгвардия инг 2011 охрана императора складка бригады'
     },
     {
       title: 'Заглавная страница',
@@ -539,7 +557,7 @@
     if (bodyEl) {
       bodyEl.innerHTML = `
         <p>В этой Википедии пока нет статьи с названием <strong>«${escapeHtml(pageName || 'Без названия')}»</strong>.</p>
-        <p>На данный момент в энциклопедии созданы главная страница и четыре полные статьи: <a href="utyuzhya-imperiya.html"><strong>Утюжья империя</strong></a>, <a href="vosstanie-v-kovecke-i-ustyanske.html"><strong>Восстание в Ковецке и Устянске</strong></a>, <a href="ravnaya-narodnaya-respublika.html"><strong>Равная Народная Республика</strong></a> и <a href="incident-v-gorenupole.html"><strong>Инцидент в Горенуполе</strong></a>. Красные ссылки оформлены в традиционном стиле Википедии для обозначения ещё не написанных материалов.</p>
+        <p>На данный момент в энциклопедии созданы главная страница и восемь полных статей: <a href="utyuzhya-imperiya.html"><strong>Утюжья империя</strong></a>, <a href="vosstanie-v-kovecke-i-ustyanske.html"><strong>Восстание в Ковецке и Устянске</strong></a>, <a href="ravnaya-narodnaya-respublika.html"><strong>Равная Народная Республика</strong></a>, <a href="incident-v-gorenupole.html"><strong>Инцидент в Горенуполе</strong></a>, <a href="vooruzhennye-sily-utyuzhey-imperii.html"><strong>Вооружённые силы</strong></a>, <a href="miliciya-utyuzhey-imperii.html"><strong>Императорская милиция</strong></a>, <a href="nacionalnaya-gvardiya-utyuzhey-imperii.html"><strong>Национальная гвардия</strong></a> и <a href="religiya-i-kultura-utyuzhey-imperii.html"><strong>Религия и культура</strong></a>. Красные ссылки оформлены в традиционном стиле Википедии для обозначения ещё не написанных материалов.</p>
       `;
     }
     if (typeof redlinkDialog.showModal === 'function') {

@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem('color-scheme') ?? 'light dark';
+    } catch (e) {}
+  </script>
+  <title>Вооружённые силы Утюжьей империи — Википедия</title>
+  <link rel="icon" type="image/svg+xml" href="assets/wiki-globe.svg">
+  <link rel="stylesheet" href="css/wiki.css">
+</head>
+<body>
+  <a class="mw-jump-link" href="#content">Перейти к содержимому</a>
+  <div id="mobile-drawer-backdrop" class="mobile-drawer-backdrop" aria-hidden="true"></div>
+
+  <!-- Vector 2022 Top Header -->
+  <div class="vector-header-container">
+    <header class="vector-header">
+      <div class="vector-header-start">
+        <button type="button" class="vector-icon-btn" id="toggle-left-menu" aria-label="Содержание и меню" title="Содержание и меню">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path d="M1 3v2h18V3zm0 8h18V9H1zm0 6h18v-2H1z"/>
+          </svg>
+        </button>
+        <a href="index.html" class="mw-logo">
+          <img class="mw-logo-icon" src="assets/wiki-globe.svg" alt="" width="46" height="46">
+          <span class="mw-logo-container">
+            <span class="mw-logo-wordmark">ВИКИПЕДИЯ</span>
+            <span class="mw-logo-tagline">Свободная энциклопедия</span>
+          </span>
+        </a>
+      </div>
+
+      <div class="vector-header-end">
+        <div class="vector-search-box" role="search">
+          <form class="vector-search-form" id="wiki-search-form" autocomplete="off">
+            <div class="vector-search-input-wrap">
+              <svg class="vector-search-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path d="M12.2 13.6a7 7 0 1 1 1.4-1.4l5.4 5.4-1.4 1.4-5.4-5.4zM8 13a5 5 0 1 0 0-10 5 5 0 0 0 0 10z"/>
+              </svg>
+              <input type="search" id="wiki-search-input" class="vector-search-input" placeholder="Искать в Википедии" aria-label="Искать в Википедии">
+            </div>
+            <button type="submit" class="vector-search-btn">Найти</button>
+          </form>
+          <ul class="vector-search-results" id="wiki-search-results" role="listbox" aria-label="Подсказки поиска"></ul>
+        </div>
+
+        <nav class="vector-user-links" aria-label="Персональные инструменты">
+          <a href="index.html">Заглавная</a>
+          <a href="utyuzhya-imperiya.html">Утюжья империя</a>
+          <a href="vosstanie-v-kovecke-i-ustyanske.html">Восстание 2026</a>
+          <button type="button" class="vector-icon-btn" id="toggle-appearance-menu" aria-label="Внешний вид" title="Внешний вид">
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path d="M10 2a8 8 0 1 0 0 16V2zM0 10a10 10 0 1 1 20 0 10 10 0 0 1-20 0z"/>
+            </svg>
+          </button>
+        </nav>
+      </div>
+    </header>
+  </div>
+
+  <!-- 3-Column Vector 2022 Container -->
+  <div class="mw-page-container">
+    <div class="mw-page-container-inner">
+      <!-- Left Sticky Sidebar: Table of Contents -->
+      <aside class="vector-column-start" aria-label="Содержание статьи">
+        <div class="vector-pinnable-header">
+          <span class="vector-pinnable-header-label">Содержание</span>
+          <a href="index.html" class="vector-pinnable-btn" style="text-decoration:none;">Главная</a>
+        </div>
+
+        <nav aria-label="Оглавление">
+          <ul class="vector-toc-list">
+            <li class="vector-toc-list-item"><a class="vector-toc-link active" href="#top">Начало</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#istoriya">1 История и военная доктрина</a></li>
+            <li class="vector-toc-list-item">
+              <a class="vector-toc-link" href="#struktura">2 Состав и рода войск</a>
+              <ul class="vector-toc-sublist">
+                <li><a class="vector-toc-link" href="#bronedivizii">2.1 Тяжёлые чугунные бронедивизии</a></li>
+                <li><a class="vector-toc-link" href="#artilleriya-i-kabeli">2.2 Паровая артиллерия и инженерно-кабельные полки</a></li>
+                <li><a class="vector-toc-link" href="#vos-i-flot">2.3 Воздушно-отпаривательные силы и речной флот</a></li>
+              </ul>
+            </li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#komplektovanie">3 Комплектование и роль людей</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#okruga">4 Военные округа и ВПК</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#kampaniya-2026">5 Участие в событиях 2026 года</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#sm-takzhe">6 См. также</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#primechaniya">7 Примечания</a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <!-- Main Article Content Column -->
+      <main id="content" class="mw-content-container">
+        <div id="top" class="mw-body-header">
+          <h1 class="mw-first-heading">
+            Вооружённые силы Утюжьей империи
+            <span class="featured-star" title="Хорошая статья этой Википедии" aria-label="Хорошая статья">★</span>
+          </h1>
+          <button type="button" class="vector-lang-btn" title="Доступна на русском языке">
+            <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path d="M10 0a10 10 0 1 0 10 10A10 10 0 0 0 10 0zm6.93 6h-2.95a15.65 15.65 0 0 0-1.38-3.56A8.03 8.03 0 0 1 16.93 6zM10 2.04c.83 1.2 1.48 2.53 1.91 3.96H8.09c.43-1.43 1.08-2.76 1.91-3.96zM2.26 12A8.1 8.1 0 0 1 2 10c0-.69.09-1.36.26-2h3.38a16.4 16.4 0 0 0-.14 2c0 .68.05 1.35.14 2H2.26zm.81 2h2.95a15.65 15.65 0 0 0 1.38 3.56A8.03 8.03 0 0 1 3.07 14zm2.95-8H3.07a8.03 8.03 0 0 1 4.33-3.56A15.65 15.65 0 0 0 6.02 6zM10 17.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM12.34 12H7.66a14.4 14.4 0 0 1-.16-2c0-.69.06-1.36.16-2h4.68c.1.64.16 1.31.16 2s-.06 1.36-.16 2zm.25 5.56A15.65 15.65 0 0 0 13.98 14h2.95a8.03 8.03 0 0 1-4.34 3.56zM14.36 12c.09-.65.14-1.32.14-2s-.05-1.35-.14-2h3.38c.17.64.26 1.31.26 2s-.09 1.36-.26 2h-3.38z"/>
+            </svg>
+            <span>1 язык</span>
+          </button>
+        </div>
+
+        <div class="vector-page-toolbar" aria-label="Инструменты страницы">
+          <ul class="vector-tab-list">
+            <li class="vector-tab-item selected"><button type="button" data-wiki-tab="article">Статья</button></li>
+            <li class="vector-tab-item"><button type="button" data-wiki-tab="talk">Обсуждение</button></li>
+          </ul>
+          <ul class="vector-tab-list">
+            <li class="vector-tab-item selected"><button type="button" data-wiki-tab="read">Читать</button></li>
+            <li class="vector-tab-item"><button type="button" data-wiki-tab="source">Править код</button></li>
+            <li class="vector-tab-item"><button type="button" data-wiki-tab="history">История</button></li>
+          </ul>
+        </div>
+
+        <div id="siteSub">Материал из Википедии — свободной энциклопедии</div>
+
+        <!-- TAB 1: ARTICLE -->
+        <article class="mw-parser-output wiki-tab-panel active" data-wiki-panel="article">
+          <div class="hatnote">
+            О других силовых ведомствах империи см. <a href="nacionalnaya-gvardiya-utyuzhey-imperii.html">Национальная гвардия Утюжьей империи</a> и <a href="miliciya-utyuzhey-imperii.html">Императорская милиция Утюжьей империи</a>.
+          </div>
+
+          <table class="infobox" aria-label="Карточка: Вооружённые силы Утюжьей империи">
+            <tbody>
+              <tr>
+                <th colspan="2" class="infobox-above">
+                  Вооружённые силы Утюжьей империи
+                  <span class="infobox-subtitle">Императорская армия Утюжьей империи (ВС УИ)</span>
+                </th>
+              </tr>
+              <tr>
+                <td colspan="2">
+                  <div class="infobox-symbols">
+                    <div class="infobox-symbol-item">
+                      <img src="assets/flag.svg" alt="Флаг Утюжьей империи">
+                      <a href="utyuzhya-imperiya.html#etimologiya">Гос. флаг</a>
+                    </div>
+                    <div class="infobox-symbol-item coat">
+                      <img src="assets/coat-of-arms.svg" alt="Герб Утюжьей империи">
+                      <a href="utyuzhya-imperiya.html#etimologiya">Герб</a>
+                    </div>
+                  </div>
+                </td>
+              </tr>
+              <tr><th colspan="2" class="infobox-header">Общие сведения</th></tr>
+              <tr>
+                <th class="infobox-label">Дата основания</th>
+                <td>1864 год <span style="color:var(--text-subtle);">(реорганизованы в 1928 году)</span></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Верховный главнокомандующий</th>
+                <td><a href="utyuzhya-imperiya.html#gosudarstvennoe-ustroystvo">Генеральный Термостат IV</a></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Подчинение</th>
+                <td>Министерство обороны / Император</td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Штаб-квартира</th>
+                <td><a href="utyuzhya-imperiya.html#miev">Миев</a> <span style="color:var(--text-subtle);">(в 2026 г. — полевая ставка в Ковецке и Харьеве)</span></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Численность</th>
+                <td>около <b>410 000</b> действующих единиц<sup class="reference"><a href="#cite_note-1">[1]</a></sup></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Призыв</th>
+                <td>Всеобщий для утюгов (18 месяцев); люди — только по контракту в технических частях (~4 %)</td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Военный бюджет</th>
+                <td>~3,4 % ВВП (2025)</td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Крупнейшие кампании</th>
+                <td>Десятилетняя чугунная война (до 1864), <a href="vosstanie-v-kovecke-i-ustyanske.html">Восстание в Ковецке и Устянске (2026)</a></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <!-- LEAD -->
+          <p>
+            <b>Вооружённые си́лы Утю́жьей импе́рии (ВС УИ)</b>, официально <b>Импера́торская а́рмия Утю́жьей импе́рии</b> — регулярная военная организация <a href="utyuzhya-imperiya.html">Утюжьей империи</a>, предназначенная для внешней обороны, защиты государственных границ и стратегического сдерживания. Является крупнейшей из трёх силовых опор государства (наряду с <a href="nacionalnaya-gvardiya-utyuzhey-imperii.html">Национальной гвардией</a> и <a href="miliciya-utyuzhey-imperii.html">Императорской милицией</a>), насчитывая около <b>410 000 действующих единиц</b><sup class="reference"><a href="#cite_note-1">[1]</a></sup>.
+          </p>
+          <p>
+            Специфика боевых действий в мире утюгов определяет уникальную структуру ВС УИ: рядом с <b>тяжёлыми чугунными бронедивизиями</b> и <b>паровой артиллерией высокого давления</b> критическую роль играют <b>инженерно-кабельные полки</b>, разворачивающие полевые линии электропитания в степи, а также наёмные человеческие специалисты-калибровщики (~4 % личного состава), обеспечивающие ремонт сложной оптики, терморегуляторов и шифровальной аппаратуры<sup class="reference"><a href="#cite_note-2">[2]</a></sup>.
+          </p>
+          <p>
+            В 2026 году Императорская армия впервые за десятилетия была в полном масштабе задействована во внутреннем конфликте — <a href="vosstanie-v-kovecke-i-ustyanske.html">Восстании в Ковецке и Устянске</a>, взяв Ковецк, вступив в бои с ополчениями либеральных областей, окончательно подавив Устянскую Народную Республику (УНР) и установив блокаду восставшего <a href="ravnaya-narodnaya-respublika.html">Миева</a>.
+          </p>
+
+          <!-- SECTION 1 -->
+          <h2 id="istoriya">История и военная доктрина <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <p>
+            Регулярная Императорская армия была учреждена в 1864 году императором Регулятором I на основе угольных дружин Великого Княжества Миевского после победы в Десятилетней чугунной войне. В эпоху <b>Великой электрификации</b> (1924—1938) Генеральный Термостат I перевёл армию с угля на электрические и паровые тяговые платформы, создав инженерно-кабельные части и единый Генеральный штаб<sup class="reference"><a href="#cite_note-1">[1]</a></sup>.
+          </p>
+          <p>
+            Официальной военной доктриной империи является <b>«вооружённый термонейтралитет»</b> — поддержание достаточного оборонного потенциала на случай «Конденсатных кризисов» с соседней <a href="#" class="new" data-page="Федерация Холодильников">Федерацией Холодильников</a> или конфликтов на южных рубежах. В мирное время Основной Устав строго ограничивал применение армии внутри страны (для внутренних задач существовали милиция и созданная в 2011 году Нацгвардия), однако масштабный восточный мятеж 2026 года вынудил Генерального Термостата IV ввести чрезвычайное положение и лично возглавить полевую армию.
+          </p>
+
+          <!-- SECTION 2 -->
+          <h2 id="struktura">Состав и рода войск <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+
+          <h3 id="bronedivizii">Тяжёлые чугунные бронедивизии <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h3>
+          <p>
+            Ударную основу сухопутных войск составляют <b>тяжёлые чугунные бронедивизии</b>. Они комплектуются наиболее массивными промышленными и литыми утюгами, оснащёнными утолщёнными стальными подошвами, противокоррозийными кожухами и высокоёмкими твердотельными аккумуляторами повышенного запаса хода. В бою бронедивизии способны проламывать рельсовые баррикады и выдерживать прямое попадание паровых гранат; их главной уязвимостью остаётся зависимость от периодической подзарядки в длительных степных маршах<sup class="reference"><a href="#cite_note-2">[2]</a></sup>.
+          </p>
+
+          <h3 id="artilleriya-i-kabeli">Паровая артиллерия и инженерно-кабельные полки <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h3>
+          <ul>
+            <li><b>Паровая артиллерия высокого давления:</b> самоходные и буксируемые орудия, стреляющие термическими и конденсатно-фугасными снарядами на дальность до 35 км. Именно трёхсуточная подготовка паровой артиллерии позволила в 2026 году сломить оборону ковецких промзон.</li>
+            <li><b>Инженерно-кабельные полки:</b> уникальная для мира утюгов ветвь тылового и боевого обеспечения. Полки прокладывают бронированные полевые электрокабели, разворачивают мобильные дизель- и турбогенераторы и возводят полевые подстанции «на колёсах», без которых крупная армейская группировка не может действовать вдали от городских ЛЭП более 72 часов.</li>
+          </ul>
+
+          <h3 id="vos-i-flot">Воздушно-отпаривательные силы и речной флот <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h3>
+          <p>
+            <b>Воздушно-отпаривательные силы (ВОС)</b> отвечают за воздушную разведку, ПВО стратегических энергоузлов, переброску десантных капсул и авиационную поддержку. В ходе расследования <a href="incident-v-gorenupole.html">Инцидента в Горенуполе</a> в 2026 году именно возможный несанкционированный сброс со стороны ВОС рассматривался Специальным трибуналом как одна из четырёх версий катастрофы (однако доказательств причастности имперской авиации найдено не было)<sup class="reference"><a href="#cite_note-3">[3]</a></sup>.
+          </p>
+          <p>
+            <b>Флот</b> представлен Речной флотилией на Снепре (базы в Миеве и Снепре) и Приморской эскадрой береговой обороны в Орессе, Талыне и Риве, оснащённой электроизолированными катерами с усиленной антикоррозийной защитой.
+          </p>
+
+          <div tabindex="0" role="region" aria-labelledby="army-branches-caption" class="table-wrapper">
+            <table class="wikitable sortable stackable">
+              <caption id="army-branches-caption">Структура и численность родов войск ВС Утюжьей империи (оценка на начало 2026 г.)</caption>
+              <thead>
+                <tr>
+                  <th data-sort="text">Род войск / служба</th>
+                  <th data-sort="number">Численность</th>
+                  <th data-sort="text">Основное оснащение</th>
+                  <th data-sort="text">Главные базы</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Тяжёлые чугунные бронедивизии</th>
+                  <td class="num" data-label="Численность">175 000</td>
+                  <td data-label="Оснащение">Усиленные подошвы, твердотельные батареи, штурмовые щиты</td>
+                  <td data-label="Базы">Велябинск, Харьев, Боронеж</td>
+                </tr>
+                <tr>
+                  <th scope="row">Паровая артиллерия и бронепоезда</th>
+                  <td class="num" data-label="Численность">72 000</td>
+                  <td data-label="Оснащение">Орудия высокого давления, термические снаряды, ЖД-платформы</td>
+                  <td data-label="Базы">Снепр, Назань, Мараганда</td>
+                </tr>
+                <tr>
+                  <th scope="row">Инженерно-кабельные полки</th>
+                  <td class="num" data-label="Численность">68 000</td>
+                  <td data-label="Оснащение">Мобильные подстанции, бронированные кабели, сапёрная техника</td>
+                  <td data-label="Базы">Томель, Тамара, Миев</td>
+                </tr>
+                <tr>
+                  <th scope="row">Воздушно-отпаривательные силы и ПВО</th>
+                  <td class="num" data-label="Численность">55 000</td>
+                  <td data-label="Оснащение">Парореактивные перехватчики, транспортные аппараты, РЛС</td>
+                  <td data-label="Базы">Харьев, Оресса, Бинск</td>
+                </tr>
+                <tr>
+                  <th scope="row">Военно-технические и тактильные службы</th>
+                  <td class="num" data-label="Численность">24 000</td>
+                  <td data-label="Оснащение">Полевые мастерские калибровки, оптико-шифровальные узлы</td>
+                  <td data-label="Базы">Все военные округа</td>
+                </tr>
+                <tr>
+                  <th scope="row">Флот и береговая оборона</th>
+                  <td class="num" data-label="Численность">16 000</td>
+                  <td data-label="Оснащение">Речные мониторы Снепра, приморские катера</td>
+                  <td data-label="Базы">Оресса, Рива, Талын</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- SECTION 3 -->
+          <h2 id="komplektovanie">Комплектование и роль людей <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <p>
+            Срочная служба в Императорской армии является всеобщей для всех технически исправных утюгов (срок службы — <b>18 месяцев</b>). Офицерский корпус формируется в Императорской Военной Академии Термодинамики и Высшем артиллерийском училище в Харьеве.
+          </p>
+          <p>
+            <b>Человеческое меньшинство (7 % населения)</b> освобождено от строевого призыва и не направляется в штурмовые части. Тем не менее около <b>16 000 людей (~4 % численности ВС)</b> служат по контракту в военно-ремонтных, оптико-калибровочных, картографических и шифровальных подразделениях: их <a href="utyuzhya-imperiya.html#chuvstvitelnost-ruk">чувствительность рук</a> незаменима для полевого ремонта биметаллических термостатов бронедивизий и настройки прицелов паровой артиллерии<sup class="reference"><a href="#cite_note-2">[2]</a></sup>.
+          </p>
+
+          <!-- SECTION 4 -->
+          <h2 id="okruga">Военные округа и военно-промышленный комплекс <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <p>
+            Территория 616 000 км² разделена на четыре военных округа: Центральный (Миев — Харьев), Западный (Ливов — Талын), Южный (Оресса — Снепр) и Восточный (Велябинск — Ковецк). Главные степные полигоны и испытательные центры расположены в <b>Марагандинской области</b>, а основное производство бронекорпусов и тяжёлого вооружения — на металлургических заводах <b>Велябинской</b> и <b>Харской</b> областей.
+          </p>
+
+          <!-- SECTION 5 -->
+          <h2 id="kampaniya-2026">Участие в событиях 2026 года <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <p>
+            Во время <a href="vosstanie-v-kovecke-i-ustyanske.html">Восстания в Ковецке и Устянске</a> 2026 года Императорская армия сыграла решающую роль на всех театрах военных действий<sup class="reference"><a href="#cite_note-4">[4]</a></sup>:
+          </p>
+          <ol>
+            <li><b>Ковецкая наступательная операция:</b> под личным командованием Генерального Термостата IV армия перерезала ЛЭП Семеровской области, провела артиллерийско-паровую подготовку и первой взяла Ковецк, ликвидировав «цеха утилизации» и КНР.</li>
+            <li><b>Марш на Миев и бои с ополчениями либеральных областей:</b> потрясённый событиями в столице Император увёл ударные дивизии на запад. После императорского запрета на создание областных ополчений части армии вступили в ожесточённые столкновения с ополчениями западных и южных областей.</li>
+            <li><b>Отражение наступления новой власти УНР и взятие Устянска:</b> после того как <a href="vosstanie-v-kovecke-i-ustyanske.html#blokada-mieva">либеральные области распустили ополчения</a>, армия перебросила резервы на восток, остановила контрнаступление новой власти УНР и <a href="vosstanie-v-kovecke-i-ustyanske.html#vzyatie-unr">окончательно взяла УНР</a>.</li>
+            <li><b>Блокада Миева:</b> совместно с Национальной гвардией армейские корпуса замкнули кольцо блокады вокруг <a href="ravnaya-narodnaya-respublika.html">Равной Народной Республики</a>, не предпринимая пока полномасштабного штурма жилых кварталов столицы.</li>
+          </ol>
+
+          <!-- SECTION 6 -->
+          <h2 id="sm-takzhe">См. также <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <ul>
+            <li><a href="utyuzhya-imperiya.html">Утюжья империя</a></li>
+            <li><a href="nacionalnaya-gvardiya-utyuzhey-imperii.html">Национальная гвардия Утюжьей империи</a></li>
+            <li><a href="miliciya-utyuzhey-imperii.html">Императорская милиция Утюжьей империи</a></li>
+            <li><a href="vosstanie-v-kovecke-i-ustyanske.html">Восстание в Ковецке и Устянске</a></li>
+            <li><a href="incident-v-gorenupole.html">Инцидент в Горенуполе</a></li>
+          </ul>
+
+          <!-- SECTION 7 -->
+          <h2 id="primechaniya">Примечания <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <div class="reflist">
+            <ol>
+              <li id="cite_note-1"><span class="reference-text"><i>Бронеподошвенный В. П.</i> Три опоры трона: Армия, Национальная гвардия и Милиция в системе безопасности Утюжьей империи. — Харьев: Военная мысль, 2021. — 304 с.</span></li>
+              <li id="cite_note-2"><span class="reference-text"><i>Военно-технический справочник Генерального штаба.</i> Организация инженерно-кабельного обеспечения и роль тактильных специалистов в ВС Утюжьей империи. — Миев, 2024.</span></li>
+              <li id="cite_note-3"><span class="reference-text"><i>Специальный следственный трибунал по делу о бомбардировке Горенуполя.</i> Итоговое определение № 01/Г-2026. — Талын — Миев, 2026.</span></li>
+              <li id="cite_note-4"><span class="reference-text"><i>Генеральный штаб Императорской армии.</i> Оперативные сводки кампании 2026 года: Ковецк, западные коммуникации, взятие УНР и блокада Миева. — Харьев, 2026.</span></li>
+            </ol>
+          </div>
+
+          <!-- NAVBOX -->
+          <div class="navbox" aria-label="Навигационный шаблон: Утюжья империя">
+            <div class="navbox-title">
+              <span><a href="utyuzhya-imperiya.html">Утюжья империя</a> — силовые структуры и общество</span>
+              <button type="button" class="navbox-toggle" aria-expanded="true">[скрыть]</button>
+            </div>
+            <table class="navbox-body">
+              <tbody>
+                <tr>
+                  <th>Силовые ведомства</th>
+                  <td>
+                    <span class="hlist-sep"><b>Вооружённые силы (Императорская армия)</b></span>
+                    <span class="hlist-sep"><a href="nacionalnaya-gvardiya-utyuzhey-imperii.html">Национальная гвардия</a></span>
+                    <span class="hlist-sep"><a href="miliciya-utyuzhey-imperii.html">Императорская милиция</a></span>
+                  </td>
+                </tr>
+                <tr>
+                  <th>Государство, вера и события</th>
+                  <td>
+                    <span class="hlist-sep"><a href="utyuzhya-imperiya.html">Утюжья империя</a></span>
+                    <span class="hlist-sep"><a href="religiya-i-kultura-utyuzhey-imperii.html">Религия и культура</a></span>
+                    <span class="hlist-sep"><a href="vosstanie-v-kovecke-i-ustyanske.html">Восстание 2026 года</a></span>
+                    <span class="hlist-sep"><a href="ravnaya-narodnaya-respublika.html">Равная Народная Республика</a></span>
+                    <span class="hlist-sep"><a href="incident-v-gorenupole.html">Инцидент в Горенуполе</a></span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="catlinks" aria-label="Категории">
+            <span><a href="#" class="new" data-page="Служебная:Категории">Категории</a>:</span>
+            <ul class="catlinks-list">
+              <li><a href="#" class="new" data-page="Категория:Вооружённые силы Утюжьей империи">Вооружённые силы Утюжьей империи</a></li>
+              <li><a href="#" class="new" data-page="Категория:Утюжья империя">Утюжья империя</a></li>
+              <li><a href="#" class="new" data-page="Категория:Военная история">Военная история</a></li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- TAB 2: TALK -->
+        <section class="wiki-tab-panel" data-wiki-panel="talk" aria-label="Обсуждение статьи">
+          <div class="ambox">
+            <span class="ambox-icon" aria-hidden="true">💬</span>
+            <div>Это страница обсуждения статьи <b>«Вооружённые силы Утюжьей империи»</b>.</div>
+          </div>
+          <div class="talk-thread">
+            <h3>Разграничение с Нацгвардией и Милицией</h3>
+            <p>Выделили подробную статью о регулярной Императорской армии (410 тыс. единиц), отделив её от Национальной гвардии (145 тыс.) и Милиции (230 тыс.), по которым созданы собственные обзорные статьи. <span class="talk-sig">— Участник:ТермоИсторик, 14:05, 18 декабря 2026 (UTC)</span></p>
+          </div>
+        </section>
+
+        <!-- TAB 3: SOURCE -->
+        <section class="wiki-tab-panel" data-wiki-panel="source" aria-label="Вики-код статьи">
+          <textarea class="wikitext-viewer" readonly aria-label="Исходный вики-код">{{Вооружённые силы
+| название     = Вооружённые силы Утюжьей империи
+| главнокомандующий = [[Генеральный Термостат IV]]
+| численность  = 410 000
+| призыв       = Всеобщий для утюгов (18 мес.)
+}}
+'''Вооружённые силы Утюжьей империи''' — регулярная армия [[Утюжья империя|Утюжьей империи]].
+[[Категория:Вооружённые силы Утюжьей империи]]</textarea>
+        </section>
+
+        <!-- TAB 4: HISTORY -->
+        <section class="wiki-tab-panel" data-wiki-panel="history" aria-label="История изменений">
+          <ul class="history-list">
+            <li><span>(тек. | пред.)</span> <strong>14:05, 18 декабря 2026</strong> <a href="#" class="new" data-page="Участник:ТермоИсторик">ТермоИсторик</a> <span class="hist-bytes-pos">(+16 420)</span> <span class="hist-comment">(создание развёрнутой статьи о ВС Утюжьей империи)</span></li>
+          </ul>
+        </section>
+      </main>
+
+      <!-- Right Sticky Sidebar -->
+      <aside class="vector-column-end" aria-label="Внешний вид">
+        <div class="vector-pinnable-header"><span class="vector-pinnable-header-label">Внешний вид</span></div>
+        <div class="appearance-group"><fieldset><legend>Текст</legend><label class="appearance-radio"><input type="radio" name="wiki-font-size" value="small"> Малый</label><label class="appearance-radio"><input type="radio" name="wiki-font-size" value="standard" checked> Стандартный</label><label class="appearance-radio"><input type="radio" name="wiki-font-size" value="large"> Большой</label></fieldset></div>
+        <div class="appearance-group"><fieldset><legend>Ширина</legend><label class="appearance-radio"><input type="radio" name="wiki-width" value="standard" checked> Стандартная</label><label class="appearance-radio"><input type="radio" name="wiki-width" value="wide"> Широкая</label></fieldset></div>
+        <div class="appearance-group"><fieldset><legend>Цвет</legend><label class="appearance-radio"><input type="radio" name="wiki-color" value="auto" checked> Автоматически</label><span class="appearance-system-hint" id="system-scheme-hint"></span><label class="appearance-radio"><input type="radio" name="wiki-color" value="light"> Светлая</label><label class="appearance-radio"><input type="radio" name="wiki-color" value="dark"> Тёмная</label></fieldset></div>
+      </aside>
+    </div>
+  </div>
+
+  <footer class="mw-footer-container">
+    <ul class="mw-footer-info">
+      <li>Эта страница в последний раз была отредактирована 18 декабря 2026 в 14:05.</li>
+      <li>Текст доступен по лицензии Creative Commons «С указанием авторства — С сохранением условий» (CC BY-SA 4.0).</li>
+    </ul>
+    <ul class="mw-footer-places">
+      <li><a href="index.html">Заглавная страница</a></li>
+      <li><a href="utyuzhya-imperiya.html">Утюжья империя</a></li>
+      <li><a href="nacionalnaya-gvardiya-utyuzhey-imperii.html">Национальная гвардия</a></li>
+      <li><a href="miliciya-utyuzhey-imperii.html">Императорская милиция</a></li>
+      <li><a href="javascript:window.print()">Версия для печати</a></li>
+    </ul>
+  </footer>
+  <script src="js/wiki.js" defer></script>
+</body>
+</html>
