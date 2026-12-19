@@ -951,6 +951,186 @@
     a.addEventListener('click', closeDrawers);
   });
 
+  /* =========================================================================
+     9. Wikipedia Media Viewer (Native <dialog> Lightbox for Illustrations)
+     ========================================================================= */
+  const mediaImages = Array.from(
+    document.querySelectorAll('figure.thumb img, .infobox img, .mp-thumb-float img')
+  ).filter((img) => {
+    const src = img.getAttribute('src') || '';
+    return src && !src.includes('wiki-globe.svg');
+  });
+
+  if (mediaImages.length > 0) {
+    const getImageMeta = (img) => {
+      const fig = img.closest('figure.thumb');
+      const infoboxCell = img.closest('td');
+      const symbolItem = img.closest('.infobox-symbol-item');
+      const mpBox = img.closest('.mp-thumb-float');
+
+      let caption = '';
+      if (fig) {
+        caption = fig.querySelector('figcaption')?.textContent?.trim() || '';
+      } else if (symbolItem) {
+        caption = symbolItem.querySelector('a, span')?.textContent?.trim() || '';
+      } else if (infoboxCell) {
+        caption = infoboxCell.querySelector('.infobox-caption')?.textContent?.trim() || '';
+      } else if (mpBox) {
+        caption = mpBox.querySelector('.mp-thumb-caption, figcaption')?.textContent?.trim() || '';
+      }
+
+      const alt = img.getAttribute('alt')?.trim() || '';
+      const src = img.getAttribute('src') || '';
+      const fileName = src.split('/').pop() || src;
+
+      return {
+        src,
+        alt: alt || caption || fileName,
+        title: alt || fileName,
+        caption: caption || alt || '',
+        fileName
+      };
+    };
+
+    const items = mediaImages.map(getImageMeta);
+    let currentIndex = 0;
+
+    const mvDialog = document.createElement('dialog');
+    mvDialog.className = 'mw-mediaviewer';
+    mvDialog.setAttribute('closedby', 'any');
+    mvDialog.setAttribute('aria-labelledby', 'mw-mv-title');
+    mvDialog.innerHTML = `
+      <div class="mw-mv-header">
+        <div class="mw-mv-heading">
+          <h1 id="mw-mv-title" class="mw-mv-title">Изображение</h1>
+          <span class="mw-mv-counter" id="mw-mv-counter"></span>
+        </div>
+        <div class="mw-mv-actions">
+          <button type="button" class="mw-mv-btn" id="mw-mv-zoom" title="Увеличить / вписать">
+            <span aria-hidden="true">＋</span> <span class="mw-mv-btn-label">Масштаб</span>
+          </button>
+          <a class="mw-mv-btn" id="mw-mv-original" target="_blank" rel="noopener" title="Открыть исходный файл в новой вкладке">
+            <span aria-hidden="true">↗</span> <span class="mw-mv-btn-label">Оригинал</span>
+          </a>
+          <button type="button" class="mw-mv-btn mw-mv-btn--close" id="mw-mv-close" aria-label="Закрыть просмотр" autofocus>×</button>
+        </div>
+      </div>
+      <div class="mw-mv-stage" id="mw-mv-stage">
+        <button type="button" class="mw-mv-nav mw-mv-nav--prev" id="mw-mv-prev" aria-label="Предыдущее изображение">‹</button>
+        <div class="mw-mv-canvas">
+          <img class="mw-mv-img" id="mw-mv-img" alt="">
+        </div>
+        <button type="button" class="mw-mv-nav mw-mv-nav--next" id="mw-mv-next" aria-label="Следующее изображение">›</button>
+      </div>
+      <div class="mw-mv-footer">
+        <p class="mw-mv-caption" id="mw-mv-caption"></p>
+        <p class="mw-mv-filename" id="mw-mv-filename"></p>
+      </div>
+    `;
+    document.body.appendChild(mvDialog);
+
+    const mvImg = mvDialog.querySelector('#mw-mv-img');
+    const mvTitle = mvDialog.querySelector('#mw-mv-title');
+    const mvCounter = mvDialog.querySelector('#mw-mv-counter');
+    const mvCaption = mvDialog.querySelector('#mw-mv-caption');
+    const mvFilename = mvDialog.querySelector('#mw-mv-filename');
+    const mvOriginal = mvDialog.querySelector('#mw-mv-original');
+    const mvZoom = mvDialog.querySelector('#mw-mv-zoom');
+    const mvPrev = mvDialog.querySelector('#mw-mv-prev');
+    const mvNext = mvDialog.querySelector('#mw-mv-next');
+    const mvClose = mvDialog.querySelector('#mw-mv-close');
+    const mvStage = mvDialog.querySelector('#mw-mv-stage');
+
+    function setZoom(zoomed) {
+      mvDialog.classList.toggle('is-zoomed', zoomed);
+      mvZoom.innerHTML = zoomed
+        ? '<span aria-hidden="true">－</span> <span class="mw-mv-btn-label">Вписать</span>'
+        : '<span aria-hidden="true">＋</span> <span class="mw-mv-btn-label">Масштаб</span>';
+      mvZoom.setAttribute('aria-pressed', String(zoomed));
+      if (mvStage) {
+        mvStage.scrollTop = 0;
+        mvStage.scrollLeft = 0;
+      }
+    }
+
+    function renderMediaItem(idx) {
+      currentIndex = (idx + items.length) % items.length;
+      const item = items[currentIndex];
+      setZoom(false);
+      mvImg.src = item.src;
+      mvImg.alt = item.alt;
+      mvTitle.textContent = item.title;
+      mvCaption.textContent = item.caption;
+      mvFilename.textContent = `Файл: ${item.fileName}`;
+      mvOriginal.href = item.src;
+      mvCounter.textContent = items.length > 1 ? `${currentIndex + 1} / ${items.length}` : '';
+      mvPrev.hidden = items.length <= 1;
+      mvNext.hidden = items.length <= 1;
+    }
+
+    function openMediaViewer(idx) {
+      renderMediaItem(idx);
+      if (typeof mvDialog.showModal === 'function') {
+        mvDialog.showModal();
+      }
+    }
+
+    mediaImages.forEach((img, idx) => {
+      img.classList.add('mw-mv-trigger');
+      img.setAttribute('tabindex', '0');
+      img.setAttribute('role', 'button');
+      img.setAttribute('aria-label', `Увеличить изображение: ${items[idx].title}`);
+      img.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        openMediaViewer(idx);
+      });
+      img.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openMediaViewer(idx);
+        }
+      });
+    });
+
+    mvClose.addEventListener('click', () => mvDialog.close());
+    mvPrev.addEventListener('click', () => renderMediaItem(currentIndex - 1));
+    mvNext.addEventListener('click', () => renderMediaItem(currentIndex + 1));
+    mvZoom.addEventListener('click', () => setZoom(!mvDialog.classList.contains('is-zoomed')));
+    mvImg.addEventListener('click', () => setZoom(!mvDialog.classList.contains('is-zoomed')));
+
+    mvDialog.addEventListener('keydown', (e) => {
+      if (items.length <= 1) return;
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        renderMediaItem(currentIndex - 1);
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        renderMediaItem(currentIndex + 1);
+      }
+    });
+
+    mvDialog.addEventListener('close', () => {
+      mvDialog.returnValue = '';
+      setZoom(false);
+    });
+
+    // Mandatory fallback for browsers without native <dialog closedby="any">
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      const isOutside = (e) => {
+        const r = mvDialog.getBoundingClientRect();
+        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+      };
+      let pressedOutside = false;
+      mvDialog.addEventListener('pointerdown', (e) => {
+        pressedOutside = isOutside(e);
+      });
+      mvDialog.addEventListener('pointerup', (e) => {
+        if (pressedOutside && isOutside(e)) mvDialog.close();
+      });
+    }
+  }
+
   function escapeHtml(str) {
     return String(str)
       .replace(/&/g, '&amp;')
