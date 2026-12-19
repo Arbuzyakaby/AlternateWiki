@@ -1167,6 +1167,11 @@ table.wikitable.sortable thead th[aria-sort="descending"]::after {
 
 /* Container-query stacked table layout for narrow viewports */
 @container (width < 560px) {
+  table.wikitable.stackable {
+    border: none;
+    background: transparent;
+  }
+
   table.wikitable.stackable,
   table.wikitable.stackable thead,
   table.wikitable.stackable tbody,
@@ -1175,6 +1180,7 @@ table.wikitable.sortable thead th[aria-sort="descending"]::after {
   table.wikitable.stackable td {
     display: block;
     width: 100%;
+    box-sizing: border-box;
   }
 
   table.wikitable.stackable thead {
@@ -1184,28 +1190,43 @@ table.wikitable.sortable thead th[aria-sort="descending"]::after {
   table.wikitable.stackable tr {
     margin-bottom: 0.75rem;
     border: 1px solid var(--border-base);
+    border-radius: 2px;
     background: var(--bg-page);
+    overflow: hidden;
+  }
+
+  table.wikitable.stackable tbody tr:last-child {
+    margin-bottom: 0;
   }
 
   table.wikitable.stackable tbody th[scope="row"] {
     background: var(--bg-subtle);
     border-bottom: 1px solid var(--border-base);
     border-right: none;
+    font-weight: 700;
+    padding: 0.45rem 0.65rem;
   }
 
   table.wikitable.stackable td {
+    display: block;
     border-right: none;
+    border-bottom: 1px solid var(--border-subtle);
+    padding: 0.45rem 0.65rem;
     text-align: left !important;
-    display: flex;
-    justify-content: space-between;
-    gap: 0.75rem;
+    overflow-wrap: break-word;
+  }
+
+  table.wikitable.stackable tbody tr td:last-child {
+    border-bottom: none;
   }
 
   table.wikitable.stackable td::before {
-    content: attr(data-label) ": ";
+    content: attr(data-label);
+    display: block;
+    font-size: 0.72rem;
     font-weight: 700;
     color: var(--text-subtle);
-    flex-shrink: 0;
+    margin-bottom: 0.15rem;
   }
 }
 
