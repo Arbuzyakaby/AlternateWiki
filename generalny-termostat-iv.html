@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem('color-scheme') ?? 'light dark';
+    } catch (e) {}
+  </script>
+  <title>Генеральный Термостат IV — Википедия</title>
+  <link rel="icon" type="image/svg+xml" href="assets/wiki-globe.svg">
+  <link rel="stylesheet" href="css/wiki.css">
+</head>
+<body>
+  <a class="mw-jump-link" href="#content">Перейти к содержимому</a>
+  <div id="mobile-drawer-backdrop" class="mobile-drawer-backdrop" aria-hidden="true"></div>
+
+  <!-- Vector 2022 Top Header -->
+  <div class="vector-header-container">
+    <header class="vector-header">
+      <div class="vector-header-start">
+        <button type="button" class="vector-icon-btn" id="toggle-left-menu" aria-label="Содержание и меню" title="Содержание и меню">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path d="M1 3v2h18V3zm0 8h18V9H1zm0 6h18v-2H1z"/>
+          </svg>
+        </button>
+        <a href="index.html" class="mw-logo">
+          <img class="mw-logo-icon" src="assets/wiki-globe.svg" alt="" width="46" height="46">
+          <span class="mw-logo-container">
+            <span class="mw-logo-wordmark">ВИКИПЕДИЯ</span>
+            <span class="mw-logo-tagline">Свободная энциклопедия</span>
+          </span>
+        </a>
+      </div>
+
+      <div class="vector-header-end">
+        <div class="vector-search-box" role="search">
+          <form class="vector-search-form" id="wiki-search-form" autocomplete="off">
+            <div class="vector-search-input-wrap">
+              <svg class="vector-search-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path d="M12.2 13.6a7 7 0 1 1 1.4-1.4l5.4 5.4-1.4 1.4-5.4-5.4zM8 13a5 5 0 1 0 0-10 5 5 0 0 0 0 10z"/>
+              </svg>
+              <input type="search" id="wiki-search-input" class="vector-search-input" placeholder="Искать в Википедии" aria-label="Искать в Википедии">
+            </div>
+            <button type="submit" class="vector-search-btn">Найти</button>
+          </form>
+          <ul class="vector-search-results" id="wiki-search-results" role="listbox" aria-label="Подсказки поиска"></ul>
+        </div>
+
+        <nav class="vector-user-links" aria-label="Персональные инструменты">
+          <a href="index.html">Заглавная</a>
+          <a href="utyuzhya-imperiya.html">Утюжья империя</a>
+          <a href="politicheskiy-krizis-2029-goda.html">Кризис 2029</a>
+          <button type="button" class="vector-icon-btn" id="toggle-appearance-menu" aria-label="Внешний вид" title="Внешний вид">
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path d="M10 2a8 8 0 1 0 0 16V2zM0 10a10 10 0 1 1 20 0 10 10 0 0 1-20 0z"/>
+            </svg>
+          </button>
+        </nav>
+      </div>
+    </header>
+  </div>
+
+  <!-- 3-Column Vector 2022 Container -->
+  <div class="mw-page-container">
+    <div class="mw-page-container-inner">
+      <aside class="vector-column-start" aria-label="Содержание статьи">
+        <div class="vector-pinnable-header">
+          <span class="vector-pinnable-header-label">Содержание</span>
+          <a href="index.html" class="vector-pinnable-btn" style="text-decoration:none;">Главная</a>
+        </div>
+        <nav aria-label="Оглавление">
+          <ul class="vector-toc-list">
+            <li class="vector-toc-list-item"><a class="vector-toc-link active" href="#top">Начало</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#proishozhdenie">1 Происхождение и вступление на престол</a></li>
+            <li class="vector-toc-list-item">
+              <a class="vector-toc-link" href="#umerenny-nagrev">2 «Курс на умеренный нагрев» (2008—2025)</a>
+              <ul class="vector-toc-sublist">
+                <li><a class="vector-toc-link" href="#sozdanie-ing">2.1 Создание Национальной гвардии (2011)</a></li>
+                <li><a class="vector-toc-link" href="#borba-so-skladkoy">2.2 Борьба со «Складкой» и рост напряжённости</a></li>
+              </ul>
+            </li>
+            <li class="vector-toc-list-item">
+              <a class="vector-toc-link" href="#kampaniya-2026">3 Гражданский кризис 2026 года</a>
+              <ul class="vector-toc-sublist">
+                <li><a class="vector-toc-link" href="#termoukaz-114">3.1 Термоуказ № 114-Ч и взятие Ковецка</a></li>
+                <li><a class="vector-toc-link" href="#reskript-i-shturm">3.2 Устянск, Второй штурм Миева и рескрипт о дуумвирате</a></li>
+              </ul>
+            </li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#holodnaya-stabilizaciya">4 «Холодная стабилизация» (2027—2029)</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#gibel-i-pohorony">5 Гибель, похороны и крушение империи</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#hronologiya">6 Хронология правления</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#ocenki">7 Оценки и наследие</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#sm-takzhe">8 См. также</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#primechaniya">9 Примечания</a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <main id="content" class="mw-content-container">
+        <div id="top" class="mw-body-header">
+          <h1 class="mw-first-heading">
+            Генеральный Термостат IV
+            <span class="featured-star" title="Избранная статья этой Википедии" aria-label="Избранная статья">★</span>
+          </h1>
+          <button type="button" class="vector-lang-btn" title="Доступна на русском языке">
+            <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path d="M10 0a10 10 0 1 0 10 10A10 10 0 0 0 10 0zm6.93 6h-2.95a15.65 15.65 0 0 0-1.38-3.56A8.03 8.03 0 0 1 16.93 6zM10 2.04c.83 1.2 1.48 2.53 1.91 3.96H8.09c.43-1.43 1.08-2.76 1.91-3.96zM2.26 12A8.1 8.1 0 0 1 2 10c0-.69.09-1.36.26-2h3.38a16.4 16.4 0 0 0-.14 2c0 .68.05 1.35.14 2H2.26zm.81 2h2.95a15.65 15.65 0 0 0 1.38 3.56A8.03 8.03 0 0 1 3.07 14zm2.95-8H3.07a8.03 8.03 0 0 1 4.33-3.56A15.65 15.65 0 0 0 6.02 6zM10 17.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM12.34 12H7.66a14.4 14.4 0 0 1-.16-2c0-.69.06-1.36.16-2h4.68c.1.64.16 1.31.16 2s-.06 1.36-.16 2zm.25 5.56A15.65 15.65 0 0 0 13.98 14h2.95a8.03 8.03 0 0 1-4.34 3.56zM14.36 12c.09-.65.14-1.32.14-2s-.05-1.35-.14-2h3.38c.17.64.26 1.31.26 2s-.09 1.36-.26 2h-3.38z"/>
+            </svg>
+            <span>1 язык</span>
+          </button>
+        </div>
+
+        <div class="vector-page-toolbar" aria-label="Инструменты страницы">
+          <ul class="vector-tab-list">
+            <li class="vector-tab-item selected"><button type="button" data-wiki-tab="article">Статья</button></li>
+            <li class="vector-tab-item"><button type="button" data-wiki-tab="talk">Обсуждение</button></li>
+          </ul>
+          <ul class="vector-tab-list">
+            <li class="vector-tab-item selected"><button type="button" data-wiki-tab="read">Читать</button></li>
+            <li class="vector-tab-item"><button type="button" data-wiki-tab="source">Править код</button></li>
+            <li class="vector-tab-item"><button type="button" data-wiki-tab="history">История</button></li>
+          </ul>
+        </div>
+
+        <div id="siteSub">Материал из Википедии — свободной энциклопедии</div>
+
+        <article class="mw-parser-output wiki-tab-panel active" data-wiki-panel="article">
+          <div class="hatnote">
+            Об обстоятельствах гибели монарха см. <a href="smert-generalnogo-termostata-iv.html">Смерть Генерального Термостата IV</a>. О последовавшем крушении монархии см. <a href="politicheskiy-krizis-2029-goda.html">Политический кризис 2029 года</a>.
+          </div>
+
+          <!-- INFOBOX -->
+          <table class="infobox" aria-label="Карточка монарха: Генеральный Термостат IV">
+            <tbody>
+              <tr>
+                <th colspan="2" class="infobox-above">
+                  Генеральный Термостат IV
+                  <span class="infobox-subtitle">Последний император Утюжьей империи</span>
+                </th>
+              </tr>
+              <tr>
+                <td colspan="2" class="infobox-map">
+                  <img src="assets/generalny-termostat-iv.svg" alt="Стилизованный парадный портрет Генерального Термостата IV">
+                  <div class="infobox-caption">Парадный образ Генерального Термостата IV (хромированно-чугунный паровой корпус)</div>
+                </td>
+              </tr>
+              <tr><th colspan="2" class="infobox-header">Император Утюжьей империи</th></tr>
+              <tr>
+                <th class="infobox-label">Правление</th>
+                <td><b>май 2008 — 3 марта 2029 года</b><br><span style="color:var(--text-subtle);">(почти 21 год)</span><sup class="reference"><a href="#cite_note-1">[1]</a></sup></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Предшественник</th>
+                <td><a href="#" class="new" data-page="Генеральный Термостат III">Генеральный Термостат III</a></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Преемник</th>
+                <td><i>Титул упразднён</i> <span style="color:var(--text-subtle);">(11 марта 2029 учреждена Республика; первый президент — Д. С. Александровский)</span></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Династия</th>
+                <td>Династия Термостатов</td>
+              </tr>
+              <tr><th colspan="2" class="infobox-header">Биографические сведения</th></tr>
+              <tr>
+                <th class="infobox-label">Дата смерти</th>
+                <td><b>3 марта 2029 года</b> <span style="color:var(--text-subtle);">(08:42, Миев)</span><sup class="reference"><a href="#cite_note-2">[2]</a></sup></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Место смерти</th>
+                <td>Верхний дворцовый пруд, Императорский парк, <a href="utyuzhya-imperiya.html#miev">Миев</a></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Причина смерти</th>
+                <td>Падение в пруд и короткое замыкание контактов главного терморегулятора</td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Погребение</th>
+                <td>Усыпальница династии Термостатов, Миевская лавра <span style="color:var(--text-subtle);">(6 марта 2029)</span></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Политический курс</th>
+                <td><i>«Курс на умеренный нагрев»</i>; после 2026 г. — <i>«холодная стабилизация»</i></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Религия</th>
+                <td><a href="protoutyug.html">Вера в Протоутюга</a> (миевская ортодоксия)</td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Учреждения</th>
+                <td><a href="nacionalnaya-gvardiya-utyuzhey-imperii.html">Императорская национальная гвардия</a> (2011)</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <!-- LEAD -->
+          <p>
+            <b>Генера́льный Термоста́т IV</b> (вступил на престол в мае 2008 года — погиб 3 марта 2029 года) — последний император бывшей <a href="utyuzhya-imperiya.html">Утюжьей империи</a> и верховный главнокомандующий <a href="vooruzhennye-sily-utyuzhey-imperii.html">Императорской армии</a>, четвёртый и последний монарх династии Термостатов<sup class="reference"><a href="#cite_note-1">[1]</a></sup>. Почти двадцать один год он удерживал хрупкое равновесие между шестью либеральными западными областями, умеренным центром и шестью режимными промышленными областями востока под лозунгом <i>«Курса на умеренный нагрев»</i>.
+          </p>
+          <p>
+            Его эпоха ознаменовалась созданием лично подчинённой монарху <a href="nacionalnaya-gvardiya-utyuzhey-imperii.html">Императорской национальной гвардии</a> (2011), многолетней войной против подпольной террористической организации <a href="skladka.html">«Складка»</a> (фактически прекратившей существование к 2028 году), жестоким гражданским кризисом <a href="vosstanie-v-kovecke-i-ustyanske.html">2026 года</a> — включая взятие Ковецка, Устянска и <a href="vtoroy-shturm-mieva.html">Второй штурм Миева</a>, — а также последовавшей <i>«холодной стабилизацией»</i> 2027—2029 годов.
+          </p>
+          <p>
+            Нежелание монарха назначать официального преемника и модернизировать собственный старый корпус обернулись катастрофой: утром <b>3 марта 2029 года</b> он поскользнулся на обледенелой пристани Верхнего дворцового пруда и <a href="smert-generalnogo-termostata-iv.html">погиб от короткого замыкания контактов</a><sup class="reference"><a href="#cite_note-2">[2]</a></sup>. Всего через восемь дней, <b>11 марта 2029 года</b>, в разгар <a href="politicheskiy-krizis-2029-goda.html">политического кризиса</a> Верховный совет принял закон о прекращении существования Утюжьей империи и учреждении <b>Республики</b>.
+          </p>
+
+          <!-- SECTION 1 -->
+          <h2 id="proishozhdenie">Происхождение и вступление на престол <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <p>
+            Генеральный Термостат IV принадлежал к классическому поколению тяжёлых <b>хромированно-чугунных паровых монархов середины XX века</b><sup class="reference"><a href="#cite_note-2">[2]</a></sup>. От своих более поздних преемников по индустриальной моде он отличался массивной конструкцией подошвы, классическим биметаллическим узлом и принципиальной приверженностью династическим стандартам сборки: даже в 2020-е годы император категорически отказывался от полной герметизации корпуса по современным нормам, считая это «разрывом с металлом предков».
+          </p>
+          <p>
+            В мае 2008 года, после окончания правления <a href="#" class="new" data-page="Генеральный Термостат III">Генерального Термостата III</a>, он взошёл на престол в Миеве. Страна, которую он унаследовал, оставалась экономически мощной индустриально-энергетической державой (с ВВП по ППС, достигшим к 2025 году $1,42 трлн), но уже испытывала нарастающий разлом между либеральным западом (Миев, Ливов, Оресса, Бинск, Талын, Рива) и жёсткими пропускными режимами восточного пояса (Ковецк, Устянск, Семерово, Велябинск, Мараганда, Тагадан).
+          </p>
+
+          <!-- SECTION 2 -->
+          <h2 id="umerenny-nagrev">«Курс на умеренный нагрев» (2008—2025) <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <p>
+            Официальной политической доктриной первого десятилетия правления стал <b>«Курс на умеренный нагрев»</b> — попытка постоянного лавирования между двумя влиятельными лагерями<sup class="reference"><a href="#cite_note-1">[1]</a></sup>:
+          </p>
+          <ul>
+            <li><b>Западные и южные технократы-реформаторы</b> (Миев, Оресса, Ливов, Талын), требовавшие смягчения видовых ограничений для человеческого меньшинства (7 % населения), защиты «тактильного фонда» в духе <a href="vikiteka.html#taktilny-pakt">«Тактильного пакта» 1973 года</a> и модернизации экономики.</li>
+            <li><b>Консервативная чугунно-промышленная элита востока</b> (Ковецк, Устянск, Велябинск), опиравшаяся на дешёвый поднадзорный труд, «температурные пропуска» и опасавшаяся потери региональной автономии.</li>
+          </ul>
+          <p>
+            Опираясь на риторику <a href="protoutyug.html#triada">канона Протоутюга</a> («Пар, Мера и Гладь»), император годами избегал радикальных шагов: он не отменял восточную сегрегацию, но и не позволял консерваторам распространить её на западные или умеренные области. На протяжении 2008—2025 годов такая политика обеспечивала внешнюю стабильность, однако консервировала внутренние конфликты.
+          </p>
+
+          <h3 id="sozdanie-ing">Создание Национальной гвардии (2011) <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h3>
+          <p>
+            Главной институциональной реформой Генерального Термостата IV стало создание в <b>2011 году</b> <a href="nacionalnaya-gvardiya-utyuzhey-imperii.html"><b>Императорской национальной гвардии (ИНГ)</b></a><sup class="reference"><a href="#cite_note-3">[3]</a></sup>. Стремясь получить абсолютно верный трону силовой инструмент, не зависящий от региональных губернаторов, министерской бюрократии и <a href="utyuzhya-imperiya.html#verhovny-sovet">Верховного совета</a>, монарх объединил разрозненные внутренние войска, дворцовую стражу и охрану магистральных электростанций в единый 145-тысячный корпус.
+          </p>
+          <p>
+            Гвардейцы приносили <b>личную присягу Императору</b>, получали повышенное энергетическое довольствие и комплектовались исключительно утюгами (0 % людей). В кризисные годы именно 1-я Миевская и 4-я Ковецкая оперативные бригады стали главной опорой единоличной власти монарха, что одновременно вызывало резкую критику со стороны «Лиги живых рук», западной прессы и либерального крыла парламента.
+          </p>
+
+          <h3 id="borba-so-skladkoy">Борьба со «Складкой» и рост напряжённости <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h3>
+          <p>
+            После подавления мирного марша рабочих-людей в Устянске в 2016 году на востоке возникла радикальная подпольная организация <a href="skladka.html"><b>«Складка»</b></a> во главе с Игорем Заломовым. 19 ноября 2017 года она была официально запрещена Верховной Коллегией Выравнивания. В 2022—2025 годах, на фоне серии диверсий на электроподстанциях (включая взрыв «Ковецк-Восточной» в 2023 году) и попытки подрыва гвардейского бронепоезда на перегоне Устянск — Семерово (2025), Генеральный Термостат IV существенно расширил полномочия Нацгвардии и восточных управлений <a href="miliciya-utyuzhey-imperii.html">милиции</a><sup class="reference"><a href="#cite_note-3">[3]</a></sup>.
+          </p>
+
+          <!-- SECTION 3 -->
+          <h2 id="kampaniya-2026">Гражданский кризис 2026 года <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <p>
+            Кульминацией правления Генерального Термостата IV стал <a href="vosstanie-v-kovecke-i-ustyanske.html">гражданский кризис 2026 года</a> — самый тяжёлый внутренний конфликт в истории империи со времён Десятилетней чугунной войны. Примечательно, что в нём монарх оказался вынужден сражаться <b>на два противоположных фронта</b>: сначала против ультраконсервативных восточных сепаратистов, поправших «Тактильный пакт» и канон Протоутюга, а затем — против провозгласившей себя в столице <a href="ravnaya-narodnaya-respublika.html">Равной Народной Республики (РНР)</a>.
+          </p>
+
+          <h3 id="termoukaz-114">Термоуказ № 114-Ч и взятие Ковецка <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h3>
+          <p>
+            Получив весной 2026 года сведения о создании в Ковецкой и Устянской областях самочинных «цехов утилизации» для бесконтрольного истребления людей, Генеральный Термостат IV воспринял это как государственную измену и «ересь перекала». Император подписал секретный <a href="vikiteka.html#termoukaz-ceha"><b>Термоуказ № 114-Ч</b></a>, предписав закрыть и взорвать «цеха утилизации» и ликвидировать их организаторов на месте без права на помилование<sup class="reference"><a href="#cite_note-4">[4]</a></sup>.
+          </p>
+          <p>
+            В ответ местные элиты провозгласили Ковецкую (КНР) и Устянскую (УНР) народные республики. Впервые за десятилетия император лично встал во главе полевой армии: перерезав ЛЭП Семеровской области, войска под его командованием провели артиллерийско-паровую подготовку и <b>первыми взяли Ковецк</b>, разрушив «цеха утилизации». Однако именно в полевой ставке под Ковецком монарх столкнулся сразу с двумя потрясениями: загадочным <a href="incident-v-gorenupole.html">сбросом кислородной бомбы на Горенуполь</a> (чьего виновника не смог установить даже суд) и провозглашением РНР в оставшемся без армии Миеве.
+          </p>
+
+          <h3 id="reskript-i-shturm">Устянск, Второй штурм Миева и рескрипт о дуумвирате <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h3>
+          <p>
+            После того как в Миеве произошёл расстрел 214 из 360 депутатов Верховного совета и либеральные области распустили собственные ополчения, Генеральный Термостат IV получил свободу рук на востоке: армия остановила наступление хунты Степана Шлакова, взяла Устянск и окончательно ликвидировала УНР.
+          </p>
+          <p>
+            <b>18 ноября 2026 года</b> император выступил с <a href="vikiteka.html#obraschenie-18-noyabrya">последним мирным радиообращением к миевлянам</a>, предложив им сложить оружие, переехать в освобождённый Устянск и создать там свой «филиал РНР» с гарантиями безопасности (дав 48 часов на ответ). После того как многотысячный митинг на Большой Гладильной площади отверг переселение, 20 ноября начались бомбардировки, а <b>3—26 декабря 2026 года</b> был проведён <a href="vtoroy-shturm-mieva.html"><b>Второй штурм Миева</b></a>.
+          </p>
+          <p>
+            В ходе штурма Генеральный Термостат IV продемонстрировал редкое политическое маневрирование: <b>4 декабря 2026 года</b>, когда в здании Министерства культуры Империи были обнаружены лидеры дуумвирата РНР (Виктор Нагревин и Аркадий Ладонев), император вместо казни издал <a href="vikiteka.html#reskript-duumvirat"><b>Высочайший рескрипт</b></a> — <b>наградил обоих орденами За Мужество</b> (за разгром «Складки» и спасение архивов), но одновременно <b>пожизненно выслал их за пределы империи</b><sup class="reference"><a href="#cite_note-5">[5]</a></sup>. После падения цитадели СИЗО—ГУВД (26 декабря) монарх провёл в столице торжественный военный парад и реабилитировал начальника милиции Миева <b>Дениса Александровского</b>, сдавшего Снепрскую ГЭС без боя ради вывода более 68 000 мирных жителей севера города.
+          </p>
+
+          <!-- SECTION 4 -->
+          <h2 id="holodnaya-stabilizaciya">«Холодная стабилизация» (2027—2029) <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <p>
+            Победный парад конца декабря 2026 года стал высшей точкой формальной централизации власти Генерального Термостата IV, однако последние два года его жизни вошли в историю как эпоха <b>«холодной стабилизации»</b> — усталого, хрупкого покоя перед крахом<sup class="reference"><a href="#cite_note-1">[1]</a></sup>:
+          </p>
+          <ul>
+            <li><b>Восстановление и «шрамы декабря» (2027):</b> инфраструктура <a href="snepr-reka.html">Снепрской ГЭС</a> и магистральные ЛЭП были восстановлены быстро, но ремонт сотен исторических фасадов в центре Миева затянулся из-за нехватки бюджета.</li>
+            <li><b>Парламентская уступка (весна 2028):</b> после реконструкции пострадавшего от белого фосфора здания Верховного совета император санкционировал довыборы. В новый созыв прошло значительно больше реформаторов и представителей человеческого меньшинства из западных областей — хотя доступ в сам Императорский дворец для людей по-прежнему оставался закрыт.</li>
+            <li><b>Окончательный спад подполья (2028):</b> к этому времени обезглавленная и лишённая поддержки среди горожан <a href="skladka.html">«Складка»</a> фактически прекратила существование как действующая организация, сняв одну из главных угроз предыдущего десятилетия.</li>
+            <li><b>Паралич преемственности (конец 2028 — начало 2029):</b> стареющий монарх сознательно <b>не назначал официального преемника</b>, опасаясь появления конкурирующего центра власти среди восточных литейных баронов, дворцовой знати или кабинета Станислава Паровского. В результате фактическую страховку на случай кризиса начали кулуарно обсуждать <i>негласные элиты</i>.</li>
+          </ul>
+          <p>
+            К зиме 2028/2029 года ухудшилось и техническое состояние самого императора: придворные мастера фиксировали скачки сопротивления на контактной группе и износ резино-керамических уплотнителей нижней крышки корпуса. Плановая замена уплотнителей была назначена на <b>середину марта 2029 года</b> — примерно через две недели после роковой прогулки<sup class="reference"><a href="#cite_note-2">[2]</a></sup>.
+          </p>
+
+          <!-- SECTION 5 -->
+          <h2 id="gibel-i-pohorony">Гибель, похороны и крушение империи <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <div class="hatnote">
+            Подробно: <a href="smert-generalnogo-termostata-iv.html">Смерть Генерального Термостата IV</a> и <a href="politicheskiy-krizis-2029-goda.html">Политический кризис 2029 года</a>.
+          </div>
+          <p>
+            Вопреки требованиям командиров 1-й Миевской бригады ИНГ, император после 2026 года вновь велел охране на утренних прогулках держаться на дистанции не ближе ста метров — <i>«чтобы не мешать утреннему сбросу пара и размышлениям»</i><sup class="reference"><a href="#cite_note-2">[2]</a></sup>.
+          </p>
+          <p>
+            Утром <b>3 марта 2029 года</b>, во время оттепели (+3 °C), Генеральный Термостат IV вышел к малой каменной пристани Верхнего дворцового пруда, где ограждение было временно снято для реставрации. В <b>08:41</b> тяжёлая подошва императора потеряла сцепление на обледенелом граните, и он сорвался в воду глубиной 1,8 м. Попадание богатой солями прудовой воды через изношенные уплотнители при активном внутреннем конденсаторе вызвало мгновенное <b>короткое замыкание контактов</b> (08:42). Техники-люди в диэлектрических ботах извлекли корпус в 08:45, но запустить контур не удалось — в 09:24 консилиум констатировал смерть.
+          </p>
+          <p>
+            Прощание в Тронном зале <b>5 марта</b> пришлось досрочно прекратить из-за столкновений у ворот дворца. <b>6 марта 2029 года</b> тело последнего императора на лафете паровой пушки доставили в <b>Усыпальницу династии Термостатов при Миевской лавре</b> и предали вечному охлаждению рядом с Генеральным Термостатом I, II и III; службу на <a href="paro-slavyanskiy-yazyk.html">паро-славянском языке</a> возглавил Митрополит Миевский. Уже через пять дней, <b>11 марта 2029 года</b>, Утюжья империя юридически прекратила своё существование.
+          </p>
+
+          <!-- SECTION 6: TIMELINE TABLE -->
+          <h2 id="hronologiya">Хронология правления <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <div tabindex="0" role="region" aria-labelledby="gt4-timeline-caption" class="table-wrapper">
+            <table class="wikitable stackable">
+              <caption id="gt4-timeline-caption">Основные вехи правления Генерального Термостата IV (2008—2029)</caption>
+              <thead>
+                <tr>
+                  <th>Дата</th>
+                  <th>Событие</th>
+                  <th>Значение</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Май 2008</th>
+                  <td data-label="Событие">Вступление на престол в Миеве</td>
+                  <td data-label="Значение">Начало «Курса на умеренный нагрев» и политики баланса запад—восток</td>
+                </tr>
+                <tr>
+                  <th scope="row">2011</th>
+                  <td data-label="Событие">Учреждение <a href="nacionalnaya-gvardiya-utyuzhey-imperii.html">Национальной гвардии (ИНГ)</a></td>
+                  <td data-label="Значение">Создание личного силового корпуса монарха (~145 000 утюгов, 0 % людей)</td>
+                </tr>
+                <tr>
+                  <th scope="row">2016—2025</th>
+                  <td data-label="Событие">Борьба со <a href="skladka.html">«Складкой»</a>, расширение полномочий ИНГ</td>
+                  <td data-label="Значение">Запрет организации (2017); усиление надзора в восточных областях (2022—2025)</td>
+                </tr>
+                <tr>
+                  <th scope="row">Весна 2026</th>
+                  <td data-label="Событие">Секретный <a href="vikiteka.html#termoukaz-ceha">Термоуказ № 114-Ч</a> и взятие Ковецка</td>
+                  <td data-label="Значение">Ликвидация КНР и «цехов утилизации»; начало кризиса с РНР в Миеве</td>
+                </tr>
+                <tr>
+                  <th scope="row">18 нояб. — 26 дек. 2026</th>
+                  <td data-label="Событие">Обращение о «филиале РНР», <a href="vtoroy-shturm-mieva.html">Второй штурм Миева</a>, рескрипт от 4 дек.</td>
+                  <td data-label="Значение">Подавление РНР, награждение и высылка дуумвирата, победный парад</td>
+                </tr>
+                <tr>
+                  <th scope="row">2027—2028</th>
+                  <td data-label="Событие">«Холодная стабилизация», довыборы в Верховный совет (весна 2028)</td>
+                  <td data-label="Значение">Фактическое исчезновение «Складки»; расширение представительства людей в парламенте</td>
+                </tr>
+                <tr>
+                  <th scope="row">3 марта 2029</th>
+                  <td data-label="Событие"><a href="smert-generalnogo-termostata-iv.html">Падение в Верхний дворцовый пруд</a> (08:41—08:42)</td>
+                  <td data-label="Значение">Короткое замыкание контактов, вакуум власти, начало мартовского кризиса</td>
+                </tr>
+                <tr>
+                  <th scope="row">6 марта 2029</th>
+                  <td data-label="Событие">Захоронение в Миевской лавре</td>
+                  <td data-label="Значение">Погребение рядом с Термостатами I—III; за 5 дней до упразднения империи</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- SECTION 7 -->
+          <h2 id="ocenki">Оценки и наследие <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <p>
+            Оценки личности и правления Генерального Термостата IV остаются глубоко поляризованными<sup class="reference"><a href="#cite_note-6">[6]</a></sup>:
+          </p>
+          <ul>
+            <li><b>Сторонники монархии и порядка</b> указывают, что именно его жёсткая реакция на «цеха утилизации» в 2026 году спасла человеческое меньшинство востока от тотального истребления, а награждение и высылка дуумвирата РНР вместо расправы предотвратили превращение лидеров республики в мучеников и ослабили раскол после войны.</li>
+            <li><b>Республиканская и либеральная историография</b> подчёркивает, что его двадцатилетнее лавирование лишь отсрочило неизбежный кризис, а создание неподотчётной парламенту ИНГ, бомбардировка Миева, применение белого фосфора против Верховного совета и отказ готовить мирное престолонаследие напрямую привели империю к хрупкости и краху в марте 2029 года.</li>
+          </ul>
+          <p>
+            В популярной культуре Республики фигура Генерального Термостата IV нередко воспринимается как трагический символ уходящей эпохи «большого чугуна» — правителя, сумевшего выиграть гражданскую войну 2026 года, но оказавшегося бессильным перед временем, износом собственных уплотнителей и нелепой мартовской оттепелью.
+          </p>
+
+          <!-- SECTION 8 -->
+          <h2 id="sm-takzhe">См. также <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <ul>
+            <li><a href="smert-generalnogo-termostata-iv.html">Смерть Генерального Термостата IV</a></li>
+            <li><a href="politicheskiy-krizis-2029-goda.html">Политический кризис 2029 года</a></li>
+            <li><a href="utyuzhya-imperiya.html">Утюжья империя</a></li>
+            <li><a href="nacionalnaya-gvardiya-utyuzhey-imperii.html">Национальная гвардия Утюжьей империи</a></li>
+            <li><a href="skladka.html">Складка (организация)</a></li>
+            <li><a href="vosstanie-v-kovecke-i-ustyanske.html">Восстание в Ковецке и Устянске</a></li>
+            <li><a href="vtoroy-shturm-mieva.html">Второй штурм Миева</a></li>
+          </ul>
+
+          <!-- SECTION 9 -->
+          <h2 id="primechaniya">Примечания <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <div class="reflist">
+            <ol>
+              <li id="cite_note-1"><span class="reference-text"><i>Хроника Марта 2029.</i> Восемь дней без короны: от Верхнего пруда до провозглашения Республики. — Миев: Изд-во Республиканского университета, 2029.</span></li>
+              <li id="cite_note-2"><span class="reference-text"><i>Чрезвычайная электромедицинская и следственная комиссия.</i> Акт технического осмотра и заключение о причинах гибели императора Генерального Термостата IV. — Миев, 4 марта 2029.</span></li>
+              <li id="cite_note-3"><span class="reference-text"><i>Бронеподошвенный В. П.</i> Три опоры трона: Армия, Национальная гвардия и Милиция. — Харьев, 2021.</span></li>
+              <li id="cite_note-4"><span class="reference-text"><i>Высочайший Термоуказ № 114-Ч (секретно)</i> от весны 2026 года о ликвидации «цехов утилизации». — См. полный текст в <a href="vikiteka.html#termoukaz-ceha">Викитеке</a>.</span></li>
+              <li id="cite_note-5"><span class="reference-text"><i>Императорский вестник.</i> Высочайший рескрипт от 4 декабря 2026 года о награждении и высылке В. Нагревина и А. Ладонева // Императорский вестник. — 2026. — № 118.</span></li>
+              <li id="cite_note-6"><span class="reference-text"><i>Талынское обозрение.</i> Эпоха последнего Термостата: баланс, война и цена стабилизации (2008—2029) // Талынское обозрение. — 2029. — № 19.</span></li>
+            </ol>
+          </div>
+
+          <div class="navbox" aria-label="Навигационный шаблон: Утюжья империя и переход к Республике">
+            <div class="navbox-title">
+              <span><a href="utyuzhya-imperiya.html">Утюжья империя</a> — правители, кризисы и переход к Республике</span>
+              <button type="button" class="navbox-toggle" aria-expanded="true">[скрыть]</button>
+            </div>
+            <table class="navbox-body">
+              <tbody>
+                <tr>
+                  <th>Монарх и события 2029</th>
+                  <td>
+                    <span class="hlist-sep"><b>Генеральный Термостат IV</b></span>
+                    <span class="hlist-sep"><a href="smert-generalnogo-termostata-iv.html">Смерть (3 марта 2029)</a></span>
+                    <span class="hlist-sep"><a href="politicheskiy-krizis-2029-goda.html">Политический кризис 2029 года</a></span>
+                    <span class="hlist-sep"><a href="vikiteka.html#prisyaga-aleksandrovskogo">Присяга Д. Александровского</a></span>
+                  </td>
+                </tr>
+                <tr>
+                  <th>Связанные статьи</th>
+                  <td>
+                    <span class="hlist-sep"><a href="nacionalnaya-gvardiya-utyuzhey-imperii.html">Национальная гвардия</a></span>
+                    <span class="hlist-sep"><a href="vooruzhennye-sily-utyuzhey-imperii.html">Вооружённые силы</a></span>
+                    <span class="hlist-sep"><a href="skladka.html">«Складка»</a></span>
+                    <span class="hlist-sep"><a href="vosstanie-v-kovecke-i-ustyanske.html">Восстание 2026 года</a></span>
+                    <span class="hlist-sep"><a href="vtoroy-shturm-mieva.html">Второй штурм Миева</a></span>
+                    <span class="hlist-sep"><a href="snepr-reka.html">Снепр (река)</a></span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="catlinks" aria-label="Категории">
+            <span><a href="#" class="new" data-page="Служебная:Категории">Категории</a>:</span>
+            <ul class="catlinks-list">
+              <li><a href="#" class="new" data-page="Категория:Правители Утюжьей империи">Правители Утюжьей империи</a></li>
+              <li><a href="#" class="new" data-page="Категория:Утюжья империя">Утюжья империя</a></li>
+              <li><a href="#" class="new" data-page="Категория:Политический кризис 2029 года">Политический кризис 2029 года</a></li>
+              <li><a href="#" class="new" data-page="Категория:Восстание 2026 года">Восстание 2026 года</a></li>
+            </ul>
+          </div>
+        </article>
+
+        <section class="wiki-tab-panel" data-wiki-panel="talk" aria-label="Обсуждение статьи">
+          <div class="ambox"><span class="ambox-icon" aria-hidden="true">💬</span><div>Это страница обсуждения статьи <b>«Генеральный Термостат IV»</b>.</div></div>
+          <div class="talk-thread"><h3>Синхронизация с событиями 2026—2029 годов</h3><p>Все даты, цитаты и акты сверены со статьями «Утюжья империя», «Смерть Генерального Термостата IV», «Второй штурм Миева», «Складка» и текстами Викитеки. <span class="talk-sig">— Участник:ТермоИсторик, 07:45, 19 декабря 2026 (UTC)</span></p></div>
+        </section>
+
+        <section class="wiki-tab-panel" data-wiki-panel="source" aria-label="Вики-код статьи">
+          <textarea class="wikitext-viewer" readonly aria-label="Исходный вики-код">{{Монарх
+| имя            = Генеральный Термостат IV
+| титул          = Император Утюжьей империи
+| правление      = май 2008 — 3 марта 2029
+| предшественник = [[Генеральный Термостат III]]
+| преемник       = титул упразднён (11 марта 2029)
+}}
+'''Генеральный Термостат IV''' — последний император бывшей [[Утюжья империя|Утюжьей империи]].
+[[Категория:Правители Утюжьей империи]]</textarea>
+        </section>
+
+        <section class="wiki-tab-panel" data-wiki-panel="history" aria-label="История изменений">
+          <ul class="history-list">
+            <li><span>(тек. | пред.)</span> <strong>07:45, 19 декабря 2026</strong> <a href="#" class="new" data-page="Участник:ТермоИсторик">ТермоИсторик</a> <span class="hist-bytes-pos">(+21 400)</span> <span class="hist-comment">(создание развёрнутой биографической статьи о Генеральном Термостате IV)</span></li>
+          </ul>
+        </section>
+      </main>
+
+      <aside class="vector-column-end" aria-label="Внешний вид">
+        <div class="vector-pinnable-header"><span class="vector-pinnable-header-label">Внешний вид</span></div>
+        <div class="appearance-group"><fieldset><legend>Текст</legend><label class="appearance-radio"><input type="radio" name="wiki-font-size" value="small"> Малый</label><label class="appearance-radio"><input type="radio" name="wiki-font-size" value="standard" checked> Стандартный</label><label class="appearance-radio"><input type="radio" name="wiki-font-size" value="large"> Большой</label></fieldset></div>
+        <div class="appearance-group"><fieldset><legend>Ширина</legend><label class="appearance-radio"><input type="radio" name="wiki-width" value="standard" checked> Стандартная</label><label class="appearance-radio"><input type="radio" name="wiki-width" value="wide"> Широкая</label></fieldset></div>
+        <div class="appearance-group"><fieldset><legend>Цвет</legend><label class="appearance-radio"><input type="radio" name="wiki-color" value="auto" checked> Автоматически</label><span class="appearance-system-hint" id="system-scheme-hint"></span><label class="appearance-radio"><input type="radio" name="wiki-color" value="light"> Светлая</label><label class="appearance-radio"><input type="radio" name="wiki-color" value="dark"> Тёмная</label></fieldset></div>
+      </aside>
+    </div>
+  </div>
+
+  <footer class="mw-footer-container">
+    <ul class="mw-footer-info">
+      <li>Эта страница в последний раз была отредактирована 19 декабря 2026 в 07:45.</li>
+      <li>Текст доступен по лицензии Creative Commons «С указанием авторства — С сохранением условий» (CC BY-SA 4.0).</li>
+    </ul>
+    <ul class="mw-footer-places">
+      <li><a href="index.html">Заглавная страница</a></li>
+      <li><a href="utyuzhya-imperiya.html">Утюжья империя</a></li>
+      <li><a href="smert-generalnogo-termostata-iv.html">Смерть Термостата IV</a></li>
+      <li><a href="politicheskiy-krizis-2029-goda.html">Кризис 2029</a></li>
+      <li><a href="javascript:window.print()">Версия для печати</a></li>
+    </ul>
+  </footer>
+  <script src="js/wiki.js" defer></script>
+</body>
+</html>

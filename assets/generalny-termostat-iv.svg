@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 330" role="img" aria-label="Стилизованный парадный портрет императора Генерального Термостата IV (2008—2029)">
+  <defs>
+    <linearGradient id="gtBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1d2b3c"/>
+      <stop offset="65%" stop-color="#2a3d54"/>
+      <stop offset="100%" stop-color="#141e29"/>
+    </linearGradient>
+    <radialGradient id="gtHalo" cx="50%" cy="44%" r="48%">
+      <stop offset="0%" stop-color="#f7de9c" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#1d2b3c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="chrome" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4e5863"/>
+      <stop offset="30%" stop-color="#d8dee4"/>
+      <stop offset="52%" stop-color="#f2f5f8"/>
+      <stop offset="78%" stop-color="#8b95a0"/>
+      <stop offset="100%" stop-color="#38404a"/>
+    </linearGradient>
+    <linearGradient id="goldImp" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fae09b"/>
+      <stop offset="55%" stop-color="#cf9b36"/>
+      <stop offset="100%" stop-color="#825914"/>
+    </linearGradient>
+    <linearGradient id="mantle" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#9e2024"/>
+      <stop offset="100%" stop-color="#5c1114"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Gilded portrait frame -->
+  <rect width="280" height="330" fill="url(#gtBg)"/>
+  <circle cx="140" cy="148" r="118" fill="url(#gtHalo)"/>
+  <rect x="6" y="6" width="268" height="318" fill="none" stroke="url(#goldImp)" stroke-width="5"/>
+  <rect x="13" y="13" width="254" height="304" fill="none" stroke="#8a6a33" stroke-width="1"/>
+
+  <!-- Subtle neoclassical columns behind -->
+  <g fill="#263649" opacity="0.55">
+    <rect x="28" y="24" width="20" height="238"/>
+    <rect x="232" y="24" width="20" height="238"/>
+  </g>
+
+  <!-- Imperial crimson mantle -->
+  <path d="M40 264 C52 212 92 186 140 186 C188 186 228 212 240 264 Z"
+        fill="url(#mantle)" stroke="url(#goldImp)" stroke-width="2.2"/>
+  <!-- Ermine / silver collar trim -->
+  <path d="M68 228 Q140 202 212 228 L206 244 Q140 218 74 244 Z" fill="#eceef0" stroke="#9ea6ad" stroke-width="1"/>
+  <g fill="#2b3036">
+    <circle cx="96" cy="228" r="1.8"/><circle cx="118" cy="221" r="1.8"/><circle cx="140" cy="218" r="1.8"/><circle cx="162" cy="221" r="1.8"/><circle cx="184" cy="228" r="1.8"/>
+  </g>
+
+  <!-- Subtle sash & medal -->
+  <path d="M96 232 L182 264 L164 264 L82 238 Z" fill="#2c4a70" opacity="0.9"/>
+  <circle cx="116" cy="246" r="7" fill="url(#goldImp)" stroke="#52380c" stroke-width="0.9"/>
+
+  <!-- Classic mid-20th century chrome-cast-iron Emperor body -->
+  <path d="M64 196 C70 144 98 124 146 124 C188 124 214 144 224 196 Z"
+        fill="url(#chrome)" stroke="#24292f" stroke-width="1.8"/>
+  <!-- Soleplate base rim -->
+  <rect x="58" y="194" width="172" height="11" rx="3" fill="url(#goldImp)" stroke="#4f360d" stroke-width="1.2"/>
+
+  <!-- Chrome arching handle -->
+  <path d="M88 134 C94 94 114 82 144 82 C176 82 194 96 202 132 L186 136 C179 108 166 98 144 98 C119 98 106 108 103 136 Z"
+        fill="url(#chrome)" stroke="#24292f" stroke-width="1.6"/>
+
+  <!-- Main bimetallic Thermostat Dial (chest / face) -->
+  <circle cx="144" cy="158" r="24" fill="#182330" stroke="url(#goldImp)" stroke-width="3"/>
+  <circle cx="144" cy="158" r="18" fill="none" stroke="#85a2c2" stroke-width="1" stroke-dasharray="3 2.5"/>
+  <!-- Needle pointing to "moderate heat" -->
+  <line x1="144" y1="158" x2="156" y2="146" stroke="#f7de9c" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="144" cy="158" r="4" fill="#d4a234"/>
+
+  <!-- Quiet steam valve wisps -->
+  <path d="M128 76 C123 64 133 56 128 45" fill="none" stroke="#dce6f2" stroke-width="1.6" stroke-linecap="round" opacity="0.62"/>
+  <path d="M160 76 C155 64 165 56 160 45" fill="none" stroke="#dce6f2" stroke-width="1.6" stroke-linecap="round" opacity="0.62"/>
+
+  <!-- Imperial Crown of the General Thermostats -->
+  <g transform="translate(144 74)">
+    <path d="M-30 10 L-25 -12 L-11 0 L0 -18 L11 0 L25 -12 L30 10 Z"
+          fill="url(#goldImp)" stroke="#4f360d" stroke-width="1.3"/>
+    <rect x="-28" y="8" width="56" height="7" rx="1.5" fill="url(#goldImp)" stroke="#4f360d" stroke-width="1.1"/>
+    <circle cx="0" cy="-21" r="4" fill="#9e2024" stroke="#fae09b" stroke-width="1"/>
+    <circle cx="-14" cy="11.5" r="2.2" fill="#2c5f9e"/>
+    <circle cx="0" cy="11.5" r="2.5" fill="#9e2024"/>
+    <circle cx="14" cy="11.5" r="2.2" fill="#2c5f9e"/>
+  </g>
+
+  <!-- Brass plaque at bottom -->
+  <rect x="28" y="268" width="224" height="40" rx="2" fill="#17222e" stroke="url(#goldImp)" stroke-width="1.4"/>
+  <text x="140" y="286" text-anchor="middle" font-family="Georgia, serif" font-size="11.2" font-weight="700" fill="#f7de9c" letter-spacing="0.8">ГЕН. ТЕРМОСТАТ IV</text>
+  <text x="140" y="301" text-anchor="middle" font-family="Arial, sans-serif" font-size="8.8" fill="#c7d2de">Правление: май 2008 — 3 марта 2029</text>
+</svg>

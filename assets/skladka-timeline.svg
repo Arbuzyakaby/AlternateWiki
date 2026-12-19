@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 228" role="img" aria-label="Хронология террористической организации Складка (2016—2028)">
+  <rect width="640" height="228" fill="#f8f9fa" stroke="#c8ccd1"/>
+  <text x="320" y="23" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#202122">Взлёт, разгром и фактическое исчезновение «Складки» (2016—2028)</text>
+
+  <!-- Timeline axis (fades into dashed after 2026 to indicate decay) -->
+  <line x1="34" y1="114" x2="486" y2="114" stroke="#8f1d21" stroke-width="2.6"/>
+  <line x1="486" y1="114" x2="604" y2="114" stroke="#888e94" stroke-width="2.2" stroke-dasharray="5 4"/>
+  <polygon points="604,114 594,108 594,120" fill="#888e94"/>
+
+  <!-- 1: 2016 -->
+  <g transform="translate(66 114)">
+    <circle r="7.5" fill="#8f1d21" stroke="#fff" stroke-width="1.8"/>
+    <line x1="0" y1="-7.5" x2="0" y2="-28" stroke="#8f1d21" stroke-width="1.2"/>
+    <rect x="-46" y="-76" width="92" height="48" rx="3" fill="#faeded" stroke="#8f1d21"/>
+    <text y="-62" text-anchor="middle" font-family="Arial, sans-serif" font-size="8.6" font-weight="700" fill="#8f1d21">2016</text>
+    <text y="-50" text-anchor="middle" font-family="Arial, sans-serif" font-size="7.3" fill="#202122">Создание в Ковецке</text>
+    <text y="-40" text-anchor="middle" font-family="Arial, sans-serif" font-size="7.1" fill="#54595d">и Устянске (И. Заломов)</text>
+  </g>
+
+  <!-- 2: 2017 -->
+  <g transform="translate(162 114)">
+    <circle r="7.5" fill="#3c4c63" stroke="#fff" stroke-width="1.8"/>
+    <line x1="0" y1="7.5" x2="0" y2="28" stroke="#3c4c63" stroke-width="1.2"/>
+    <rect x="-48" y="28" width="96" height="50" rx="3" fill="#edf0f3" stroke="#3c4c63"/>
+    <text y="42" text-anchor="middle" font-family="Arial, sans-serif" font-size="8.6" font-weight="700" fill="#2c3e55">19 нояб. 2017</text>
+    <text y="54" text-anchor="middle" font-family="Arial, sans-serif" font-size="7.3" fill="#202122">Официальный запрет</text>
+    <text y="65" text-anchor="middle" font-family="Arial, sans-serif" font-size="7" fill="#54595d">Коллегией Выравнивания</text>
+  </g>
+
+  <!-- 3: 2023 -->
+  <g transform="translate(262 114)">
+    <circle r="7.5" fill="#c0392b" stroke="#fff" stroke-width="1.8"/>
+    <line x1="0" y1="-7.5" x2="0" y2="-28" stroke="#c0392b" stroke-width="1.2"/>
+    <rect x="-50" y="-76" width="100" height="48" rx="3" fill="#fcf0ee" stroke="#c0392b"/>
+    <text y="-62" text-anchor="middle" font-family="Arial, sans-serif" font-size="8.6" font-weight="700" fill="#9e1b1b">2023</text>
+    <text y="-50" text-anchor="middle" font-family="Arial, sans-serif" font-size="7.2" fill="#202122">Взрыв подстанции</text>
+    <text y="-40" text-anchor="middle" font-family="Arial, sans-serif" font-size="7.1" fill="#54595d">«Ковецк-Восточная»</text>
+  </g>
+
+  <!-- 4: 2025 -->
+  <g transform="translate(362 114)">
+    <circle r="7.5" fill="#d35400" stroke="#fff" stroke-width="1.8"/>
+    <line x1="0" y1="7.5" x2="0" y2="28" stroke="#d35400" stroke-width="1.2"/>
+    <rect x="-50" y="28" width="100" height="50" rx="3" fill="#fdf2e6" stroke="#d35400"/>
+    <text y="42" text-anchor="middle" font-family="Arial, sans-serif" font-size="8.6" font-weight="700" fill="#a84300">2025</text>
+    <text y="54" text-anchor="middle" font-family="Arial, sans-serif" font-size="7.2" fill="#202122">Диверсия на перегоне</text>
+    <text y="65" text-anchor="middle" font-family="Arial, sans-serif" font-size="7.1" fill="#54595d">Устянск — Семерово</text>
+  </g>
+
+  <!-- 5: 2026 -->
+  <g transform="translate(462 114)">
+    <circle r="8.5" fill="#8f1d21" stroke="#fff" stroke-width="2"/>
+    <line x1="0" y1="-8.5" x2="0" y2="-28" stroke="#8f1d21" stroke-width="1.3"/>
+    <rect x="-52" y="-76" width="104" height="48" rx="3" fill="#faeded" stroke="#8f1d21" stroke-width="1.4"/>
+    <text y="-62" text-anchor="middle" font-family="Arial, sans-serif" font-size="8.6" font-weight="700" fill="#8f1d21">Весна—лето 2026</text>
+    <text y="-50" text-anchor="middle" font-family="Arial, sans-serif" font-size="7.2" font-weight="700" fill="#202122">Прорыв в Миев</text>
+    <text y="-40" text-anchor="middle" font-family="Arial, sans-serif" font-size="7" fill="#54595d">Гибель И. Заломова</text>
+  </g>
+
+  <!-- 6: 2028 -->
+  <g transform="translate(562 114)">
+    <circle r="9" fill="#54595d" stroke="#fff" stroke-width="2"/>
+    <line x1="0" y1="9" x2="0" y2="28" stroke="#54595d" stroke-width="1.3"/>
+    <rect x="-54" y="28" width="108" height="52" rx="3" fill="#eceff2" stroke="#54595d" stroke-width="1.5"/>
+    <text y="42" text-anchor="middle" font-family="Arial, sans-serif" font-size="8.8" font-weight="700" fill="#202122">2028 год</text>
+    <text y="54" text-anchor="middle" font-family="Arial, sans-serif" font-size="7.2" font-weight="700" fill="#54595d">Фактический распад</text>
+    <text y="65" text-anchor="middle" font-family="Arial, sans-serif" font-size="7" fill="#54595d">утрата сети, схронов</text>
+    <text y="75" text-anchor="middle" font-family="Arial, sans-serif" font-size="7" fill="#54595d">и газеты «Залом»</text>
+  </g>
+
+  <text x="320" y="213" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#54595d">Слухи о «недобитых ячейках» в марте 2029 года экспертизой и милицией не подтвердились</text>
+</svg>

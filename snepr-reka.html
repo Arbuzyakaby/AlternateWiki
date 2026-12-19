@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem('color-scheme') ?? 'light dark';
+    } catch (e) {}
+  </script>
+  <title>Снепр (река) — Википедия</title>
+  <link rel="icon" type="image/svg+xml" href="assets/wiki-globe.svg">
+  <link rel="stylesheet" href="css/wiki.css">
+</head>
+<body>
+  <a class="mw-jump-link" href="#content">Перейти к содержимому</a>
+  <div id="mobile-drawer-backdrop" class="mobile-drawer-backdrop" aria-hidden="true"></div>
+
+  <!-- Vector 2022 Top Header -->
+  <div class="vector-header-container">
+    <header class="vector-header">
+      <div class="vector-header-start">
+        <button type="button" class="vector-icon-btn" id="toggle-left-menu" aria-label="Содержание и меню" title="Содержание и меню">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path d="M1 3v2h18V3zm0 8h18V9H1zm0 6h18v-2H1z"/>
+          </svg>
+        </button>
+        <a href="index.html" class="mw-logo">
+          <img class="mw-logo-icon" src="assets/wiki-globe.svg" alt="" width="46" height="46">
+          <span class="mw-logo-container">
+            <span class="mw-logo-wordmark">ВИКИПЕДИЯ</span>
+            <span class="mw-logo-tagline">Свободная энциклопедия</span>
+          </span>
+        </a>
+      </div>
+
+      <div class="vector-header-end">
+        <div class="vector-search-box" role="search">
+          <form class="vector-search-form" id="wiki-search-form" autocomplete="off">
+            <div class="vector-search-input-wrap">
+              <svg class="vector-search-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path d="M12.2 13.6a7 7 0 1 1 1.4-1.4l5.4 5.4-1.4 1.4-5.4-5.4zM8 13a5 5 0 1 0 0-10 5 5 0 0 0 0 10z"/>
+              </svg>
+              <input type="search" id="wiki-search-input" class="vector-search-input" placeholder="Искать в Википедии" aria-label="Искать в Википедии">
+            </div>
+            <button type="submit" class="vector-search-btn">Найти</button>
+          </form>
+          <ul class="vector-search-results" id="wiki-search-results" role="listbox" aria-label="Подсказки поиска"></ul>
+        </div>
+
+        <nav class="vector-user-links" aria-label="Персональные инструменты">
+          <a href="index.html">Заглавная</a>
+          <a href="utyuzhya-imperiya.html">Утюжья империя</a>
+          <a href="vtoroy-shturm-mieva.html">Второй штурм Миева</a>
+          <button type="button" class="vector-icon-btn" id="toggle-appearance-menu" aria-label="Внешний вид" title="Внешний вид">
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path d="M10 2a8 8 0 1 0 0 16V2zM0 10a10 10 0 1 1 20 0 10 10 0 0 1-20 0z"/>
+            </svg>
+          </button>
+        </nav>
+      </div>
+    </header>
+  </div>
+
+  <!-- 3-Column Vector 2022 Container -->
+  <div class="mw-page-container">
+    <div class="mw-page-container-inner">
+      <aside class="vector-column-start" aria-label="Содержание статьи">
+        <div class="vector-pinnable-header">
+          <span class="vector-pinnable-header-label">Содержание</span>
+          <a href="index.html" class="vector-pinnable-btn" style="text-decoration:none;">Главная</a>
+        </div>
+        <nav aria-label="Оглавление">
+          <ul class="vector-toc-list">
+            <li class="vector-toc-list-item"><a class="vector-toc-link active" href="#top">Начало</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#techenie">1 География и течение</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#ne-putat">2 Река Снепр и город Снепр</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#energetika">3 Гидроэнергетика и ватт-рубль</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#sudohodstvo">4 Судоходство и Речная флотилия</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#istoriya">5 Роль в истории и событиях 2026 года</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#kultura">6 В культуре, вере и спорте</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#sm-takzhe">7 См. также</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#primechaniya">8 Примечания</a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <main id="content" class="mw-content-container">
+        <div id="top" class="mw-body-header">
+          <h1 class="mw-first-heading">
+            Снепр (река)
+            <span class="featured-star" title="Хорошая статья этой Википедии" aria-label="Хорошая статья">★</span>
+          </h1>
+          <button type="button" class="vector-lang-btn" title="Доступна на русском языке">
+            <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path d="M10 0a10 10 0 1 0 10 10A10 10 0 0 0 10 0zm6.93 6h-2.95a15.65 15.65 0 0 0-1.38-3.56A8.03 8.03 0 0 1 16.93 6zM10 2.04c.83 1.2 1.48 2.53 1.91 3.96H8.09c.43-1.43 1.08-2.76 1.91-3.96zM2.26 12A8.1 8.1 0 0 1 2 10c0-.69.09-1.36.26-2h3.38a16.4 16.4 0 0 0-.14 2c0 .68.05 1.35.14 2H2.26zm.81 2h2.95a15.65 15.65 0 0 0 1.38 3.56A8.03 8.03 0 0 1 3.07 14zm2.95-8H3.07a8.03 8.03 0 0 1 4.33-3.56A15.65 15.65 0 0 0 6.02 6zM10 17.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM12.34 12H7.66a14.4 14.4 0 0 1-.16-2c0-.69.06-1.36.16-2h4.68c.1.64.16 1.31.16 2s-.06 1.36-.16 2zm.25 5.56A15.65 15.65 0 0 0 13.98 14h2.95a8.03 8.03 0 0 1-4.34 3.56zM14.36 12c.09-.65.14-1.32.14-2s-.05-1.35-.14-2h3.38c.17.64.26 1.31.26 2s-.09 1.36-.26 2h-3.38z"/>
+            </svg>
+            <span>1 язык</span>
+          </button>
+        </div>
+
+        <div class="vector-page-toolbar" aria-label="Инструменты страницы">
+          <ul class="vector-tab-list">
+            <li class="vector-tab-item selected"><button type="button" data-wiki-tab="article">Статья</button></li>
+            <li class="vector-tab-item"><button type="button" data-wiki-tab="talk">Обсуждение</button></li>
+          </ul>
+          <ul class="vector-tab-list">
+            <li class="vector-tab-item selected"><button type="button" data-wiki-tab="read">Читать</button></li>
+            <li class="vector-tab-item"><button type="button" data-wiki-tab="source">Править код</button></li>
+            <li class="vector-tab-item"><button type="button" data-wiki-tab="history">История</button></li>
+          </ul>
+        </div>
+
+        <div id="siteSub">Материал из Википедии — свободной энциклопедии</div>
+
+        <article class="mw-parser-output wiki-tab-panel active" data-wiki-panel="article">
+          <div class="hatnote">
+            Эта статья — <b>о реке Снепр</b>. Об одноимённом <b>городе</b> — административном центре Снепровской области — см. <a href="#" class="new" data-page="Снепр">Снепр (город)</a>. Об области см. <a href="#" class="new" data-page="Снепровская область">Снепровская область</a>.
+          </div>
+
+          <!-- INFOBOX -->
+          <table class="infobox" aria-label="Карточка реки: Снепр">
+            <tbody>
+              <tr>
+                <th colspan="2" class="infobox-above">
+                  Снепр
+                  <span class="infobox-subtitle"><b>Река</b> (не путать с <a href="#" class="new" data-page="Снепр">городом Снепр</a>)</span>
+                </th>
+              </tr>
+              <tr>
+                <td colspan="2" class="infobox-map">
+                  <img src="assets/snepr-river-map.svg" alt="Гидрографическая схема бассейна реки Снепр с обозначением города Снепр">
+                  <div class="infobox-caption">Бассейн реки Снепр: Снепрско-Северный канал, Миев, Снепрская ГЭС, каскад ГАЭС, <b>город Снепр</b> и выход в Южный залив</div>
+                </td>
+              </tr>
+              <tr><th colspan="2" class="infobox-header">Характеристика</th></tr>
+              <tr>
+                <th class="infobox-label">Тип объекта</th>
+                <td><b>Река</b> <span style="color:var(--text-subtle);">(главная водная артерия бывшей Утюжьей империи и современной Республики)</span></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Устье</th>
+                <td>Южный залив <span style="color:var(--text-subtle);">(в районе Орессы)</span></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Связь с севером</th>
+                <td>Снепрско-Северный судоходный канал (выход к <a href="#" class="new" data-page="Северное море (Утюжья империя)">Северному морю</a>)</td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Направление течения</th>
+                <td>С севера на юг</td>
+              </tr>
+              <tr><th colspan="2" class="infobox-header">Расположение</th></tr>
+              <tr>
+                <th class="infobox-label">Страна</th>
+                <td>Республика <span style="color:var(--text-subtle);">(до 11 марта 2029 года — <a href="utyuzhya-imperiya.html">Утюжья империя</a>)</span></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Области по течению</th>
+                <td>Ривская, Миевская, Ливовская, Снепровская, Оресская</td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Крупные города на реке</th>
+                <td><a href="utyuzhya-imperiya.html#miev">Миев</a>, <b>город <a href="#" class="new" data-page="Снепр">Снепр</a></b>, <a href="#" class="new" data-page="Оресса">Оресса</a></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Гидроузлы</th>
+                <td><b>Снепрская ГЭС</b> (север Миева), каскад плотин и ГАЭС</td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Военные базы</th>
+                <td><a href="vooruzhennye-sily-utyuzhey-imperii.html#vos-i-flot">Речная флотилия на Снепре</a> (Миев, г. Снепр)</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <!-- LEAD -->
+          <p>
+            <b>Снепр</b> (<i>река</i> — не путать с расположенным на её берегах одноимённым <b><a href="#" class="new" data-page="Снепр">городом Снепр</a></b>, центром Снепровской области) — главная судоходная и энергетическая водная артерия бывшей <a href="utyuzhya-imperiya.html">Утюжьей империи</a> (1864—2029) и современной <b>Республики</b><sup class="reference"><a href="#cite_note-1">[1]</a></sup>. Протекая с севера на юг через историческое ядро страны — включая столицу <a href="utyuzhya-imperiya.html#miev">Миев</a>, город Снепр и устьевой порт Оресса — река связывает воедино транспортную сеть, гидроэнергетику, оборону и культурные традиции обоих народов (93 % утюгов и 7 % людей).
+          </p>
+          <p>
+            Именно вокруг бассейна реки Снепр в 1864 году Великое Княжество Миевское объединило угольные и чугунные уделы, образовав Утюжью империю. В XX веке каскад гидроаккумулирующих станций (ГАЭС) на Снепре стал материальным обеспечением государственной валюты — <b>ватт-рубля (₩)</b>, а во время <a href="vtoroy-shturm-mieva.html">Второго штурма Миева</a> в декабре 2026 года мирная сдача <b>Снепрской ГЭС</b> спасла от затопления и обстрелов северные кварталы столицы.
+          </p>
+
+          <!-- SECTION 1 -->
+          <h2 id="techenie">География и течение <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <p>
+            Бассейн реки Снепр пересекает равнинно-возвышенную центральную полосу страны (общей площадью 616 000 км²) с севера на юг, формируя естественную ось между либеральными западными областями и промышленным умеренно-восточным поясом<sup class="reference"><a href="#cite_note-1">[1]</a></sup>:
+          </p>
+          <ol>
+            <li><b>Верхнее течение (Ривская область):</b> в верховьях река соединена с <a href="#" class="new" data-page="Северное море (Утюжья империя)">Северным морем</a> посредством <b>Снепрско-Северного судоходного канала</b>, который связывает речную систему с северными портами Талын и Рива.</li>
+            <li><b>Миевский отрезок (Миевская область):</b> на подходе к столице расположена стратегическая <b>Снепрская ГЭС</b>, регулирующая уровень воды и обеспечивающая энергоснабжение северного и центрального Миева. Ниже плотины река омывает исторические кварталы столицы (включая Подол и базу Речной флотилии).</li>
+            <li><b>Среднее течение (граница Ливовской и Снепровской областей):</b> южнее Миева река проходит через каскад плотин и гидроаккумулирующих станций (ГАЭС) и достигает крупного промышленного узла — одноимённого <b>города Снепр</b>.</li>
+            <li><b>Нижнее течение и устье (Оресская область):</b> продолжая путь на юг, Снепр впадает в <b>Южный залив</b> в районе морского порта и южной базы флота Оресса.</li>
+          </ol>
+
+          <!-- SECTION 2 -->
+          <h2 id="ne-putat">Река Снепр и город Снепр <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <p>
+            В справочниках, исторических хрониках и новостных сводках название <b>«Снепр»</b> обозначает сразу два связанных, но различных географических объекта:
+          </p>
+          <div tabindex="0" role="region" aria-labelledby="disambig-table-caption" class="table-wrapper">
+            <table class="wikitable stackable">
+              <caption id="disambig-table-caption">Разграничение одноимённых объектов: река, город и область</caption>
+              <thead>
+                <tr>
+                  <th>Объект</th>
+                  <th>Тип</th>
+                  <th>Ключевая роль и характеристика</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row"><b>Снепр (река)</b></th>
+                  <td data-label="Тип">Водная артерия</td>
+                  <td data-label="Характеристика">Протекает с севера на юг через 5 областей (от Снепрско-Северного канала и Миева до Южного залива); охлаждение ТЭЦ, каскад ГЭС/ГАЭС, Речная флотилия, паровые регаты.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><a href="#" class="new" data-page="Снепр">Снепр (город)</a></th>
+                  <td data-label="Тип">Город</td>
+                  <td data-label="Характеристика">Административный центр Снепровской области (на среднем течении реки); одна из двух баз Речной флотилии, база паровой артиллерии и бронепоездов, центр гидроэнергетики и парогенераторов.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><a href="#" class="new" data-page="Снепровская область">Снепровская область</a></th>
+                  <td data-label="Тип">Область (№ 8)</td>
+                  <td data-label="Характеристика">Одна из 6 умеренных областей (32 100 км², 3,14 млн жителей, 6,2 % людей); в 2026 году здесь находились подпольные схроны «Складки» и работали радарные станции по делу Горенуполя.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            По этой причине в официальных документах и навигационных атласах для реки обычно используется уточнение <i>«река Снепр»</i> (или <i>«р. Снепр»</i>), а для города — <i>«город Снепр»</i> (<i>«г. Снепр»</i>).
+          </p>
+
+          <!-- SECTION 3 -->
+          <h2 id="energetika">Гидроэнергетика и ватт-рубль <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <p>
+            Для цивилизации, в которой 93 % населения составляют электрические и паровые утюги, река Снепр имеет несравнимо большее значение, чем обычная транспортная артерия<sup class="reference"><a href="#cite_note-2">[2]</a></sup>:
+          </p>
+          <ul>
+            <li><b>Снепрская ГЭС и каскад плотин:</b> охранялись специальным <a href="nacionalnaya-gvardiya-utyuzhey-imperii.html#brigady">Корпусом охраны энергоузлов и ГЭС Национальной гвардии</a> (32 000 бойцов на всю страну).</li>
+            <li><b>Обеспечение ватт-рубля (₩):</b> государственная денежная единица бывшей империи исторически опиралась на энергетический резерв, важнейшую часть которого составляли маневренные мощности <b>гидроаккумулирующих станций (ГАЭС) на Снепре</b> наряду с угольными запасами ТЭЦ и аккумуляторными фондами.</li>
+            <li><b>Технологическая вода:</b> речная вода используется для охлаждения крупных тепловых электростанций и питания городских парогенераторных станций вдоль всего русла (с обязательной последующей очисткой и дистилляцией для бытового и медицинского применения утюгов).</li>
+          </ul>
+
+          <!-- SECTION 4 -->
+          <h2 id="sudohodstvo">Судоходство и Речная флотилия <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <p>
+            Благодаря <b>Снепрско-Северному судоходному каналу</b> река Снепр образует единый воднотранспортный путь, связывающий три морских и речных соединения бывших <a href="vooruzhennye-sily-utyuzhey-imperii.html#vos-i-flot">Вооружённых сил Утюжьей империи</a>:
+          </p>
+          <ul>
+            <li><b>Речную флотилию на Снепре</b> (базы в Миеве и в городе Снепр);</li>
+            <li><b>Северную морскую эскадру</b> (Талын, Рива на Северном море);</li>
+            <li><b>Южную приморскую флотилию</b> (Оресса на Южном заливе).</li>
+          </ul>
+          <p>
+            Все речные мониторы и катера строятся с <b>усиленными электроизолированными корпусами</b> для защиты штатных экипажей утюгов-моряков от короткого замыкания (напомним, что контакт незащищённых токоведущих узлов с недистиллированной речной или прудовой водой смертельно опасен, что трагически подтвердила <a href="smert-generalnogo-termostata-iv.html">гибель Генерального Термостата IV</a> в 2029 году).
+          </p>
+
+          <!-- SECTION 5 -->
+          <h2 id="istoriya">Роль в истории и событиях 2026 года <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <p>
+            В древней истории именно по берегам реки Снепр сложилось политическое ядро будущего государства: Великое Княжество Миевское объединило угольные и чугунные уделы бассейна и в 1864 году провозгласило Утюжью империю<sup class="reference"><a href="#cite_note-3">[3]</a></sup>. Этому периоду посвящена классическая XIX-вековая хроника <i>«Летопись Снепровская и Миевская»</i>.
+          </p>
+          <p>
+            Во время <a href="vosstanie-v-kovecke-i-ustyanske.html">гражданского кризиса 2026 года</a> река Снепр неоднократно становилась стратегическим рубежом:
+          </p>
+          <ul>
+            <li><b>Уход Речной флотилии:</b> после провозглашения в Миеве <a href="ravnaya-narodnaya-respublika.html">Равной Народной Республики</a> и перед замыканием кольца блокады большая часть речных мониторов из отрезанной Миевской базы успела уйти вниз по Снепру к лояльному городу Снепр и Орессе.</li>
+            <li><b>Прорыв «Складки» у приречных кварталов:</b> боевики <a href="skladka.html">«Складки»</a> во время весеннего наступления 2026 года захватили несколько приречных кварталов Миева (Подол), но были отброшены объединёнными отрядами милиции и народных дружин.</li>
+            <li><b>Сдача Снепрской ГЭС без боя (декабрь 2026):</b> в ходе <a href="vtoroy-shturm-mieva.html#sneprskaya-ges">Второго штурма Миева</a> ранее отстранённый начальник миевской милиции <b>Денис Александровский</b> (будущий первый Президент Республики) сдал Снепрскую ГЭС имперской армии без боя, предотвратив подрыв плотины и затопление низинных кварталов столицы в обмен на гуманитарный коридор и вывод <b>свыше 68 000 мирных жителей</b> со всего севера города<sup class="reference"><a href="#cite_note-4">[4]</a></sup>.</li>
+            <li><b>Восстановление (2027):</b> уже в 2027 году повреждённые узлы Снепрской ГЭС и прилегающие магистральные ЛЭП были оперативно восстановлены.</li>
+          </ul>
+
+          <!-- SECTION 6 -->
+          <h2 id="kultura">В культуре, вере и спорте <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <p>
+            Река Снепр прочно вошла в мифологию и повседневный досуг страны. В популярном <a href="protoutyug.html#mify">«Сказании о Небесном Угле»</a> (ок. XVII века) утверждается, что именно на берегах Снепра из пепла усмирённого Протоутюгом угля возникли первые кузницы предков миевцев<sup class="reference"><a href="#cite_note-5">[5]</a></sup>.
+          </p>
+          <p>
+            В мирное время на широких плёсах реки у Миева, города Снепр и Орессы регулярно проводились <b>паровые регаты на Снепре</b> — популярное летнее спортивное зрелище, уступавшее по массовости лишь <a href="skorostnaya-glazhka.html">скоростной глажке с препятствиями</a>.
+          </p>
+
+          <!-- SECTION 7 -->
+          <h2 id="sm-takzhe">См. также <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <ul>
+            <li><a href="#" class="new" data-page="Снепр">Снепр (город)</a> — административный центр Снепровской области</li>
+            <li><a href="utyuzhya-imperiya.html#geografiya">Утюжья империя (География и климат)</a></li>
+            <li><a href="vooruzhennye-sily-utyuzhey-imperii.html#vos-i-flot">Речная флотилия на Снепре</a></li>
+            <li><a href="vtoroy-shturm-mieva.html#sneprskaya-ges">Денис Александровский и сдача Снепрской ГЭС</a></li>
+            <li><a href="skorostnaya-glazhka.html">Скоростная глажка с препятствиями</a> (и паровые регаты на Снепре)</li>
+          </ul>
+
+          <!-- SECTION 8 -->
+          <h2 id="primechaniya">Примечания <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <div class="reflist">
+            <ol>
+              <li id="cite_note-1"><span class="reference-text"><i>Климатический справочник Утюжьей империи.</i> Коррозийные зоны и гидроресурсы реки Снепр. — Оресса: Гидрометеоиздат, 2022.</span></li>
+              <li id="cite_note-2"><span class="reference-text"><i>Атлас энергетики и транспорта бассейна Снепра.</i> Каскад ГЭС, ГАЭС и Снепрско-Северный канал. — г. Снепр, 2024.</span></li>
+              <li id="cite_note-3"><span class="reference-text"><i>Летопись Снепровская и Миевская</i> / под ред. проф. Г. Л. Чугунова. — Ливов: Наукова думка, 2009. — Т. 2. — С. 190—214.</span></li>
+              <li id="cite_note-4"><span class="reference-text"><i>Итоговый отчёт Императорской милиции (МВД) по событиям декабря 2026 года</i> (Раздел I: Эвакуация севера Миева и передача Снепрской ГЭС). — См. текст в <a href="vikiteka.html#otchet-milicii-2026">Викитеке</a>.</span></li>
+              <li id="cite_note-5"><span class="reference-text"><i>Сказание о Небесном Угле</i> (апокриф ок. XVII века). — Цит. по изд. Синода Хранителей Протоутюга, Миев, 2019.</span></li>
+            </ol>
+          </div>
+
+          <div class="navbox" aria-label="Навигационный шаблон: География и инфраструктура">
+            <div class="navbox-title">
+              <span><a href="utyuzhya-imperiya.html">Утюжья империя</a> / Республика — география и инфраструктура</span>
+              <button type="button" class="navbox-toggle" aria-expanded="true">[скрыть]</button>
+            </div>
+            <table class="navbox-body">
+              <tbody>
+                <tr>
+                  <th>Водные пути и объекты</th>
+                  <td>
+                    <span class="hlist-sep"><b>Снепр (река)</b></span>
+                    <span class="hlist-sep"><a href="#" class="new" data-page="Снепр">Снепр (город)</a></span>
+                    <span class="hlist-sep"><a href="#" class="new" data-page="Северное море (Утюжья империя)">Северное море</a></span>
+                    <span class="hlist-sep"><a href="vtoroy-shturm-mieva.html#sneprskaya-ges">Снепрская ГЭС</a></span>
+                  </td>
+                </tr>
+                <tr>
+                  <th>Связанные статьи</th>
+                  <td>
+                    <span class="hlist-sep"><a href="utyuzhya-imperiya.html#tablica-oblastey">18 областей</a></span>
+                    <span class="hlist-sep"><a href="vooruzhennye-sily-utyuzhey-imperii.html#vos-i-flot">Речная флотилия</a></span>
+                    <span class="hlist-sep"><a href="nacionalnaya-gvardiya-utyuzhey-imperii.html">Национальная гвардия</a></span>
+                    <span class="hlist-sep"><a href="protoutyug.html">Протоутюг</a></span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="catlinks" aria-label="Категории">
+            <span><a href="#" class="new" data-page="Служебная:Категории">Категории</a>:</span>
+            <ul class="catlinks-list">
+              <li><a href="#" class="new" data-page="Категория:Реки Утюжьей империи и Республики">Реки Утюжьей империи и Республики</a></li>
+              <li><a href="#" class="new" data-page="Категория:География Утюжьей империи">География Утюжьей империи</a></li>
+              <li><a href="#" class="new" data-page="Категория:Гидроэнергетика">Гидроэнергетика</a></li>
+            </ul>
+          </div>
+        </article>
+
+        <section class="wiki-tab-panel" data-wiki-panel="talk" aria-label="Обсуждение статьи">
+          <div class="ambox"><span class="ambox-icon" aria-hidden="true">💬</span><div>Это страница обсуждения статьи <b>«Снепр (река)»</b>.</div></div>
+          <div class="talk-thread"><h3>Уточнение названия</h3><p>Добавлено явное уточнение «(река)» в заголовок, преамбулу, инфобокс и карту, чтобы не путать реку с одноимённым городом Снепр (административным центром Снепровской области). <span class="talk-sig">— Участник:КартографМиева, 07:45, 19 декабря 2026 (UTC)</span></p></div>
+        </section>
+
+        <section class="wiki-tab-panel" data-wiki-panel="source" aria-label="Вики-код статьи">
+          <textarea class="wikitext-viewer" readonly aria-label="Исходный вики-код">{{Река
+| название     = Снепр (река)
+| уточнение    = не путать с городом Снепр
+| устье        = Южный залив
+| гидроузлы    = Снепрская ГЭС, каскад ГАЭС
+| страна       = Республика (бывшая Утюжья империя)
+}}
+'''Снепр''' — главная река бывшей [[Утюжья империя|Утюжьей империи]] и современной Республики.
+[[Категория:Реки Утюжьей империи и Республики]]</textarea>
+        </section>
+
+        <section class="wiki-tab-panel" data-wiki-panel="history" aria-label="История изменений">
+          <ul class="history-list">
+            <li><span>(тек. | пред.)</span> <strong>07:45, 19 декабря 2026</strong> <a href="#" class="new" data-page="Участник:КартографМиева">КартографМиева</a> <span class="hist-bytes-pos">(+16 800)</span> <span class="hist-comment">(создание статьи «Снепр (река)» с картой и разграничением с городом Снепр)</span></li>
+          </ul>
+        </section>
+      </main>
+
+      <aside class="vector-column-end" aria-label="Внешний вид">
+        <div class="vector-pinnable-header"><span class="vector-pinnable-header-label">Внешний вид</span></div>
+        <div class="appearance-group"><fieldset><legend>Текст</legend><label class="appearance-radio"><input type="radio" name="wiki-font-size" value="small"> Малый</label><label class="appearance-radio"><input type="radio" name="wiki-font-size" value="standard" checked> Стандартный</label><label class="appearance-radio"><input type="radio" name="wiki-font-size" value="large"> Большой</label></fieldset></div>
+        <div class="appearance-group"><fieldset><legend>Ширина</legend><label class="appearance-radio"><input type="radio" name="wiki-width" value="standard" checked> Стандартная</label><label class="appearance-radio"><input type="radio" name="wiki-width" value="wide"> Широкая</label></fieldset></div>
+        <div class="appearance-group"><fieldset><legend>Цвет</legend><label class="appearance-radio"><input type="radio" name="wiki-color" value="auto" checked> Автоматически</label><span class="appearance-system-hint" id="system-scheme-hint"></span><label class="appearance-radio"><input type="radio" name="wiki-color" value="light"> Светлая</label><label class="appearance-radio"><input type="radio" name="wiki-color" value="dark"> Тёмная</label></fieldset></div>
+      </aside>
+    </div>
+  </div>
+
+  <footer class="mw-footer-container">
+    <ul class="mw-footer-info">
+      <li>Эта страница в последний раз была отредактирована 19 декабря 2026 в 07:45.</li>
+      <li>Текст доступен по лицензии Creative Commons «С указанием авторства — С сохранением условий» (CC BY-SA 4.0).</li>
+    </ul>
+    <ul class="mw-footer-places">
+      <li><a href="index.html">Заглавная страница</a></li>
+      <li><a href="utyuzhya-imperiya.html">Утюжья империя</a></li>
+      <li><a href="vtoroy-shturm-mieva.html">Второй штурм Миева</a></li>
+      <li><a href="vooruzhennye-sily-utyuzhey-imperii.html">Вооружённые силы</a></li>
+      <li><a href="javascript:window.print()">Версия для печати</a></li>
+    </ul>
+  </footer>
+  <script src="js/wiki.js" defer></script>
+</body>
+</html>

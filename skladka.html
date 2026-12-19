@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem('color-scheme') ?? 'light dark';
+    } catch (e) {}
+  </script>
+  <title>Складка (организация) — Википедия</title>
+  <link rel="icon" type="image/svg+xml" href="assets/wiki-globe.svg">
+  <link rel="stylesheet" href="css/wiki.css">
+</head>
+<body>
+  <a class="mw-jump-link" href="#content">Перейти к содержимому</a>
+  <div id="mobile-drawer-backdrop" class="mobile-drawer-backdrop" aria-hidden="true"></div>
+
+  <!-- Vector 2022 Top Header -->
+  <div class="vector-header-container">
+    <header class="vector-header">
+      <div class="vector-header-start">
+        <button type="button" class="vector-icon-btn" id="toggle-left-menu" aria-label="Содержание и меню" title="Содержание и меню">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path d="M1 3v2h18V3zm0 8h18V9H1zm0 6h18v-2H1z"/>
+          </svg>
+        </button>
+        <a href="index.html" class="mw-logo">
+          <img class="mw-logo-icon" src="assets/wiki-globe.svg" alt="" width="46" height="46">
+          <span class="mw-logo-container">
+            <span class="mw-logo-wordmark">ВИКИПЕДИЯ</span>
+            <span class="mw-logo-tagline">Свободная энциклопедия</span>
+          </span>
+        </a>
+      </div>
+
+      <div class="vector-header-end">
+        <div class="vector-search-box" role="search">
+          <form class="vector-search-form" id="wiki-search-form" autocomplete="off">
+            <div class="vector-search-input-wrap">
+              <svg class="vector-search-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path d="M12.2 13.6a7 7 0 1 1 1.4-1.4l5.4 5.4-1.4 1.4-5.4-5.4zM8 13a5 5 0 1 0 0-10 5 5 0 0 0 0 10z"/>
+              </svg>
+              <input type="search" id="wiki-search-input" class="vector-search-input" placeholder="Искать в Википедии" aria-label="Искать в Википедии">
+            </div>
+            <button type="submit" class="vector-search-btn">Найти</button>
+          </form>
+          <ul class="vector-search-results" id="wiki-search-results" role="listbox" aria-label="Подсказки поиска"></ul>
+        </div>
+
+        <nav class="vector-user-links" aria-label="Персональные инструменты">
+          <a href="index.html">Заглавная</a>
+          <a href="utyuzhya-imperiya.html">Утюжья империя</a>
+          <a href="vosstanie-v-kovecke-i-ustyanske.html">Восстание 2026</a>
+          <button type="button" class="vector-icon-btn" id="toggle-appearance-menu" aria-label="Внешний вид" title="Внешний вид">
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path d="M10 2a8 8 0 1 0 0 16V2zM0 10a10 10 0 1 1 20 0 10 10 0 0 1-20 0z"/>
+            </svg>
+          </button>
+        </nav>
+      </div>
+    </header>
+  </div>
+
+  <!-- 3-Column Vector 2022 Container -->
+  <div class="mw-page-container">
+    <div class="mw-page-container-inner">
+      <aside class="vector-column-start" aria-label="Содержание статьи">
+        <div class="vector-pinnable-header">
+          <span class="vector-pinnable-header-label">Содержание</span>
+          <a href="index.html" class="vector-pinnable-btn" style="text-decoration:none;">Главная</a>
+        </div>
+        <nav aria-label="Оглавление">
+          <ul class="vector-toc-list">
+            <li class="vector-toc-list-item"><a class="vector-toc-link active" href="#top">Начало</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#istoriya">1 Возникновение и запрет (2016—2017)</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#ideologiya">2 Идеология, символика и структура</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#metody">3 Методы борьбы и крупнейшие акции (2017—2025)</a></li>
+            <li class="vector-toc-list-item">
+              <a class="vector-toc-link" href="#proryv-2026">4 Прорыв в Миев и гибель лидера (2026)</a>
+              <ul class="vector-toc-sublist">
+                <li><a class="vector-toc-link" href="#boi-v-mieve">4.1 Уличные бои с милицией и дружинами</a></li>
+                <li><a class="vector-toc-link" href="#likvidaciya-zalomova">4.2 Убийство Игоря Заломова</a></li>
+              </ul>
+            </li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#raspad-2028">5 Угасание и фактический распад (2027—2028)</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#sluhi-2029">6 Поздние слухи и оценки (2029)</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#sm-takzhe">7 См. также</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#primechaniya">8 Примечания</a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <main id="content" class="mw-content-container">
+        <div id="top" class="mw-body-header">
+          <h1 class="mw-first-heading">
+            Складка (организация)
+            <span class="featured-star" title="Хорошая статья этой Википедии" aria-label="Хорошая статья">★</span>
+          </h1>
+          <button type="button" class="vector-lang-btn" title="Доступна на русском языке">
+            <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path d="M10 0a10 10 0 1 0 10 10A10 10 0 0 0 10 0zm6.93 6h-2.95a15.65 15.65 0 0 0-1.38-3.56A8.03 8.03 0 0 1 16.93 6zM10 2.04c.83 1.2 1.48 2.53 1.91 3.96H8.09c.43-1.43 1.08-2.76 1.91-3.96zM2.26 12A8.1 8.1 0 0 1 2 10c0-.69.09-1.36.26-2h3.38a16.4 16.4 0 0 0-.14 2c0 .68.05 1.35.14 2H2.26zm.81 2h2.95a15.65 15.65 0 0 0 1.38 3.56A8.03 8.03 0 0 1 3.07 14zm2.95-8H3.07a8.03 8.03 0 0 1 4.33-3.56A15.65 15.65 0 0 0 6.02 6zM10 17.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM12.34 12H7.66a14.4 14.4 0 0 1-.16-2c0-.69.06-1.36.16-2h4.68c.1.64.16 1.31.16 2s-.06 1.36-.16 2zm.25 5.56A15.65 15.65 0 0 0 13.98 14h2.95a8.03 8.03 0 0 1-4.34 3.56zM14.36 12c.09-.65.14-1.32.14-2s-.05-1.35-.14-2h3.38c.17.64.26 1.31.26 2s-.09 1.36-.26 2h-3.38z"/>
+            </svg>
+            <span>1 язык</span>
+          </button>
+        </div>
+
+        <div class="vector-page-toolbar" aria-label="Инструменты страницы">
+          <ul class="vector-tab-list">
+            <li class="vector-tab-item selected"><button type="button" data-wiki-tab="article">Статья</button></li>
+            <li class="vector-tab-item"><button type="button" data-wiki-tab="talk">Обсуждение</button></li>
+          </ul>
+          <ul class="vector-tab-list">
+            <li class="vector-tab-item selected"><button type="button" data-wiki-tab="read">Читать</button></li>
+            <li class="vector-tab-item"><button type="button" data-wiki-tab="source">Править код</button></li>
+            <li class="vector-tab-item"><button type="button" data-wiki-tab="history">История</button></li>
+          </ul>
+        </div>
+
+        <div id="siteSub">Материал из Википедии — свободной энциклопедии</div>
+
+        <article class="mw-parser-output wiki-tab-panel active" data-wiki-panel="article">
+          <div class="hatnote">
+            О событиях прорыва группировки в столицу см. <a href="vosstanie-v-kovecke-i-ustyanske.html#proryv-skladki">Восстание в Ковецке и Устянске</a>. О борьбе силовиков с её ячейками см. <a href="nacionalnaya-gvardiya-utyuzhey-imperii.html">Национальная гвардия Утюжьей империи</a>.
+          </div>
+
+          <!-- INFOBOX -->
+          <table class="infobox" aria-label="Карточка организации: Складка">
+            <tbody>
+              <tr>
+                <th colspan="2" class="infobox-above">
+                  «Складка»
+                  <span class="infobox-subtitle">Фронт освобождения «Складка»</span>
+                </th>
+              </tr>
+              <tr>
+                <td colspan="2" class="infobox-map">
+                  <img src="assets/skladka-emblem.svg" alt="Эмблема запрещённой террористической организации Складка">
+                  <div class="infobox-caption">Символика группировки — ломаная линия залома ткани</div>
+                </td>
+              </tr>
+              <tr><th colspan="2" class="infobox-header">Основные сведения</th></tr>
+              <tr>
+                <th class="infobox-label">Годы существования</th>
+                <td>2016 — <b>2028</b> <span style="color:var(--text-subtle);">(фактически прекратила существование в 2028 году)</span><sup class="reference"><a href="#cite_note-5">[5]</a></sup></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Статус</th>
+                <td><b>Запрещённая террористическая организация</b> <span style="color:var(--text-subtle);">(с 19 ноября 2017 года; недействующая с 2028 года)</span><sup class="reference"><a href="#cite_note-1">[1]</a></sup></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Основатель и лидер</th>
+                <td><b>Игорь Заломов</b> (позывной «Шов») <span style="color:var(--text-subtle);">(убит в 2026 году М. Ткачёвым)</span></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Девиз</th>
+                <td><i>«Мятый мир — свободный мир!»</i></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Численность (пик)</th>
+                <td>1 200 — 2 500 боевиков и пособников <span style="color:var(--text-subtle);">(оценка контрразведки ИНГ, 2016—2025)</span></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Районы активности</th>
+                <td>Ковецкая, Устянская, Семеровская, Велябинская и (схроны) Снепровская области; прорыв в Миев (2026)</td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Печатный орган</th>
+                <td>Нелегальная газета <i>«Залом»</i> <span style="color:var(--text-subtle);">(выход прекращён к 2028 г.)</span></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Главные противники</th>
+                <td><a href="nacionalnaya-gvardiya-utyuzhey-imperii.html">Нацгвардия</a>, <a href="miliciya-utyuzhey-imperii.html">Милиция</a>, а в 2026 г. — также гражданские дружины Миева и «Лига живых рук»</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <!-- LEAD -->
+          <p>
+            <b>«Скла́дка»</b> (официальное самоназвание — <i>Фронт освобождения «Складка»</i>) — бывшая радикальная подпольная военизированная и террористическая организация, действовавшая на территории <a href="utyuzhya-imperiya.html">Утюжьей империи</a> с <b>2016 года</b> и <b>фактически прекратившая своё существование ещё в 2028 году</b><sup class="reference"><a href="#cite_note-5">[5]</a></sup>. Решением Верховной Коллегии Выравнивания от <b>19 ноября 2017 года</b> была признана террористической организацией и запрещена по всей стране<sup class="reference"><a href="#cite_note-1">[1]</a></sup>.
+          </p>
+          <p>
+            Возникнув на востоке в ответ на жестокое подавление мирного рабочего марша в Устянске, «Складка» вела сетевую диверсионную войну против имперской энергетики, силовых структур и государственной символики «Гладкости». Кульминацией и началом конца группировки стал неудачный <a href="vosstanie-v-kovecke-i-ustyanske.html#proryv-skladki"><b>прорыв в Миев в 2026 году</b></a>, в ходе которого основатель и бессменный вождь движения <b>Игорь Заломов</b> был убит координатором мирной интеллигенции <b>Михаилом Ткачёвым</b>. Лишившись руководства, тыловых схронов и опоры среди человеческого населения, остатки ячеек полностью распались к 2028 году — ещё до <a href="smert-generalnogo-termostata-iv.html">гибели Генерального Термостата IV</a> и упразднения империи в марте 2029 года.
+          </p>
+
+          <!-- SECTION 1 -->
+          <h2 id="istoriya">Возникновение и запрет (2016—2017) <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <p>
+            «Складка» сформировалась в <b>2016 году</b> на территории двух восточных режимных областей — <b>Ковецкой и Устянской</b>. Непосредственным толчком к её созданию послужило жестокое подавление мирного марша рабочих-людей в Устянске, после которого часть радикализированной человеческой молодёжи, отчаявшаяся добиться перемен через легальные прошения и «перчаточные забастовки», ушла в подполье<sup class="reference"><a href="#cite_note-1">[1]</a></sup>.
+          </p>
+          <p>
+            Основателем и бессменным руководителем фронта стал <b>Игорь Заломов</b> (подпольный позывной — <i>«Шов»</i>). К движению также примкнули отдельные дезертиры и технические специалисты, недовольные режимом «температурных пропусков» и бесправием людей в восточном поясе. Уже <b>19 ноября 2017 года</b> Верховная Коллегия Выравнивания официально признала «Складку» террористической организацией и запретила её деятельность на территории всех 18 областей Утюжьей империи.
+          </p>
+
+          <!-- SECTION 2 -->
+          <h2 id="ideologiya">Идеология, символика и структура <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <p>
+            Главной отличительной чертой «Складки» было демонстративное отрицание не только монархии <a href="generalny-termostat-iv.html">Генерального Термостата IV</a>, но и всей базовой этики утюжьего общества — <a href="religiya-i-kultura-utyuzhey-imperii.html#kult-gladkosti">Культа Гладкой Поверхности</a> и канона <a href="protoutyug.html">Протоутюга</a>. Девизом группировки служил лозунг <b>«Мятый мир — свободный мир!»</b>, а эмблемой — резкая ломаная линия залома ткани.
+          </p>
+          <p>
+            Внутренняя организация строилась по строгому <b>сетевому (ячеечному) принципу</b>: автономные группы по 5—12 человек знали лишь своих непосредственных связных, что долгое время затрудняло их ликвидацию силами <a href="nacionalnaya-gvardiya-utyuzhey-imperii.html">Национальной гвардии</a> и восточных управлений МВД. По оценкам контрразведки ИНГ, в годы наибольшей активности (2016—2025) общая численность боевиков и пособников колебалась от <b>1 200 до 2 500 человек</b><sup class="reference"><a href="#cite_note-1">[1]</a></sup>.
+          </p>
+
+          <!-- SECTION 3 -->
+          <h2 id="metody">Методы борьбы и крупнейшие акции (2017—2025) <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <figure class="thumb twide">
+            <img src="assets/skladka-timeline.svg" alt="Хронология террористической организации Складка (2016—2028)">
+            <figcaption>Основные этапы существования «Складки»: от возникновения в 2016 году и запрета 2017 года до прорыва в Миев (2026) и фактического исчезновения к 2028 году.</figcaption>
+          </figure>
+          <p>
+            На протяжении 2017—2025 годов основными направлениями деятельности подполья оставались четыре типа операций:
+          </p>
+          <ul>
+            <li><b>Энергетический саботаж:</b> подрывы распределительных трансформаторов и перерезание высоковольтных шин, оставлявшие без питания административные кварталы и казармы милиции в Ковецке, Семерове и Велябинске.</li>
+            <li><b>Акции «Великого сминания»:</b> показательные налёты на государственные текстильные склады и правительственные учреждения с намеренным сминанием, завязыванием в узлы и порчей парадных знамён, сукна и архивных гобеленов. В культурном коде утюгов публичное сминание флага воспринималось как тягчайшее святотатство.</li>
+            <li><b>Засады против силовиков:</b> нападения на патрули милиции и блокпосты ИНГ в Устянской и Ковецкой областях с применением диэлектрических ловушек, «водяных мин» (вызывающих короткое замыкание) и магнитных заграждений.</li>
+            <li><b>Подпольная пропаганда:</b> выпуск нелегальной газеты <b>«Залом»</b> и взломы городских табло оповещения.</li>
+          </ul>
+          <p>
+            Двумя наиболее громкими задокументированными терактами этого периода стали <b>взрыв центральной распределительной подстанции «Ковецк-Восточная» (2023)</b>, оставивший без питания три чугунолитейных завода на 36 часов, и <b>попытка подрыва патрульно-конвойного бронепоезда Нацгвардии на перегоне Устянск — Семерово (октябрь 2025)</b>, успешно отражённая гвардейским гарнизоном<sup class="reference"><a href="#cite_note-2">[2]</a></sup>.
+          </p>
+
+          <!-- SECTION 4 -->
+          <h2 id="proryv-2026">Прорыв в Миев и гибель лидера (2026) <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+
+          <h3 id="boi-v-mieve">Уличные бои с милицией и дружинами <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h3>
+          <p>
+            Весной 2026 года, когда регулярная армия и основные части Нацгвардии ушли с Генеральным Термостатом IV на восточный фронт против КНР и УНР, Игорь Заломов счёл момент идеальным для захвата власти в столице. Сконцентрировав боевые группы с востока и из подпольных схронов <b>Снепровской области</b>, отряды «Складки» совершили внезапный <b>прорыв в Миев с южного направления</b>, захватив несколько приречных кварталов и нацелившись на Дом тактильной гильдии и здание Верховного совета<sup class="reference"><a href="#cite_note-3">[3]</a></sup>.
+          </p>
+          <p>
+            Однако ставка Заломова на массовое восстание 405-тысячного человеческого населения Миевской агломерации полностью провалилась: после братаний горожан с <a href="miliciya-utyuzhey-imperii.html">милицией</a> и принятия <a href="vikiteka.html#zakon-o-zaprete">Закона о запрете бессмысленного уничтожения людей</a> большинство столичных людей увидело в боевиках «Складки» опасных фанатиков. В течение двух суток в районах Подола и у железнодорожного вокзала против террористов сражались <b>объединённые отряды миевской милиции и гражданских дружин людей</b>, не допустившие подрыва городских подстанций и блокировавшие ядро боевиков в квартале вокруг Дома интеллигенции<sup class="reference"><a href="#cite_note-3">[3]</a></sup>.
+          </p>
+
+          <h3 id="likvidaciya-zalomova">Убийство Игоря Заломова <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h3>
+          <p>
+            На третью ночь боёв полуокружённый Игорь Заломов с телохранителями ворвался в <b>Дом интеллигенции</b> — штаб легального правозащитного движения и «Лиги живых рук», намереваясь взять заложников и принудить деятелей человеческой культуры подписать воззвание о «всеобщем сминании и свержении империи». В библиотечном зале координатор интеллигенции <b>Михаил Ткачёв</b> (прежде сторонник исключительно мирных «перчаточных забастовок») завладел табельным пистолетом раненого дружинника и <b>выстрелом в упор убил Заломова</b><sup class="reference"><a href="#cite_note-4">[4]</a></sup>:
+          </p>
+          <blockquote>
+            «Вы принесли войну в единственный город, где нас услышали. Вы ничем не лучше ковецких цехов», — <i>из протокола допроса М. Ткачёва (Миев, 2026)</i><sup class="reference"><a href="#cite_note-4">[4]</a></sup>.
+          </blockquote>
+          <p>
+            Смерть основателя вызвала мгновенный распад штурмовой группы: часть боевиков сдалась, остальные бежали. Верховный совет позднее прекратил уголовное дело против Ткачёва, признав его действия крайней необходимостью. Именно роль в разгроме «Складки» стала одним из оснований, по которым 4 декабря 2026 года император наградил бывших глав дуумвирата РНР (Виктора Нагревина и Аркадия Ладонева) орденами За Мужество<sup class="reference"><a href="#cite_note-6">[6]</a></sup>.
+          </p>
+
+          <!-- SECTION 5 -->
+          <h2 id="raspad-2028">Угасание и фактический распад (2027—2028) <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <p>
+            В отличие от расхожего представления, «Складка» не исчезла в один день после гибели Заломова, однако <b>фактически прекратила своё существование ещё в 2028 году</b> — за год до падения самой Утюжьей империи<sup class="reference"><a href="#cite_note-5">[5]</a></sup>. Совокупность четырёх причин сделала возрождение сети невозможным:
+          </p>
+          <ol>
+            <li><b>Потеря единого руководства и раскол остатков:</b> после гибели Заломова («Шова») в 2026 году никто из полевых командиров не сумел удержать координацию между разрозненными ячейками восточных областей.</li>
+            <li><b>Крах социальной базы среди людей:</b> жестокость прорыва в Миев и убийство Заломова лидером самой человеческой интеллигенции лишили подполье сочувствия и каналов финансирования как в западных, так и в умеренных областях.</li>
+            <li><b>Оперативные зачистки и отток населения (2027):</b> после подавления восстаний КНР и УНР контрразведка Нацгвардии и восстановленное МВД методично вскрыли подпольные схроны в Ковецкой, Устянской, Семеровской и Велябинской областях; параллельный отток человеческих мастеров из восточных городов на запад ещё сильнее обескровил местную среду вербовки.</li>
+            <li><b>Появление легальной трибуны (весна 2028):</b> реконструкция здания Верховного совета и довыборы 2028 года, давшие людям и реформаторам заметное представительство в парламенте, окончательно перетянули радикально настроенную молодёжь к мирному политическому протесту (впоследствии вылившемуся в «ботинковый блок» 2029 года).</li>
+          </ol>
+          <p>
+            К середине <b>2028 года</b> прекратился выход нелегальной газеты <i>«Залом»</i>, не было зафиксировано ни одной подтверждённой диверсии на подстанциях или железных дорогах, а сводки контрразведки ИНГ констатировали отсутствие действующих централизованных структур «Складки» на территории всех 18 областей<sup class="reference"><a href="#cite_note-5">[5]</a></sup>. Формально судебный запрет 2017 года оставался в силе, но как реальная организация «Складка» перестала существовать уже в 2028 году.
+          </p>
+
+          <!-- SECTION 6 -->
+          <h2 id="sluhi-2029">Поздние слухи и оценки (2029) <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <p>
+            Несмотря на фактический распад организации в 2028 году, её образ ещё раз всплыл в общественном поле в марте 2029 года. Сразу после <a href="smert-generalnogo-termostata-iv.html">гибели Генерального Термостата IV</a> (3 марта 2029) в восточных областях распространились слухи о якобы «мести недобитых ячеек „Складки“», будто бы поливших гранит у пристани Верхнего пруда водой ночью перед трагедией. Однако метеорологическая экспертиза и следственная комиссия милиции полностью опровергли эту версию, подтвердив естественное образование гололедицы по всему дворцовому парку при оттепели +3 °C<sup class="reference"><a href="#cite_note-5">[5]</a></sup>.
+          </p>
+          <p>
+            В исторической литературе современной Республики «Складку» единодушно оценивают как трагический тупик радикализма 2010—2020-х годов: порождённая реальным насилием и бесправием восточных рабочих слобод, она перешла к слепым диверсиям и святотатственному насилию против культуры большинства, оказалась отвергнута самим человеческим сообществом и сошла со сцены ещё до мирного крушения империи.
+          </p>
+
+          <!-- SECTION 7 -->
+          <h2 id="sm-takzhe">См. также <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <ul>
+            <li><a href="utyuzhya-imperiya.html#skladka">Утюжья империя (раздел о «Складке»)</a></li>
+            <li><a href="vosstanie-v-kovecke-i-ustyanske.html#proryv-skladki">Восстание в Ковецке и Устянске (прорыв «Складки» в Миев)</a></li>
+            <li><a href="nacionalnaya-gvardiya-utyuzhey-imperii.html">Национальная гвардия Утюжьей империи</a></li>
+            <li><a href="generalny-termostat-iv.html">Генеральный Термостат IV</a></li>
+            <li><a href="miliciya-utyuzhey-imperii.html">Императорская милиция Утюжьей империи</a></li>
+          </ul>
+
+          <!-- SECTION 8 -->
+          <h2 id="primechaniya">Примечания <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <div class="reflist">
+            <ol>
+              <li id="cite_note-1"><span class="reference-text"><i>Ведомственный реестр Верховной Коллегии Выравнивания.</i> Постановление от 19 ноября 2017 года о запрете организации «Фронт освобождения „Складка“». — Миев, 2017.</span></li>
+              <li id="cite_note-2"><span class="reference-text"><i>Сводка пресс-службы Императорской национальной гвардии</i> по итогам контртеррористических мероприятий на перегоне Устянск — Семерово. — Миев, октябрь 2025.</span></li>
+              <li id="cite_note-3"><span class="reference-text"><i>Архив Объединённого штаба обороны Миева.</i> Боевые журналы объединённых отрядов милиции и гражданских дружин Прохладного квартала. — Миев, 2026.</span></li>
+              <li id="cite_note-4"><span class="reference-text"><i>Протокол допроса М. Ткачёва и постановление Верховного совета</i> о прекращении уголовного дела в связи с крайней необходимостью. — Миев, 2026.</span></li>
+              <li id="cite_note-5"><span class="reference-text"><i>Годовой обзор контрразведки ИНГ и МВД (2028)</i>; <i>Акт Чрезвычайной следственной комиссии</i> (4 марта 2029) о несостоятельности версий о причастности «Складки» к событиям в парке дворца.</span></li>
+              <li id="cite_note-6"><span class="reference-text"><i>Высочайший рескрипт от 4 декабря 2026 года</i> о награждении и высылке В. Нагревина и А. Ладонева. — См. текст в <a href="vikiteka.html#reskript-duumvirat">Викитеке</a>.</span></li>
+            </ol>
+          </div>
+
+          <div class="navbox" aria-label="Навигационный шаблон: Утюжья империя">
+            <div class="navbox-title">
+              <span><a href="utyuzhya-imperiya.html">Утюжья империя</a> — конфликты, силовые структуры и общество</span>
+              <button type="button" class="navbox-toggle" aria-expanded="true">[скрыть]</button>
+            </div>
+            <table class="navbox-body">
+              <tbody>
+                <tr>
+                  <th>Организации и ведомства</th>
+                  <td>
+                    <span class="hlist-sep"><b>«Складка» (2016—2028)</b></span>
+                    <span class="hlist-sep"><a href="nacionalnaya-gvardiya-utyuzhey-imperii.html">Национальная гвардия</a></span>
+                    <span class="hlist-sep"><a href="miliciya-utyuzhey-imperii.html">Императорская милиция</a></span>
+                    <span class="hlist-sep"><a href="vooruzhennye-sily-utyuzhey-imperii.html">Вооружённые силы</a></span>
+                  </td>
+                </tr>
+                <tr>
+                  <th>События и персоналии</th>
+                  <td>
+                    <span class="hlist-sep"><a href="generalny-termostat-iv.html">Генеральный Термостат IV</a></span>
+                    <span class="hlist-sep"><a href="vosstanie-v-kovecke-i-ustyanske.html">Восстание 2026 года</a></span>
+                    <span class="hlist-sep"><a href="ravnaya-narodnaya-respublika.html">РНР (Миев)</a></span>
+                    <span class="hlist-sep"><a href="vtoroy-shturm-mieva.html">Второй штурм Миева</a></span>
+                    <span class="hlist-sep"><a href="smert-generalnogo-termostata-iv.html">Смерть Термостата IV (2029)</a></span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="catlinks" aria-label="Категории">
+            <span><a href="#" class="new" data-page="Служебная:Категории">Категории</a>:</span>
+            <ul class="catlinks-list">
+              <li><a href="#" class="new" data-page="Категория:Бывшие организации Утюжьей империи">Бывшие организации Утюжьей империи</a></li>
+              <li><a href="#" class="new" data-page="Категория:Утюжья империя">Утюжья империя</a></li>
+              <li><a href="#" class="new" data-page="Категория:Восстание 2026 года">Восстание 2026 года</a></li>
+            </ul>
+          </div>
+        </article>
+
+        <section class="wiki-tab-panel" data-wiki-panel="talk" aria-label="Обсуждение статьи">
+          <div class="ambox"><span class="ambox-icon" aria-hidden="true">💬</span><div>Это страница обсуждения статьи <b>«Складка (организация)»</b>.</div></div>
+          <div class="talk-thread"><h3>Уточнение года фактического распада</h3><p>Зафиксирован 2028 год как фактический конец организации: после гибели И. Заломова в 2026 году и зачисток 2027 года к середине 2028 года подполье перестало действовать, а слухи марта 2029 года были официально опровергнуты. <span class="talk-sig">— Участник:ТермоИсторик, 07:45, 19 декабря 2026 (UTC)</span></p></div>
+        </section>
+
+        <section class="wiki-tab-panel" data-wiki-panel="source" aria-label="Вики-код статьи">
+          <textarea class="wikitext-viewer" readonly aria-label="Исходный вики-код">{{Организация
+| название     = Фронт освобождения «Складка»
+| основана     = 2016
+| распущена    = 2028 (фактически прекратила существование)
+| лидер        = Игорь Заломов († 2026)
+| статус       = Запрещённая террористическая организация
+}}
+'''«Складка»''' — бывшая подпольная террористическая организация в [[Утюжья империя|Утюжьей империи]].
+[[Категория:Бывшие организации Утюжьей империи]]</textarea>
+        </section>
+
+        <section class="wiki-tab-panel" data-wiki-panel="history" aria-label="История изменений">
+          <ul class="history-list">
+            <li><span>(тек. | пред.)</span> <strong>07:45, 19 декабря 2026</strong> <a href="#" class="new" data-page="Участник:ТермоИсторик">ТермоИсторик</a> <span class="hist-bytes-pos">(+18 650)</span> <span class="hist-comment">(создание развёрнутой статьи о «Складке» с указанием фактического прекращения существования в 2028 году)</span></li>
+          </ul>
+        </section>
+      </main>
+
+      <aside class="vector-column-end" aria-label="Внешний вид">
+        <div class="vector-pinnable-header"><span class="vector-pinnable-header-label">Внешний вид</span></div>
+        <div class="appearance-group"><fieldset><legend>Текст</legend><label class="appearance-radio"><input type="radio" name="wiki-font-size" value="small"> Малый</label><label class="appearance-radio"><input type="radio" name="wiki-font-size" value="standard" checked> Стандартный</label><label class="appearance-radio"><input type="radio" name="wiki-font-size" value="large"> Большой</label></fieldset></div>
+        <div class="appearance-group"><fieldset><legend>Ширина</legend><label class="appearance-radio"><input type="radio" name="wiki-width" value="standard" checked> Стандартная</label><label class="appearance-radio"><input type="radio" name="wiki-width" value="wide"> Широкая</label></fieldset></div>
+        <div class="appearance-group"><fieldset><legend>Цвет</legend><label class="appearance-radio"><input type="radio" name="wiki-color" value="auto" checked> Автоматически</label><span class="appearance-system-hint" id="system-scheme-hint"></span><label class="appearance-radio"><input type="radio" name="wiki-color" value="light"> Светлая</label><label class="appearance-radio"><input type="radio" name="wiki-color" value="dark"> Тёмная</label></fieldset></div>
+      </aside>
+    </div>
+  </div>
+
+  <footer class="mw-footer-container">
+    <ul class="mw-footer-info">
+      <li>Эта страница в последний раз была отредактирована 19 декабря 2026 в 07:45.</li>
+      <li>Текст доступен по лицензии Creative Commons «С указанием авторства — С сохранением условий» (CC BY-SA 4.0).</li>
+    </ul>
+    <ul class="mw-footer-places">
+      <li><a href="index.html">Заглавная страница</a></li>
+      <li><a href="utyuzhya-imperiya.html">Утюжья империя</a></li>
+      <li><a href="generalny-termostat-iv.html">Термостат IV</a></li>
+      <li><a href="vosstanie-v-kovecke-i-ustyanske.html">Восстание 2026</a></li>
+      <li><a href="javascript:window.print()">Версия для печати</a></li>
+    </ul>
+  </footer>
+  <script src="js/wiki.js" defer></script>
+</body>
+</html>
