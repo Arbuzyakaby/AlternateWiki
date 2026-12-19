@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 280" role="img" aria-label="Кубок Генерального Термостата — главный трофей скоростной глажки с препятствиями">
+  <defs>
+    <linearGradient id="cupGold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8c6216"/>
+      <stop offset="30%" stop-color="#f5dc8f"/>
+      <stop offset="55%" stop-color="#fff0be"/>
+      <stop offset="80%" stop-color="#c99335"/>
+      <stop offset="100%" stop-color="#6e4a0e"/>
+    </linearGradient>
+    <radialGradient id="cupHalo" cx="50%" cy="40%" r="48%">
+      <stop offset="0%" stop-color="#fff3c4" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#f8f9fa" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="260" height="280" fill="#f8f9fa" stroke="#c8ccd1"/>
+  <circle cx="130" cy="112" r="92" fill="url(#cupHalo)"/>
+
+  <!-- Handles -->
+  <path d="M84 82 C44 82 42 132 88 134" fill="none" stroke="url(#cupGold)" stroke-width="8" stroke-linecap="round"/>
+  <path d="M176 82 C216 82 218 132 172 134" fill="none" stroke="url(#cupGold)" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- Cup bowl -->
+  <path d="M78 68 L182 68 L170 132 C164 162 146 174 130 174 C114 174 96 162 90 132 Z"
+        fill="url(#cupGold)" stroke="#6e4a0e" stroke-width="1.4"/>
+  <!-- Top rim -->
+  <ellipse cx="130" cy="68" rx="52" ry="9" fill="#d4a234" stroke="#6e4a0e" stroke-width="1.2"/>
+  <ellipse cx="130" cy="68" rx="44" ry="5.5" fill="#946818"/>
+
+  <!-- Rising steam wisps (decorative) -->
+  <path d="M114 58 C108 46 120 38 114 26" fill="none" stroke="#c9a559" stroke-width="2" stroke-linecap="round"/>
+  <path d="M130 56 C124 42 136 34 130 20" fill="none" stroke="#d4a234" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M146 58 C140 46 152 38 146 26" fill="none" stroke="#c9a559" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Crest on cup bowl: thermostat dial + smooth iron -->
+  <circle cx="130" cy="116" r="21" fill="#2c3e55" stroke="#fae09b" stroke-width="1.8"/>
+  <path d="M116 122 C118 114 124 111 136 111 C141 111 144 114 146 122 Z" fill="#f5dc8f"/>
+  <rect x="115" y="122" width="32" height="3.2" fill="#8f1d21"/>
+
+  <!-- Stem & rings -->
+  <rect x="118" y="172" width="24" height="12" rx="3" fill="url(#cupGold)" stroke="#6e4a0e"/>
+  <path d="M112 184 L148 184 L142 204 L118 204 Z" fill="url(#cupGold)" stroke="#6e4a0e"/>
+
+  <!-- Marble pedestal -->
+  <rect x="86" y="204" width="88" height="32" rx="2" fill="#2c333b" stroke="#181c21"/>
+  <rect x="78" y="232" width="104" height="9" rx="1" fill="#1e242a"/>
+  <!-- Brass plaque -->
+  <rect x="98" y="212" width="64" height="16" fill="#d4a234" stroke="#6e4a0e" stroke-width="0.9"/>
+  <text x="130" y="223" text-anchor="middle" font-family="Arial, sans-serif" font-size="7.5" font-weight="700" fill="#202122">С 1936 ГОДА</text>
+
+  <!-- Caption -->
+  <text x="130" y="258" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.2" font-weight="700" fill="#202122">КУБОК ГЕН. ТЕРМОСТАТА</text>
+  <text x="130" y="271" text-anchor="middle" font-family="Arial, sans-serif" font-size="8.6" fill="#54595d">Финал: 14 октября • Центральный стадион</text>
+</svg>

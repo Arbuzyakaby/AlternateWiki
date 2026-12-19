@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 260" role="img" aria-label="Диаграмма канонической триады Протоутюга: Пар, Мера и Гладь">
+  <rect width="420" height="260" fill="#f8f9fa" stroke="#c8ccd1"/>
+  <text x="210" y="23" text-anchor="middle" font-family="Georgia, serif" font-size="12.5" font-weight="700" fill="#202122">Триада Протоутюга и «термостат души»</text>
+
+  <!-- Sacred triangle -->
+  <polygon points="210,56 96,196 324,196" fill="#fcf8ee" stroke="#9e7422" stroke-width="2.2"/>
+  <circle cx="210" cy="148" r="36" fill="#fff3d4" stroke="#b88424" stroke-width="1.6" stroke-dasharray="4 3"/>
+
+  <!-- Center forbidden sin note -->
+  <text x="210" y="143" text-anchor="middle" font-family="Arial, sans-serif" font-size="8.6" font-weight="700" fill="#8f1d21">ТЕРМОСТАТ</text>
+  <text x="210" y="155" text-anchor="middle" font-family="Arial, sans-serif" font-size="8.6" font-weight="700" fill="#8f1d21">ДУШИ</text>
+  <text x="210" y="167" text-anchor="middle" font-family="Arial, sans-serif" font-size="7" fill="#54595d">(против перекала)</text>
+
+  <!-- Top Vertex: PAR -->
+  <circle cx="210" cy="56" r="22" fill="#2c3e55" stroke="#d4a234" stroke-width="2"/>
+  <text x="210" y="54" text-anchor="middle" font-family="Georgia, serif" font-size="9.5" font-weight="700" fill="#f7de9c">ПАРЪ</text>
+  <text x="210" y="65" text-anchor="middle" font-family="Arial, sans-serif" font-size="6.8" fill="#dce6f2">энергия</text>
+  <text x="282" y="56" font-family="Arial, sans-serif" font-size="8.4" fill="#202122">Созидательное тепло,</text>
+  <text x="282" y="67" font-family="Arial, sans-serif" font-size="8.4" fill="#54595d">обряд Тихого пара</text>
+
+  <!-- Left Vertex: MERA -->
+  <circle cx="96" cy="196" r="22" fill="#8f1d21" stroke="#d4a234" stroke-width="2"/>
+  <text x="96" y="194" text-anchor="middle" font-family="Georgia, serif" font-size="9.2" font-weight="700" fill="#f7de9c">МѢРА</text>
+  <text x="96" y="205" text-anchor="middle" font-family="Arial, sans-serif" font-size="6.6" fill="#f5dede">контроль</text>
+  <text x="96" y="232" text-anchor="middle" font-family="Arial, sans-serif" font-size="8.3" fill="#202122">Граница тепла и</text>
+  <text x="96" y="243" text-anchor="middle" font-family="Arial, sans-serif" font-size="8.3" fill="#54595d">законность</text>
+
+  <!-- Right Vertex: GLAD -->
+  <circle cx="324" cy="196" r="22" fill="#2c7a4b" stroke="#d4a234" stroke-width="2"/>
+  <text x="324" y="194" text-anchor="middle" font-family="Georgia, serif" font-size="9" font-weight="700" fill="#f7de9c">ГЛАДЪ</text>
+  <text x="324" y="205" text-anchor="middle" font-family="Arial, sans-serif" font-size="6.6" fill="#e1f2e7">порядок</text>
+  <text x="324" y="232" text-anchor="middle" font-family="Arial, sans-serif" font-size="8.3" fill="#202122">Гармония мира без</text>
+  <text x="324" y="243" text-anchor="middle" font-family="Arial, sans-serif" font-size="8.3" fill="#54595d">складок и вражды</text>
+</svg>

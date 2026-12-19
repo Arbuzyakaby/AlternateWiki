@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 280" role="img" aria-label="Эмблема Императорской милиции Утюжьей империи (1929—2029)">
+  <defs>
+    <linearGradient id="shieldBlue" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2c4a70"/>
+      <stop offset="55%" stop-color="#1d324d"/>
+      <stop offset="100%" stop-color="#132236"/>
+    </linearGradient>
+    <linearGradient id="silver" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f2f5f8"/>
+      <stop offset="50%" stop-color="#bcc6d1"/>
+      <stop offset="100%" stop-color="#7c8a99"/>
+    </linearGradient>
+    <linearGradient id="goldTrim" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f3d47d"/>
+      <stop offset="100%" stop-color="#9e7422"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="260" height="280" fill="#f8f9fa" stroke="#c8ccd1"/>
+
+  <!-- Crossed dielectric batons behind shield -->
+  <g stroke="#3d4956" stroke-width="1.2">
+    <rect x="34" y="122" width="192" height="10" rx="3" fill="url(#silver)" transform="rotate(-38 130 127)"/>
+    <rect x="34" y="122" width="192" height="10" rx="3" fill="url(#silver)" transform="rotate(38 130 127)"/>
+    <!-- Insulated blue grips -->
+    <rect x="36" y="120.5" width="38" height="13" rx="2.5" fill="#1d324d" transform="rotate(-38 130 127)"/>
+    <rect x="186" y="120.5" width="38" height="13" rx="2.5" fill="#1d324d" transform="rotate(38 130 127)"/>
+    <rect x="36" y="120.5" width="38" height="13" rx="2.5" fill="#1d324d" transform="rotate(38 130 127)"/>
+    <rect x="186" y="120.5" width="38" height="13" rx="2.5" fill="#1d324d" transform="rotate(-38 130 127)"/>
+  </g>
+
+  <!-- Main heraldic shield -->
+  <path d="M130 30 L204 56 L196 146 C192 192 162 220 130 236 C98 220 68 192 64 146 L56 56 Z"
+        fill="url(#shieldBlue)" stroke="url(#silver)" stroke-width="6"/>
+  <path d="M130 40 L195 63 L188 143 C184 184 158 209 130 224 C102 209 76 184 72 143 L65 63 Z"
+        fill="none" stroke="url(#goldTrim)" stroke-width="1.6"/>
+
+  <!-- Top beacon lights (red/blue patrol bar) -->
+  <rect x="102" y="57" width="26" height="8" rx="3" fill="#2e6bd9" stroke="#e4ebf5" stroke-width="0.9"/>
+  <rect x="132" y="57" width="26" height="8" rx="3" fill="#c0392b" stroke="#f5e4e4" stroke-width="0.9"/>
+  <circle cx="130" cy="61" r="4.5" fill="#f3d47d" stroke="#132236" stroke-width="1"/>
+
+  <!-- Central Thermostat Dial / Emblem -->
+  <circle cx="130" cy="126" r="39" fill="#142336" stroke="url(#silver)" stroke-width="3"/>
+  <circle cx="130" cy="126" r="32" fill="none" stroke="url(#goldTrim)" stroke-width="1.1" stroke-dasharray="3 3"/>
+
+  <!-- Stylized patrol iron silhouette inside dial -->
+  <path d="M104 137 C107 122 121 116 141 116 C153 116 160 123 163 137 Z" fill="url(#silver)" stroke="#142336" stroke-width="1"/>
+  <path d="M112 117 C114 103 125 99 138 99 C149 99 155 104 158 117 L151 118 C149 109 144 105 137 105 C127 105 120 109 119 117 Z" fill="url(#silver)"/>
+  <rect x="102" y="137" width="63" height="6" rx="2" fill="url(#goldTrim)"/>
+  <line x1="108" y1="129" x2="156" y2="129" stroke="#1d4d9c" stroke-width="2.6"/>
+
+  <!-- Scroll banner -->
+  <path d="M56 196 Q130 218 204 196 L198 214 Q130 236 62 214 Z" fill="#16273c" stroke="url(#silver)" stroke-width="1.6"/>
+  <text x="130" y="212" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" font-weight="700" fill="#f2f5f8" letter-spacing="1.2">МВД • 1929—2029</text>
+
+  <!-- Outer label -->
+  <text x="130" y="256" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="700" fill="#202122">ИМПЕРАТОРСКАЯ МИЛИЦИЯ</text>
+  <text x="130" y="270" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#54595d">Гражданская полиция Утюжьей империи</text>
+</svg>

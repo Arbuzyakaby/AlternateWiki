@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" role="img" aria-label="Экслибрис Викитеки: Архив десяти первоисточников Утюжьей империи и Республики">
+  <defs>
+    <linearGradient id="vkBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f7f1e3"/>
+      <stop offset="100%" stop-color="#e8dcc4"/>
+    </linearGradient>
+    <linearGradient id="vkWax" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#b53333"/>
+      <stop offset="100%" stop-color="#6e1616"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="320" height="220" fill="url(#vkBg)" stroke="#9e875c" stroke-width="1.4"/>
+  <rect x="7" y="7" width="306" height="206" fill="none" stroke="#b8a173" stroke-width="0.9"/>
+
+  <!-- Back stacked folio -->
+  <rect x="44" y="34" width="164" height="132" rx="2" fill="#e2d2b5" stroke="#8a7249" stroke-width="1.1" transform="rotate(-4 126 100)"/>
+  <!-- Front parchment document -->
+  <rect x="58" y="30" width="166" height="136" rx="2" fill="#fcf8ef" stroke="#7d643b" stroke-width="1.2"/>
+  <line x1="72" y1="50" x2="206" y2="50" stroke="#8f1d21" stroke-width="1.6"/>
+  <g stroke="#b8a788" stroke-width="1.4" stroke-linecap="round">
+    <line x1="72" y1="64" x2="200" y2="64"/>
+    <line x1="72" y1="76" x2="192" y2="76"/>
+    <line x1="72" y1="88" x2="204" y2="88"/>
+    <line x1="72" y1="100" x2="180" y2="100"/>
+    <line x1="72" y1="112" x2="152" y2="112"/>
+    <line x1="72" y1="124" x2="146" y2="124"/>
+    <line x1="72" y1="142" x2="128" y2="142"/>
+  </g>
+  <!-- Title line on document -->
+  <text x="141" y="45" text-anchor="middle" font-family="Georgia, serif" font-size="9" font-weight="700" fill="#7d191c" letter-spacing="1.2">АРХИВЪ АКТОВЪ</text>
+
+  <!-- Crimson ribbons under wax seal -->
+  <polygon points="184,142 174,180 185,173 196,182 197,142" fill="#8f1d21"/>
+  <polygon points="198,142 204,178 214,170 225,177 210,142" fill="#751619"/>
+
+  <!-- Wax seal -->
+  <circle cx="195" cy="136" r="24" fill="url(#vkWax)" stroke="#4f0f0f" stroke-width="1.2"/>
+  <circle cx="195" cy="136" r="19" fill="none" stroke="#e0a999" stroke-width="0.9" stroke-dasharray="2.5 2"/>
+  <!-- Seal thermostat/iron symbol -->
+  <path d="M183 141 C185 132 191 129 201 129 C206 129 209 133 210 141 Z" fill="#f7dec8"/>
+  <rect x="181" y="141" width="31" height="3.5" rx="1" fill="#f7dec8"/>
+  <path d="M188 129 C189 122 194 120 200 120 C204 120 207 123 208 129" fill="none" stroke="#f7dec8" stroke-width="2"/>
+
+  <!-- Inkwell & Quill on right -->
+  <g transform="translate(248 118)">
+    <rect x="-14" y="16" width="28" height="22" rx="4" fill="#2c3e55" stroke="#182330" stroke-width="1"/>
+    <rect x="-7" y="9" width="14" height="8" rx="1.5" fill="#1d2b3c"/>
+    <path d="M2 12 C12 -20 28 -48 34 -74 C16 -58 2 -28 -2 12 Z" fill="#ede4cf" stroke="#6e5a39" stroke-width="1"/>
+    <line x1="0" y1="12" x2="29" y2="-65" stroke="#6e5a39" stroke-width="1.1"/>
+  </g>
+
+  <!-- Label bar -->
+  <text x="160" y="196" text-anchor="middle" font-family="Georgia, serif" font-size="12" font-weight="700" fill="#2c2219" letter-spacing="1.8">ВИКИТЕКА • 10 ДОКУМЕНТОВ</text>
+  <text x="160" y="208" text-anchor="middle" font-family="Arial, sans-serif" font-size="8.8" fill="#5e4c30">От «Книги Первого Жара» до Присяги 2029 года</text>
+</svg>

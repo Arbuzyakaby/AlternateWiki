@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 210" role="img" aria-label="Карточка архаичных графем паро-славянской орфографии: Ѣ, І, Ъ и этимологическая метафорика">
+  <rect width="560" height="210" fill="#f8f9fa" stroke="#c8ccd1"/>
+  <text x="280" y="23" text-anchor="middle" font-family="Georgia, serif" font-size="13" font-weight="700" fill="#202122">Отличительные знаки паро-славянской орфографии</text>
+
+  <!-- Card 1: Yat -->
+  <g transform="translate(22 40)">
+    <rect width="160" height="126" rx="3" fill="#fcf7ec" stroke="#9e7b47" stroke-width="1.4"/>
+    <text x="80" y="64" text-anchor="middle" font-family="Georgia, serif" font-size="56" font-weight="700" fill="#8c2323">Ѣ</text>
+    <text x="80" y="88" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" font-weight="700" fill="#202122">Ять (мѣра, бѣ)</text>
+    <text x="80" y="103" text-anchor="middle" font-family="Arial, sans-serif" font-size="8.6" fill="#54595d">Въ началѣ • мѣры своея</text>
+    <text x="80" y="116" text-anchor="middle" font-family="Arial, sans-serif" font-size="8" fill="#7d643b">коренной этический звук</text>
+  </g>
+
+  <!-- Card 2: Dotted I -->
+  <g transform="translate(200 40)">
+    <rect width="160" height="126" rx="3" fill="#fcf7ec" stroke="#9e7b47" stroke-width="1.4"/>
+    <text x="80" y="64" text-anchor="middle" font-family="Georgia, serif" font-size="56" font-weight="700" fill="#2c3e55">І</text>
+    <text x="80" y="88" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" font-weight="700" fill="#202122">И десятеричное (міръ)</text>
+    <text x="80" y="103" text-anchor="middle" font-family="Arial, sans-serif" font-size="8.6" fill="#54595d">заломы міра • Республіка</text>
+    <text x="80" y="116" text-anchor="middle" font-family="Arial, sans-serif" font-size="8" fill="#7d643b">отличает «вселенную» от «покоя»</text>
+  </g>
+
+  <!-- Card 3: Hard sign -->
+  <g transform="translate(378 40)">
+    <rect width="160" height="126" rx="3" fill="#fcf7ec" stroke="#9e7b47" stroke-width="1.4"/>
+    <text x="80" y="64" text-anchor="middle" font-family="Georgia, serif" font-size="56" font-weight="700" fill="#4f3a1f">Ъ</text>
+    <text x="80" y="88" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" font-weight="700" fill="#202122">Конечный еръ</text>
+    <text x="80" y="103" text-anchor="middle" font-family="Arial, sans-serif" font-size="8.6" fill="#54595d">чугунъ • тихопаръ • перекалъ</text>
+    <text x="80" y="116" text-anchor="middle" font-family="Arial, sans-serif" font-size="8" fill="#7d643b">ставится в конце твёрдых основ</text>
+  </g>
+
+  <!-- Bottom note -->
+  <rect x="22" y="176" width="516" height="22" rx="2" fill="#efe6d3" stroke="#b8a173"/>
+  <text x="280" y="191" text-anchor="middle" font-family="Georgia, serif" font-size="9.5" fill="#2c2219">Метафорика права: «ровный» = справедливый  •  «смятый» = хаотичный  •  «перекалъ» = преступный гнев</text>
+</svg>

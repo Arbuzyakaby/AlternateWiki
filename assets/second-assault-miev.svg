@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" role="img" aria-label="Тактическая схема Второго штурма Миева (3—26 декабря 2026 года)">
+  <defs>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8f1d21"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2c7a4b"/>
+    </marker>
+  </defs>
+
+  <rect width="600" height="300" fill="#f8f9fa" stroke="#c8ccd1"/>
+  <text x="300" y="22" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#202122">Схема Второго штурма Миева (3—26 декабря 2026 года)</text>
+
+  <!-- Tactical Map Area -->
+  <g transform="translate(20 34)">
+    <rect width="368" height="248" fill="#eceae3" stroke="#a2a9b1"/>
+
+    <!-- Outer ring road / city boundary -->
+    <ellipse cx="184" cy="134" rx="146" ry="92" fill="#f5f3ee" stroke="#7d8792" stroke-width="1.4" stroke-dasharray="5 3"/>
+
+    <!-- River Snepr flowing N to S -->
+    <path d="M126 0 C138 56 122 108 136 164 C146 202 128 228 118 248" fill="none" stroke="#85b7d9" stroke-width="20" stroke-linecap="round"/>
+    <path d="M126 0 C138 56 122 108 136 164 C146 202 128 228 118 248" fill="none" stroke="#a8cee8" stroke-width="10"/>
+    <text x="118" y="236" text-anchor="middle" font-family="Arial, sans-serif" font-size="7.5" fill="#2b5f82" font-weight="700">р. Снепр</text>
+
+    <!-- North Evacuation Corridor -->
+    <line x1="158" y1="36" x2="210" y2="6" stroke="#2c7a4b" stroke-width="3" marker-end="url(#arrowGreen)"/>
+    <text x="234" y="22" font-family="Arial, sans-serif" font-size="7.6" font-weight="700" fill="#1f5c37">Коридор эвакуации</text>
+    <text x="234" y="31" font-family="Arial, sans-serif" font-size="7" fill="#1f5c37">&gt;68 000 мирных жителей</text>
+
+    <!-- Sneprskaya GES (North) -->
+    <rect x="114" y="28" width="54" height="22" rx="2" fill="#2c7a4b" stroke="#18472b"/>
+    <text x="141" y="38" text-anchor="middle" font-family="Arial, sans-serif" font-size="7.2" font-weight="700" fill="#fff">Снепрская ГЭС</text>
+    <text x="141" y="46" text-anchor="middle" font-family="Arial, sans-serif" font-size="6.1" fill="#e6f5ec">сдана без боя</text>
+
+    <!-- Tunnels dashed zone (South-Center) -->
+    <path d="M148 182 Q184 198 226 184" fill="none" stroke="#6c5b7b" stroke-width="3" stroke-dasharray="3 3"/>
+    <text x="188" y="206" text-anchor="middle" font-family="Arial, sans-serif" font-size="7.2" fill="#524163" font-weight="700">Тоннели Миева (спорная зачистка)</text>
+
+    <!-- Key battle landmarks -->
+    <!-- Ministry of Culture -->
+    <rect x="164" y="88" width="66" height="26" rx="2" fill="#d4a234" stroke="#6e4d0c"/>
+    <text x="197" y="99" text-anchor="middle" font-family="Arial, sans-serif" font-size="7.2" font-weight="700" fill="#202122">Минкульт</text>
+    <text x="197" y="108" text-anchor="middle" font-family="Arial, sans-serif" font-size="6.3" fill="#3a2907">4 дек. — дуумвират</text>
+
+    <!-- Supreme Council (white phosphorus) -->
+    <rect x="158" y="128" width="76" height="28" rx="2" fill="#e07a2f" stroke="#7d3b0b"/>
+    <text x="196" y="140" text-anchor="middle" font-family="Arial, sans-serif" font-size="7.2" font-weight="700" fill="#fff">Верховный совет</text>
+    <text x="196" y="149" text-anchor="middle" font-family="Arial, sans-serif" font-size="6.2" fill="#fff5eb">белый фосфор</text>
+
+    <!-- SIZO & GUVD Citadel (Last stand until 26 Dec) -->
+    <rect x="248" y="114" width="66" height="42" rx="3" fill="#2c3e55" stroke="#14202e" stroke-width="1.6"/>
+    <text x="281" y="129" text-anchor="middle" font-family="Arial, sans-serif" font-size="7.4" font-weight="700" fill="#fff">Цитадель</text>
+    <text x="281" y="139" text-anchor="middle" font-family="Arial, sans-serif" font-size="6.9" fill="#d9e6f2">СИЗО — ГУВД</text>
+    <text x="281" y="149" text-anchor="middle" font-family="Arial, sans-serif" font-size="6.4" fill="#f3d47d">до 26 дек.</text>
+
+    <!-- Imperial assault arrows (West, South, East) -->
+    <line x1="10" y1="138" x2="72" y2="138" stroke="#8f1d21" stroke-width="3.2" marker-end="url(#arrowRed)"/>
+    <text x="40" y="128" text-anchor="middle" font-family="Arial, sans-serif" font-size="7.2" font-weight="700" fill="#8f1d21">Запад</text>
+
+    <line x1="196" y1="242" x2="196" y2="212" stroke="#8f1d21" stroke-width="3.2" marker-end="url(#arrowRed)"/>
+    <text x="234" y="238" font-family="Arial, sans-serif" font-size="7.2" font-weight="700" fill="#8f1d21">Юг (3 дек.)</text>
+
+    <line x1="358" y1="135" x2="320" y2="135" stroke="#8f1d21" stroke-width="3.2" marker-end="url(#arrowRed)"/>
+    <text x="342" y="123" text-anchor="middle" font-family="Arial, sans-serif" font-size="7.2" font-weight="700" fill="#8f1d21">Восток</text>
+
+    <!-- North axis arrow -->
+    <line x1="76" y1="54" x2="108" y2="70" stroke="#8f1d21" stroke-width="2.5" marker-end="url(#arrowRed)"/>
+  </g>
+
+  <!-- Legend panel right -->
+  <g transform="translate(404 42)" font-family="Arial, sans-serif" font-size="9.2" fill="#202122">
+    <text x="0" y="12" font-size="11" font-weight="700">Ключевые рубежи:</text>
+
+    <rect x="0" y="24" width="12" height="10" fill="#8f1d21"/>
+    <text x="18" y="33">Удары армии и ИНГ (3 дек.)</text>
+
+    <rect x="0" y="42" width="12" height="10" fill="#2c7a4b"/>
+    <text x="18" y="51">Снепрская ГЭС и эвакуация</text>
+    <text x="18" y="62" font-size="8" fill="#54595d">Д. Александровский без боя</text>
+
+    <rect x="0" y="74" width="12" height="10" fill="#d4a234"/>
+    <text x="18" y="83">Минкульт (4 декабря)</text>
+    <text x="18" y="94" font-size="8" fill="#54595d">дуумвират: ордена и высылка</text>
+
+    <rect x="0" y="106" width="12" height="10" fill="#e07a2f"/>
+    <text x="18" y="115">Верховный совет</text>
+    <text x="18" y="126" font-size="8" fill="#54595d">штурм с белым фосфором</text>
+
+    <rect x="0" y="138" width="12" height="10" fill="#2c3e55"/>
+    <text x="18" y="147">СИЗО и ГУВД (26 декабря)</text>
+    <text x="18" y="158" font-size="8" fill="#54595d">внутренний проход открыт;</text>
+    <text x="18" y="169" font-size="8" fill="#54595d">окончательное падение РНР</text>
+
+    <line x1="0" y1="186" x2="176" y2="186" stroke="#c8ccd1"/>
+    <text x="0" y="201" font-size="8.2" font-weight="700">Предшествующие даты:</text>
+    <text x="0" y="214" font-size="8" fill="#54595d">• 18 нояб. — отказ переезда в Устянск</text>
+    <text x="0" y="226" font-size="8" fill="#54595d">• 20 нояб. — начало бомбардировок</text>
+    <text x="0" y="238" font-size="8" fill="#54595d">• Кон. дек. — парад Императора</text>
+  </g>
+</svg>

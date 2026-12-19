@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 280" role="img" aria-label="Схема происшествия у Верхнего дворцового пруда 3 марта 2029 года">
+  <defs>
+    <linearGradient id="pondWater" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6fa0bf"/>
+      <stop offset="60%" stop-color="#487594"/>
+      <stop offset="100%" stop-color="#2c4e66"/>
+    </linearGradient>
+    <linearGradient id="parkGrass" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#d7dfd4"/>
+      <stop offset="100%" stop-color="#c3cfc0"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="600" height="280" fill="#f8f9fa" stroke="#c8ccd1"/>
+  <text x="300" y="22" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#202122">Реконструкция гибели Генерального Термостата IV (3 марта 2029, Верхний дворцовый пруд)</text>
+
+  <!-- Map panel left -->
+  <g transform="translate(20 36)">
+    <rect width="340" height="224" fill="url(#parkGrass)" stroke="#8b9687"/>
+    <!-- Alley / granite promenade -->
+    <path d="M0 165 Q90 158 175 152 L340 150 L340 190 L175 190 Q90 192 0 198 Z" fill="#d9d7d0" stroke="#9b9890"/>
+    <text x="58" y="182" font-family="Arial, sans-serif" font-size="8.5" fill="#54595d">Липовая аллея (+3 °C)</text>
+
+    <!-- Upper Palace Pond -->
+    <path d="M128 32 C175 16 285 20 318 68 C332 98 310 132 256 142 C205 150 136 144 122 108 C110 78 106 46 128 32 Z"
+          fill="url(#pondWater)" stroke="#3d5f78" stroke-width="1.5"/>
+    <!-- Thin spring ice patches -->
+    <path d="M150 56 Q178 46 196 64 Q172 78 148 70 Z" fill="#dcebf5" opacity="0.65"/>
+    <path d="M250 48 Q284 44 294 68 Q272 80 246 66 Z" fill="#dcebf5" opacity="0.58"/>
+    <text x="234" y="76" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#e8f3fa" font-weight="700">Верхний пруд</text>
+    <text x="234" y="89" text-anchor="middle" font-family="Arial, sans-serif" font-size="8" fill="#d4e6f2">глубина ~1,8 м • талая вода</text>
+
+    <!-- Stone pier (no railing!) -->
+    <rect x="172" y="132" width="52" height="22" fill="#bfc3c7" stroke="#6f7378" stroke-width="1.2"/>
+    <line x1="172" y1="132" x2="224" y2="132" stroke="#c0392b" stroke-width="2" stroke-dasharray="4 3"/>
+    <text x="198" y="146" text-anchor="middle" font-family="Arial, sans-serif" font-size="7.2" fill="#202122">пристань</text>
+
+    <!-- Removed fence note -->
+    <line x1="198" y1="130" x2="152" y2="118" stroke="#c0392b" stroke-width="0.9"/>
+    <text x="148" y="114" text-anchor="end" font-family="Arial, sans-serif" font-size="7.5" fill="#8f1d21" font-weight="700">ограждение</text>
+    <text x="148" y="123" text-anchor="end" font-family="Arial, sans-serif" font-size="7.5" fill="#8f1d21">снято на ремонт</text>
+
+    <!-- Guard post 110m away -->
+    <rect x="16" y="160" width="24" height="16" rx="2" fill="#8f1d21"/>
+    <text x="28" y="171" text-anchor="middle" font-family="Arial, sans-serif" font-size="6.8" fill="#fff" font-weight="700">ИНГ</text>
+    <line x1="40" y1="168" x2="195" y2="164" stroke="#8f1d21" stroke-width="1" stroke-dasharray="3 3"/>
+    <text x="115" y="156" text-anchor="middle" font-family="Arial, sans-serif" font-size="7.8" fill="#8f1d21">дистанция ~110 м</text>
+
+    <!-- Route of Emperor -->
+    <path d="M28 186 Q115 184 198 158 L198 135 L198 118" fill="none" stroke="#2c3e55" stroke-width="2" stroke-dasharray="5 3"/>
+
+    <!-- Short-circuit flash & ripples in pond -->
+    <circle cx="198" cy="116" r="18" fill="#ffffff" opacity="0.22" stroke="#dceeff" stroke-width="1.2"/>
+    <circle cx="198" cy="116" r="10" fill="#7ec8ff" opacity="0.5"/>
+    <polygon points="198,96 203,110 216,108 205,118 210,130 198,121 186,130 191,118 180,108 193,110" fill="#fff4a3" stroke="#1e5fa3" stroke-width="0.9"/>
+    <text x="198" y="119" text-anchor="middle" font-family="Arial, sans-serif" font-size="7.5" font-weight="700" fill="#18304a">КЗ</text>
+
+    <!-- Slippery ice highlight on pier edge -->
+    <text x="275" y="164" font-family="Arial, sans-serif" font-size="7.6" fill="#2c4e66" font-weight="700">гололедица</text>
+    <text x="275" y="173" font-family="Arial, sans-serif" font-size="7.2" fill="#54595d">на граните</text>
+
+    <!-- Park trees -->
+    <g fill="#7c9473" opacity="0.8">
+      <circle cx="42" cy="58" r="20"/>
+      <circle cx="72" cy="40" r="16"/>
+      <circle cx="38" cy="108" r="18"/>
+      <circle cx="80" cy="104" r="14"/>
+      <circle cx="310" cy="204" r="15"/>
+      <circle cx="24" cy="212" r="14"/>
+    </g>
+    <!-- Palace South Wing marker -->
+    <rect x="6" y="198" width="94" height="20" fill="#d9d4c7" stroke="#7d776a"/>
+    <text x="53" y="211" text-anchor="middle" font-family="Arial, sans-serif" font-size="7.5" fill="#202122">Южное крыло дворца</text>
+  </g>
+
+  <!-- Timeline panel right -->
+  <g transform="translate(376 42)" font-family="Arial, sans-serif" fill="#202122">
+    <text x="0" y="10" font-size="11" font-weight="700">Хронология утра 3 марта 2029:</text>
+    <line x1="8" y1="22" x2="8" y2="196" stroke="#a2a9b1" stroke-width="1.5"/>
+
+    <circle cx="8" cy="28" r="4" fill="#2c3e55"/>
+    <text x="20" y="31" font-size="9.5" font-weight="700">08:15</text>
+    <text x="58" y="31" font-size="9.2">Выход из дворца, охрана на 110 м</text>
+
+    <circle cx="8" cy="58" r="4" fill="#2c3e55"/>
+    <text x="20" y="61" font-size="9.5" font-weight="700">08:38</text>
+    <text x="58" y="61" font-size="9.2">Остановка у открытой пристани</text>
+
+    <circle cx="8" cy="88" r="4" fill="#c07314"/>
+    <text x="20" y="91" font-size="9.5" font-weight="700">08:41</text>
+    <text x="58" y="91" font-size="9.2">Скольжение и падение в воду</text>
+
+    <circle cx="8" cy="118" r="4" fill="#8f1d21"/>
+    <text x="20" y="121" font-size="9.5" font-weight="700">08:42</text>
+    <text x="58" y="121" font-size="9.2" fill="#8f1d21" font-weight="700">Короткое замыкание контактов</text>
+
+    <circle cx="8" cy="148" r="4" fill="#3366cc"/>
+    <text x="20" y="151" font-size="9.5" font-weight="700">08:45</text>
+    <text x="58" y="151" font-size="9.2">Извлечён техниками в диэл. ботах</text>
+
+    <circle cx="8" cy="178" r="4" fill="#54595d"/>
+    <text x="20" y="181" font-size="9.5" font-weight="700">09:24</text>
+    <text x="58" y="181" font-size="9.2">Констатация смерти в госпитале</text>
+
+    <rect x="0" y="196" width="206" height="28" rx="2" fill="#eceff2" stroke="#c8ccd1"/>
+    <text x="103" y="209" text-anchor="middle" font-size="8.2" font-weight="700" fill="#202122">Вердикт комиссии (4 марта):</text>
+    <text x="103" y="220" text-anchor="middle" font-size="8" fill="#54595d">Несчастный случай (4 фактора)</text>
+  </g>
+</svg>

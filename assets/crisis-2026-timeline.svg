@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 226" role="img" aria-label="Хронологическая лента кризиса и восстания 2026 года в Утюжьей империи">
+  <rect width="640" height="226" fill="#f8f9fa" stroke="#c8ccd1"/>
+  <text x="320" y="23" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#202122">Ключевые этапы Восстания 2026 года и Миевского кризиса</text>
+
+  <!-- Timeline axis -->
+  <line x1="30" y1="114" x2="610" y2="114" stroke="#72777d" stroke-width="2.5"/>
+  <polygon points="610,114 600,108 600,120" fill="#72777d"/>
+
+  <!-- 1 -->
+  <g transform="translate(56 114)">
+    <circle r="7.5" fill="#8f1d21" stroke="#fff" stroke-width="1.8"/>
+    <line x1="0" y1="-7.5" x2="0" y2="-28" stroke="#8f1d21" stroke-width="1.2"/>
+    <rect x="-44" y="-76" width="88" height="48" rx="3" fill="#faeded" stroke="#8f1d21"/>
+    <text y="-62" text-anchor="middle" font-family="Arial, sans-serif" font-size="8.2" font-weight="700" fill="#8f1d21">1. Мятеж</text>
+    <text y="-50" text-anchor="middle" font-family="Arial, sans-serif" font-size="7.3" fill="#202122">«Цеха утилизации»</text>
+    <text y="-40" text-anchor="middle" font-family="Arial, sans-serif" font-size="7.1" fill="#54595d">КНР и УНР</text>
+  </g>
+
+  <!-- 2 -->
+  <g transform="translate(142 114)">
+    <circle r="7.5" fill="#d35400" stroke="#fff" stroke-width="1.8"/>
+    <line x1="0" y1="7.5" x2="0" y2="28" stroke="#d35400" stroke-width="1.2"/>
+    <rect x="-46" y="28" width="92" height="50" rx="3" fill="#fdf2e6" stroke="#d35400"/>
+    <text y="42" text-anchor="middle" font-family="Arial, sans-serif" font-size="8.2" font-weight="700" fill="#a84300">2. Ковецк</text>
+    <text y="54" text-anchor="middle" font-family="Arial, sans-serif" font-size="7.3" fill="#202122">Взятие Ковецка,</text>
+    <text y="65" text-anchor="middle" font-family="Arial, sans-serif" font-size="7.2" fill="#202122">удар по Горенуполю</text>
+    <text y="74" text-anchor="middle" font-family="Arial, sans-serif" font-size="6.7" fill="#54595d">(виновник не найден)</text>
+  </g>
+
+  <!-- 3 -->
+  <g transform="translate(230 114)">
+    <circle r="7.5" fill="#3366cc" stroke="#fff" stroke-width="1.8"/>
+    <line x1="0" y1="-7.5" x2="0" y2="-28" stroke="#3366cc" stroke-width="1.2"/>
+    <rect x="-46" y="-76" width="92" height="48" rx="3" fill="#edf4fc" stroke="#3366cc"/>
+    <text y="-62" text-anchor="middle" font-family="Arial, sans-serif" font-size="8.2" font-weight="700" fill="#1d448f">3. Миев</text>
+    <text y="-50" text-anchor="middle" font-family="Arial, sans-serif" font-size="7.3" fill="#202122">Братания, закон ВС,</text>
+    <text y="-40" text-anchor="middle" font-family="Arial, sans-serif" font-size="7.2" fill="#202122">разгром «Складки»</text>
+  </g>
+
+  <!-- 4 -->
+  <g transform="translate(318 114)">
+    <circle r="8" fill="#2c7a4b" stroke="#fff" stroke-width="1.8"/>
+    <line x1="0" y1="8" x2="0" y2="28" stroke="#2c7a4b" stroke-width="1.2"/>
+    <rect x="-46" y="28" width="92" height="50" rx="3" fill="#edf7f0" stroke="#2c7a4b"/>
+    <text y="42" text-anchor="middle" font-family="Arial, sans-serif" font-size="8.2" font-weight="700" fill="#1f5c37">4. Лето 2026</text>
+    <text y="54" text-anchor="middle" font-family="Arial, sans-serif" font-size="7.3" fill="#202122">Провозглашена РНР</text>
+    <text y="65" text-anchor="middle" font-family="Arial, sans-serif" font-size="7.2" fill="#202122">(границы Миева)</text>
+    <text y="74" text-anchor="middle" font-family="Arial, sans-serif" font-size="6.7" fill="#54595d">дуумвират</text>
+  </g>
+
+  <!-- 5 -->
+  <g transform="translate(406 114)">
+    <circle r="7.5" fill="#6e2c2c" stroke="#fff" stroke-width="1.8"/>
+    <line x1="0" y1="-7.5" x2="0" y2="-28" stroke="#6e2c2c" stroke-width="1.2"/>
+    <rect x="-46" y="-76" width="92" height="48" rx="3" fill="#f7ebeb" stroke="#6e2c2c"/>
+    <text y="-62" text-anchor="middle" font-family="Arial, sans-serif" font-size="8.2" font-weight="700" fill="#6e2c2c">5. Раскол</text>
+    <text y="-50" text-anchor="middle" font-family="Arial, sans-serif" font-size="7.3" fill="#202122">Казнь 214 депутатов,</text>
+    <text y="-40" text-anchor="middle" font-family="Arial, sans-serif" font-size="7.2" fill="#202122">блокада Миева</text>
+  </g>
+
+  <!-- 6 -->
+  <g transform="translate(494 114)">
+    <circle r="7.5" fill="#2c3e55" stroke="#fff" stroke-width="1.8"/>
+    <line x1="0" y1="7.5" x2="0" y2="28" stroke="#2c3e55" stroke-width="1.2"/>
+    <rect x="-46" y="28" width="92" height="50" rx="3" fill="#e9eff5" stroke="#2c3e55"/>
+    <text y="42" text-anchor="middle" font-family="Arial, sans-serif" font-size="8.2" font-weight="700" fill="#2c3e55">6. Осень 2026</text>
+    <text y="54" text-anchor="middle" font-family="Arial, sans-serif" font-size="7.3" fill="#202122">Взятие Устянска,</text>
+    <text y="65" text-anchor="middle" font-family="Arial, sans-serif" font-size="7.2" fill="#202122">ликвидация УНР</text>
+    <text y="74" text-anchor="middle" font-family="Arial, sans-serif" font-size="6.7" fill="#54595d">первый штурм отражён</text>
+  </g>
+
+  <!-- 7 -->
+  <g transform="translate(576 114)">
+    <circle r="8.5" fill="#d4a234" stroke="#6e4d0c" stroke-width="1.8"/>
+    <line x1="0" y1="-8.5" x2="0" y2="-28" stroke="#9e7422" stroke-width="1.3"/>
+    <rect x="-46" y="-76" width="92" height="48" rx="3" fill="#fdf6e2" stroke="#b88424" stroke-width="1.4"/>
+    <text y="-62" text-anchor="middle" font-family="Arial, sans-serif" font-size="8.2" font-weight="700" fill="#7a560b">7. 3—26 дек.</text>
+    <text y="-50" text-anchor="middle" font-family="Arial, sans-serif" font-size="7.3" font-weight="700" fill="#202122">Второй штурм</text>
+    <text y="-40" text-anchor="middle" font-family="Arial, sans-serif" font-size="7.1" fill="#54595d">падение РНР</text>
+  </g>
+
+  <text x="320" y="212" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#54595d">Итог кампании: парад Императора в конце декабря 2026 года и восстановление контроля над всеми 18 областями (до кризиса марта 2029 года)</text>
+</svg>

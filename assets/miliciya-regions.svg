@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 240" role="img" aria-label="Региональный контраст Императорской милиции: три пояса из 18 областей">
+  <rect width="600" height="240" fill="#f8f9fa" stroke="#c8ccd1"/>
+  <text x="300" y="24" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#202122">Три модели службы Императорской милиции (18 областей, ~230 000 сотрудников)</text>
+
+  <!-- Column 1: Liberal West -->
+  <g transform="translate(20 42)">
+    <rect width="174" height="156" rx="3" fill="#edf4fc" stroke="#3366cc" stroke-width="1.6"/>
+    <rect width="174" height="28" rx="3" fill="#3366cc"/>
+    <text x="87" y="18" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#ffffff">Либеральный запад (6)</text>
+    <!-- Icon: human + iron badge -->
+    <g transform="translate(52 46)">
+      <circle cx="14" cy="9" r="6" fill="#2c4a70"/>
+      <path d="M5 26 C5 18 23 18 23 26 Z" fill="#2c4a70"/>
+      <text x="36" y="21" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#3366cc">+</text>
+      <path d="M48 25 C50 15 58 12 71 12 C78 12 83 16 85 25 Z" fill="#4f6d94"/>
+      <rect x="46" y="25" width="40" height="4" fill="#d4a234"/>
+    </g>
+    <g font-family="Arial, sans-serif" font-size="9.5" fill="#202122">
+      <text x="12" y="92" font-weight="700" fill="#1d448f">Смешанная служба</text>
+      <text x="12" y="108">• Люди — следователи,</text>
+      <text x="18" y="120">оперативники, участковые</text>
+      <text x="12" y="135">• Миев: глава Д. Александровский</text>
+      <text x="12" y="148" fill="#54595d">Миевская, Ливовская, Оресская...</text>
+    </g>
+  </g>
+
+  <!-- Column 2: Moderate Center -->
+  <g transform="translate(213 42)">
+    <rect width="174" height="156" rx="3" fill="#f7f5ed" stroke="#9e8328" stroke-width="1.6"/>
+    <rect width="174" height="28" rx="3" fill="#9e8328"/>
+    <text x="87" y="18" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#ffffff">Умеренный пояс (6)</text>
+    <!-- Icon: magnifying glass + gear/folder -->
+    <g transform="translate(56 46)">
+      <rect x="4" y="6" width="28" height="22" rx="2" fill="#d9cca0" stroke="#7d661a"/>
+      <line x1="9" y1="12" x2="27" y2="12" stroke="#7d661a" stroke-width="1.6"/>
+      <line x1="9" y1="17" x2="23" y2="17" stroke="#7d661a" stroke-width="1.6"/>
+      <circle cx="48" cy="15" r="8" fill="none" stroke="#5c4b14" stroke-width="2.4"/>
+      <line x1="54" y1="21" x2="62" y2="29" stroke="#5c4b14" stroke-width="2.8" stroke-linecap="round"/>
+    </g>
+    <g font-family="Arial, sans-serif" font-size="9.5" fill="#202122">
+      <text x="12" y="92" font-weight="700" fill="#705a10">Ограниченный допуск</text>
+      <text x="12" y="108">• Люди — только архив,</text>
+      <text x="18" y="120">техника и криминалистика</text>
+      <text x="12" y="135">• Без строевой и руководства</text>
+      <text x="12" y="148" fill="#54595d">Харская, Снепровская, Назанская...</text>
+    </g>
+  </g>
+
+  <!-- Column 3: Regime East -->
+  <g transform="translate(406 42)">
+    <rect width="174" height="156" rx="3" fill="#faeded" stroke="#8f1d21" stroke-width="1.6"/>
+    <rect width="174" height="28" rx="3" fill="#8f1d21"/>
+    <text x="87" y="18" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#ffffff">Режимный восток (6)</text>
+    <!-- Icon: heavy iron + pass/stop -->
+    <g transform="translate(52 46)">
+      <path d="M8 25 C10 12 22 9 38 9 C48 9 54 14 57 25 Z" fill="#3a3d42"/>
+      <rect x="6" y="25" width="53" height="5" fill="#8f1d21"/>
+      <rect x="63" y="8" width="20" height="20" rx="2" fill="#8f1d21"/>
+      <line x1="68" y1="13" x2="78" y2="23" stroke="#fff" stroke-width="2.2"/>
+      <line x1="78" y1="13" x2="68" y2="23" stroke="#fff" stroke-width="2.2"/>
+    </g>
+    <g font-family="Arial, sans-serif" font-size="9.5" fill="#202122">
+      <text x="12" y="92" font-weight="700" fill="#7d191c">Допуск людей: 0 %</text>
+      <text x="12" y="108">• Тяжёлые чугунные утюги</text>
+      <text x="12" y="121">• «Температурные пропуска»</text>
+      <text x="12" y="134">  после 21:00 и надзор слобод</text>
+      <text x="12" y="148" fill="#54595d">Устянская, Ковецкая, Семеровская...</text>
+    </g>
+  </g>
+
+  <!-- Summary bar at bottom -->
+  <rect x="20" y="208" width="560" height="20" rx="2" fill="#e9ecef" stroke="#c8ccd1"/>
+  <rect x="20" y="208" width="24" height="20" rx="2" fill="#3366cc"/>
+  <text x="300" y="222" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" font-weight="700" fill="#202122">Суммарная доля людей в МВД империи: ~3,5 % (криминалистика и западные гарнизоны)</text>
+</svg>
