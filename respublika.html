@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem('color-scheme') ?? 'light dark';
+    } catch (e) {}
+  </script>
+  <title>Республика — Википедия</title>
+  <link rel="icon" type="image/svg+xml" href="assets/wiki-globe.svg">
+  <link rel="stylesheet" href="css/wiki.css">
+</head>
+<body>
+  <a class="mw-jump-link" href="#content">Перейти к содержимому</a>
+  <div id="mobile-drawer-backdrop" class="mobile-drawer-backdrop" aria-hidden="true"></div>
+
+  <!-- Vector 2022 Top Header -->
+  <div class="vector-header-container">
+    <header class="vector-header">
+      <div class="vector-header-start">
+        <button type="button" class="vector-icon-btn" id="toggle-left-menu" aria-label="Содержание и меню" title="Содержание и меню">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path d="M1 3v2h18V3zm0 8h18V9H1zm0 6h18v-2H1z"/>
+          </svg>
+        </button>
+        <a href="index.html" class="mw-logo">
+          <img class="mw-logo-icon" src="assets/wiki-globe.svg" alt="" width="46" height="46">
+          <span class="mw-logo-container">
+            <span class="mw-logo-wordmark">ВИКИПЕДИЯ</span>
+            <span class="mw-logo-tagline">Свободная энциклопедия</span>
+          </span>
+        </a>
+      </div>
+
+      <div class="vector-header-end">
+        <div class="vector-search-box" role="search">
+          <form class="vector-search-form" id="wiki-search-form" autocomplete="off">
+            <div class="vector-search-input-wrap">
+              <svg class="vector-search-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path d="M12.2 13.6a7 7 0 1 1 1.4-1.4l5.4 5.4-1.4 1.4-5.4-5.4zM8 13a5 5 0 1 0 0-10 5 5 0 0 0 0 10z"/>
+              </svg>
+              <input type="search" id="wiki-search-input" class="vector-search-input" placeholder="Искать в Википедии" aria-label="Искать в Википедии">
+            </div>
+            <button type="submit" class="vector-search-btn">Найти</button>
+          </form>
+          <ul class="vector-search-results" id="wiki-search-results" role="listbox" aria-label="Подсказки поиска"></ul>
+        </div>
+
+        <nav class="vector-user-links" aria-label="Персональные инструменты">
+          <a href="index.html">Заглавная</a>
+          <a href="utyuzhya-imperiya.html">Утюжья империя</a>
+          <a href="konstituciya-respubliki.html">Конституция 2029</a>
+          <a href="zakony-denisa-aleksandrovskogo.html">Законы Д. Александровского</a>
+          <button type="button" class="vector-icon-btn" id="toggle-appearance-menu" aria-label="Внешний вид" title="Внешний вид">
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path d="M10 2a8 8 0 1 0 0 16V2zM0 10a10 10 0 1 1 20 0 10 10 0 0 1-20 0z"/>
+            </svg>
+          </button>
+        </nav>
+      </div>
+    </header>
+  </div>
+
+  <!-- 3-Column Vector 2022 Container -->
+  <div class="mw-page-container">
+    <div class="mw-page-container-inner">
+      <!-- Left Sticky Sidebar: Table of Contents -->
+      <aside class="vector-column-start" aria-label="Содержание статьи">
+        <div class="vector-pinnable-header">
+          <span class="vector-pinnable-header-label">Содержание</span>
+          <a href="index.html" class="vector-pinnable-btn" style="text-decoration:none;">Главная</a>
+        </div>
+
+        <nav aria-label="Оглавление">
+          <ul class="vector-toc-list">
+            <li class="vector-toc-list-item"><a class="vector-toc-link active" href="#top">Начало</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#naimenovanie">1 Наименование и символика</a></li>
+            <li class="vector-toc-list-item">
+              <a class="vector-toc-link" href="#uchrezhdenie">2 Предыстория и учреждение</a>
+              <ul class="vector-toc-sublist">
+                <li><a class="vector-toc-link" href="#nasledie-2026">2.1 Наследие войны 2026 года и бюджетный тупик</a></li>
+                <li><a class="vector-toc-link" href="#mart-2029">2.2 Восемь дней марта и Закон от 11 марта</a></li>
+                <li><a class="vector-toc-link" href="#prihod-aleksandrovskogo">2.3 Выбор президента и присяга 14 марта</a></li>
+              </ul>
+            </li>
+            <li class="vector-toc-list-item">
+              <a class="vector-toc-link" href="#gosudarstvenny-stroy">3 Государственное устройство</a>
+              <ul class="vector-toc-sublist">
+                <li><a class="vector-toc-link" href="#konstituciya">3.1 Конституция 2029 года (27 статей)</a></li>
+                <li><a class="vector-toc-link" href="#organy-vlasti">3.2 Президент, Правительство и Верховный совет</a></li>
+                <li><a class="vector-toc-link" href="#sud-i-oblasti">3.3 Судебная власть и местные советы</a></li>
+              </ul>
+            </li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#pervye-zakony">4 Переходные ограничения весны 2029 года</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#administrativnoe-delenie">5 Административное деление (18 областей)</a></li>
+            <li class="vector-toc-list-item">
+              <a class="vector-toc-link" href="#obshchestvo">6 Общество, демография и уличный кризис</a>
+              <ul class="vector-toc-sublist">
+                <li><a class="vector-toc-link" href="#demografiya">6.1 Демографический баланс и миграция 2029 года</a></li>
+                <li><a class="vector-toc-link" href="#pogromy-2029">6.2 Уличные убийства утюгов в Миеве</a></li>
+                <li><a class="vector-toc-link" href="#grazhdanskoe-obshchestvo">6.3 Профсоюзы, духовенство и гражданские комитеты</a></li>
+              </ul>
+            </li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#silovye-vedomstva">7 Оборона и правопорядок</a></li>
+            <li class="vector-toc-list-item">
+              <a class="vector-toc-link" href="#ekonomika">8 Экономика, энергетика и бюджетный кризис</a>
+              <ul class="vector-toc-sublist">
+                <li><a class="vector-toc-link" href="#finansy-i-zemlya">8.1 Ватт-рубль, заморозка земли и налоги</a></li>
+                <li><a class="vector-toc-link" href="#konversiya-vpk">8.2 Конверсия промышленности и заморозка НИОКР</a></li>
+                <li><a class="vector-toc-link" href="#energetika-transport">8.3 Энергетика, Снепр и транспорт</a></li>
+              </ul>
+            </li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#kultura-nauka">9 Культура, религия, языки и наука</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#vneshnyaya-politika">10 Внешняя политика и признание</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#hronologiya">11 Хронология становления (февраль — весна 2029)</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#ocenki">12 Оценки и главные противоречия</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#sm-takzhe">13 См. также</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#primechaniya">14 Примечания</a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <!-- Main Article Content Column -->
+      <main id="content" class="mw-content-container">
+        <div id="top" class="mw-body-header">
+          <h1 class="mw-first-heading">
+            Республика
+            <span class="featured-star" title="Избранная статья этой Википедии" aria-label="Избранная статья">★</span>
+          </h1>
+          <button type="button" class="vector-lang-btn" title="Доступна на русском и паро-славянском языках">
+            <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path d="M10 0a10 10 0 1 0 10 10A10 10 0 0 0 10 0zm6.93 6h-2.95a15.65 15.65 0 0 0-1.38-3.56A8.03 8.03 0 0 1 16.93 6zM10 2.04c.83 1.2 1.48 2.53 1.91 3.96H8.09c.43-1.43 1.08-2.76 1.91-3.96zM2.26 12A8.1 8.1 0 0 1 2 10c0-.69.09-1.36.26-2h3.38a16.4 16.4 0 0 0-.14 2c0 .68.05 1.35.14 2H2.26zm.81 2h2.95a15.65 15.65 0 0 0 1.38 3.56A8.03 8.03 0 0 1 3.07 14zm2.95-8H3.07a8.03 8.03 0 0 1 4.33-3.56A15.65 15.65 0 0 0 6.02 6zM10 17.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM12.34 12H7.66a14.4 14.4 0 0 1-.16-2c0-.69.06-1.36.16-2h4.68c.1.64.16 1.31.16 2s-.06 1.36-.16 2zm.25 5.56A15.65 15.65 0 0 0 13.98 14h2.95a8.03 8.03 0 0 1-4.34 3.56zM14.36 12c.09-.65.14-1.32.14-2s-.05-1.35-.14-2h3.38c.17.64.26 1.31.26 2s-.09 1.36-.26 2h-3.38z"/>
+            </svg>
+            <span>2 языка</span>
+          </button>
+        </div>
+
+        <div class="vector-page-toolbar" aria-label="Инструменты страницы">
+          <ul class="vector-tab-list">
+            <li class="vector-tab-item selected"><button type="button" data-wiki-tab="article">Статья</button></li>
+            <li class="vector-tab-item"><button type="button" data-wiki-tab="talk">Обсуждение</button></li>
+          </ul>
+          <ul class="vector-tab-list">
+            <li class="vector-tab-item selected"><button type="button" data-wiki-tab="read">Читать</button></li>
+            <li class="vector-tab-item"><button type="button" data-wiki-tab="source">Править код</button></li>
+            <li class="vector-tab-item"><button type="button" data-wiki-tab="history">История</button></li>
+          </ul>
+        </div>
+
+        <div id="siteSub">Материал из Википедии — свободной энциклопедии</div>
+
+        <!-- =================================================================
+             TAB 1: MAIN ENCYCLOPEDIC ARTICLE
+             ================================================================= -->
+        <article class="mw-parser-output wiki-tab-panel active" data-wiki-panel="article">
+          <div class="hatnote">
+            Эта статья — о действующем государстве, учреждённом 11 марта 2029 года. О его монархическом предшественнике см. <a href="utyuzhya-imperiya.html">Утюжья империя</a>. О бывшем государстве в черте Миева (лето — декабрь 2026) см. <a href="ravnaya-narodnaya-respublika.html">Равная Народная Республика</a>.
+          </div>
+
+          <!-- STATE INFOBOX -->
+          <table class="infobox" aria-label="Карточка государства: Республика">
+            <tbody>
+              <tr>
+                <th colspan="2" class="infobox-above">
+                  Республика
+                  <span class="infobox-subtitle">паро-слав. <i>Республіка</i><br>(официальное название — без прилагательных)</span>
+                </th>
+              </tr>
+              <tr>
+                <td colspan="2">
+                  <div class="infobox-symbols">
+                    <div class="infobox-symbol-item">
+                      <img src="assets/flag-respublika.svg" alt="Временный флаг Республики 2029 года">
+                      <a href="#naimenovanie">Флаг (проект)</a>
+                    </div>
+                    <div class="infobox-symbol-item coat">
+                      <img src="assets/coat-of-arms-respublika.svg" alt="Временная печать и герб Республики 2029 года">
+                      <a href="#naimenovanie">Герб / печать</a>
+                    </div>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td colspan="2" class="infobox-motto">
+                  Принцип преамбулы: <i>«Закон, единство и защита жизни»</i><br>
+                  <span style="font-size:0.75rem;color:var(--text-subtle);">Дата основания: 11 марта 2029 года</span>
+                </td>
+              </tr>
+              <tr>
+                <td colspan="2" class="infobox-map">
+                  <img src="assets/map-oblasts.svg" alt="Территория Республики — 18 областей">
+                  <div class="infobox-caption">18 исторических областей Республики (на карте показана прежняя имперская градация режимов, упразднённая ст. 13 Конституции 2029 г.)</div>
+                </td>
+              </tr>
+              <tr><th colspan="2" class="infobox-header">Общие сведения</th></tr>
+              <tr>
+                <th class="infobox-label">Статус</th>
+                <td>Суверенное унитарное государство; правопреемница <a href="utyuzhya-imperiya.html">Утюжьей империи</a></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Форма правления</th>
+                <td>Переходная президентско-парламентская республика<sup class="reference"><a href="#cite_note-1">[1]</a></sup></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Столица</th>
+                <td><a href="mievskaya-oblast.html">Миев</a> <span style="color:var(--text-subtle);">(Миевская область)</span></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Крупнейшие города</th>
+                <td>Миев, <a href="#" class="new" data-page="Харьев">Харьев</a>, <a href="#" class="new" data-page="Ковецк">Ковецк</a>, <a href="#" class="new" data-page="Оресса">Оресса</a>, <a href="#" class="new" data-page="Ливов">Ливов</a>, <a href="#" class="new" data-page="Устянск">Устянск</a></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Официальные языки</th>
+                <td>русский, <a href="paro-slavyanskiy-yazyk.html">паро-славянский</a> <span style="color:var(--text-subtle);">(ст. 5 Конституции)</span></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Основной закон</th>
+                <td><a href="konstituciya-respubliki.html">Конституция Республики (2029)</a> <span style="color:var(--text-subtle);">(5 глав, 27 статей)</span></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Президент</th>
+                <td><b>Денис Сергеевич Александровский</b> <span style="color:var(--text-subtle);">(утверждён 13 марта, присяга 14 марта 2029)</span></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Законодательный орган</th>
+                <td>Верховный совет Республики <span style="color:var(--text-subtle);">(360 депутатов; временно внепартийный режим по ст. 16)</span></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Исполнительный орган</th>
+                <td>Правительство Республики <span style="color:var(--text-subtle);">(вместо Совета Регуляторов)</span></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Адм. деление</th>
+                <td><b>18 областей</b> <span style="color:var(--text-subtle);">(единое правовое пространство)</span></td>
+              </tr>
+              <tr><th colspan="2" class="infobox-header">Территория и население</th></tr>
+              <tr>
+                <th class="infobox-label">Площадь</th>
+                <td><b>616 000 км²</b></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Население (оц. 2029)</th>
+                <td>≈ <b>48,4 млн</b> чел. и ед.<sup class="reference"><a href="#cite_note-2">[2]</a></sup></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Плотность</th>
+                <td>78,6 / км²</td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Видовой состав</th>
+                <td>
+                  • <b>93,0 % — утюги</b> (~45,0 млн)<br>
+                  • <b>7,0 % — люди</b> (~3,4 млн)
+                </td>
+              </tr>
+              <tr><th colspan="2" class="infobox-header">Экономика и оборона</th></tr>
+              <tr>
+                <th class="infobox-label">ВВП (ППС, оц. 2028)</th>
+                <td>≈ $1,31 трлн <span style="color:var(--text-subtle);">(спад после 2026 г.)</span><sup class="reference"><a href="#cite_note-3">[3]</a></sup></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Валюта</th>
+                <td><b><a href="vatt-rubl.html">Ватт-рубль</a></b> (₩), эмитент — Республиканский банк</td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Вооружённые силы</th>
+                <td><a href="vooruzhennye-sily-utyuzhey-imperii.html">Вооружённые силы Республики</a> <span style="color:var(--text-subtle);">(только граждане-люди, ст. 11)</span></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Правопорядок</th>
+                <td><a href="miliciya-utyuzhey-imperii.html">Милиция Республики</a> и спецназ <span style="color:var(--text-subtle);">(ст. 23)</span></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Предшественник</th>
+                <td><a href="utyuzhya-imperiya.html">Утюжья империя</a> <span style="color:var(--text-subtle);">(1864 — 11 марта 2029)</span></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <!-- LEAD -->
+          <p>
+            <b>Респу́блика</b> (паро-слав. <i>Республіка</i>) — суверенное унитарное светское государство, учреждённое <b>11 марта 2029 года</b> на месте упразднённой <a href="utyuzhya-imperiya.html">Утюжьей империи</a> (1864—2029). Официальное наименование страны не содержит никаких видовых, национальных или идеологических прилагательных — конституционная формула подчёркивает, что оно называется <b>просто «Республика»</b><sup class="reference"><a href="#cite_note-1">[1]</a></sup>. Государство занимает всю историческую территорию бывшей империи площадью <b>616 000 км²</b>, включает <b>18 областей</b> и имеет столицу в городе <a href="mievskaya-oblast.html">Миев</a>.
+          </p>
+          <p>
+            Возникновение Республики стало результатом стремительного <a href="politicheskiy-krizis-2029-goda.html">политического кризиса марта 2029 года</a>, вспыхнувшего после <a href="smert-generalnogo-termostata-iv.html">случайной гибели последнего императора Генерального Термостата IV</a> (3 марта 2029 года). Первым Президентом Республики стал бывший начальник миевской милиции <b>Денис Сергеевич Александровский</b>, утверждённый 13 марта и принёсший <a href="vikiteka.html#prisyaga-aleksandrovskogo">торжественную присягу 14 марта 2029 года</a><sup class="reference"><a href="#cite_note-4">[4]</a></sup>. Высшим нормативным актом государства является принятая весной 2029 года <a href="konstituciya-respubliki.html"><b>Конституция Республики</b></a> из пяти глав и 27 развёрнутых статей.
+          </p>
+          <p>
+            Первые месяцы существования Республики ознаменовались острым системным противоречием. С одной стороны, новое государство юридически отменило восточную сегрегацию («температурные пропуска»), провозгласило равную защиту жизни (статья 8), светскость (статья 6) и единое гражданство для всех 48,4 млн жителей — <b>93 % утюгов и 7 % людей</b>. С другой стороны, введённый <a href="zakony-denisa-aleksandrovskogo.html">пакет мартовских законов</a> лишил утюгов права служить в армии и покупать или продавать землю, временно приостановил деятельность политических партий в Верховном совете и развернул форсированное перевооружение новой человеческой армии (переделка техники, выпуск «нормальных» танков, реактивных самолётов и автомата <b>РС-1</b>). Одновременно на улицах Миева вспыхнула волна <a href="zakony-denisa-aleksandrovskogo.html#pogromy-v-mieve"><b>массовых убийств утюгов людьми</b></a>, остановить которую столичной <a href="miliciya-utyuzhey-imperii.html">милиции</a> не удалось<sup class="reference"><a href="#cite_note-5">[5]</a></sup>.
+          </p>
+          <p>
+            Экономически молодая Республика унаследовала от поздней империи тяжёлый бюджетный дефицит, вызванный последствиями <a href="vosstanie-v-kovecke-i-ustyanske.html">гражданской войны 2026 года</a> и затяжной реконструкцией городов. Ещё за месяц до падения монархии, <b>в феврале 2029 года</b>, из-за нехватки бюджетных средств была официально приостановлена дорогостоящая государственная программа <a href="iskusstvennaya-ladon-2025.html"><b>«Искусственная ладонь — 2025»</b></a> в Харьеве, а весной высвобожденные производственные мощности перенаправили на оборонные заказы нового правительства<sup class="reference"><a href="#cite_note-6">[6]</a></sup>.
+          </p>
+
+          <!-- SECTION 1 -->
+          <h2 id="naimenovanie">Наименование и символика <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <p>
+            Лаконичное название <b>«Республика»</b> (в паро-славянском изводе — <i>Республіка</i>) было выбрано сознательно во время закрытых переговоров 9—11 марта 2029 года. Любое уточняющее прилагательное несло политический риск: формула «Утюжья Республика» воспринималась человеческим меньшинством и «ботинковым блоком» как замаскированное сохранение сословного превосходства, «Народная» или «Равная» вызывала мгновенные ассоциации с мятежными КНР, УНР и разгромленной <a href="ravnaya-narodnaya-respublika.html">РНР 2026 года</a>, а «Объединённая» или «Конституционная» казалась излишне длинной в атмосфере острой спешки<sup class="reference"><a href="#cite_note-1">[1]</a></sup>. В итоге статья 1 Конституции 2029 года прямо запретила добавление «видовых, сословных, династических или идеологических прилагательных» к названию государства.
+          </p>
+          <p>
+            В международной переписке и прессе сопредельных держав государство нередко именуют <i>Миевской Республикой</i>, <i>Первой Республикой</i> или <i>Республикой на Снепре</i>, однако официальные ведомства, паспорта и бланки «Республиканского вестника» используют строго одно слово — <b>Республика</b>.
+          </p>
+          <ul>
+            <li><b>Флаг Республики (переходный проект весны 2029 года):</b> горизонтальный триколор из кобальтово-синей (закон и государственность), белой (гражданский нейтралитет «без прилагательных») и графитово-стальной (труд и оборона) полос, разделённых тонкими золотистыми каймами. В центре размещён медальон с волнами <a href="snepr-reka.html">Снепра</a> и классическим портиком Верховного совета — без императорской короны, утюга или человеческой ладони.</li>
+            <li><b>Герб и государственная печать:</b> щит с античным портиком, на фронтоне которого начертаны римские цифры <b>XXVII</b> (по числу статей Конституции), с волнами Снепра у основания и шестилучевым компасом-звездой сверху вместо короны. До принятия отдельного конституционного закона о госсимволах (статья 4) новые символы используются наряду с временными республиканскими штемпелями, тогда как вывешивание старых монархических штандартов на госучреждениях запрещено.</li>
+            <li><b>Гимн:</b> вопрос о новом гимне отложен на неопределённый срок. В торжественных церемониях марта — апреля 2029 года использовался инструментальный «Марш Снепра» без текста (слова старого «Славься, Жар Державный» сочли политически неприемлемыми).</li>
+          </ul>
+
+          <!-- SECTION 2 -->
+          <h2 id="uchrezhdenie">Предыстория и учреждение <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+
+          <h3 id="nasledie-2026">Наследие войны 2026 года и бюджетный тупик <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h3>
+          <p>
+            Фактический крах старой монархии готовился на протяжении 2026—2028 годов. <a href="vosstanie-v-kovecke-i-ustyanske.html">Восстание в Ковецке и Устянске</a>, кислородная бомбардировка <a href="incident-v-gorenupole.html">Горенуполя</a>, казнь 214 депутатов Верховного совета в РНР и разрушительный <a href="vtoroy-shturm-mieva.html">Второй штурм Миева</a> (декабрь 2026) подорвали и казну, и общественное доверие. Наступившая затем «холодная стабилизация» (2027—2029) лишь заморозила конфликт: на востоке начался тихий отток мастеров-людей, в Миеве годами стояли недоремонтированные фасады с осыпающимися карнизами, а в кабинете Первого министра Станислава Паровского к зиме 2028/29 года вызрел острый кассовый разрыв.
+          </p>
+          <p>
+            Симптомом финансового истощения стала официальная <b>приостановка в феврале 2029 года</b> флагманской научно-технической программы <a href="iskusstvennaya-ladon-2025.html">«Искусственная ладонь — 2025»</a> в Харьеве, на которую государство с 2021 года потратило около 4,8 млрд ватт-рублей: Совет Регуляторов признал, что бюджет не в состоянии тянуть одновременно дотации энергосетям, восстановление городов и дорогостоящие исследования сенсорных матриц<sup class="reference"><a href="#cite_note-6">[6]</a></sup>. В тех же февральских депешах западных губернаторов впервые открыто зазвучала мысль, что «держава держится на одном проржавевшем термостате Императора».
+          </p>
+
+          <h3 id="mart-2029">Восемь дней марта и Закон от 11 марта <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h3>
+          <p>
+            Утром <b>3 марта 2029 года</b> император <a href="generalny-termostat-iv.html">Генеральный Термостат IV</a> <a href="smert-generalnogo-termostata-iv.html">погиб во время прогулки в парке дворца</a>: он поскользнулся на заледенелой дорожке, упал в Верхний пруд, и у него замкнуло силовые контакты. Поскольку официального наследника не существовало, наступило стремительное междуцарствие, вошедшее в историю как <i>«Восемь дней без короны»</i><sup class="reference"><a href="#cite_note-7">[7]</a></sup>.
+          </p>
+          <p>
+            Ключевую роль сыграла «тройная смена караула» в Императорском дворце Миева: 4—5 марта здание заняли депутаты обновлённого в 2028 году Верховного совета, где впервые допущенные во дворец люди сформировали <b>«ботинковый блок»</b> и стучали ботинками по столам в знак протеста против регентства; в ночь на 8 марта дворец захватили вооружённые радикалы-аристократы, провозгласившие «Дворянско-Литейное Регентство»; а на рассвете 9 марта элитные группы <b>спецназа</b> за сорок минут выбили путчистов и вернули комплекс парламенту. Регулярная армия и расформированная позднее личная гвардия монарха соблюдали выжидательный нейтралитет, не желая повторения резни 2026 года<sup class="reference"><a href="#cite_note-7">[7]</a></sup>.
+          </p>
+          <p>
+            <b>11 марта 2029 года</b> глава Верховного совета подписал исторический <b>Закон «О прекращении существования Утюжьей империи и учреждении Республики»</b>, навсегда упразднивший монархию, титул Генерального Термостата и систему Термоуказов.
+          </p>
+
+          <h3 id="prihod-aleksandrovskogo">Выбор президента и присяга 14 марта <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h3>
+          <p>
+            В течение 11—12 марта в закрытом формате заседало совещание «негласных элит» — крупнейших промышленников Харьева и Снепра, лидеров западных областей, командования спецназа и остатков столичного духовенства. Чтобы избежать назначения откровенно партийного политика, стороны сошлись на компромиссной кандидатуре популярного <b>миевского священника</b> из умеренного крыла Синода. Однако 12 марта, когда тот направлялся к зданию Верховного совета для официального представления, с одного из недоремонтированных после декабря 2026 года карнизов сорвался кирпич — кандидат погиб на месте<sup class="reference"><a href="#cite_note-7">[7]</a></sup>.
+          </p>
+          <p>
+            В обстановке нарастающей паники элиты утвердили «запасной вариант» — многолетнего начальника милиции Миева <b>Дениса Сергеевича Александровского</b>, человека с репутацией жёсткого практика, который в 2026 году отказался участвовать в расстреле 214 депутатов и спас север столицы через коридор Снепрской ГЭС. 13 марта Верховный совет подтвердил его мандат, а <b>14 марта 2029 года</b> Александровский принёс <a href="vikiteka.html#prisyaga-aleksandrovskogo">торжественную присягу Президента Республики</a><sup class="reference"><a href="#cite_note-4">[4]</a></sup>.
+          </p>
+
+          <!-- SECTION 3 -->
+          <h2 id="gosudarstvenny-stroy">Государственное устройство <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+
+          <figure class="thumb twide">
+            <img src="assets/respublika-state-structure.svg" alt="Схема государственного устройства Республики по Конституции 2029 года">
+            <figcaption>Архитектура органов власти Республики согласно Конституции 2029 года (27 статей): перераспределение полномочий между Президентом, временно внепартийным Верховным советом, Правительством, Верховным судом и 18 областными советами.</figcaption>
+          </figure>
+
+          <h3 id="konstituciya">Конституция 2029 года (27 статей) <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h3>
+          <div class="hatnote">Основная статья: <a href="konstituciya-respubliki.html">Конституция Республики (2029)</a> (полный текст всех 27 статей).</div>
+          <p>
+            Правовую основу нового государства составляет <b>Конституция Республики</b> (<i>Уставъ Основный Республіки</i>), заменившая имперский Основной Устав 1998 года. Документ, составленный конституционной комиссией в Миеве в рекордно сжатые сроки и утверждённый весной 2029 года, включает преамбулу и <b>5 глав (27 статей)</b>:
+          </p>
+          <ul>
+            <li><b>Глава I (ст. 1—6):</b> суверенитет, высшая сила Конституции, единство 18 областей, столица Миев, государственные языки (русский и паро-славянский), светскость и свобода веры в <a href="protoutyug.html">Протоутюга</a>.</li>
+            <li><b>Глава II (ст. 7—14):</b> единое гражданство, право на жизнь (включающее нормы Закона 2026 года), переходные изъятия — запрет утюгам на сделки с землёй (ст. 10) и военную службу (ст. 11), право на энергию и охрану рук, отмена режимных уставов востока (ст. 13), свобода печати.</li>
+            <li><b>Глава III (ст. 15—18):</b> Верховный совет из 360 депутатов, <b>временный запрет партий и фракций</b> (ст. 16), бюджетные полномочия и преодоление президентского вето двумя третями голосов (240 депутатов).</li>
+            <li><b>Глава IV (ст. 19—23):</b> Президент Республики, право чрезвычайных декретов (ст. 20), Правительство вместо Совета Регуляторов (ст. 21), полностью человеческие Вооружённые силы и программа перевооружения (ст. 22), Милиция и спецназ Республики (ст. 23).</li>
+            <li><b>Глава V (ст. 24—27):</b> независимый Верховный суд и запрет расстрельных трибуналов (ст. 24), выборные Областные советы (ст. 25), ватт-рубль и госсобственность на каскад Снепра (ст. 26), порядок пересмотра переходных ограничений (ст. 27).</li>
+          </ul>
+
+          <h3 id="organy-vlasti">Президент, Правительство и Верховный совет <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h3>
+          <p>
+            Политическая практика первых месяцев сделала Республику <b>суперпрезидентской на переходный период</b>. Денис Александровский сохранил широкое право издавать чрезвычайные декреты (статья 20), которые имеют силу закона до утверждения или отмены парламентом. Кроме того, формально парламент не распущен, однако введённый статьёй 16 временный запрет партийных фракций лишил оппозиционные группы институциональных рычагов давления<sup class="reference"><a href="#cite_note-8">[8]</a></sup>.
+          </p>
+          <p>
+            Место имперского Совета Регуляторов заняло <b>Правительство Республики</b>. Станислав Паровский, возглавлявший кабинет с 2021 года, ушёл в отставку 12 марта 2029 года; новый состав министров формировался из прагматичных технократов, бывших западных муниципальных управляющих и офицеров-людей. Отдельным вызовом стала чистка министерского аппарата от бывших функционеров литейных синдикатов Ковецка и Устянска без полной остановки энергоснабжения и металлургии.
+          </p>
+
+          <h3 id="sud-i-oblasti">Судебная власть и местные советы <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h3>
+          <p>
+            Прежняя Верховная Коллегия Выравнивания преобразована в <b>Верховный суд Республики</b>. Статья 24 прямо запретила внесудебные и политические трибуналы — прямой ответ на травму осени 2026 года. Однако на низовом уровне судебная система перегружена: весной 2029 года миевские и западные суды одновременно разбирают сотни дел об оспаривании «замороженных» земельных сделок (ст. 10), жалобы бывших военнослужащих-утюгов на невыплату пенсий и дела о нападениях на утюгов на улицах столицы<sup class="reference"><a href="#cite_note-9">[9]</a></sup>.
+          </p>
+
+          <!-- SECTION 4 -->
+          <h2 id="pervye-zakony">Переходные ограничения весны 2029 года <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <div class="hatnote">Основная статья: <a href="zakony-denisa-aleksandrovskogo.html">Новые законы Дениса Александровского</a>.</div>
+          <p>
+            Главным политическим нервом Республики стал <a href="zakony-denisa-aleksandrovskogo.html"><b>Мартовский пакет декретов</b></a>, принятый в первые 72 часа после инаугурации:
+          </p>
+          <div tabindex="0" role="region" aria-labelledby="respublika-decrees-caption" class="table-wrapper">
+            <table class="wikitable stackable">
+              <caption id="respublika-decrees-caption">Ключевые переходные меры Республики (весна 2029 года)</caption>
+              <thead>
+                <tr>
+                  <th>Дата и акт</th>
+                  <th>Содержание меры</th>
+                  <th>Официальное обоснование</th>
+                  <th>Фактический эффект на весну 2029 г.</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">15 марта 2029<br>Декрет № 1 (ст. 11)</th>
+                  <td data-label="Содержание">Полный запрет утюгам служить в армии по призыву, контракту и в резерве</td>
+                  <td data-label="Обоснование">Предотвращение аристократического или военного переворота</td>
+                  <td data-label="Фактический эффект">Демобилизация ~410 тыс. бывших солдат-утюгов; острый кадровый голод в новых частях</td>
+                </tr>
+                <tr>
+                  <th scope="row">16 марта 2029<br>Закон о земле (ст. 10)</th>
+                  <td data-label="Содержание">Запрет утюгам покупать, продавать и обменивать земельные участки</td>
+                  <td data-label="Обоснование">Защита от скупки земли литейными синдикатами</td>
+                  <td data-label="Фактический эффект">Передел пригородных участков вокруг Миева и Ливова; резкий обвал сделок в кадастре</td>
+                </tr>
+                <tr>
+                  <th scope="row">17 марта 2029<br>Указ о ВС (ст. 16)</th>
+                  <td data-label="Содержание">Временный запрет партий и фракций в Верховном совете</td>
+                  <td data-label="Обоснование">Блокирование реваншистских заговоров до стабилизации</td>
+                  <td data-label="Фактический эффект">360 депутатов голосуют индивидуально; ускоренное принятие Конституции</td>
+                </tr>
+                <tr>
+                  <th scope="row">Конец марта 2029<br>Программа ВПК (ст. 22)</th>
+                  <td data-label="Содержание">Переделка старой техники под людей; выпуск танков, самолётов, РС-1</td>
+                  <td data-label="Обоснование">Оснащение полностью человеческой армии Республики</td>
+                  <td data-label="Фактический эффект">Мобилизация заводов Харьева, Велябинска, Миева и Талына; рост оборонных расходов</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            Юристы и обозреватели отмечают, что именно сочетание формально «отменённой» старой дискриминации (ст. 13) и <i>новой</i> переходной дискриминации (ст. 10 и 11) создало уникальную правовую асимметрию: в бывших режимных областях люди впервые получили право свободного перемещения и представительства, тогда как по всей стране 93 % населения — утюги — потеряли право на ношение военной формы и свободную торговлю землёй<sup class="reference"><a href="#cite_note-8">[8]</a></sup>.
+          </p>
+
+          <!-- SECTION 5 -->
+          <h2 id="administrativnoe-delenie">Административное деление (18 областей) <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <p>
+            Согласно статье 3 Конституции, Республика сохранила единый состав из <b>18 исторических областей</b> общей площадью 616 000 км². Все прежние «режимные уставы», «температурные пропуска» и деление на три правовых пояса были юридически отменены статьёй 13, а назначаемых губернаторов сменили выборные Областные советы (ст. 25). На практике, однако, социально-экономическая пропасть между либеральным западом, технократическим центром и индустриальным востоком сохраняется<sup class="reference"><a href="#cite_note-2">[2]</a></sup><sup class="reference"><a href="#cite_note-10">[10]</a></sup>.
+          </p>
+
+          <div tabindex="0" role="region" aria-labelledby="respublika-oblasts-caption" class="table-wrapper">
+            <table class="wikitable sortable stackable">
+              <caption id="respublika-oblasts-caption">18 областей Республики (оценка на весну 2029 года; прежний имперский статус отменён ст. 13 Конституции)</caption>
+              <thead>
+                <tr>
+                  <th data-sort="number">№</th>
+                  <th data-sort="text">Область</th>
+                  <th data-sort="text">Адм. центр</th>
+                  <th data-sort="number">Площадь, км²</th>
+                  <th data-sort="number">Население, тыс.</th>
+                  <th data-sort="number">Люди, %</th>
+                  <th data-sort="text">Прежний пояс (до 03.2029)</th>
+                  <th data-sort="text">Роль в Республике (2029)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="num" data-label="№">1</td>
+                  <th scope="row"><a href="mievskaya-oblast.html">Миевская область</a></th>
+                  <td data-label="Адм. центр"><b>Миев</b></td>
+                  <td class="num" data-label="Площадь, км²">44 200</td>
+                  <td class="num" data-label="Население, тыс.">6 800</td>
+                  <td class="num" data-label="Люди, %">9,8</td>
+                  <td data-label="Прежний пояс" data-sort-value="1"><span class="regime-badge regime-lib">Либеральный</span></td>
+                  <td data-label="Роль в 2029">Столица, выпуск РС-1 и самолётов, Снепрская ГЭС; уличные погромы в городе</td>
+                </tr>
+                <tr>
+                  <td class="num" data-label="№">2</td>
+                  <th scope="row"><a href="#" class="new" data-page="Ливовская область">Ливовская область</a></th>
+                  <td data-label="Адм. центр">Ливов</td>
+                  <td class="num" data-label="Площадь, км²">28 600</td>
+                  <td class="num" data-label="Население, тыс.">3 120</td>
+                  <td class="num" data-label="Люди, %">9,4</td>
+                  <td data-label="Прежний пояс" data-sort-value="1"><span class="regime-badge regime-lib">Либеральный</span></td>
+                  <td data-label="Роль в 2029">Университеты, переделка техники, центр правозащиты и профсоюзов</td>
+                </tr>
+                <tr>
+                  <td class="num" data-label="№">3</td>
+                  <th scope="row"><a href="#" class="new" data-page="Оресская область">Оресская область</a></th>
+                  <td data-label="Адм. центр">Оресса</td>
+                  <td class="num" data-label="Площадь, км²">33 400</td>
+                  <td data-label="Население, тыс.">3 380</td>
+                  <td class="num" data-label="Люди, %">9,0</td>
+                  <td data-label="Прежний пояс" data-sort-value="1"><span class="regime-badge regime-lib">Либеральный</span></td>
+                  <td data-label="Роль в 2029">Морские ворота, база ВМС Республики, сборка РС-1 и внешний транзит</td>
+                </tr>
+                <tr>
+                  <td class="num" data-label="№">4</td>
+                  <th scope="row"><a href="#" class="new" data-page="Бинская область">Бинская область</a></th>
+                  <td data-label="Адм. центр">Бинск</td>
+                  <td class="num" data-label="Площадь, км²">31 800</td>
+                  <td class="num" data-label="Население, тыс.">2 850</td>
+                  <td class="num" data-label="Люди, %">8,6</td>
+                  <td data-label="Прежний пояс" data-sort-value="1"><span class="regime-badge regime-lib">Либеральный</span></td>
+                  <td data-label="Роль в 2029">Прицельная оптика, радиоэлектроника, производство патронов и РС-1</td>
+                </tr>
+                <tr>
+                  <td class="num" data-label="№">5</td>
+                  <th scope="row"><a href="#" class="new" data-page="Талынская область">Талынская область</a></th>
+                  <td data-label="Адм. центр">Талын</td>
+                  <td class="num" data-label="Площадь, км²">22 500</td>
+                  <td class="num" data-label="Население, тыс.">1 960</td>
+                  <td class="num" data-label="Люди, %">10,2</td>
+                  <td data-label="Прежний пояс" data-sort-value="1"><span class="regime-badge regime-lib">Либеральный</span></td>
+                  <td data-label="Роль в 2029">Высшая доля людей, авиазаводы и судоремонт, смешанные суды</td>
+                </tr>
+                <tr>
+                  <td class="num" data-label="№">6</td>
+                  <th scope="row"><a href="#" class="new" data-page="Ривская область">Ривская область</a></th>
+                  <td data-label="Адм. центр">Рива</td>
+                  <td class="num" data-label="Площадь, км²">24 900</td>
+                  <td class="num" data-label="Население, тыс.">2 180</td>
+                  <td class="num" data-label="Люди, %">9,2</td>
+                  <td data-label="Прежний пояс" data-sort-value="1"><span class="regime-badge regime-lib">Либеральный</span></td>
+                  <td data-label="Роль в 2029">Северный транзит, граница с Федерацией Холодильников, клиники</td>
+                </tr>
+                <tr>
+                  <td class="num" data-label="№">7</td>
+                  <th scope="row"><a href="#" class="new" data-page="Харьевская область">Харьевская область</a></th>
+                  <td data-label="Адм. центр">Харьев</td>
+                  <td class="num" data-label="Площадь, км²">36 400</td>
+                  <td class="num" data-label="Население, тыс.">3 760</td>
+                  <td class="num" data-label="Люди, %">6,5</td>
+                  <td data-label="Прежний пояс" data-sort-value="2"><span class="regime-badge regime-mod">Умеренный</span></td>
+                  <td data-label="Роль в 2029">Ядро ВПК («нормальные» танки), НИИРоМ (заморозка <a href="iskusstvennaya-ladon-2025.html">ИЛ-2025</a>)</td>
+                </tr>
+                <tr>
+                  <td class="num" data-label="№">8</td>
+                  <th scope="row"><a href="#" class="new" data-page="Снепровская область">Снепровская область</a></th>
+                  <td data-label="Адм. центр">Снепр</td>
+                  <td class="num" data-label="Площадь, км²">32 100</td>
+                  <td class="num" data-label="Население, тыс.">3 140</td>
+                  <td class="num" data-label="Люди, %">6,2</td>
+                  <td data-label="Прежний пояс" data-sort-value="2"><span class="regime-badge regime-mod">Умеренный</span></td>
+                  <td data-label="Роль в 2029">Гидроэнергетика, конверсия бронемашин, паровые и дизельные узлы</td>
+                </tr>
+                <tr>
+                  <td class="num" data-label="№">9</td>
+                  <th scope="row"><a href="#" class="new" data-page="Назанская область">Назанская область</a></th>
+                  <td data-label="Адм. центр">Назань</td>
+                  <td class="num" data-label="Площадь, км²">38 500</td>
+                  <td class="num" data-label="Население, тыс.">2 780</td>
+                  <td class="num" data-label="Люди, %">6,0</td>
+                  <td data-label="Прежний пояс" data-sort-value="2"><span class="regime-badge regime-mod">Умеренный</span></td>
+                  <td data-label="Роль в 2029">Пороха, композиты, полимеры для экипировки, химкомбинаты</td>
+                </tr>
+                <tr>
+                  <td class="num" data-label="№">10</td>
+                  <th scope="row"><a href="#" class="new" data-page="Тамарская область">Тамарская область</a></th>
+                  <td data-label="Адм. центр">Тамара</td>
+                  <td class="num" data-label="Площадь, км²">35 200</td>
+                  <td class="num" data-label="Население, тыс.">2 520</td>
+                  <td class="num" data-label="Люди, %">5,8</td>
+                  <td data-label="Прежний пояс" data-sort-value="2"><span class="regime-badge regime-mod">Умеренный</span></td>
+                  <td data-label="Роль в 2029">Распределительные узлы энергосети, ремонт самолётов и аэродромы</td>
+                </tr>
+                <tr>
+                  <td class="num" data-label="№">11</td>
+                  <th scope="row"><a href="#" class="new" data-page="Томельская область">Томельская область</a></th>
+                  <td data-label="Адм. центр">Томель</td>
+                  <td class="num" data-label="Площадь, км²">29 700</td>
+                  <td data-label="Население, тыс.">1 940</td>
+                  <td class="num" data-label="Люди, %">6,4</td>
+                  <td data-label="Прежний пояс" data-sort-value="2"><span class="regime-badge regime-mod">Умеренный</span></td>
+                  <td data-label="Роль в 2029">Продовольствие для новой армии, лён, хлопок, топливные склады</td>
+                </tr>
+                <tr>
+                  <td class="num" data-label="№">12</td>
+                  <th scope="row"><a href="#" class="new" data-page="Боронежская область">Боронежская область</a></th>
+                  <td data-label="Адм. центр">Боронеж</td>
+                  <td class="num" data-label="Площадь, км²">31 400</td>
+                  <td class="num" data-label="Население, тыс.">2 260</td>
+                  <td data-label="Люди, %">5,6</td>
+                  <td data-label="Прежний пояс" data-sort-value="2"><span class="regime-badge regime-mod">Умеренный</span></td>
+                  <td data-label="Роль в 2029">Учебные центры человеческих бригад, агрокомплекс, электротранзит</td>
+                </tr>
+                <tr>
+                  <td class="num" data-label="№">13</td>
+                  <th scope="row"><a href="vosstanie-v-kovecke-i-ustyanske.html"><b>Устянская область</b></a></th>
+                  <td data-label="Адм. центр">Устянск</td>
+                  <td class="num" data-label="Площадь, км²">42 800</td>
+                  <td data-label="Население, тыс.">2 640</td>
+                  <td class="num" data-label="Люди, %">4,2</td>
+                  <td data-label="Прежний пояс" data-sort-value="3"><span class="regime-badge regime-sev">Режимный (отменён)</span></td>
+                  <td data-label="Роль в 2029">Угольные ТЭЦ, восстановление <a href="incident-v-gorenupole.html">Горенуполя</a>, демобилизованные утюги</td>
+                </tr>
+                <tr>
+                  <td class="num" data-label="№">14</td>
+                  <th scope="row"><a href="vosstanie-v-kovecke-i-ustyanske.html"><b>Ковецкая область</b></a></th>
+                  <td data-label="Адм. центр">Ковецк</td>
+                  <td class="num" data-label="Площадь, км²">39 600</td>
+                  <td class="num" data-label="Население, тыс.">3 420</td>
+                  <td class="num" data-label="Люди, %">4,4</td>
+                  <td data-label="Прежний пояс" data-sort-value="3"><span class="regime-badge regime-sev">Режимный (отменён)</span></td>
+                  <td data-label="Роль в 2029">Литейные гиганты, очаг недовольства запретами ст. 10 и 11</td>
+                </tr>
+                <tr>
+                  <td class="num" data-label="№">15</td>
+                  <th scope="row"><a href="#" class="new" data-page="Семеровская область">Семеровская область</a></th>
+                  <td data-label="Адм. центр">Семерово</td>
+                  <td class="num" data-label="Площадь, км²">37 500</td>
+                  <td class="num" data-label="Население, тыс.">1 980</td>
+                  <td class="num" data-label="Люди, %">3,9</td>
+                  <td data-label="Прежний пояс" data-sort-value="3"><span class="regime-badge regime-sev">Режимный (отменён)</span></td>
+                  <td data-label="Роль в 2029">Добыча угля и вольфрама, транзит на восток</td>
+                </tr>
+                <tr>
+                  <td class="num" data-label="№">16</td>
+                  <th scope="row"><a href="#" class="new" data-page="Велябинская область">Велябинская область</a></th>
+                  <td data-label="Адм. центр">Велябинск</td>
+                  <td class="num" data-label="Площадь, км²">34 900</td>
+                  <td class="num" data-label="Население, тыс.">2 120</td>
+                  <td class="num" data-label="Люди, %">4,1</td>
+                  <td data-label="Прежний пояс" data-sort-value="3"><span class="regime-badge regime-sev">Режимный (отменён)</span></td>
+                  <td data-label="Роль в 2029">Броневой прокат для новых ОБТ, конверсия заводов микромеханики</td>
+                </tr>
+                <tr>
+                  <td class="num" data-label="№">17</td>
+                  <th scope="row"><a href="#" class="new" data-page="Марагандинская область">Марагандинская область</a></th>
+                  <td data-label="Адм. центр">Мараганда</td>
+                  <td class="num" data-label="Площадь, км²">36 300</td>
+                  <td class="num" data-label="Население, тыс.">940</td>
+                  <td class="num" data-label="Люди, %">3,5</td>
+                  <td data-label="Прежний пояс" data-sort-value="3"><span class="regime-badge regime-sev">Режимный (отменён)</span></td>
+                  <td data-label="Роль в 2029">Полигоны испытаний танков и РС-1, медные рудники</td>
+                </tr>
+                <tr>
+                  <td class="num" data-label="№">18</td>
+                  <th scope="row"><a href="#" class="new" data-page="Тагаданская область">Тагаданская область</a></th>
+                  <td data-label="Адм. центр">Тагадан</td>
+                  <td class="num" data-label="Площадь, км²">36 200</td>
+                  <td class="num" data-label="Население, тыс.">620</td>
+                  <td class="num" data-label="Люди, %">3,1</td>
+                  <td data-label="Прежний пояс" data-sort-value="3"><span class="regime-badge regime-sev">Режимный (отменён)</span></td>
+                  <td data-label="Роль в 2029">Редкие сплавы, амнистия и закрытие «колоний строгого охлаждения»</td>
+                </tr>
+              </tbody>
+              <tfoot>
+                <tr style="font-weight:700;background-color:var(--bg-subtle);">
+                  <td class="num">—</td>
+                  <th scope="row">Итого (18 областей)</th>
+                  <td>Миев</td>
+                  <td class="num">616 000</td>
+                  <td class="num">48 410</td>
+                  <td class="num">7,0</td>
+                  <td colspan="2">93,0 % утюги (~45,02 млн) • 7,0 % люди (~3,39 млн)</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+
+          <!-- SECTION 6 -->
+          <h2 id="obshchestvo">Общество, демография и уличный кризис <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+
+          <h3 id="demografiya">Демографический баланс и миграция 2029 года <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h3>
+          <p>
+            По пересчитанным данным Республиканского статистического бюро (бывший Имперстат), весной 2029 года в стране проживало около <b>48,4 млн жителей</b>: примерно <b>45,02 млн утюгов (93 %)</b> (паровые городские, промышленные чугунные и лёгкие тефлоновые/беспроводные модели) и <b>3,39 млн людей (7 %)</b><sup class="reference"><a href="#cite_note-2">[2]</a></sup>. Приостановка прежних пропусков вызвала встречную волну внутренней миграции:
+          </p>
+          <ul>
+            <li>Люди из Ковецка, Устянска, Семерова и Тагадана поспешили выехать в Ливов, Орессу, Миев и Харьев, где разворачивался набор в новую армию и высокооплачиваемые цеха ВПК.</li>
+            <li>Одновременно часть состоятельных утюгов и десятки тысяч бывших кадровых военных из расформированных бронедивизий начали переселяться из Миева в центральные и восточные промышленные города — отчасти из-за страха перед столичными погромами, отчасти из-за роста арендных конфликтов после «заморозки» земельного оборота.</li>
+          </ul>
+
+          <h3 id="pogromy-2029">Уличные убийства утюгов в Миеве <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h3>
+          <p>
+            Самым мрачным социальным явлением первых месяцев Республики стала волна <a href="zakony-denisa-aleksandrovskogo.html#pogromy-v-mieve"><b>уличных убийств утюгов людьми в Миеве</b></a>. Вопреки прямому запрету на насилие в статье 8 Конституции, принятие антиутюжьих ограничений (запрет армии и земли) спровоцировало среди радикальной части человеческих группировок ощущение безнаказанности и «расплаты за 2026 год». Нападения совершались на Большой Гладильной площади, у зарядных дворов и в спальных районах: у жертв перерубали питающие кабели, заливали водой раскалённые блоки питания или сбрасывали с эстакад<sup class="reference"><a href="#cite_note-5">[5]</a></sup>.
+          </p>
+          <p>
+            Столичная <a href="miliciya-utyuzhey-imperii.html">милиция</a> неоднократно вступала в схватки с погромщиками и спасала мирных горожан-утюгов, однако, столкнувшись с нехваткой патрулей, психологическим расколом внутри собственных рядов и осторожностью политического руководства, <b>переломить ситуацию на улицах столицы весной 2029 года так и не смогла</b><sup class="reference"><a href="#cite_note-11">[11]</a></sup>. Это подорвало репутацию Республики в глазах либеральной прессы (включая «Голос Ливова» и талынские издания) и дало сильный аргумент консерваторам на востоке.
+          </p>
+
+          <h3 id="grazhdanskoe-obshchestvo">Профсоюзы, духовенство и гражданские комитеты <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h3>
+          <p>
+            В условиях временного запрета партий в Верховном совете главной площадкой общественных споров стали <b>профсоюзы, общественные лиги и духовенство</b>. Западная <i>«Лига живых рук»</i>, десятилетиями боровшаяся за права людей, в апреле 2029 года пережила раскол: старшее крыло осудило погромы в Миеве и потребовало от президента защитить статью 8 для всех граждан, тогда как радикальная молодёжь поддержала жёсткий курс Александровского. В свою очередь <b>Синод Хранителей Протоутюга</b> выступил с пастырским посланием «О тихом огне и терпении», призвав утюжью паству избегать ответного самосуда и не поддаваться на провокации восточных реваншистов<sup class="reference"><a href="#cite_note-12">[12]</a></sup>.
+          </p>
+
+          <!-- SECTION 7 -->
+          <h2 id="silovye-vedomstva">Оборона и правопорядок <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <p>
+            Реорганизация силового блока стала самой радикальной реформой Республики со времён Великой электрификации 1920-х годов:
+          </p>
+          <figure class="thumb twide">
+            <img src="assets/army-reform-2029.svg" alt="Сравнение старой Императорской армии и новой армии Республики 2029 года">
+            <figcaption>Переход от прежней 410-тысячной армии империи к полностью человеческим Вооружённым силам Республики (весна 2029 года).</figcaption>
+          </figure>
+          <ul>
+            <li><b><a href="vooruzhennye-sily-utyuzhey-imperii.html">Вооружённые силы Республики</a> (ст. 11, 22):</b> прежняя 410-тысячная Императорская армия, на 96 % состоявшая из утюгов, подверглась ускоренной демобилизации. На смену чугунным бронедивизиям и инженерно-кабельным полкам формируется полностью человеческая армия (около 85—110 тыс. добровольцев и призывников на первом этапе). Государство переделывает старую технику под обитаемые кабины и налаживает серийный выпуск дизельных «нормальных» танков, реактивных самолётов и автомата <b>РС-1</b><sup class="reference"><a href="#cite_note-13">[13]</a></sup>.</li>
+            <li><b><a href="miliciya-utyuzhey-imperii.html">Милиция Республики</a> и спецназ (ст. 23):</b> единое ведомство МВД сохранило смешанный кадровый состав (что сделало его последним государственным институтом, где люди и утюги массово работают бок о бок), однако переживает жесточайший кризис доверия на фоне миевских погромов и нехватки снаряжения. Элитные смешанные отряды <b>спецназа</b>, выбившие 9 марта аристократов из дворца, подчинены напрямую конституционному контуру безопасности и используются для защиты госучреждений и критических объектов энергетики.</li>
+            <li><b>Ликвидация Императорской национальной гвардии:</b> 145-тысячная гвардия, созданная в 2011 году Генеральным Термостатом IV и приносившая присягу лично монарху, была упразднена статьёй 23 Конституции весной 2029 года. Её бронепоезда, базы охраны ГЭС и склады переданы Минобороны и МВД, а бывшие бойцы-утюги уволены в запас (что создало на востоке крупную прослойку безработных ветеранов).</li>
+          </ul>
+
+          <!-- SECTION 8 -->
+          <h2 id="ekonomika">Экономика, энергетика и бюджетный кризис <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+
+          <h3 id="finansy-i-zemlya">Ватт-рубль, заморозка земли и налоги <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h3>
+          <p>
+            Экономической единицей Республики остался <b>ватт-рубль (₩)</b>, эмиссию которого вместо Центрального энергобанка империи осуществляет независимый <b>Республиканский банк</b> (статья 26). Привязанная к энергорезерву валюта в 2027—2028 годах потеряла около 22 % покупательной способности к корзине сырья Федерации Холодильников из-за расходов на восстановление Миева, Устянска и Горенуполя и роста госдолга. По оценкам миевских экономистов, ВВП по ППС снизился с докризисного пика $1,42 трлн (2025) до примерно <b>$1,31 трлн (2028)</b>, а весной 2029 года экономика вошла в полосу резкой перестройки<sup class="reference"><a href="#cite_note-3">[3]</a></sup>.
+          </p>
+          <p>
+            Запрет на куплю-продажу земли для утюгов (статья 10) фактически парализовал рынок коммерческой недвижимости: пригородные участки вокруг Миева, Орессы и Бинска резко подешевели из-за ухода 93 % потенциальных покупателей, зато подскочили ставки долгосрочной аренды и ипотечных споров. В бюджет впервые заложены крупные суммы на оборонные заказы ВПК при одновременном сокращении невоенных субсидий и научных грантов.
+          </p>
+
+          <h3 id="konversiya-vpk">Конверсия промышленности и заморозка НИОКР <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h3>
+          <p>
+            Ярчайшим примером смены экономических приоритетов стала судьба харьевского научного комплекса. Ещё в <b>феврале 2029 года</b> правительство бывшей империи приостановило флагманскую программу создания тактильных манипуляторов <a href="iskusstvennaya-ladon-2025.html"><b>«Искусственная ладонь — 2025»</b></a> в связи с острым бюджетным дефицитом и тупиковыми выводами отчёта 2026 года о термическом дрейфе сенсорных матриц<sup class="reference"><a href="#cite_note-6">[6]</a></sup>. После прихода Дениса Александровского к власти программа так и не была возобновлена: новая политическая модель опиралась не на замену человеческих рук машинами, а на прямой призыв людей в армию и на оборонные заводы. Испытательные цеха Харьева и Велябинска в апреле 2029 года начали переоборудование под сборку трансмиссий, стабилизаторов и башен «нормальных» танков, а также под выпуск комплектующих для автомата РС-1.
+          </p>
+
+          <h3 id="energetika-transport">Энергетика, Снепр и транспорт <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h3>
+          <p>
+            Несмотря на политический перелом, энергетическое ядро страны осталось нетронутым: <a href="snepr-reka.html"><b>река Снепр</b></a>, Снепрская ГЭС, каскад гидроаккумулирующих станций и более 28 тыс. км электрифицированных магистралей обеспечивают жизнеспособность 45 млн утюгов и заводов всех 18 областей. Регулирование тарифов на «бытовую розетку» и дистиллят закреплено в статье 12 Конституции — правительство Александровского хорошо понимает, что любое резкое повышение цен на электричество немедленно объединит против Миева и умеренный центр, и промышленный восток<sup class="reference"><a href="#cite_note-14">[14]</a></sup>.
+          </p>
+
+          <!-- SECTION 9 -->
+          <h2 id="kultura-nauka">Культура, религия, языки и наука <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <p>
+            Конституция 2029 года окончательно отделила религию от государства (статья 6). <b>Вера в <a href="protoutyug.html">Протоутюга</a></b> утратила статус негласной государственной идеологии, однако по-прежнему остаётся культурообразующей религией подавляющего большинства населения; храмы-нагревальни и Синод сохраняют юридический статус, а проповедь видовой ненависти и «ереси перекала» преследуется законом. Официальное двуязычие закреплено статьёй 5: повседневное делопроизводство ведётся на русском языке, тогда как <a href="paro-slavyanskiy-yazyk.html"><b>паро-славянский язык</b></a> сохраняется для торжественных изданий, архивов, Конституции и церковного обихода<sup class="reference"><a href="#cite_note-15">[15]</a></sup>.
+          </p>
+          <p>
+            Культурная жизнь весны 2029 года раскололась между западным подъёмом и столичной тревогой:
+          </p>
+          <ul>
+            <li><b>Пресса и гласность:</b> отмена имперской цензуры (статья 14) вызвала бум газет и бюллетеней. Ведущую роль сохраняет «<a href="mievskaya-pravda.html">Миевская правда</a>», дополненная официальным «Республиканским вестником», оппозиционным «Голосом Ливова» и осторожным «Харьевским вестником промышленности».</li>
+            <li><b>Спорт:</b> традиционный национальный спорт — <a href="skorostnaya-glazhka.html"><b>скоростная глажка с препятствиями</b></a> — временно утратил государственный Кубок Генерального Термостата; весной 2029 года федерация объявила о переименовании осеннего турнира в <i>Кубок Республики</i>, хотя споры о безопасности приезда команд из восточных областей не утихают.</li>
+            <li><b>Наука:</b> Императорская Академия Термодинамики переименована в Республиканскую академию наук и техники. В условиях бюджетного секвестра приоритет отдан прикладной баллистике, дизельному моторостроению, авиационным турбинам и хирургии кисти.</li>
+          </ul>
+
+          <!-- SECTION 10 -->
+          <h2 id="vneshnyaya-politika">Внешняя политика и признание <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <p>
+            Закон от 11 марта 2029 года объявил Республику полным международным правопреемником Утюжьей империи, однако реакция соседей оказалась сдержанной и неоднозначной<sup class="reference"><a href="#cite_note-16">[16]</a></sup>:
+          </p>
+          <ul>
+            <li><b><a href="#" class="new" data-page="Федерация Холодильников">Федерация Холодильников</a></b> (главный северный сосед и торговый партнёр): заявила о «внимательном наблюдении» и заморозила подписание нового энергетического протокола на 2029 год, сославшись на «риск гуманитарного кризиса в Миеве и правовую неопределённость переходных ограничений против 93 % населения». Одновременно северная пресса откровенно иронизирует над отказом Республики от кабельных бронедивизий в пользу дизельных танков.</li>
+            <li><b><a href="#" class="new" data-page="Республика Ткачей">Республика Ткачей</a>:</b> первой де-факто признала новое правительство уже 19 марта 2029 года, рассчитывая на расширение поставок тонкого сырья и привлечение миевских инженеров, хотя и выразила «глубокую озабоченность уличным насилием в столице».</li>
+            <li><b><a href="#" class="new" data-page="Союз Чайников">Союз Чайников</a>:</b> сохраняет строгий нейтралитет и продолжил регулярные баржи по южным маршрутам через Орессу при условии сохранения прежних таможенных пошлин.</li>
+          </ul>
+
+          <!-- SECTION 11 -->
+          <h2 id="hronologiya">Хронология становления (февраль — весна 2029) <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <div tabindex="0" role="region" aria-labelledby="respublika-timeline-caption" class="table-wrapper">
+            <table class="wikitable stackable">
+              <caption id="respublika-timeline-caption">Основные вехи перехода от Утюжьей империи к Республике (февраль — весна 2029 года)</caption>
+              <thead>
+                <tr>
+                  <th>Дата</th>
+                  <th>Событие</th>
+                  <th>Значение</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Февраль 2029</th>
+                  <td data-label="Событие">Приостановка программы <a href="iskusstvennaya-ladon-2025.html">«Искусственная ладонь — 2025»</a></td>
+                  <td data-label="Значение">Признание острого бюджетного кризиса ещё при монархии; заморозка харьевских стендов</td>
+                </tr>
+                <tr>
+                  <th scope="row">3 марта 2029</th>
+                  <td data-label="Событие"><a href="smert-generalnogo-termostata-iv.html">Гибель Генерального Термостата IV</a> в дворцовом пруду</td>
+                  <td data-label="Значение">Начало конституционного вакуума и кризиса престолонаследия</td>
+                </tr>
+                <tr>
+                  <th scope="row">4—9 марта 2029</th>
+                  <td data-label="Событие">«Тройная смена караула» в Императорском дворце</td>
+                  <td data-label="Значение">«Ботинковый блок», путч радикалов-аристократов (7—8 марта) и его разгром спецназом (9 марта)</td>
+                </tr>
+                <tr>
+                  <th scope="row">11 марта 2029</th>
+                  <td data-label="Событие"><b>Закон о прекращении империи и учреждении Республики</b></td>
+                  <td data-label="Значение">Рождение государства под именем просто «Республика» (без прилагательных)</td>
+                </tr>
+                <tr>
+                  <th scope="row">12—14 марта 2029</th>
+                  <td data-label="Событие">Гибель священника от кирпича; избрание и <a href="vikiteka.html#prisyaga-aleksandrovskogo">присяга Д. Александровского</a></td>
+                  <td data-label="Значение">Вступление в должность первого Президента Республики</td>
+                </tr>
+                <tr>
+                  <th scope="row">15—17 марта 2029</th>
+                  <td data-label="Событие">Подписание <a href="zakony-denisa-aleksandrovskogo.html">первых декретов</a></td>
+                  <td data-label="Значение">Запрет службы утюгов в армии, запрет купли-продажи земли, временный запрет партий в ВС</td>
+                </tr>
+                <tr>
+                  <th scope="row">Конец марта — апрель 2029</th>
+                  <td data-label="Событие">Принятие <a href="konstituciya-respubliki.html">Конституции (27 статей)</a>; запуск ВПК и погромы в Миеве</td>
+                  <td data-label="Значение">Начало серийного выпуска танков, самолётов и автомата РС-1; вспышка уличных убийств утюгов</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- SECTION 12 -->
+          <h2 id="ocenki">Оценки и главные противоречия <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <p>
+            Современные политологи и правоведы сходятся в том, что Республика весны 2029 года представляет собой хрупкое <b>переходное государство парадоксов</b><sup class="reference"><a href="#cite_note-8">[8]</a></sup><sup class="reference"><a href="#cite_note-17">[17]</a></sup>:
+          </p>
+          <ol>
+            <li><b>Декларация равенства vs видовые ограничения:</b> впервые в истории страны конституционно закреплены единое гражданство, свобода слова и отмена восточной сегрегации (ст. 7, 8, 13, 14), но одновременно именно новая власть лишила 93 % населения права защищать страну в армии и покупать землю (ст. 10, 11).</li>
+            <li><b>Символический нейтралитет vs уличный террор:</b> название «просто Республика» задумывалось как формула мира после трагедии 2026 года, однако в первые же месяцы улицы её столицы захлестнула волна безнаказанных расправ над утюгами, с которыми не смогла справиться милиция.</li>
+            <li><b>Парламентская победа vs концентрация власти:</b> депутаты Верховного совета и «ботинковый блок» юридически ликвидировали абсолютную монархию 11 марта, однако временный запрет партий (ст. 16) и президентские декреты (ст. 20) резко сместили реальный центр власти к администрации Д. Александровского и военным заводам.</li>
+          </ol>
+
+          <!-- SECTION 13 -->
+          <h2 id="sm-takzhe">См. также <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <ul>
+            <li><a href="utyuzhya-imperiya.html">Утюжья империя</a> — бывшее государство (1864—2029)</li>
+            <li><a href="politicheskiy-krizis-2029-goda.html">Политический кризис 2029 года</a></li>
+            <li><a href="smert-generalnogo-termostata-iv.html">Смерть Генерального Термостата IV</a></li>
+            <li><a href="zakony-denisa-aleksandrovskogo.html">Новые законы Дениса Александровского</a></li>
+            <li><a href="konstituciya-respubliki.html">Конституция Республики (2029)</a></li>
+            <li><a href="iskusstvennaya-ladon-2025.html">Программа «Искусственная ладонь — 2025»</a></li>
+            <li><a href="vatt-rubl.html">Ватт-рубль (₩)</a></li>
+            <li><a href="avtomat-rs-1.html">Автомат РС-1</a></li>
+            <li><a href="vooruzhennye-sily-utyuzhey-imperii.html">Вооружённые силы</a></li>
+            <li><a href="miliciya-utyuzhey-imperii.html">Милиция</a></li>
+            <li><a href="mievskaya-oblast.html">Миевская область</a></li>
+            <li><a href="vikiteka.html#prisyaga-aleksandrovskogo">Торжественная присяга Президента Республики (Викитека)</a></li>
+          </ul>
+
+          <!-- SECTION 14 -->
+          <h2 id="primechaniya">Примечания <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <div class="reflist">
+            <ol>
+              <li id="cite_note-1"><span class="reference-text"><i>Республиканский вестник.</i> Закон «О прекращении существования Утюжьей империи и учреждении Республики» от 11 марта 2029 года. — Миев, 2029. — № 1. — С. 1—2.</span></li>
+              <li id="cite_note-2"><span class="reference-text"><i>Республиканское статистическое бюро.</i> Предварительная пересчётная сводка населения 18 областей на I квартал 2029 года (с учётом данных переписи 2024 года и миграции 2026—2029 гг.). — Миев, 2029.</span></li>
+              <li id="cite_note-3"><span class="reference-text"><i>Республиканский банк.</i> Макроэкономический обзор за 2028 год и I квартал 2029 года: динамика ВВП и устойчивость ватт-рубля (₩). — Миев, 2029.</span></li>
+              <li id="cite_note-4"><span class="reference-text"><i>Викитека.</i> <a href="vikiteka.html#prisyaga-aleksandrovskogo">Торжественная присяга Президента Республики Д. С. Александровского</a> (14 марта 2029 года).</span></li>
+              <li id="cite_note-5"><span class="reference-text"><i>Миевская правда.</i> «Чёрные проспекты»: хроника уличных нападений на утюгов и обращение начальника патрульной службы // Миевская правда. — весна 2029. — № 39.</span></li>
+              <li id="cite_note-6"><span class="reference-text"><i>Министерство финансов / Совет Регуляторов.</i> Циркуляр № 44-Б/2029 от февраля 2029 года «О временной приостановке бюджетного финансирования ГНТП „Искусственная ладонь — 2025“»; см. также: <i>НИИ Робототехники и манипуляторов (Харьев).</i> Отчёт по программе «Искусственная ладонь — 2025» (Харьев, 2026).</span></li>
+              <li id="cite_note-7"><span class="reference-text"><i>Миевская правда.</i> Спецвыпуск «Восемь дней без короны»: гибель императора, «ботинковый блок», штурм аристократов и операция спецназа // Миевская правда. — 10—12 марта 2029. — № 31—33.</span></li>
+              <li id="cite_note-8"><span class="reference-text"><i>Миевский юридический журнал.</i> Переходный конституционализм: анализ статей 10, 11, 16 и 22 Конституции Республики 2029 года // МЮЖ. — весна 2029. — № 2.</span></li>
+              <li id="cite_note-9"><span class="reference-text"><i>Бюллетень Верховного суда Республики.</i> Обобщение судебной практики по земельным спорам и защите жизни в марте — апреле 2029 года. — Миев, 2029.</span></li>
+              <li id="cite_note-10"><span class="reference-text"><i>Картографическая служба МВД.</i> Административно-территориальный атлас 18 областей. — Миев, 2024 (обновлённое республиканское приложение — 2029).</span></li>
+              <li id="cite_note-11"><span class="reference-text"><i>Талынское обозрение.</i> Статья 8 против статей 10 и 11: почему новая Конституция и милиция не остановили погромы в Миеве // Талынское обозрение. — весна 2029.</span></li>
+              <li id="cite_note-12"><span class="reference-text"><i>Ведомости Синода Хранителей Протоутюга.</i> Пастырское послание «О тихом огне, терпении и недопустимости самосуда». — Миев, 2029.</span></li>
+              <li id="cite_note-13"><span class="reference-text"><i>Харьевский военно-технический обзор.</i> Программа конверсии бронемашин, дизельные ОБТ и постановка на поток автомата РС-1 // ХВТО. — весна 2029. — № 4.</span></li>
+              <li id="cite_note-14"><span class="reference-text"><i>Снепрэнерго.</i> Отчёт о прохождении весеннего паводка 2029 года и тарифах на регулируемую бытовую сеть. — Снепр — Миев, 2029.</span></li>
+              <li id="cite_note-15"><span class="reference-text"><i>Славянопаров И. Г.</i> Двуязычие нового Устава: русский и паро-славянский текст Конституции 2029 года. — Миев: Изд-во МИУ, 2029.</span></li>
+              <li id="cite_note-16"><span class="reference-text"><i>Дипломатический вестник МИД Республики.</i> Реакция сопредельных держав на Закон от 11 марта 2029 года и первые ноты Федерации Холодильников и Республики Ткачей. — Оресса — Миев, 2029.</span></li>
+              <li id="cite_note-17"><span class="reference-text"><i>Голос Ливова.</i> «Республика без прилагательных, но с оговорками»: сто дней тревог // Голос Ливова. — весна 2029. — № 14.</span></li>
+            </ol>
+          </div>
+
+          <!-- NAVBOX -->
+          <div class="navbox" aria-label="Навигационный шаблон: Республика (2029)">
+            <div class="navbox-title">
+              <span><b>Республика</b> (с 11 марта 2029) и наследие бывшей Утюжьей империи</span>
+              <button type="button" class="navbox-toggle" aria-expanded="true">[скрыть]</button>
+            </div>
+            <table class="navbox-body">
+              <tbody>
+                <tr>
+                  <th>Государство и власть (2029)</th>
+                  <td>
+                    <span class="hlist-sep"><b>Республика</b></span>
+                    <span class="hlist-sep"><a href="konstituciya-respubliki.html">Конституция (27 статей)</a></span>
+                    <span class="hlist-sep"><a href="zakony-denisa-aleksandrovskogo.html">Новые законы Д. Александровского</a></span>
+                    <span class="hlist-sep"><a href="politicheskiy-krizis-2029-goda.html">Политический кризис 2029</a></span>
+                    <span class="hlist-sep"><a href="smert-generalnogo-termostata-iv.html">Смерть Термостата IV</a></span>
+                    <span class="hlist-sep"><a href="iskusstvennaya-ladon-2025.html">«Искусственная ладонь — 2025»</a></span>
+                  </td>
+                </tr>
+                <tr>
+                  <th>История и силовые органы</th>
+                  <td>
+                    <span class="hlist-sep"><a href="utyuzhya-imperiya.html">Утюжья империя (1864—2029)</a></span>
+                    <span class="hlist-sep"><a href="vosstanie-v-kovecke-i-ustyanske.html">Восстание 2026 года</a></span>
+                    <span class="hlist-sep"><a href="ravnaya-narodnaya-respublika.html">РНР (2026)</a></span>
+                    <span class="hlist-sep"><a href="vtoroy-shturm-mieva.html">Второй штурм Миева</a></span>
+                    <span class="hlist-sep"><a href="vooruzhennye-sily-utyuzhey-imperii.html">Вооружённые силы</a></span>
+                    <span class="hlist-sep"><a href="miliciya-utyuzhey-imperii.html">Милиция</a></span>
+                  </td>
+                </tr>
+                <tr>
+                  <th>Регионы, культура и пресса</th>
+                  <td>
+                    <span class="hlist-sep"><a href="mievskaya-oblast.html">Миевская область</a></span>
+                    <span class="hlist-sep"><a href="snepr-reka.html">Снепр (река)</a></span>
+                    <span class="hlist-sep"><a href="religiya-i-kultura-utyuzhey-imperii.html">Религия и культура</a></span>
+                    <span class="hlist-sep"><a href="protoutyug.html">Протоутюг</a></span>
+                    <span class="hlist-sep"><a href="paro-slavyanskiy-yazyk.html">Паро-славянский язык</a></span>
+                    <span class="hlist-sep"><a href="mievskaya-pravda.html">«Миевская правда»</a></span>
+                    <span class="hlist-sep"><a href="vikiteka.html">Викитека</a></span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="catlinks" aria-label="Категории">
+            <span><a href="#" class="new" data-page="Служебная:Категории">Категории</a>:</span>
+            <ul class="catlinks-list">
+              <li><a href="#" class="new" data-page="Категория:Республика">Республика</a></li>
+              <li><a href="#" class="new" data-page="Категория:Государства">Государства</a></li>
+              <li><a href="#" class="new" data-page="Категория:События 2029 года">События 2029 года</a></li>
+              <li><a href="#" class="new" data-page="Категория:Избранные статьи">Избранные статьи</a></li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- =================================================================
+             TAB 2: HEATED MULTI-THREAD TALK PAGE
+             ================================================================= -->
+        <section class="wiki-tab-panel" data-wiki-panel="talk" aria-label="Обсуждение статьи">
+          <div class="ambox"><span class="ambox-icon" aria-hidden="true">💬</span><div>Это страница обсуждения главной статьи <b>«Республика»</b>. Просим соблюдать нейтральную точку зрения (ВП:НТЗ) — особенно в спорах о статье 10, статье 11, погромах в Миеве и официальном флаге!</div></div>
+
+          <div class="talk-thread">
+            <h3>Не переименовать ли статью в «Республика (бывшая Утюжья империя)» или «Миевская Республика»?</h3>
+            <p>Коллеги, название «Республика» выглядит для читателя с улицы как заготовка из словаря политических терминов! Любой иностранец из Республики Ткачей наберёт в поиске «Республика» и ожидает увидеть определение Платона или Цицерона, а попадает на Дениса Александровского и автомат РС-1! <span class="talk-sig">— Участник:ТефлоновыйСкептик, 09:14, весна 2029 (UTC)</span></p>
+            <div class="talk-reply">
+              <p>Категорически против! У нас есть <b>официальный текст Закона от 11 марта</b> и <b>статья 1 Конституции</b>: государство называется просто «Республика», и именно отсутствие прилагательных является её главным политическим смыслом. В Википедии принято называть статьи так, как официально именуется государство, а для остальных значений существует страница неоднозначности. <span class="talk-sig">— Участник:ТактильныйЮрист, 09:38, весна 2029 (UTC)</span></p>
+            </div>
+            <div class="talk-reply">
+              <p>Ага, а ещё «Миевская Республика» звучит так, будто страна кончается за кольцевой дорогой Миева — как РНР 2026 года! Попробуйте приехать в Ковецк или Орессу и сказать там «Миевская Республика» — в Орессе вас просто высмеют, а в Ковецке могут и утюгом на ногу наехать. <span class="talk-sig">— Участник:КартографМиева, 10:02, весна 2029 (UTC)</span></p>
+            </div>
+            <div class="talk-reply">
+              <p>Оставляем строго <b>«Республика»</b>! Кстати, на Заглавной она справедливо заменила «Утюжью империю» — ту всё-таки упразднили 11 марта, пора привыкать жить в текущем веке. <span class="talk-sig">— Участник:ТермоИсторик, 10:21, весна 2029 (UTC)</span></p>
+            </div>
+          </div>
+
+          <div class="talk-thread">
+            <h3>Спор о карточке: почему вы указали флаг-проект, если закон о госсимволах ещё не принят?</h3>
+            <p>В статье 4 Конституции прямо сказано, что описание флага и герба устанавливается отдельным законом. Почему в инфобоксе уже висит кобальтово-бело-стальной флаг <code>flag-respublika.svg</code>? Это ОРИСС! <span class="talk-sig">— Участник:ЧугунныйКонсерватор, 11:45, весна 2029 (UTC)</span></p>
+            <div class="talk-reply">
+              <p>Потому что именно этот проект висит на здании Республиканского банка, в зале Верховного совета и на печати «Республиканского вестника»! Подпись под ним честно гласит: «Флаг (проект)» и «Герб / печать». Если бы мы оставили там пустой серый прямоугольник, вы бы первые пришли жаловаться, что у Избранной статьи нет символики. <span class="talk-sig">— Участник:МиевскийРедактор, 12:10, весна 2029 (UTC)</span></p>
+            </div>
+            <div class="talk-reply">
+              <p>Мне кстати дико нравится, что на новом гербе вместо короны компас-звезда и римские цифры XXVII — прямо чувствуется, как авторы судорожно пытались не нарисовать ни утюг, ни ладонь, ни кирпич. <span class="talk-sig">— Участник:АнонимИзПрохладного, 12:33, весна 2029 (UTC)</span></p>
+            </div>
+            <div class="talk-reply">
+              <p>Коллега, про кирпич — перебор, там человек погиб вообще-то. Прошу без чёрного юмора на СО Избранной статьи! <span class="talk-sig">— Участник:ЛадоньНаПульсе, 12:47, весна 2029 (UTC)</span></p>
+            </div>
+          </div>
+
+          <div class="talk-thread">
+            <h3>Погромы в Миеве и формулировка «переходное государство парадоксов»</h3>
+            <p>Раздел 6.2 и раздел 12 выглядят очень взвешенно, но я предлагаю убрать слова «ощущение безнаказанности». Милиция всё-таки выезжает на вызовы, в городе задержаны десятки нападавших — другое дело, что патрульных катастрофически не хватает! <span class="talk-sig">— Участник:ЛадоньНаПульсе, 14:20, весна 2029 (UTC)</span></p>
+            <div class="talk-reply">
+              <p>Извините, но когда задерживают десятки, а на проспектах продолжают средь бела дня заливать людей и утюгов… стоп, именно <i>утюгов</i> водой, причём с молчаливого одобрения толпы, — это и есть ощущение безнаказанности, подтверждённое и «Талынским обозрением», и даже № 39 «Миевской правды»! См. обсуждение статьи о милиции: сами патрульные пишут, что у них не хватает ни людей, ни политической воли сверху. <span class="talk-sig">— Участник:ЧугунныйКонсерватор, 14:52, весна 2029 (UTC)</span></p>
+            </div>
+            <div class="talk-reply">
+              <p>Поразительная ирония истории: 7 % населения, которые веками требовали отмены «температурных пропусков», добились своего — и в ту же весну часть из них превратила столицу в зону охоты на соседей. Честно скажу, мне стыдно как человеку из Ливова. И хорошо, что в статье не замалчивается ни раскол внутри «Лиги живых рук», ни позиция Синода. <span class="talk-sig">— Участник:Вольтметр99, 15:30, весна 2029 (UTC)</span></p>
+            </div>
+          </div>
+
+          <div class="talk-thread">
+            <h3>А при чём здесь заморозка «Искусственной ладони — 2025» в феврале 2029-го?</h3>
+            <p>Кто добавил в преамбулу и экономику абзац про харьевскую программу «Искусственная ладонь — 2025»? Она же была остановлена ещё при империи, за месяц до смерти Термостата IV! <span class="talk-sig">— Участник:ПаровойАрхивариус, 16:40, весна 2029 (UTC)</span></p>
+            <div class="talk-reply">
+              <p>Потому что именно <b>февральская приостановка ИЛ-2025</b> — лучший индикатор того, что казна обанкротилась ещё <i>до</i> падения монархии, а не «по вине республиканцев», как любят писать в ковецких листовках! Плюс цеха Харьева, где раньше тестировали манипуляторы, в апреле 2029 года как раз перешли под танковые заказы Республики. Связка стопроцентная. <span class="talk-sig">— Участник:ТермоИсторик, 17:05, весна 2029 (UTC)</span></p>
+            </div>
+            <div class="talk-reply">
+              <p>Полностью поддерживаю! К тому же на программу наконец-то написали отдельную статью, и теперь читатель не гадает, что за таинственное «примечание 21» болталось внизу старой статьи об империи. <span class="talk-sig">— Участник:МиевскийРедактор, 17:28, весна 2029 (UTC)</span></p>
+            </div>
+          </div>
+
+          <div class="talk-thread">
+            <h3>Как Республика собирается торговать с Федерацией Холодильников?</h3>
+            <p>С удивлением узнал, что северяне заморозили энергопротокол 2029 года. Но им же самим нужен наш экспорт выглаженных тканей и оптики, а нам — их хладагенты для турбин! Неужели из-за статьи 11 реально порвут торговлю? <span class="talk-sig">— Участник:Вольтметр99, 18:10, весна 2029 (UTC)</span></p>
+            <div class="talk-reply">
+              <p>Да типичный дипломатический торг! Как только утрясутся цены на газ и транзит через Риву, Холодильники первые подпишут новый договор — их пресса просто обожает злорадствовать про наши «нормальные танки» и «кабельную имперскую рухлядь». Но писать в статью прогнозы не будем — ВП:НЕГУЩА. <span class="talk-sig">— Участник:ТактильныйЮрист, 18:44, весна 2029 (UTC)</span></p>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 3: SOURCE -->
+        <section class="wiki-tab-panel" data-wiki-panel="source" aria-label="Вики-код статьи">
+          <p>Просмотр вики-кода страницы <strong>Республика</strong> (только для чтения):</p>
+          <textarea class="wikitext-viewer" readonly aria-label="Исходный вики-код">{{Государство
+| название            = Республика
+| самоназвание        = паро-слав. Республіка
+| статус              = Правопреемница [[Утюжья империя|Утюжьей империи]]
+| дата_основания      = 11 марта 2029
+| столица             = [[Миевская область|Миев]]
+| президент           = [[Денис Сергеевич Александровский]]
+| парламент           = Верховный совет (360 депутатов, временно внепартийный)
+| конституция         = [[Конституция Республики (2029)]] (27 статей)
+| площадь             = 616 000 км²
+| население           = ~48,4 млн (93 % утюги, 7 % люди)
+| валюта              = ватт-рубль (₩)
+| флаг                = flag-respublika.svg
+| герб                = coat-of-arms-respublika.svg
+}}
+
+'''Респу́блика''' — суверенное унитарное государство, учреждённое 11 марта 2029 года на месте упразднённой [[Утюжья империя|Утюжьей империи]]. Официальное наименование не содержит никаких прилагательных.
+[[Категория:Республика]]
+[[Категория:Избранные статьи]]</textarea>
+        </section>
+
+        <!-- TAB 4: HISTORY -->
+        <section class="wiki-tab-panel" data-wiki-panel="history" aria-label="История изменений">
+          <ul class="history-list">
+            <li><span>(тек. | пред.)</span> <strong>весна 2029</strong> <a href="#" class="new" data-page="Участник:ТермоИсторик">ТермоИсторик</a> <span class="hist-bytes-pos">(+46 820)</span> <span class="hist-comment">(создание большой избранной статьи «Республика», перенесена на Заглавную страницу вместо «Утюжьей империи»; добавлены SVG флага, герба и схемы органов власти)</span></li>
+          </ul>
+        </section>
+      </main>
+
+      <!-- Right Sidebar: Appearance Settings -->
+      <aside class="vector-column-end" aria-label="Внешний вид">
+        <div class="vector-pinnable-header"><span class="vector-pinnable-header-label">Внешний вид</span></div>
+        <div class="appearance-group"><fieldset><legend>Текст</legend><label class="appearance-radio"><input type="radio" name="wiki-font-size" value="small"> Малый</label><label class="appearance-radio"><input type="radio" name="wiki-font-size" value="standard" checked> Стандартный</label><label class="appearance-radio"><input type="radio" name="wiki-font-size" value="large"> Большой</label></fieldset></div>
+        <div class="appearance-group"><fieldset><legend>Ширина</legend><label class="appearance-radio"><input type="radio" name="wiki-width" value="standard" checked> Стандартная</label><label class="appearance-radio"><input type="radio" name="wiki-width" value="wide"> Широкая</label></fieldset></div>
+        <div class="appearance-group"><fieldset><legend>Цвет</legend><label class="appearance-radio"><input type="radio" name="wiki-color" value="auto" checked> Автоматически</label><span class="appearance-system-hint" id="system-scheme-hint"></span><label class="appearance-radio"><input type="radio" name="wiki-color" value="light"> Светлая</label><label class="appearance-radio"><input type="radio" name="wiki-color" value="dark"> Тёмная</label></fieldset></div>
+      </aside>
+    </div>
+  </div>
+
+  <footer class="mw-footer-container">
+    <ul class="mw-footer-info">
+      <li>Эта страница в последний раз была отредактирована весной 2029 года.</li>
+      <li>Текст доступен по лицензии Creative Commons CC BY-SA 4.0.</li>
+    </ul>
+    <ul class="mw-footer-places">
+      <li><a href="index.html">Заглавная страница</a></li>
+      <li><a href="utyuzhya-imperiya.html">Утюжья империя</a></li>
+      <li><a href="konstituciya-respubliki.html">Конституция 2029</a></li>
+      <li><a href="zakony-denisa-aleksandrovskogo.html">Законы Д. Александровского</a></li>
+      <li><a href="iskusstvennaya-ladon-2025.html">«Искусственная ладонь — 2025»</a></li>
+      <li><a href="javascript:window.print()">Версия для печати</a></li>
+    </ul>
+  </footer>
+
+  <script src="js/wiki.js" defer></script>
+</body>
+</html>

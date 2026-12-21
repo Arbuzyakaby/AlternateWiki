@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 290" role="img" aria-label="Сравнение Императорской армии (2026) и Вооружённых сил Республики (весна 2029)">
+  <rect width="680" height="290" fill="#f8f9fa" stroke="#c8ccd1"/>
+  <text x="340" y="24" text-anchor="middle" font-family="Arial, sans-serif" font-size="13.5" font-weight="700" fill="#202122">Военная реформа весны 2029 года: смена облика армии</text>
+  <text x="340" y="40" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#54595d">Переход от утюжье-кабельной армии империи к полностью человеческим Вооружённым силам Республики</text>
+
+  <!-- Left panel: Imperial Army -->
+  <g transform="translate(24 56)">
+    <rect width="290" height="196" rx="4" fill="#fff5f5" stroke="#8f1d21" stroke-width="1.5"/>
+    <rect width="290" height="28" rx="4" fill="#8f1d21"/>
+    <rect width="290" height="8" y="20" fill="#8f1d21"/>
+    <text x="145" y="18" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#ffffff">ИМПЕРАТОРСКАЯ АРМИЯ (до 03.2029)</text>
+
+    <g font-family="Arial, sans-serif" font-size="9.5" fill="#202122">
+      <text x="14" y="48" font-weight="700">Численность:</text>
+      <text x="108" y="48">~410 000 единиц</text>
+      <text x="14" y="65" font-weight="700">Состав:</text>
+      <text x="108" y="65">96 % утюги / 4 % люди-техники</text>
+      <text x="14" y="82" font-weight="700">Энергоснабжение:</text>
+      <text x="108" y="82">Кабельные ЛЭП (72 ч автономно)</text>
+      <text x="14" y="99" font-weight="700">Ударная сила:</text>
+      <text x="108" y="99">Чугунные бронедивизии</text>
+      <text x="14" y="116" font-weight="700">Артиллерия:</text>
+      <text x="108" y="116">Паровая высокого давления</text>
+      <text x="14" y="133" font-weight="700">Авиация:</text>
+      <text x="108" y="133">Парореактивная (ВОС)</text>
+      <text x="14" y="150" font-weight="700">Стрелковое:</text>
+      <text x="108" y="150">Импульсные и паровые излучатели</text>
+      <text x="14" y="167" font-weight="700">Управление:</text>
+      <text x="108" y="167">Магнитные контактные гнёзда</text>
+    </g>
+    <rect x="14" y="176" width="262" height="12" rx="2" fill="#e6c4c6"/>
+    <rect x="14" y="176" width="251.5" height="12" rx="2" fill="#8f1d21"/>
+    <text x="145" y="185.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="8" font-weight="700" fill="#ffffff">96 % утюги • 4 % люди</text>
+  </g>
+
+  <!-- Center Arrow -->
+  <g transform="translate(320 132)">
+    <polygon points="0,12 24,12 24,2 40,22 24,42 24,32 0,32" fill="#c9a24b"/>
+    <text x="20" y="54" text-anchor="middle" font-family="Arial, sans-serif" font-size="8" font-weight="700" fill="#1b3a5c">Декрет № 1</text>
+    <text x="20" y="64" text-anchor="middle" font-family="Arial, sans-serif" font-size="7.5" fill="#54595d">ст. 11, 22</text>
+  </g>
+
+  <!-- Right panel: Republican Army -->
+  <g transform="translate(366 56)">
+    <rect width="290" height="196" rx="4" fill="#f3f8f4" stroke="#2b7a5c" stroke-width="1.5"/>
+    <rect width="290" height="28" rx="4" fill="#1b3a5c"/>
+    <rect width="290" height="8" y="20" fill="#1b3a5c"/>
+    <text x="145" y="18" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#ffffff">АРМИЯ РЕСПУБЛИКИ (с 03.2029)</text>
+
+    <g font-family="Arial, sans-serif" font-size="9.5" fill="#202122">
+      <text x="14" y="48" font-weight="700">Численность:</text>
+      <text x="108" y="48">~85—110 тыс. (идёт набор)</text>
+      <text x="14" y="65" font-weight="700">Состав:</text>
+      <text x="108" y="65">100 % люди (утюгам запрещено)</text>
+      <text x="14" y="82" font-weight="700">Энергоснабжение:</text>
+      <text x="108" y="82">Дизель и авиакеросин</text>
+      <text x="14" y="99" font-weight="700">Ударная сила:</text>
+      <text x="108" y="99">«Нормальные» ОБТ (экипаж 3—4)</text>
+      <text x="14" y="116" font-weight="700">Артиллерия:</text>
+      <text x="108" y="116">Пороховые гаубицы и САУ</text>
+      <text x="14" y="133" font-weight="700">Авиация:</text>
+      <text x="108" y="133">Турбореактивные истребители</text>
+      <text x="14" y="150" font-weight="700">Стрелковое:</text>
+      <text x="108" y="150">Автомат РС-1 (30 патр., бронеб.)</text>
+      <text x="14" y="167" font-weight="700">Управление:</text>
+      <text x="108" y="167">Обитаемые кабины, рычаги, прицелы</text>
+    </g>
+    <rect x="14" y="176" width="262" height="12" rx="2" fill="#2b7a5c"/>
+    <text x="145" y="185.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="8" font-weight="700" fill="#ffffff">100 % граждане-люди (ст. 11 Конституции)</text>
+  </g>
+
+  <text x="340" y="274" text-anchor="middle" font-family="Arial, sans-serif" font-size="8.5" fill="#54595d">Оценка на весну 2029 года: данные Минобороны Республики и перепрофилированных заводов Харьева, Велябинска, Миева и Талына.</text>
+</svg>

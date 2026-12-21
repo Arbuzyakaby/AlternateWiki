@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 350" role="img" aria-label="Схема государственного устройства Республики по Конституции 2029 года">
+  <rect width="680" height="350" fill="#f8f9fa" stroke="#c8ccd1"/>
+  <text x="340" y="24" text-anchor="middle" font-family="Arial, sans-serif" font-size="13.5" font-weight="700" fill="#202122">Государственное устройство Республики (Конституция 2029 года, 27 статей)</text>
+  <text x="340" y="40" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#54595d">Переходная модель власти после Закона от 11 марта 2029 года • Столица: Миев</text>
+
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#465362"/>
+    </marker>
+  </defs>
+
+  <!-- President box -->
+  <g transform="translate(230 56)">
+    <rect width="220" height="66" rx="4" fill="#1b3a5c" stroke="#c9a24b" stroke-width="2"/>
+    <text x="110" y="21" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="700" fill="#ffffff">ПРЕЗИДЕНТ РЕСПУБЛИКИ</text>
+    <text x="110" y="36" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#e6edf5">Д. С. Александровский (ст. 19—20)</text>
+    <text x="110" y="51" text-anchor="middle" font-family="Arial, sans-serif" font-size="8.5" fill="#c9a24b">Срок 5 лет • Верховный главнокомандующий • Декреты</text>
+  </g>
+
+  <!-- Supreme Council box -->
+  <g transform="translate(22 152)">
+    <rect width="194" height="72" rx="4" fill="#eef3f8" stroke="#1b3a5c" stroke-width="1.6"/>
+    <text x="97" y="20" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" font-weight="700" fill="#1b3a5c">ВЕРХОВНЫЙ СОВЕТ</text>
+    <text x="97" y="34" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#202122">360 депутатов (ст. 15—18)</text>
+    <text x="97" y="48" text-anchor="middle" font-family="Arial, sans-serif" font-size="8.5" fill="#8f1d21" font-weight="700">Временный запрет партий (ст. 16)</text>
+    <text x="97" y="61" text-anchor="middle" font-family="Arial, sans-serif" font-size="8" fill="#54595d">Индивидуальные мандаты • Преодоление вето 2/3</text>
+  </g>
+
+  <!-- Government box -->
+  <g transform="translate(243 152)">
+    <rect width="194" height="72" rx="4" fill="#eef3f8" stroke="#1b3a5c" stroke-width="1.6"/>
+    <text x="97" y="20" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" font-weight="700" fill="#1b3a5c">ПРАВИТЕЛЬСТВО РЕСПУБЛИКИ</text>
+    <text x="97" y="34" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#202122">Вместо Совета Регуляторов (ст. 21)</text>
+    <text x="97" y="48" text-anchor="middle" font-family="Arial, sans-serif" font-size="8.5" fill="#54595d">Бюджет, ВПК, энергетика, транспорт</text>
+    <text x="97" y="61" text-anchor="middle" font-family="Arial, sans-serif" font-size="8" fill="#54595d">Нацбанк / Республиканский банк (₩)</text>
+  </g>
+
+  <!-- Supreme Court box -->
+  <g transform="translate(464 152)">
+    <rect width="194" height="72" rx="4" fill="#eef3f8" stroke="#465362" stroke-width="1.6"/>
+    <text x="97" y="20" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" font-weight="700" fill="#2c3e55">ВЕРХОВНЫЙ СУД</text>
+    <text x="97" y="34" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#202122">Независимое правосудие (ст. 24)</text>
+    <text x="97" y="48" text-anchor="middle" font-family="Arial, sans-serif" font-size="8.5" fill="#54595d">Запрет внесудебных трибуналов</text>
+    <text x="97" y="61" text-anchor="middle" font-family="Arial, sans-serif" font-size="8" fill="#54595d">Защита права на жизнь (ст. 8)</text>
+  </g>
+
+  <!-- Lower tier: Army, Militia & Special Forces, 18 Oblasts -->
+  <g transform="translate(22 254)">
+    <rect width="204" height="66" rx="4" fill="#f3f6f2" stroke="#3b6e44" stroke-width="1.5"/>
+    <text x="102" y="19" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" font-weight="700" fill="#2b5432">ВООРУЖЁННЫЕ СИЛЫ (СТ. 11, 22)</text>
+    <text x="102" y="33" text-anchor="middle" font-family="Arial, sans-serif" font-size="8.7" fill="#202122">Только граждане-люди (запрет утюгам)</text>
+    <text x="102" y="46" text-anchor="middle" font-family="Arial, sans-serif" font-size="8.2" fill="#54595d">Переделка техники • Танки • Самолёты</text>
+    <text x="102" y="58" text-anchor="middle" font-family="Arial, sans-serif" font-size="8.2" fill="#54595d">Автомат РС-1 • Перевооружение ВПК</text>
+  </g>
+
+  <g transform="translate(238 254)">
+    <rect width="204" height="66" rx="4" fill="#f0f4f8" stroke="#2c5f8a" stroke-width="1.5"/>
+    <text x="102" y="19" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" font-weight="700" fill="#1f4e73">МИЛИЦИЯ И СПЕЦНАЗ (СТ. 23)</text>
+    <text x="102" y="33" text-anchor="middle" font-family="Arial, sans-serif" font-size="8.7" fill="#202122">Охрана порядка и защита всех граждан</text>
+    <text x="102" y="46" text-anchor="middle" font-family="Arial, sans-serif" font-size="8.2" fill="#8f1d21">Кризис весны 2029: погромы в Миеве</text>
+    <text x="102" y="58" text-anchor="middle" font-family="Arial, sans-serif" font-size="8.2" fill="#54595d">Нацгвардия упразднена</text>
+  </g>
+
+  <g transform="translate(454 254)">
+    <rect width="204" height="66" rx="4" fill="#fbf6ec" stroke="#b38229" stroke-width="1.5"/>
+    <text x="102" y="19" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" font-weight="700" fill="#805812">18 ОБЛАСТНЫХ СОВЕТОВ (СТ. 25)</text>
+    <text x="102" y="33" text-anchor="middle" font-family="Arial, sans-serif" font-size="8.7" fill="#202122">616 000 км² • Единая территория (ст. 3)</text>
+    <text x="102" y="46" text-anchor="middle" font-family="Arial, sans-serif" font-size="8.2" fill="#54595d">Отмена режимных уставов востока (ст. 13)</text>
+    <text x="102" y="58" text-anchor="middle" font-family="Arial, sans-serif" font-size="8.2" fill="#54595d">Запрет сделок с землёй для утюгов (ст. 10)</text>
+  </g>
+
+  <!-- Connectors -->
+  <g stroke="#465362" stroke-width="1.4" fill="none">
+    <path d="M 275 122 L 119 152" marker-end="url(#arr)" marker-start="url(#arr)"/>
+    <path d="M 340 122 L 340 152" marker-end="url(#arr)"/>
+    <path d="M 405 122 L 561 152" marker-end="url(#arr)"/>
+    <path d="M 216 188 L 243 188" marker-end="url(#arr)" marker-start="url(#arr)"/>
+    <path d="M 285 224 L 124 254" marker-end="url(#arr)"/>
+    <path d="M 340 224 L 340 254" marker-end="url(#arr)"/>
+    <path d="M 395 224 L 556 254" marker-end="url(#arr)"/>
+  </g>
+
+  <text x="340" y="339" text-anchor="middle" font-family="Arial, sans-serif" font-size="8.5" fill="#54595d">Источник: официальный текст Конституции Республики («Уставъ Основный Республіки», 27 статей) и Закон от 11 марта 2029 года.</text>
+</svg>

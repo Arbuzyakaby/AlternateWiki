@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 245" role="img" aria-label="Сравнение пробития и дальности РС-1 и прежних систем">
+  <rect width="680" height="245" fill="#f8f9fa" stroke="#c8ccd1"/>
+  <text x="340" y="24" text-anchor="middle" font-family="Arial, sans-serif" font-size="13.2" font-weight="700" fill="#202122">Пробитие стального листа / кожуха патроном 7,62×42 мм БТ-Р (испытания в Мараганде, апрель 2029)</text>
+
+  <!-- Gridlines: x=170 (0 mm) to 620 (18 mm) => 25px per mm -->
+  <g stroke="#dce1e6" stroke-width="1">
+    <line x1="170" y1="48" x2="170" y2="196"/>
+    <line x1="295" y1="48" x2="295" y2="196"/>
+    <line x1="420" y1="48" x2="420" y2="196"/>
+    <line x1="545" y1="48" x2="545" y2="196"/>
+    <line x1="620" y1="48" x2="620" y2="196"/>
+  </g>
+  <g font-family="Arial, sans-serif" font-size="9" fill="#54595d" text-anchor="middle">
+    <text x="170" y="210">0 мм</text>
+    <text x="295" y="210">5 мм</text>
+    <text x="420" y="210">10 мм</text>
+    <text x="545" y="210">15 мм</text>
+    <text x="620" y="210">18 мм</text>
+  </g>
+
+  <!-- Reference vertical line for standard civilian iron casing (~4 mm) and heavy cast-iron (12 mm) -->
+  <line x1="270" y1="44" x2="270" y2="196" stroke="#2b7a5c" stroke-width="1.2" stroke-dasharray="3 2"/>
+  <text x="270" y="42" text-anchor="middle" font-family="Arial, sans-serif" font-size="7.5" fill="#2b7a5c" font-weight="700">бытовой кожух (4 мм)</text>
+  <line x1="470" y1="44" x2="470" y2="196" stroke="#8f1d21" stroke-width="1.2" stroke-dasharray="3 2"/>
+  <text x="470" y="42" text-anchor="middle" font-family="Arial, sans-serif" font-size="7.5" fill="#8f1d21" font-weight="700">тяжёлый чугун (12 мм)</text>
+
+  <g font-family="Arial, sans-serif" font-size="10" fill="#202122">
+    <text x="162" y="72" text-anchor="end">Дистанция 50 м</text>
+    <rect x="170" y="59" width="387.5" height="20" rx="2" fill="#1b3a5c"/>
+    <text x="563" y="72" font-weight="700" font-size="9.5">15,5 мм</text>
+
+    <text x="162" y="106" text-anchor="end">Дистанция 100 м</text>
+    <rect x="170" y="93" width="325" height="20" rx="2" fill="#2c5f8a"/>
+    <text x="501" y="106" font-weight="700" font-size="9.5">13,0 мм</text>
+
+    <text x="162" y="140" text-anchor="end">Дистанция 200 м</text>
+    <rect x="170" y="127" width="237.5" height="20" rx="2" fill="#4f7b8a"/>
+    <text x="414" y="140" font-weight="700" font-size="9.5">9,5 мм</text>
+
+    <text x="162" y="174" text-anchor="end">Дистанция 300 м</text>
+    <rect x="170" y="161" width="162.5" height="20" rx="2" fill="#7c8e9e"/>
+    <text x="339" y="174" font-weight="700" font-size="9.5">6,5 мм</text>
+  </g>
+
+  <text x="340" y="232" text-anchor="middle" font-family="Arial, sans-serif" font-size="8.4" fill="#54595d">Данные предварительного акта Марагандинского полигона (апрель 2029 г.) для конструкционной стали марки Ст3; сердечник — вольфрамо-стальной сплав (Семерово).</text>
+</svg>

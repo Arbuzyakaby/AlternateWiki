@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 260" role="img" aria-label="Герб (временная печать) Республики 2029 года">
+  <!-- Laurel / Oak civic wreath without imperial crown -->
+  <g fill="none" stroke="#465362" stroke-width="3.6" stroke-linecap="round">
+    <path d="M 56 212 C 24 180, 20 112, 48 60"/>
+    <path d="M 164 212 C 196 180, 200 112, 172 60"/>
+  </g>
+  <g fill="#5b6d7c">
+    <ellipse cx="32" cy="148" rx="9" ry="4" transform="rotate(-30 32 148)"/>
+    <ellipse cx="29" cy="118" rx="9" ry="4" transform="rotate(-12 29 118)"/>
+    <ellipse cx="38" cy="88" rx="9" ry="4" transform="rotate(16 38 88)"/>
+    <ellipse cx="44" cy="176" rx="9" ry="4" transform="rotate(-48 44 176)"/>
+    <ellipse cx="188" cy="148" rx="9" ry="4" transform="rotate(30 188 148)"/>
+    <ellipse cx="191" cy="118" rx="9" ry="4" transform="rotate(12 191 118)"/>
+    <ellipse cx="182" cy="88" rx="9" ry="4" transform="rotate(-16 182 88)"/>
+    <ellipse cx="176" cy="176" rx="9" ry="4" transform="rotate(48 176 176)"/>
+  </g>
+
+  <!-- Central Civic Shield -->
+  <path d="M 54 52 L 166 52 L 166 130 C 166 176, 136 205, 110 216 C 84 205, 54 176, 54 130 Z"
+        fill="#f7f9fb" stroke="#c9a24b" stroke-width="5"/>
+  <path d="M 60 58 L 160 58 L 160 128 C 160 170, 133 197, 110 208 C 87 197, 60 170, 60 128 Z"
+        fill="#1b3a5c"/>
+
+  <!-- White diagonal band symbolizing transition & unity -->
+  <polygon points="60,152 160,72 160,96 60,176" fill="#f7f9fb" opacity="0.14"/>
+
+  <!-- Classical Republican Portico (Supreme Council / Constitution of 27 articles) -->
+  <g fill="#f7f9fb">
+    <polygon points="110,74 74,98 146,98"/>
+    <rect x="76" y="100" width="68" height="5" rx="1"/>
+    <rect x="82" y="107" width="8" height="36" rx="1"/>
+    <rect x="97" y="107" width="8" height="36" rx="1"/>
+    <rect x="115" y="107" width="8" height="36" rx="1"/>
+    <rect x="130" y="107" width="8" height="36" rx="1"/>
+    <rect x="74" y="145" width="72" height="7" rx="1.5"/>
+  </g>
+  <!-- Golden "XXVII" subtle inscription for 27 constitutional articles -->
+  <text x="110" y="94" text-anchor="middle" font-family="Georgia, serif" font-size="9.5" font-weight="700" fill="#1b3a5c">XXVII</text>
+
+  <!-- Stylized Snepr River waves at shield base -->
+  <path d="M 72 167 Q 91 158, 110 167 T 148 167" fill="none" stroke="#c9a24b" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M 80 179 Q 95 172, 110 179 T 140 179" fill="none" stroke="#f7f9fb" stroke-width="2.4" stroke-linecap="round"/>
+
+  <!-- Top republican emblem: balanced star-compass (explicitly NO crown) -->
+  <g transform="translate(110 30)">
+    <circle r="13" fill="#1b3a5c" stroke="#c9a24b" stroke-width="2.5"/>
+    <polygon points="0,-9 2.6,-2.6 9,0 2.6,2.6 0,9 -2.6,2.6 -9,0 -2.6,-2.6" fill="#c9a24b"/>
+    <circle r="2.2" fill="#f7f9fb"/>
+  </g>
+
+  <!-- 18 tiny stars / dots across the arch of the wreath -->
+  <g fill="#c9a24b">
+    <circle cx="64" cy="42" r="2.1"/>
+    <circle cx="76" cy="34" r="2.1"/>
+    <circle cx="88" cy="28" r="2.1"/>
+    <circle cx="132" cy="28" r="2.1"/>
+    <circle cx="144" cy="34" r="2.1"/>
+    <circle cx="156" cy="42" r="2.1"/>
+  </g>
+
+  <!-- Bottom Motto Ribbon -->
+  <path d="M 32 222 Q 110 240 188 222 L 182 243 Q 110 259 38 243 Z" fill="#1b3a5c" stroke="#c9a24b" stroke-width="2"/>
+  <text x="110" y="240" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" font-weight="700" fill="#ffffff" letter-spacing="1.2">РЕСПУБЛИКА • 2029</text>
+</svg>

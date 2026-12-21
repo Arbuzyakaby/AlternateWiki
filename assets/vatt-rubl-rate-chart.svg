@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 265" role="img" aria-label="Динамика покупательной способности ватт-рубля в 2018—2029 годах">
+  <rect width="680" height="265" fill="#f8f9fa" stroke="#c8ccd1"/>
+  <text x="340" y="24" text-anchor="middle" font-family="Arial, sans-serif" font-size="13.5" font-weight="700" fill="#202122">Индекс покупательной способности ватт-рубля (₩, 2020 = 100)</text>
+  <text x="340" y="40" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.3" fill="#54595d">По отношению к корзине энергосырья и импорта Федерации Холодильников (оценка ЦЭБ / Республиканского банка)</text>
+
+  <!-- Gridlines: Y=64 (110) down to Y=214 (60); 1 unit = 3px -->
+  <g stroke="#dce1e6" stroke-width="1">
+    <line x1="64" y1="64" x2="640" y2="64"/>
+    <line x1="64" y1="94" x2="640" y2="94"/>
+    <line x1="64" y1="124" x2="640" y2="124"/>
+    <line x1="64" y1="154" x2="640" y2="154"/>
+    <line x1="64" y1="184" x2="640" y2="184"/>
+    <line x1="64" y1="214" x2="640" y2="214"/>
+  </g>
+  <g font-family="Arial, sans-serif" font-size="9" fill="#54595d" text-anchor="end">
+    <text x="57" y="67">110</text>
+    <text x="57" y="97">100</text>
+    <text x="57" y="127">90</text>
+    <text x="57" y="157">80</text>
+    <text x="57" y="187">70</text>
+    <text x="57" y="217">60</text>
+  </g>
+
+  <!-- Baseline 100 dashed -->
+  <line x1="64" y1="94" x2="640" y2="94" stroke="#8a96a3" stroke-width="1" stroke-dasharray="4 3"/>
+
+  <!-- X points: 2018..2029 (12 pts, slot=50px, x=76..626) -->
+  <!-- Data: 2018:99, 2019:98, 2020:100, 2021:95, 2022:99, 2023:102, 2024:103, 2025:101, 2026:78, 2027:84, 2028:79, 2029(весна):74 -->
+  <!-- Y = 94 - (val-100)*3 -->
+  <polygon points="76,97 126,100 176,94 226,109 276,97 326,88 376,85 426,91 476,160 526,142 576,157 626,172 626,214 76,214" fill="#1b3a5c" opacity="0.1"/>
+  <polyline points="76,97 126,100 176,94 226,109 276,97 326,88 376,85 426,91 476,160 526,142 576,157 626,172"
+            fill="none" stroke="#1b3a5c" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+
+  <!-- Dots -->
+  <g fill="#1b3a5c" stroke="#ffffff" stroke-width="1.4">
+    <circle cx="76" cy="97" r="3.4"/>
+    <circle cx="126" cy="100" r="3.4"/>
+    <circle cx="176" cy="94" r="3.4"/>
+    <circle cx="226" cy="109" r="3.4" fill="#c9a24b"/>
+    <circle cx="276" cy="97" r="3.4"/>
+    <circle cx="326" cy="88" r="3.4"/>
+    <circle cx="376" cy="85" r="3.4"/>
+    <circle cx="426" cy="91" r="3.4"/>
+    <circle cx="476" cy="160" r="4" fill="#8f1d21"/>
+    <circle cx="526" cy="142" r="3.4" fill="#2b7a5c"/>
+    <circle cx="576" cy="157" r="3.4" fill="#b86b35"/>
+    <circle cx="626" cy="172" r="4" fill="#8f1d21"/>
+  </g>
+
+  <!-- Labels on key events -->
+  <g font-family="Arial, sans-serif" font-size="8" font-weight="700">
+    <text x="226" y="123" text-anchor="middle" fill="#805812">«Перчаточная</text>
+    <text x="226" y="132" text-anchor="middle" fill="#805812">забастовка»</text>
+    <text x="376" y="76" text-anchor="middle" fill="#1b3a5c">пик 103</text>
+    <text x="476" y="175" text-anchor="middle" fill="#8f1d21">война 2026 (78)</text>
+    <text x="526" y="133" text-anchor="middle" fill="#2b7a5c">отскок (84)</text>
+    <text x="615" y="187" text-anchor="middle" fill="#8f1d21">весна 2029 (74)</text>
+  </g>
+
+  <!-- X-axis years -->
+  <g font-family="Arial, sans-serif" font-size="9" fill="#202122" text-anchor="middle">
+    <text x="76" y="230">2018</text>
+    <text x="126" y="230">2019</text>
+    <text x="176" y="230">2020</text>
+    <text x="226" y="230">2021</text>
+    <text x="276" y="230">2022</text>
+    <text x="326" y="230">2023</text>
+    <text x="376" y="230">2024</text>
+    <text x="426" y="230">2025</text>
+    <text x="476" y="230">2026</text>
+    <text x="526" y="230">2027</text>
+    <text x="576" y="230">2028</text>
+    <text x="626" y="230" font-weight="700" fill="#8f1d21">2029</text>
+  </g>
+
+  <text x="340" y="251" text-anchor="middle" font-family="Arial, sans-serif" font-size="8.4" fill="#54595d">Падение 2026—2029 гг. вызвано расходами войны, тактильным дефицитом, заморозкой НИОКР (февраль 2029) и ростом военных заказов Республики.</text>
+</svg>

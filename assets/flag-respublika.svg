@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240" role="img" aria-label="Флаг Республики (2029)">
+  <!-- Strict horizontal tricolor: Republican Slate-Navy (law & statehood), Pure White (neutrality, "without adjectives"), Industrial Steel-Red/Ochre? Let's use Civic Cobalt, Pure White, Graphite Slate -->
+  <rect width="360" height="80" y="0" fill="#1b3a5c"/>
+  <rect width="360" height="80" y="80" fill="#f7f9fb"/>
+  <rect width="360" height="80" y="160" fill="#465362"/>
+  <!-- Thin crisp gold-bronze dividers symbolizing constitutional order -->
+  <rect width="360" height="3" y="78.5" fill="#c9a24b"/>
+  <rect width="360" height="3" y="158.5" fill="#c9a24b"/>
+
+  <!-- Subtle centered Republican medallion on the white band -->
+  <g transform="translate(180 120)">
+    <circle r="30" fill="#ffffff" stroke="#1b3a5c" stroke-width="2.5"/>
+    <circle r="24" fill="none" stroke="#c9a24b" stroke-width="1.4"/>
+    <!-- Stylized Snepr wave + pillar of law (no crown, no iron, no hand - pure civic compromise) -->
+    <path d="M -13 11 Q -6.5 6, 0 11 T 13 11" fill="none" stroke="#1b3a5c" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M -10 16.5 Q -5 13, 0 16.5 T 10 16.5" fill="none" stroke="#465362" stroke-width="1.8" stroke-linecap="round"/>
+    <!-- Eighteen-dot arc (18 oblasts) above a balanced column -->
+    <rect x="-8" y="3" width="16" height="3.2" rx="1" fill="#1b3a5c"/>
+    <rect x="-5.5" y="-10" width="2.4" height="13" fill="#465362"/>
+    <rect x="-1.2" y="-10" width="2.4" height="13" fill="#1b3a5c"/>
+    <rect x="3.1" y="-10" width="2.4" height="13" fill="#465362"/>
+    <polygon points="-10,-10 10,-10 0,-17" fill="#c9a24b"/>
+    <circle cx="0" cy="-19.5" r="2.1" fill="#1b3a5c"/>
+  </g>
+</svg>

@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem('color-scheme') ?? 'light dark';
+    } catch (e) {}
+  </script>
+  <title>Ватт-рубль — Википедия</title>
+  <link rel="icon" type="image/svg+xml" href="assets/wiki-globe.svg">
+  <link rel="stylesheet" href="css/wiki.css">
+</head>
+<body>
+  <a class="mw-jump-link" href="#content">Перейти к содержимому</a>
+  <div id="mobile-drawer-backdrop" class="mobile-drawer-backdrop" aria-hidden="true"></div>
+
+  <!-- Vector 2022 Top Header -->
+  <div class="vector-header-container">
+    <header class="vector-header">
+      <div class="vector-header-start">
+        <button type="button" class="vector-icon-btn" id="toggle-left-menu" aria-label="Содержание и меню" title="Содержание и меню">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path d="M1 3v2h18V3zm0 8h18V9H1zm0 6h18v-2H1z"/>
+          </svg>
+        </button>
+        <a href="index.html" class="mw-logo">
+          <img class="mw-logo-icon" src="assets/wiki-globe.svg" alt="" width="46" height="46">
+          <span class="mw-logo-container">
+            <span class="mw-logo-wordmark">ВИКИПЕДИЯ</span>
+            <span class="mw-logo-tagline">Свободная энциклопедия</span>
+          </span>
+        </a>
+      </div>
+
+      <div class="vector-header-end">
+        <div class="vector-search-box" role="search">
+          <form class="vector-search-form" id="wiki-search-form" autocomplete="off">
+            <div class="vector-search-input-wrap">
+              <svg class="vector-search-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path d="M12.2 13.6a7 7 0 1 1 1.4-1.4l5.4 5.4-1.4 1.4-5.4-5.4zM8 13a5 5 0 1 0 0-10 5 5 0 0 0 0 10z"/>
+              </svg>
+              <input type="search" id="wiki-search-input" class="vector-search-input" placeholder="Искать в Википедии" aria-label="Искать в Википедии">
+            </div>
+            <button type="submit" class="vector-search-btn">Найти</button>
+          </form>
+          <ul class="vector-search-results" id="wiki-search-results" role="listbox" aria-label="Подсказки поиска"></ul>
+        </div>
+
+        <nav class="vector-user-links" aria-label="Персональные инструменты">
+          <a href="index.html">Заглавная</a>
+          <a href="respublika.html">Республика</a>
+          <a href="utyuzhya-imperiya.html">Утюжья империя</a>
+          <a href="konstituciya-respubliki.html">Конституция 2029</a>
+          <button type="button" class="vector-icon-btn" id="toggle-appearance-menu" aria-label="Внешний вид" title="Внешний вид">
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path d="M10 2a8 8 0 1 0 0 16V2zM0 10a10 10 0 1 1 20 0 10 10 0 0 1-20 0z"/>
+            </svg>
+          </button>
+        </nav>
+      </div>
+    </header>
+  </div>
+
+  <div class="mw-page-container">
+    <div class="mw-page-container-inner">
+      <aside class="vector-column-start" aria-label="Содержание статьи">
+        <div class="vector-pinnable-header">
+          <span class="vector-pinnable-header-label">Содержание</span>
+          <a href="index.html" class="vector-pinnable-btn" style="text-decoration:none;">Главная</a>
+        </div>
+        <nav aria-label="Оглавление">
+          <ul class="vector-toc-list">
+            <li class="vector-toc-list-item"><a class="vector-toc-link active" href="#top">Начало</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#obespechenie">1 Энергетическое обеспечение</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#simvol">2 Наименование и символ ₩</a></li>
+            <li class="vector-toc-list-item">
+              <a class="vector-toc-link" href="#istoriya">3 История денежной единицы</a>
+              <ul class="vector-toc-sublist">
+                <li><a class="vector-toc-link" href="#ugolny-rubl">3.1 От угольной марки к ватт-рублю (1864—1929)</a></li>
+                <li><a class="vector-toc-link" href="#zolotoy-vek">3.2 «Киловаттный стандарт» (1954—2025)</a></li>
+                <li><a class="vector-toc-link" href="#krizis-2026">3.3 Война 2026 года и блокадные боны Миева</a></li>
+                <li><a class="vector-toc-link" href="#respublika-2029">3.4 Переход к Республиканскому банку (2029)</a></li>
+              </ul>
+            </li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#monety">4 Монеты и контактные карты</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#banknoty">5 Банкноты и элементы защиты</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#kurs-i-inflyaciya">6 Режим валютного курса и инфляция</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#sm-takzhe">7 См. также</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#primechaniya">8 Примечания</a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <main id="content" class="mw-content-container">
+        <div id="top" class="mw-body-header">
+          <h1 class="mw-first-heading">
+            Ватт-рубль
+            <span class="featured-star" title="Хорошая статья этой Википедии" aria-label="Хорошая статья">★</span>
+          </h1>
+          <button type="button" class="vector-lang-btn" title="Доступна на русском и паро-славянском языках">
+            <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path d="M10 0a10 10 0 1 0 10 10A10 10 0 0 0 10 0zm6.93 6h-2.95a15.65 15.65 0 0 0-1.38-3.56A8.03 8.03 0 0 1 16.93 6zM10 2.04c.83 1.2 1.48 2.53 1.91 3.96H8.09c.43-1.43 1.08-2.76 1.91-3.96zM2.26 12A8.1 8.1 0 0 1 2 10c0-.69.09-1.36.26-2h3.38a16.4 16.4 0 0 0-.14 2c0 .68.05 1.35.14 2H2.26zm.81 2h2.95a15.65 15.65 0 0 0 1.38 3.56A8.03 8.03 0 0 1 3.07 14zm2.95-8H3.07a8.03 8.03 0 0 1 4.33-3.56A15.65 15.65 0 0 0 6.02 6zM10 17.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM12.34 12H7.66a14.4 14.4 0 0 1-.16-2c0-.69.06-1.36.16-2h4.68c.1.64.16 1.31.16 2s-.06 1.36-.16 2zm.25 5.56A15.65 15.65 0 0 0 13.98 14h2.95a8.03 8.03 0 0 1-4.34 3.56zM14.36 12c.09-.65.14-1.32.14-2s-.05-1.35-.14-2h3.38c.17.64.26 1.31.26 2s-.09 1.36-.26 2h-3.38z"/>
+            </svg>
+            <span>2 языка</span>
+          </button>
+        </div>
+
+        <div class="vector-page-toolbar" aria-label="Инструменты страницы">
+          <ul class="vector-tab-list">
+            <li class="vector-tab-item selected"><button type="button" data-wiki-tab="article">Статья</button></li>
+            <li class="vector-tab-item"><button type="button" data-wiki-tab="talk">Обсуждение</button></li>
+          </ul>
+          <ul class="vector-tab-list">
+            <li class="vector-tab-item selected"><button type="button" data-wiki-tab="read">Читать</button></li>
+            <li class="vector-tab-item"><button type="button" data-wiki-tab="source">Править код</button></li>
+            <li class="vector-tab-item"><button type="button" data-wiki-tab="history">История</button></li>
+          </ul>
+        </div>
+
+        <div id="siteSub">Материал из Википедии — свободной энциклопедии</div>
+
+        <article class="mw-parser-output wiki-tab-panel active" data-wiki-panel="article">
+          <div class="hatnote">
+            О монетарных нормах нового Основного закона см. <a href="konstituciya-respubliki.html#statya-26">Конституция Республики (2029): статья 26</a>. О главной энергетической артерии обеспечения см. <a href="snepr-reka.html">Снепр (река)</a>.
+          </div>
+
+          <!-- AUTHENTIC WIKIPEDIA CURRENCY INFOBOX -->
+          <table class="infobox" aria-label="Карточка валюты: Ватт-рубль">
+            <tbody>
+              <tr>
+                <th colspan="2" class="infobox-above">
+                  Ватт-рубль
+                  <span class="infobox-subtitle">паро-слав. <i>Ваттъ-рубль</i></span>
+                </th>
+              </tr>
+              <tr>
+                <td colspan="2" class="infobox-map">
+                  <img src="assets/vatt-rubl-banknotes.svg" alt="Банкноты и монеты ватт-рубля">
+                  <div class="infobox-caption">Образцы купюр (100 ₩ обр. 2018 г., 500 ₩ обр. 2029 г.), монеты и контактная «кватт-карта»</div>
+                </td>
+              </tr>
+              <tr><th colspan="2" class="infobox-header">Основные характеристики</th></tr>
+              <tr>
+                <th class="infobox-label">Коды и символ</th>
+                <td>Символ: <b>₩</b> • Код: <b>WTR</b> <span style="color:var(--text-subtle);">(числовой: 904)</span></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Разменная единица</th>
+                <td><b>100 ампер-копеек</b> <span style="color:var(--text-subtle);">(сокр. <i>а.-к.</i>)</span></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Государство</th>
+                <td><a href="respublika.html">Республика</a> <span style="color:var(--text-subtle);">(ранее <a href="utyuzhya-imperiya.html">Утюжья империя</a>)</span></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Введён</th>
+                <td>1929 год <span style="color:var(--text-subtle);">(взамен угольной марки)</span></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Эмитент</th>
+                <td><b>Республиканский банк</b> <span style="color:var(--text-subtle);">(Миев; до 11.03.2029 — Центральный энергобанк)</span></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Обеспечение</th>
+                <td>Государственный энергетический резерв <span style="color:var(--text-subtle);">(каскад ГЭС/ГАЭС Снепра, угольные и аккумуляторные фонды)</span><sup class="reference"><a href="#cite_note-1">[1]</a></sup></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Банкноты</th>
+                <td>10, 25, 50, 100, 250, 500, 1 000, 2 000 ₩</td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Монеты</th>
+                <td>10, 25, 50 а.-к.; 1, 2, 5, 10 ₩</td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Производство</th>
+                <td>Миевский монетный двор и Гознак; Талынская фабрика чип-карт</td>
+              </tr>
+              <tr><th colspan="2" class="infobox-header">Экономические показатели</th></tr>
+              <tr>
+                <th class="infobox-label">Инфляция (оц. 2028)</th>
+                <td>≈ <b>9,4 %</b> <span style="color:var(--text-subtle);">(I кв. 2029 г. — ~13,8 % в годовом выражении)</span><sup class="reference"><a href="#cite_note-2">[2]</a></sup></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Режим курса</th>
+                <td>Управляемый плавающий <span style="color:var(--text-subtle);">(ранее фиксированная привязка к кВт·ч)</span></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Официальный ориентир</th>
+                <td>1 ₩ ≈ 0,42 кВт·ч по оптовому резервному тарифу <span style="color:var(--text-subtle);">(2029)</span></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <!-- LEAD -->
+          <p>
+            <b>Ватт-ру́бль</b> (знак валюты: <b>₩</b>, международный расчётный код: <b>WTR</b>, паро-слав. <i>Ваттъ-рубль</i>) — официальная денежная единица <b><a href="respublika.html">Республики</a></b>, а до 11 марта 2029 года — бывшей <a href="utyuzhya-imperiya.html">Утюжьей империи</a>. Делится на <b>100 ампер-копеек</b> (<i>а.-к.</i>). Введена в ходе <b>Великой электрификации</b> в <b>1929 году</b> на смену устаревшей <i>имперской угольной марке</i><sup class="reference"><a href="#cite_note-1">[1]</a></sup>.
+          </p>
+          <p>
+            Исключительное право эмиссии и надзора за обращением ватт-рубля закреплено <b>статьёй 26 <a href="konstituciya-respubliki.html#statya-26">Конституции Республики 2029 года</a></b> за независимым <b>Республиканским банком</b> (преемником имперского Центрального энергобанка). В отличие от большинства валют соседних держав, ватт-рубль исторически строится на принципе частичного <b>энергетического обеспечения</b>: для 93 % населения (утюгов) электроэнергия выполняет ту же базовую роль, что продовольствие для людей, поэтому устойчивость национальной валюты напрямую связана с работой <a href="snepr-reka.html">каскада ГЭС/ГАЭС на Снепре</a> и резервами угольных ТЭЦ.
+          </p>
+          <p>
+            После десятилетий высокой стабильности (2000—2025) ватт-рубль пережил тяжелейший шок во время <a href="vosstanie-v-kovecke-i-ustyanske.html">гражданской войны 2026 года</a>, блокады Миева и последовавшей «холодной стабилизации», а к весне 2029 года потерял примерно <b>26 % покупательной способности</b> к уровню 2020 года (и около 22 % к докризисной корзине сырья <a href="#" class="new" data-page="Федерация Холодильников">Федерации Холодильников</a>)<sup class="reference"><a href="#cite_note-2">[2]</a></sup>.
+          </p>
+
+          <!-- SECTION 1 -->
+          <h2 id="obespechenie">Энергетическое обеспечение <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <p>
+            Теоретической основой ватт-рубля служит <i>«доктрина джоулева эквивалента»</i>, сформулированная академиком-экономистом В. С. Вольтовым в 1931 году. Поскольку электричество нельзя бесконечно складировать в обычных подвалах, как золотые слитки, Центральный энергобанк (а затем Республиканский банк) обеспечивал денежную массу трёхуровневым <b>Государственным энергетическим резервом</b><sup class="reference"><a href="#cite_note-1">[1]</a></sup>:
+          </p>
+          <ul>
+            <li><b>Маневренный гидроаккумулирующий фонд (44 %):</b> запасы потенциальной энергии в верхних бьефах Снепрской ГЭС и трёх ГАЭС среднего течения <a href="snepr-reka.html">реки Снепр</a>.</li>
+            <li><b>Топливный резерв ТЭЦ (38 %):</b> стратегические бурт-склады антрацита и угля в Семеровской и Устянской областях (до 2026 г.) и мазутно-дизельные резервуары Томельской области (с 2029 г.).</li>
+            <li><b>Твердотельный аккумуляторный буфер (18 %):</b> закрытые подземные банки промышленных батарей под Миевом, Харьевом и Снепром, способные поддерживать расчётную сеть при обрыве магистральных ЛЭП до 14 суток.</li>
+          </ul>
+          <p>
+            Физический размен банкнот на «кабель с током» в кассах был отменён ещё в 1978 году, однако каждый гражданин (включая утюгов) по статье 12 Конституции сохраняет право покупать бытовое электричество по регулируемым тарифам в ватт-рублях — так называемая <i>«розеточная корзина»</i>, сдерживающая паническое бегство от наличных<sup class="reference"><a href="#cite_note-3">[3]</a></sup>.
+          </p>
+
+          <!-- SECTION 2 -->
+          <h2 id="simvol">Наименование и символ ₩ <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <p>
+            Название валюты объединяет традиционное для региона слово <i>«рубль»</i> и физическую единицу мощности <i>«ватт»</i>. В качестве официального типографского знака с 1936 года закреплён перечёркнутый двумя горизонтальными линиями знак <b>₩</b> (упрощённая стилизованная литера «W» с двумя шинами заземления/фазы; на чеках допускается сокращение <i>вр.</i> или <i>Вт-р.</i>). В устной речи жителей часто звучит краткое <i>«ватт»</i> (например, <i>«сто ватт за полировку»</i>), а разменную ампер-копейку в просторечии именуют <i>«амперкой»</i> или <i>«искрой»</i>.
+          </p>
+
+          <!-- SECTION 3 -->
+          <h2 id="istoriya">История денежной единицы <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+
+          <h3 id="ugolny-rubl">От угольной марки к ватт-рублю (1864—1929) <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h3>
+          <p>
+            После Десятилетней чугунной войны (1864) в Утюжьей империи обращалась тяжёлая чугунно-медная <i>угольная марка</i>, привязанная к весу эталонного ковецкого антрацита. С появлением первых электростанций и трамвайных шин в 1920-е годы угольная марка начала стремительно обесцениваться, а регионы стали вводить местные «талоны накала». Денежная реформа <b>1 ноября 1929 года</b> (при Генеральном Термостате I) заменила разрозненные знаки единым <b>ватт-рублём</b> в пропорции 10 угольных марок = 1 ₩.
+          </p>
+
+          <h3 id="zolotoy-vek">«Киловаттный стандарт» (1954—2025) <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h3>
+          <p>
+            После пуска первой очереди Снепрской ГЭС (1954) империя ввела фиксированную привязку <b>1 ₩ = 1 кВт·ч</b> эталонной генерации (так называемый <i>«киловаттный стандарт»</i>). Вплоть до 1978 года он удерживал инфляцию ниже 2 % в год. После перехода к управляемому курсу и расширения внешнеторговых связей с Республикой Ткачей и Федерацией Холодильников (1980—2025) ватт-рубль превратился в одну из самых надёжных промышленных валют континента. Единственным кратким провалом начала 2020-х стала <b>«перчаточная забастовка» 2021 года</b> (−5 % за один квартал), после которой Центральный энергобанк быстро восстановил курс за счёт повышения ставок и экспортной выручки от шёлка и оптики<sup class="reference"><a href="#cite_note-4">[4]</a></sup>.
+          </p>
+
+          <h3 id="krizis-2026">Война 2026 года и блокадные боны Миева <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h3>
+          <p>
+            <a href="vosstanie-v-kovecke-i-ustyanske.html">Гражданская война 2026 года</a> впервые с 1929 года расколола единое денежное пространство:
+          </p>
+          <ul>
+            <li>В мятежных КНР и УНР в обращение выбрасывались штампованные расписки «литейных комитетов», моментально обесценившиеся после отключения семеровских ЛЭП.</li>
+            <li>В осаждённом Миеве власти <a href="ravnaya-narodnaya-respublika.html"><b>Равной Народной Республики</b></a> летом — осенью 2026 года печатали временные <i>«боны Равножара»</i> на обёрточной бумаге (часто в той же типографии, что и блокадные выпуски «<a href="mievskaya-pravda.html">Миевской правды</a>»), однако реальные расчёты в городе велись старыми банкнотами ватт-рубля, дистиллированной водой и патронами к электрошоковым карабинам.</li>
+            <li>После падения РНР 26 декабря 2026 года имперский энергобанк обменял уцелевшие блокадные боны по курсу 10 : 1 и восстановил единое обращение ватт-рубля, но покупательная способность валюты за год рухнула с индекса 101 до <b>78</b><sup class="reference"><a href="#cite_note-5">[5]</a></sup>.</li>
+          </ul>
+
+          <h3 id="respublika-2029">Переход к Республиканскому банку (2029) <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h3>
+          <p>
+            В годы «холодной стабилизации» (2027—2028) казна быстро истратила резервы на восстановление городов и субсидирование тарифов. В <b>феврале 2029 года</b> бюджетный дефицит вынудил правительство С. Паровского приостановить даже флагманскую программу <a href="iskusstvennaya-ladon-2025.html"><b>«Искусственная ладонь — 2025»</b></a>, а после гибели императора 3 марта и Закона от 11 марта Центральный энергобанк был преобразован в <b>Республиканский банк</b>.
+          </p>
+          <p>
+            Статья 26 Конституции 2029 года <b>прямо запретила введение местных суррогатных валют и внутренних таможенных барьеров</b> между 18 областями. В апреле 2029 года в оборот вышла первая временная серия республиканских банкнот (100, 500 и 1 000 ₩ без императорской короны, с классическим портиком и римскими цифрами <b>XXVII</b>), однако все прежние купюры серии 2018 года сохраняют полную платёжную силу 1 : 1<sup class="reference"><a href="#cite_note-2">[2]</a></sup>. Дополнительным фактором давления на курс весной 2029 года стали заморозка сделок с землёй для утюгов (ст. 10) и ускоренное финансирование ВПК (танки, самолёты, <a href="avtomat-rs-1.html">автомат РС-1</a>).
+          </p>
+
+          <!-- SECTION 4 -->
+          <h2 id="monety">Монеты и контактные карты <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <p>
+            Разменная монета чеканится Миевским монетным двором из износостойких сплавов с пониженным риском искрения при контакте с горячими корпусами. Помимо классических монет, для утюгов (не имеющих пальцев!) с 2004 года массово выпускаются бесконтактные и штыревые платёжные жетоны — <b>«кватт-карты»</b> (используются на зарядных дворах, в трамваях и ремонтных депо).
+          </p>
+          <div tabindex="0" role="region" aria-labelledby="wtr-coins-caption" class="table-wrapper">
+            <table class="wikitable sortable stackable">
+              <caption id="wtr-coins-caption">Монеты в обращении Республики (сохранён имперский ряд, новые штемпели — с 2030 г.)</caption>
+              <thead>
+                <tr>
+                  <th data-sort="number">Номинал</th>
+                  <th data-sort="text">Материал</th>
+                  <th data-sort="number">Диаметр, мм</th>
+                  <th data-sort="number">Масса, г</th>
+                  <th data-sort="text">Реверс / особенность</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row" data-sort-value="0.1">10 а.-к.</th>
+                  <td data-label="Материал">Сталь с латунным покрытием</td>
+                  <td class="num" data-label="Диаметр">17,5</td>
+                  <td class="num" data-label="Масса">1,9</td>
+                  <td data-label="Особенность">Почти вышли из наличной торговли после инфляции 2026 г.</td>
+                </tr>
+                <tr>
+                  <th scope="row" data-sort-value="0.25">25 а.-к.</th>
+                  <td data-label="Материал">Латунь</td>
+                  <td class="num" data-label="Диаметр">19,0</td>
+                  <td class="num" data-label="Масса">2,6</td>
+                  <td data-label="Особенность">Рифлёный гурт для тактильного распознавания людьми</td>
+                </tr>
+                <tr>
+                  <th scope="row" data-sort-value="0.5">50 а.-к.</th>
+                  <td data-label="Материал">Бронзо-алюминиевый сплав</td>
+                  <td class="num" data-label="Диаметр">21,0</td>
+                  <td class="num" data-label="Масса">3,4</td>
+                  <td data-label="Особенность">Изогнутая волна Снепра, округлый кант</td>
+                </tr>
+                <tr>
+                  <th scope="row" data-sort-value="1">1 ₩</th>
+                  <td data-label="Материал">Мельхиор (никель)</td>
+                  <td class="num" data-label="Диаметр">22,5</td>
+                  <td class="num" data-label="Масса">4,5</td>
+                  <td data-label="Особенность">Самая массовая монета; проезд в трамвайной зоне</td>
+                </tr>
+                <tr>
+                  <th scope="row" data-sort-value="2">2 ₩</th>
+                  <td data-label="Материал">Сталь с никелевым гальванопокрытием</td>
+                  <td class="num" data-label="Диаметр">24,0</td>
+                  <td class="num" data-label="Масса">5,2</td>
+                  <td data-label="Особенность">Магнитные свойства для приёма в зарядных автоматах</td>
+                </tr>
+                <tr>
+                  <th scope="row" data-sort-value="5">5 ₩</th>
+                  <td data-label="Материал">Сталь с латунным кольцом</td>
+                  <td class="num" data-label="Диаметр">25,5</td>
+                  <td class="num" data-label="Масса">6,4</td>
+                  <td data-label="Особенность">Насечка по гурту и крупная чеканка знака «₩»</td>
+                </tr>
+                <tr>
+                  <th scope="row" data-sort-value="10">10 ₩</th>
+                  <td data-label="Материал">Биметалл (латунь / мельхиор)</td>
+                  <td class="num" data-label="Диаметр">27,0</td>
+                  <td class="num" data-label="Масса">7,8</td>
+                  <td data-label="Особенность">Юбилейные выпуски (150-летие 1864—2014; в 2029 г. анонсирован выпуск XXVII)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- SECTION 5 -->
+          <h2 id="banknoty">Банкноты и элементы защиты <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <p>
+            Бумажные деньги ватт-рубля изготавливаются на термостойкой хлопково-льняной бумаге (продукция фабрик Томеля и Ривы) с добавлением антистатических волокон, чтобы купюра не тлела при случайном касании тёплой подошвы утюга. Все номиналы имеют выпуклые тактильные метки по углам для людей и оптические штрих-полосы для банковских сканеров утюгов<sup class="reference"><a href="#cite_note-6">[6]</a></sup>.
+          </p>
+          <div tabindex="0" role="region" aria-labelledby="wtr-notes-caption" class="table-wrapper">
+            <table class="wikitable stackable">
+              <caption id="wtr-notes-caption">Действующие банкноты ватт-рубля (серия 2018 г. и временный выпуск Республики 2029 г.)</caption>
+              <thead>
+                <tr>
+                  <th>Номинал</th>
+                  <th>Размеры, мм</th>
+                  <th>Основной цвет</th>
+                  <th>Лицевая сторона (2018 → 2029)</th>
+                  <th>Статус</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">10 ₩</th>
+                  <td data-label="Размеры">130×65</td>
+                  <td data-label="Цвет">Оливково-серый</td>
+                  <td data-label="Изображение">Трамвайная подстанция Миева (1929)</td>
+                  <td data-label="Статус">Только серия 2018</td>
+                </tr>
+                <tr>
+                  <th scope="row">25 ₩</th>
+                  <td data-label="Размеры">135×65</td>
+                  <td data-label="Цвет">Песочно-охристый</td>
+                  <td data-label="Изображение">Ливовский университет и ткацкие мануфактуры</td>
+                  <td data-label="Статус">Только серия 2018</td>
+                </tr>
+                <tr>
+                  <th scope="row">50 ₩</th>
+                  <td data-label="Размеры">140×68</td>
+                  <td data-label="Цвет">Зелёный</td>
+                  <td data-label="Изображение">Порт Орессы и маяк Южного залива</td>
+                  <td data-label="Статус">Серия 2018</td>
+                </tr>
+                <tr>
+                  <th scope="row">100 ₩</th>
+                  <td data-label="Размеры">145×68</td>
+                  <td data-label="Цвет">Бежево-бронзовый / голубой (2029)</td>
+                  <td data-label="Изображение">Снепрская ГЭС (2018) → плотина без короны (2029)</td>
+                  <td data-label="Статус">Обе серии</td>
+                </tr>
+                <tr>
+                  <th scope="row">250 ₩</th>
+                  <td data-label="Размеры">150×70</td>
+                  <td data-label="Цвет">Терракотовый</td>
+                  <td data-label="Изображение">Харьевская турбинная галерея</td>
+                  <td data-label="Статус">Серия 2018</td>
+                </tr>
+                <tr>
+                  <th scope="row">500 ₩</th>
+                  <td data-label="Размеры">152×72</td>
+                  <td data-label="Цвет">Пурпурный / кобальт (2029)</td>
+                  <td data-label="Изображение">Дворец Термостата → портик ВС «XXVII» (2029)</td>
+                  <td data-label="Статус">Обе серии</td>
+                </tr>
+                <tr>
+                  <th scope="row">1 000 ₩</th>
+                  <td data-label="Размеры">156×74</td>
+                  <td data-label="Цвет">Тёмно-бирюзовый</td>
+                  <td data-label="Изображение">Мост через Снепр (новый водный знак XXVII)</td>
+                  <td data-label="Статус">Обе серии</td>
+                </tr>
+                <tr>
+                  <th scope="row">2 000 ₩</th>
+                  <td data-label="Размеры">160×76</td>
+                  <td data-label="Цвет">Графитово-золотой</td>
+                  <td data-label="Изображение">Панорама Талына и Северного залива</td>
+                  <td data-label="Статус">Ограниченный тираж 2027 г.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- SECTION 6 -->
+          <h2 id="kurs-i-inflyaciya">Режим валютного курса и инфляция <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <figure class="thumb twide">
+            <img src="assets/vatt-rubl-rate-chart.svg" alt="График покупательной способности ватт-рубля в 2018—2029 годах">
+            <figcaption>Индекс покупательной способности ватт-рубля (2020 = 100) по отношению к корзине энергосырья и импорта Федерации Холодильников (2018 — весна 2029 года).</figcaption>
+          </figure>
+          <p>
+            Для сдерживания инфляции весной 2029 года Республиканский банк поднял ключевую учётную ставку с <b>9,5 % до 14,0 %</b> и запретил коммерческим банкам досрочно списывать старые валютные депозиты утюгов-предприятий без разрешения регулятора. Это временно остановило панику в обменных пунктах Орессы и Талына, но сделало дорогими кредиты для малого бизнеса и гражданского строительства<sup class="reference"><a href="#cite_note-2">[2]</a></sup>.
+          </p>
+          <p>
+            Типичные розничные цены в Миеве на весну 2029 года (по данным мониторинга «<a href="mievskaya-pravda.html">Миевской правды</a>»):
+          </p>
+          <ul>
+            <li>1 кВт·ч регулируемой бытовой розетки (тариф ст. 12) — <b>0,48 ₩</b> (для зарядки среднего утюга в сутки — около 2,5—4 ₩);</li>
+            <li>литр очищенного дистиллята для парогенератора — <b>3,2 ₩</b>;</li>
+            <li>разовый проезд на контактном трамвае Миева — <b>1 ₩</b> (по кватт-карте — <b>85 а.-к.</b>);</li>
+            <li>буханка хлеба и базовый обед человека в столовой Подола — <b>4,5 ₩</b> и <b>22—28 ₩</b>;</li>
+            <li>средняя месячная зарплата мастера-калибровщика (человека) — <b>1 850 — 2 400 ₩</b>;</li>
+            <li>контрактная премия добровольца новой армии Республики — около <b>3 100 ₩</b> в месяц<sup class="reference"><a href="#cite_note-7">[7]</a></sup>.</li>
+          </ul>
+
+          <!-- SECTION 7 -->
+          <h2 id="sm-takzhe">См. также <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <ul>
+            <li><a href="respublika.html#ekonomika">Республика § Экономика, энергетика и бюджетный кризис</a></li>
+            <li><a href="utyuzhya-imperiya.html#ekonomika">Утюжья империя § Экономика</a></li>
+            <li><a href="konstituciya-respubliki.html#statya-26">Конституция Республики (2029): статья 26 (валюта и Республиканский банк)</a></li>
+            <li><a href="snepr-reka.html">Снепр (река)</a> — энергетическая база ватт-рубля</li>
+            <li><a href="iskusstvennaya-ladon-2025.html">«Искусственная ладонь — 2025»</a> — приостановленная программа (4,8 млрд ₩)</li>
+          </ul>
+
+          <!-- SECTION 8 -->
+          <h2 id="primechaniya">Примечания <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <div class="reflist">
+            <ol>
+              <li id="cite_note-1"><span class="reference-text"><i>Вольтов В. С.</i> Джоулев эквивалент и денежная реформа 1929 года: от угольной марки к ватт-рублю. — Миев: Имперстат, 1962 (переизд. 2018).</span></li>
+              <li id="cite_note-2"><span class="reference-text"><i>Республиканский банк.</i> Макроэкономический обзор за 2028 год и I квартал 2029 года: динамика инфляции, ставка 14 % и выпуск банкнот серии 2029. — Миев, 2029.</span></li>
+              <li id="cite_note-3"><span class="reference-text"><i>Конституция Республики (2029).</i> <a href="konstituciya-respubliki.html#statya-12">Статья 12</a> (регулируемый тариф на энергию) и <a href="konstituciya-respubliki.html#statya-26">Статья 26</a> (ватт-рубль).</span></li>
+              <li id="cite_note-4"><span class="reference-text"><i>Обозреватель Бинска.</i> «Перчаточная забастовка» 2021 года и краткосрочное ослабление ватт-рубля. — Бинск, 2022. — № 2.</span></li>
+              <li id="cite_note-5"><span class="reference-text"><i>Центральный энергобанк.</i> Итоговый отчёт об обмене блокадных бонов РНР («бонов Равножара») в январе 2027 года. — Миев, 2027.</span></li>
+              <li id="cite_note-6"><span class="reference-text"><i>Миевский монетный двор и Гознак.</i> Каталог защитных признаков банкнот серии 2018 года и временного выпуска Республики 2029 года. — Миев, 2029.</span></li>
+              <li id="cite_note-7"><span class="reference-text"><i>Миевская правда.</i> Потребительская и энергетическая корзина столицы весной 2029 года // Миевская правда. — весна 2029. — № 41.</span></li>
+            </ol>
+          </div>
+
+          <div class="navbox" aria-label="Навигационный шаблон: Экономика и государство">
+            <div class="navbox-title">
+              <span>Экономика, финансы и символы <a href="respublika.html">Республики</a></span>
+              <button type="button" class="navbox-toggle" aria-expanded="true">[скрыть]</button>
+            </div>
+            <table class="navbox-body">
+              <tbody>
+                <tr>
+                  <th>Финансы и ресурсы</th>
+                  <td>
+                    <span class="hlist-sep"><b>Ватт-рубль (₩)</b></span>
+                    <span class="hlist-sep"><a href="snepr-reka.html">Снепр (река и ГЭС)</a></span>
+                    <span class="hlist-sep"><a href="iskusstvennaya-ladon-2025.html">«Искусственная ладонь — 2025»</a></span>
+                  </td>
+                </tr>
+                <tr>
+                  <th>Государство и право</th>
+                  <td>
+                    <span class="hlist-sep"><a href="respublika.html">Республика</a></span>
+                    <span class="hlist-sep"><a href="utyuzhya-imperiya.html">Утюжья империя</a></span>
+                    <span class="hlist-sep"><a href="konstituciya-respubliki.html">Конституция (2029)</a></span>
+                    <span class="hlist-sep"><a href="zakony-denisa-aleksandrovskogo.html">Новые законы Д. Александровского</a></span>
+                    <span class="hlist-sep"><a href="avtomat-rs-1.html">Автомат РС-1</a></span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="catlinks" aria-label="Категории">
+            <span><a href="#" class="new" data-page="Служебная:Категории">Категории</a>:</span>
+            <ul class="catlinks-list">
+              <li><a href="#" class="new" data-page="Категория:Валюты">Валюты</a></li>
+              <li><a href="#" class="new" data-page="Категория:Экономика Республики">Экономика Республики</a></li>
+              <li><a href="#" class="new" data-page="Категория:Утюжья империя">Утюжья империя</a></li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- TALK PAGE -->
+        <section class="wiki-tab-panel" data-wiki-panel="talk" aria-label="Обсуждение статьи">
+          <div class="ambox"><span class="ambox-icon" aria-hidden="true">💬</span><div>Это страница обсуждения статьи <b>«Ватт-рубль»</b>. Спор о курсе ₩ и реальных ценах на дистиллят в разных областях приветствуется — главное, приводите источники!</div></div>
+
+          <div class="talk-thread">
+            <h3>Почему у ватт-рубля символ корейской воны (₩)?!</h3>
+            <p>Коллеги, я один заметил, что знак ватт-рубля <code>₩</code> совпадает с земным символом южнокорейской воны? Не вводит ли это читателя в заблуждение? <span class="talk-sig">— Участник:ТефлоновыйСкептик, 09:50, весна 2029 (UTC)</span></p>
+            <div class="talk-reply">
+              <p>В нашем мире нет никакой Кореи, зато в 1936 году миевские типографы взяли заглавную литеру <b>W</b> (watt) и перечеркнули её двумя горизонтальными линиями, символизирующими «двухпроводную сеть — фаза и ноль»! А в Юникоде просто удобнее всего использовать уже существующий глиф ₩. <span class="talk-sig">— Участник:ПаровойАрхивариус, 10:15, весна 2029 (UTC)</span></p>
+            </div>
+          </div>
+
+          <div class="talk-thread">
+            <h3>Реальные цены в Миеве vs 2 400 ₩ зарплаты калибровщика</h3>
+            <p>Вы пишете про инфляцию 13,8 %, а между тем на Подоле «боны Равножара» 2026 года у нумизматов на барахолке уже продают по <b>150 ватт-рублей за штуку</b>! Зато буханка хлеба за год подорожала с 3 до 4,5 ₩, а проезд в трамвае до сих пор держат ровно 1 ₩ — как долго Республиканский банк сможет удерживать «розеточную корзину»? <span class="talk-sig">— Участник:ЛадоньНаПульсе, 12:40, весна 2029 (UTC)</span></p>
+            <div class="talk-reply">
+              <p>Пока Снепрская ГЭС цела и паводок нормальный — удержат. Главная бомба под курсом сейчас не трамвай, а оборонные заказы: если на танки, самолёты и РС-1 включат печатный станок вместо налогов, летом 2029-го мы увидим и 20 % инфляции. <span class="talk-sig">— Участник:Вольтметр99, 13:08, весна 2029 (UTC)</span></p>
+            </div>
+            <div class="talk-reply">
+              <p>А представляете, как забавно платить 500-ваттной купюрой с портиком «XXVII» в зарядном дворе Ковецка! Знакомый писал, что тамошние торговцы сначала крутят её на свет, морщатся из-за снятой короны, но потом всё равно берут — деваться некуда, старых всё меньше. <span class="talk-sig">— Участник:ЧугунныйКонсерватор, 13:34, весна 2029 (UTC)</span></p>
+            </div>
+          </div>
+
+          <div class="talk-thread">
+            <h3>Удобны ли вообще бумажные купюры утюгам?</h3>
+            <p>Вот всегда удивлялся: зачем 93 % населения бумажные деньги на «термостойкой хлопковой бумаге»? Как утюг вообще открывает кошелёк?! <span class="talk-sig">— Участник:АнонимИзПрохладного, 15:20, весна 2029 (UTC)</span></p>
+            <div class="talk-reply">
+              <p>Потому-то в разделе 4 и указано про <b>«кватт-карты»</b> с 2004 года! Обычные утюги почти не держат наличку — они прикладывают чип-карту к контактной панели на кассе. Бумажные купюры в основном ходят в руках 7 % людей, на рынках и в межобластной торговле (плюс у коллекционеров). <span class="talk-sig">— Участник:МиевскийРедактор, 15:52, весна 2029 (UTC)</span></p>
+            </div>
+          </div>
+        </section>
+
+        <section class="wiki-tab-panel" data-wiki-panel="source" aria-label="Вики-код статьи">
+          <textarea class="wikitext-viewer" readonly aria-label="Исходный вики-код">{{Валюта
+| название      = Ватт-рубль
+| код           = WTR (904)
+| символ        = ₩
+| размен        = 100 ампер-копеек
+| страна        = [[Республика]] (ранее [[Утюжья империя]])
+| эмитент       = Республиканский банк
+| введена       = 1929
+| обеспечение   = Гос. энергорезерв (Снепр, ТЭЦ, батареи)
+}}
+'''Ватт-рубль''' (₩) — официальная денежная единица [[Республика|Республики]].
+[[Категория:Валюты]]</textarea>
+        </section>
+
+        <section class="wiki-tab-panel" data-wiki-panel="history" aria-label="История изменений">
+          <ul class="history-list">
+            <li><span>(тек. | пред.)</span> <strong>весна 2029</strong> <a href="#" class="new" data-page="Участник:Вольтметр99">Вольтметр99</a> <span class="hist-bytes-pos">(+29 450)</span> <span class="hist-comment">(создание полноценной статьи о валюте ватт-рубль с инфобоксом, таблицами монет и банкнот, графиком курса и SVG-реконструкцией купюр)</span></li>
+          </ul>
+        </section>
+      </main>
+
+      <aside class="vector-column-end" aria-label="Внешний вид">
+        <div class="vector-pinnable-header"><span class="vector-pinnable-header-label">Внешний вид</span></div>
+        <div class="appearance-group"><fieldset><legend>Текст</legend><label class="appearance-radio"><input type="radio" name="wiki-font-size" value="small"> Малый</label><label class="appearance-radio"><input type="radio" name="wiki-font-size" value="standard" checked> Стандартный</label><label class="appearance-radio"><input type="radio" name="wiki-font-size" value="large"> Большой</label></fieldset></div>
+        <div class="appearance-group"><fieldset><legend>Ширина</legend><label class="appearance-radio"><input type="radio" name="wiki-width" value="standard" checked> Стандартная</label><label class="appearance-radio"><input type="radio" name="wiki-width" value="wide"> Широкая</label></fieldset></div>
+        <div class="appearance-group"><fieldset><legend>Цвет</legend><label class="appearance-radio"><input type="radio" name="wiki-color" value="auto" checked> Автоматически</label><span class="appearance-system-hint" id="system-scheme-hint"></span><label class="appearance-radio"><input type="radio" name="wiki-color" value="light"> Светлая</label><label class="appearance-radio"><input type="radio" name="wiki-color" value="dark"> Тёмная</label></fieldset></div>
+      </aside>
+    </div>
+  </div>
+
+  <footer class="mw-footer-container">
+    <ul class="mw-footer-info">
+      <li>Эта страница в последний раз была отредактирована весной 2029 года.</li>
+      <li>Текст доступен по лицензии Creative Commons CC BY-SA 4.0.</li>
+    </ul>
+    <ul class="mw-footer-places">
+      <li><a href="index.html">Заглавная страница</a></li>
+      <li><a href="respublika.html">Республика</a></li>
+      <li><a href="utyuzhya-imperiya.html">Утюжья империя</a></li>
+      <li><a href="avtomat-rs-1.html">Автомат РС-1</a></li>
+      <li><a href="javascript:window.print()">Версия для печати</a></li>
+    </ul>
+  </footer>
+  <script src="js/wiki.js" defer></script>
+</body>
+</html>

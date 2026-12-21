@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 245" role="img" aria-label="Численность служб Милиции (230 000 сотрудников до реформы и переходный состав 2029 года)">
+  <rect width="640" height="245" fill="#f8f9fa" stroke="#c8ccd1"/>
+  <text x="320" y="24" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#202122">Структура и численность служб Милиции (оценка, ~230 000 ед. и чел.)</text>
+
+  <!-- Gridlines: x=215 (0) to 575 (120k) => 3px per 1000 -->
+  <g stroke="#dce1e6" stroke-width="1">
+    <line x1="215" y1="44" x2="215" y2="204"/>
+    <line x1="305" y1="44" x2="305" y2="204"/>
+    <line x1="395" y1="44" x2="395" y2="204"/>
+    <line x1="485" y1="44" x2="485" y2="204"/>
+    <line x1="575" y1="44" x2="575" y2="204"/>
+  </g>
+  <g font-family="Arial, sans-serif" font-size="9" fill="#54595d" text-anchor="middle">
+    <text x="215" y="218">0</text>
+    <text x="305" y="218">30 тыс.</text>
+    <text x="395" y="218">60 тыс.</text>
+    <text x="485" y="218">90 тыс.</text>
+    <text x="575" y="218">120 тыс.</text>
+  </g>
+
+  <g font-family="Arial, sans-serif" font-size="10" fill="#202122">
+    <text x="207" y="61" text-anchor="end">Патрульно-постовая служба</text>
+    <rect x="215" y="48" width="282" height="18" rx="2" fill="#1b3a5c"/>
+    <text x="503" y="61" font-weight="700" font-size="9.5">94 000 (40,9%)</text>
+
+    <text x="207" y="87" text-anchor="end">Уголовный розыск и следствие</text>
+    <rect x="215" y="74" width="129" height="18" rx="2" fill="#2c5f8a"/>
+    <text x="350" y="87" font-weight="700" font-size="9.5">43 000 (18,7%)</text>
+
+    <text x="207" y="113" text-anchor="end">Дорожно-контактная инспекция</text>
+    <rect x="215" y="100" width="96" height="18" rx="2" fill="#4f7b8a"/>
+    <text x="317" y="113" font-weight="700" font-size="9.5">32 000 (13,9%)</text>
+
+    <text x="207" y="139" text-anchor="end">Паспортно-кадастровый учёт</text>
+    <rect x="215" y="126" width="84" height="18" rx="2" fill="#7c8e9e"/>
+    <text x="305" y="139" font-weight="700" font-size="9.5">28 000 (12,2%)</text>
+
+    <text x="207" y="165" text-anchor="end">Оперативные группы / охрана</text>
+    <rect x="215" y="152" width="63" height="18" rx="2" fill="#8f1d21"/>
+    <text x="284" y="165" font-weight="700" font-size="9.5">21 000 (9,1%)</text>
+
+    <text x="207" y="191" text-anchor="end">Криминалистика (люди-эксперты)</text>
+    <rect x="215" y="178" width="36" height="18" rx="2" fill="#2b7a5c"/>
+    <text x="257" y="191" font-weight="700" font-size="9.5">12 000 (5,2%)</text>
+  </g>
+  <text x="320" y="235" text-anchor="middle" font-family="Arial, sans-serif" font-size="8.6" fill="#54595d">Примечание: весной 2029 г. идёт кадровый переход в Милицию Республики; доля людей выросла с 3,5 % (2025) до ~9—11 % в столичном округе.</text>
+</svg>

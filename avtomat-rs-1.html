@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem('color-scheme') ?? 'light dark';
+    } catch (e) {}
+  </script>
+  <title>Автомат РС-1 — Википедия</title>
+  <link rel="icon" type="image/svg+xml" href="assets/wiki-globe.svg">
+  <link rel="stylesheet" href="css/wiki.css">
+</head>
+<body>
+  <a class="mw-jump-link" href="#content">Перейти к содержимому</a>
+  <div id="mobile-drawer-backdrop" class="mobile-drawer-backdrop" aria-hidden="true"></div>
+
+  <!-- Vector 2022 Top Header -->
+  <div class="vector-header-container">
+    <header class="vector-header">
+      <div class="vector-header-start">
+        <button type="button" class="vector-icon-btn" id="toggle-left-menu" aria-label="Содержание и меню" title="Содержание и меню">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path d="M1 3v2h18V3zm0 8h18V9H1zm0 6h18v-2H1z"/>
+          </svg>
+        </button>
+        <a href="index.html" class="mw-logo">
+          <img class="mw-logo-icon" src="assets/wiki-globe.svg" alt="" width="46" height="46">
+          <span class="mw-logo-container">
+            <span class="mw-logo-wordmark">ВИКИПЕДИЯ</span>
+            <span class="mw-logo-tagline">Свободная энциклопедия</span>
+          </span>
+        </a>
+      </div>
+
+      <div class="vector-header-end">
+        <div class="vector-search-box" role="search">
+          <form class="vector-search-form" id="wiki-search-form" autocomplete="off">
+            <div class="vector-search-input-wrap">
+              <svg class="vector-search-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path d="M12.2 13.6a7 7 0 1 1 1.4-1.4l5.4 5.4-1.4 1.4-5.4-5.4zM8 13a5 5 0 1 0 0-10 5 5 0 0 0 0 10z"/>
+              </svg>
+              <input type="search" id="wiki-search-input" class="vector-search-input" placeholder="Искать в Википедии" aria-label="Искать в Википедии">
+            </div>
+            <button type="submit" class="vector-search-btn">Найти</button>
+          </form>
+          <ul class="vector-search-results" id="wiki-search-results" role="listbox" aria-label="Подсказки поиска"></ul>
+        </div>
+
+        <nav class="vector-user-links" aria-label="Персональные инструменты">
+          <a href="index.html">Заглавная</a>
+          <a href="respublika.html">Республика</a>
+          <a href="vooruzhennye-sily-utyuzhey-imperii.html">Вооружённые силы</a>
+          <a href="zakony-denisa-aleksandrovskogo.html">Законы Д. Александровского</a>
+          <button type="button" class="vector-icon-btn" id="toggle-appearance-menu" aria-label="Внешний вид" title="Внешний вид">
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path d="M10 2a8 8 0 1 0 0 16V2zM0 10a10 10 0 1 1 20 0 10 10 0 0 1-20 0z"/>
+            </svg>
+          </button>
+        </nav>
+      </div>
+    </header>
+  </div>
+
+  <div class="mw-page-container">
+    <div class="mw-page-container-inner">
+      <aside class="vector-column-start" aria-label="Содержание статьи">
+        <div class="vector-pinnable-header">
+          <span class="vector-pinnable-header-label">Содержание</span>
+          <a href="index.html" class="vector-pinnable-btn" style="text-decoration:none;">Главная</a>
+        </div>
+        <nav aria-label="Оглавление">
+          <ul class="vector-toc-list">
+            <li class="vector-toc-list-item"><a class="vector-toc-link active" href="#top">Начало</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#istoriya">1 История создания</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#konstrukciya">2 Конструкция и принцип действия</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#boepripas">3 Патрон 7,62×42 мм БТ-Р и пробитие</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#ttx">4 Тактико-технические характеристики</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#modifikacii">5 Модификации и варианты</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#proizvodstvo">6 Производство и испытания в Мараганде</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#kritika">7 Оценки, достоинства и критика</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#sm-takzhe">8 См. также</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#primechaniya">9 Примечания</a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <main id="content" class="mw-content-container">
+        <div id="top" class="mw-body-header">
+          <h1 class="mw-first-heading">
+            Автомат РС-1
+            <span class="featured-star" title="Хорошая статья этой Википедии" aria-label="Хорошая статья">★</span>
+          </h1>
+          <button type="button" class="vector-lang-btn" title="Доступна на русском языке">
+            <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path d="M10 0a10 10 0 1 0 10 10A10 10 0 0 0 10 0zm6.93 6h-2.95a15.65 15.65 0 0 0-1.38-3.56A8.03 8.03 0 0 1 16.93 6zM10 2.04c.83 1.2 1.48 2.53 1.91 3.96H8.09c.43-1.43 1.08-2.76 1.91-3.96zM2.26 12A8.1 8.1 0 0 1 2 10c0-.69.09-1.36.26-2h3.38a16.4 16.4 0 0 0-.14 2c0 .68.05 1.35.14 2H2.26zm.81 2h2.95a15.65 15.65 0 0 0 1.38 3.56A8.03 8.03 0 0 1 3.07 14zm2.95-8H3.07a8.03 8.03 0 0 1 4.33-3.56A15.65 15.65 0 0 0 6.02 6zM10 17.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM12.34 12H7.66a14.4 14.4 0 0 1-.16-2c0-.69.06-1.36.16-2h4.68c.1.64.16 1.31.16 2s-.06 1.36-.16 2zm.25 5.56A15.65 15.65 0 0 0 13.98 14h2.95a8.03 8.03 0 0 1-4.34 3.56zM14.36 12c.09-.65.14-1.32.14-2s-.05-1.35-.14-2h3.38c.17.64.26 1.31.26 2s-.09 1.36-.26 2h-3.38z"/>
+            </svg>
+            <span>1 язык</span>
+          </button>
+        </div>
+
+        <div class="vector-page-toolbar" aria-label="Инструменты страницы">
+          <ul class="vector-tab-list">
+            <li class="vector-tab-item selected"><button type="button" data-wiki-tab="article">Статья</button></li>
+            <li class="vector-tab-item"><button type="button" data-wiki-tab="talk">Обсуждение</button></li>
+          </ul>
+          <ul class="vector-tab-list">
+            <li class="vector-tab-item selected"><button type="button" data-wiki-tab="read">Читать</button></li>
+            <li class="vector-tab-item"><button type="button" data-wiki-tab="source">Править код</button></li>
+            <li class="vector-tab-item"><button type="button" data-wiki-tab="history">История</button></li>
+          </ul>
+        </div>
+
+        <div id="siteSub">Материал из Википедии — свободной энциклопедии</div>
+
+        <article class="mw-parser-output wiki-tab-panel active" data-wiki-panel="article">
+          <div class="hatnote">
+            О военной реформе и перевооружении армии весной 2029 года см. <a href="zakony-denisa-aleksandrovskogo.html#voennaya-reforma">Новые законы Дениса Александровского</a> и <a href="vooruzhennye-sily-utyuzhey-imperii.html#reforma-2029">Вооружённые силы</a>.
+          </div>
+
+          <!-- WEAPON INFOBOX -->
+          <table class="infobox" aria-label="Карточка оружия: Автомат РС-1">
+            <tbody>
+              <tr>
+                <th colspan="2" class="infobox-above">
+                  Автомат РС-1
+                  <span class="infobox-subtitle">Республиканский стрелковый, образец 1<br>(паро-слав. <i>Самострѣлъ республіканскій образца перваго</i>)</span>
+                </th>
+              </tr>
+              <tr>
+                <td colspan="2" class="infobox-map">
+                  <img src="assets/avtomat-rs-1.svg" alt="Схема автомата РС-1">
+                  <div class="infobox-caption">Компоновочная схема базового автомата РС-1 со складным прикладом и магазином на 30 патронов</div>
+                </td>
+              </tr>
+              <tr><th colspan="2" class="infobox-header">Общие сведения</th></tr>
+              <tr>
+                <th class="infobox-label">Тип</th>
+                <td>Штурмовая винтовка (автомат)</td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Страна</th>
+                <td><a href="respublika.html">Республика</a></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Принят на вооружение</th>
+                <td><b>весна 2029 года</b> <span style="color:var(--text-subtle);">(ст. 22 Конституции 2029 г.)</span></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Эксплуатанты</th>
+                <td><a href="vooruzhennye-sily-utyuzhey-imperii.html">ВС Республики</a>, оперативные группы <a href="miliciya-utyuzhey-imperii.html">Милиции</a> (вариант РС-1П)</td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Разработчик</th>
+                <td>КБ «Тактильная механика» (Миев)</td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Главный конструктор</th>
+                <td>А. В. Стволов</td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Производители</th>
+                <td>Оружейные заводы Миева, Бинска и Орессы <span style="color:var(--text-subtle);">(боеприпасы — Назань, Семерово)</span></td>
+              </tr>
+              <tr><th colspan="2" class="infobox-header">Характеристики (базовый РС-1)</th></tr>
+              <tr>
+                <th class="infobox-label">Масса, кг</th>
+                <td><b>3,45 кг</b> (без магазина) • 4,05 кг (снаряжённый)</td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Длина, мм</th>
+                <td><b>890 мм</b> (645 мм со сложенным прикладом)</td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Длина ствола, мм</th>
+                <td>415 мм</td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Патрон</th>
+                <td><b>7,62×42 мм БТ-Р</b> <span style="color:var(--text-subtle);">(бронебойно-термический сердечник)</span></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Принцип работы</th>
+                <td>Отвод пороховых газов, поворотный затвор</td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Скорострельность</th>
+                <td><b>620 выстр./мин</b></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Начальная скорость пули</th>
+                <td>815 м/с</td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Прицельная дальность</th>
+                <td>до <b>500 м</b> <span style="color:var(--text-subtle);">(эффективная — 350 м)</span></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Вид боепитания</th>
+                <td>Съёмный коробчатый магазин на <b>30 патронов</b></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Стоимость выпуска</th>
+                <td>≈ <b>1 180 ₩</b> за единицу <span style="color:var(--text-subtle);">(серия весны 2029 г.)</span></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <!-- LEAD -->
+          <p>
+            <b>Автома́т РС-1</b> (официально — <i>Республиканский стрелковый, образец 1</i>; в паро-славянском тексте <a href="konstituciya-respubliki.html#statya-22">статьи 22 Конституции</a> — <i>самострѣлъ республіканскій образца перваго</i>) — первый массовый пехотный автомат, принятый на вооружение <b>Вооружённых сил <a href="respublika.html">Республики</a></b> весной <b>2029 года</b><sup class="reference"><a href="#cite_note-1">[1]</a></sup>. Наряду с серийными дизельными «нормальными» танками и реактивными самолётами РС-1 стал главным символом форсированной военной реформы первого Президента <b>Дениса Александровского</b>.
+          </p>
+          <p>
+            Разработка РС-1 была вызвана радикальным кадровым переломом: после принятия <a href="zakony-denisa-aleksandrovskogo.html#zapret-armii">Декрета № 1</a> (15 марта 2029 года) и статьи 11 Конституции утюгам полностью запретили военную службу, а новая армия начала комплектоваться <b>исключительно гражданами-людьми</b>. В прежней <a href="utyuzhya-imperiya.html">Утюжьей империи</a> ручное огнестрельное оружие почти не развивалось из-за отсутствия у утюгов пальцев, поэтому новое государство фактически с нуля создало эргономичный газоотводный автомат под высокую тактильную моторику человеческих рук и усиленный <b>бронебойный патрон 7,62×42 мм БТ-Р</b>, способный пробивать стандартные стальные и чугунные кожухи<sup class="reference"><a href="#cite_note-2">[2]</a></sup>.
+          </p>
+
+          <!-- SECTION 1 -->
+          <h2 id="istoriya">История создания <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <p>
+            До 2026 года человеческие дружины и немногочисленные контрактники-люди в западных областях имели доступ лишь к устаревшим охотничьим карабинам, импортным образцам из <a href="#" class="new" data-page="Республика Ткачей">Республики Ткачей</a> и капризным электродуговым пистолетам МВД. В ходе боёв <a href="vosstanie-v-kovecke-i-ustyanske.html">2026 года</a> в Миеве выяснилось, что обычные свинцовые пули малоэффективны против массивных чугунных корпусов, а импульсное оружие быстро разряжается в сырую погоду.
+          </p>
+          <p>
+            В <b>2027—2028 годах</b> группа миевских и бинских конструкторов-людей (негласное КБ «Тактильная механика» под руководством <b>А. В. Стволова</b>) в инициативном порядке подготовила рабочие чертежи надёжного порохового автомата. Когда 15 марта 2029 года возникла острая необходимость немедленно вооружить десятки тысяч новобранцев-людей, проект буквально «достали из-под сукна», за неделю упростили технологию штамповки и запустили в ускоренную серию под индексом <b>РС-1</b>. Показательно, что выпуск автомата даже был прямо вписан в текст <a href="konstituciya-respubliki.html#statya-22">статьи 22 Конституции Республики</a><sup class="reference"><a href="#cite_note-1">[1]</a></sup>.
+          </p>
+
+          <!-- SECTION 2 -->
+          <h2 id="konstrukciya">Конструкция и принцип действия <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <p>
+            РС-1 построен по классической схеме с <b>длинноходовым газовым поршнем</b> и запиранием канала ствола поворотным затвором на два боевых упора. Такое решение было выбрано ради максимальной живучести в пыли, влаге, угольной копоти и при резких перепадах температуры от зимнего севера до жарких литейных цехов востока.
+          </p>
+          <ul>
+            <li><b>Эргономика под человеческую ладонь:</b> нарезка текстуры пистолетной рукоятки и цевья выполнена с учётом чувствительности человеческих пальцев (разработка бинских инженеров, раньше делавших контрольные пульты для «Тактильного пакта»); флажок переводчика-предохранителя доступен большому пальцу без отрыва руки от рукояти.</li>
+            <li><b>Ствол и ДТК:</b> хромированный канал ствола длиной 415 мм рассчитан на 12 000 выстрелов усиленным патроном; двухкамерный дульный тормоз-компенсатор (ДТК) частично гасит резкую отдачу и снижает вспышку.</li>
+            <li><b>Прицельные приспособления:</b> секторный открытый прицел с разметкой до 500 м и верхняя унифицированная планка для установки оптических и коллиматорных прицелов производства Бинского оптико-механического завода.</li>
+            <li><b>Стойкость к электромагнитным помехам:</b> в отличие от старых импульсных термопистолетов и электродуговых карабинов, РС-1 не содержит электроники и не боится короткого замыкания, воды и высоковольтных дуг.</li>
+          </ul>
+
+          <!-- SECTION 3 -->
+          <h2 id="boepripas">Патрон 7,62×42 мм БТ-Р и пробитие <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <p>
+            Главной инженерной особенностью комплекса является промежуточный усиленный патрон <b>7,62×42 мм БТ-Р</b> (<i>бронебойно-термический республиканский</i>). Гильза — стальная лакированная, порох — двухосновный бездымный (химкомбинаты <b>Назани</b>), сердечник — из термоупрочнённого вольфрамо-стального сплава, добываемого в <b>Семеровской области</b><sup class="reference"><a href="#cite_note-3">[3]</a></sup>.
+          </p>
+          <figure class="thumb twide">
+            <img src="assets/avtomat-rs-1-ballistics.svg" alt="Диаграмма бронепробиваемости патрона 7,62×42 БТ-Р">
+            <figcaption>Показатели пробития конструкционной стали марки Ст3 патроном 7,62×42 мм БТ-Р на различных дистанциях по результатам испытаний на Марагандинском полигоне (апрель 2029 года).</figcaption>
+          </figure>
+          <p>
+            На дистанции <b>100 м</b> пуля уверенно пробивает <b>13 мм</b> конструкционной стали — этого с запасом хватает как против стандартных 4-миллиметровых кожухов городских паровых утюгов, так и против утолщённых корпусов старых чугунных машин. На <b>300 м</b> пробитие снижается до 6,5 мм, что всё ещё опасно для лёгких корпусов и открытых узлов охлаждения.
+          </p>
+
+          <!-- SECTION 4 -->
+          <h2 id="ttx">Тактико-технические характеристики <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <div tabindex="0" role="region" aria-labelledby="rs1-compare-caption" class="table-wrapper">
+            <table class="wikitable stackable">
+              <caption id="rs1-compare-caption">Сравнение автомата РС-1 с полицейским вариантом РС-1П и прежними имперскими системами</caption>
+              <thead>
+                <tr>
+                  <th>Параметр</th>
+                  <th>Автомат РС-1 (армейский)</th>
+                  <th>Карабин РС-1П (МВД)</th>
+                  <th>Электродуговой карабин (до 2029)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Боеприпас / энергия</th>
+                  <td data-label="РС-1">7,62×42 мм БТ-Р</td>
+                  <td data-label="РС-1П">7,62×42 мм (полуоболочка / рез.)</td>
+                  <td data-label="Электродуговой">Аккумуляторная ячейка (12 выстр.)</td>
+                </tr>
+                <tr>
+                  <th scope="row">Масса (пустой), кг</th>
+                  <td data-label="РС-1">3,45</td>
+                  <td data-label="РС-1П">3,05</td>
+                  <td data-label="Электродуговой">4,60</td>
+                </tr>
+                <tr>
+                  <th scope="row">Длина ствола, мм</th>
+                  <td data-label="РС-1">415</td>
+                  <td data-label="РС-1П">314</td>
+                  <td data-label="Электродуговой">— (электродный блок)</td>
+                </tr>
+                <tr>
+                  <th scope="row">Эффективная дальность, м</th>
+                  <td data-label="РС-1">350 (прицельная 500)</td>
+                  <td data-label="РС-1П">200</td>
+                  <td data-label="Электродуговой">60—80</td>
+                </tr>
+                <tr>
+                  <th scope="row">Ёмкость магазина</th>
+                  <td data-label="РС-1">30 патронов</td>
+                  <td data-label="РС-1П">20 патронов</td>
+                  <td data-label="Электродуговой">12 импульсов до перезарядки</td>
+                </tr>
+                <tr>
+                  <th scope="row">Работа в дождь / воду</th>
+                  <td data-label="РС-1">Полная надёжность</td>
+                  <td data-label="РС-1П">Полная надёжность</td>
+                  <td data-label="Электродуговой">Риск короткого замыкания</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- SECTION 5 -->
+          <h2 id="modifikacii">Модификации и варианты <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <ul>
+            <li><b>РС-1 (базовый):</b> общевойсковой автомат с боковым складным полимерным прикладом, выпускаемый для мотопехотных бригад Республики.</li>
+            <li><b>РС-1К (укороченный):</b> компактная версия для экипажей «нормальных» танков, артиллерийских расчётов и десантно-штурмовых групп; повышенное дульное пламя.</li>
+            <li><b>РС-1П (полицейский):</b> полуавтоматический карабин без режима автоматического огня с магазином на 20 патронов, поступающий в человеческие оперативные группы <a href="miliciya-utyuzhey-imperii.html">Милиции Республики</a> (с весны 2029 г.)<sup class="reference"><a href="#cite_note-4">[4]</a></sup>.</li>
+            <li><b>РС-1С (проект):</b> разрабатываемый снайперско-марксманский вариант с утяжелённым стволом 550 мм и оптикой 6× (в серию пока не пошёл).</li>
+          </ul>
+
+          <!-- SECTION 6 -->
+          <h2 id="proizvodstvo">Производство и испытания в Мараганде <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <p>
+            Серийное производство РС-1 развёрнуто в кооперации сразу трёх областей: штамповка ствольных коробок и сборка — в <b>Миеве</b>, выпуск оптики, фурнитуры и затворных групп — в <b>Бинске</b>, резервная линия и морские поставки легированной стали — в <b>Орессе</b>. Стенды точной калибровки стволов частично укомплектованы бывшей измерительной техникой, переведённой из Харьева после февральской остановки программы <a href="iskusstvennaya-ladon-2025.html">«Искусственная ладонь — 2025»</a><sup class="reference"><a href="#cite_note-4">[4]</a></sup>.
+          </p>
+          <p>
+            По официальным данным Министерства обороны, к концу весны 2029 года выпуск достиг <b>десятков тысяч единиц в месяц</b> при отпускной стоимости около <b>1 180 <a href="vatt-rubl.html">₩</a></b> за автомат. Войсковые испытания первой серии прошли в апреле 2029 года на степном полигоне в <b>Марагандинской области</b>: из 10 000 выстрелов на запылённом образце зафиксировано всего 4 задержки (0,04 %)<sup class="reference"><a href="#cite_note-2">[2]</a></sup>.
+          </p>
+
+          <!-- SECTION 7 -->
+          <h2 id="kritika">Оценки, достоинства и критика <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <p>
+            <b>Достоинства:</b> феноменальная неприхотливость, полная независимость от электросетей и аккумуляторов, лёгкая эргономика для человеческих рук и высокая бронепробиваемость против металлических целей.
+          </p>
+          <p>
+            <b>Критика и недостатки:</b>
+          </p>
+          <ul>
+            <li><b>Резкая отдача:</b> мощный патрон 7,62×42 мм БТ-Р создаёт сильный импульс отдачи при стрельбе очередями; новобранцам требуется заметно больше времени на освоение точного огня, чем при использовании менее мощных промежуточных калибров.</li>
+            <li><b>Опасность рикошета и политический эффект:</b> правозащитники «Лиги живых рук» и пресса Федерации Холодильников раскритиковали сам факт массового выпуска именно <i>«антиутюжьего»</i> бронебойного автомата в разгар <a href="zakony-denisa-aleksandrovskogo.html#pogromy-v-mieve">уличных погромов в Миеве</a>, предупреждая о риске попадания РС-1 на чёрный рынок<sup class="reference"><a href="#cite_note-5">[5]</a></sup>.</li>
+            <li><b>Дефицит вольфрама:</b> массовое производство сердечников зависит от спокойствия в Семеровской области (бывшем режимном поясе востока), что делает логистику патронов уязвимой в случае забастовок.</li>
+          </ul>
+
+          <!-- SECTION 8 -->
+          <h2 id="sm-takzhe">См. также <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <ul>
+            <li><a href="respublika.html">Республика</a></li>
+            <li><a href="vooruzhennye-sily-utyuzhey-imperii.html#reforma-2029">Вооружённые силы: реформа весны 2029 года</a></li>
+            <li><a href="zakony-denisa-aleksandrovskogo.html#avtomat-rs1">Новые законы Д. Александровского § Автомат РС-1</a></li>
+            <li><a href="konstituciya-respubliki.html#statya-22">Конституция Республики (2029): статья 22</a></li>
+            <li><a href="miliciya-utyuzhey-imperii.html">Милиция</a> (поставки варианта РС-1П)</li>
+            <li><a href="vatt-rubl.html">Ватт-рубль</a></li>
+          </ul>
+
+          <!-- SECTION 9 -->
+          <h2 id="primechaniya">Примечания <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <div class="reflist">
+            <ol>
+              <li id="cite_note-1"><span class="reference-text"><i>Конституция Республики (2029).</i> <a href="konstituciya-respubliki.html#statya-22">Статья 22: Вооружённые силы и оборонно-промышленная политика</a> (закрепление стандарта РС-1).</span></li>
+              <li id="cite_note-2"><span class="reference-text"><i>Марагандинский полигон Минобороны Республики.</i> Предварительный акт войсковых испытаний партии автоматов РС-1 и боеприпасов 7,62×42 мм БТ-Р. — Мараганда, апрель 2029.</span></li>
+              <li id="cite_note-3"><span class="reference-text"><i>Назанский химический комбинат и Семеровский ГОК.</i> Технические условия на двухосновные пороха и вольфрамо-стальные сердечники БТ-Р. — 2029.</span></li>
+              <li id="cite_note-4"><span class="reference-text"><i>Харьевский военно-технический обзор.</i> Программа конверсии бронемашин, оснастка РС-1 и поставки карабинов РС-1П для МВД // ХВТО. — весна 2029. — № 4.</span></li>
+              <li id="cite_note-5"><span class="reference-text"><i>Голос Ливова.</i> «Оружие против соседа?»: споры вокруг бронебойного патрона БТ-Р и контроля оружейных комнат // Голос Ливова. — весна 2029. — № 15.</span></li>
+            </ol>
+          </div>
+
+          <div class="navbox" aria-label="Навигационный шаблон: Оборона и реформы Республики">
+            <div class="navbox-title">
+              <span>Вооружение, оборона и реформы <a href="respublika.html">Республики</a> (2029)</span>
+              <button type="button" class="navbox-toggle" aria-expanded="true">[скрыть]</button>
+            </div>
+            <table class="navbox-body">
+              <tbody>
+                <tr>
+                  <th>Оборона и ВПК</th>
+                  <td>
+                    <span class="hlist-sep"><a href="vooruzhennye-sily-utyuzhey-imperii.html">Вооружённые силы</a></span>
+                    <span class="hlist-sep"><b>Автомат РС-1</b></span>
+                    <span class="hlist-sep"><a href="miliciya-utyuzhey-imperii.html">Милиция</a></span>
+                    <span class="hlist-sep"><a href="iskusstvennaya-ladon-2025.html">«Искусственная ладонь — 2025»</a></span>
+                  </td>
+                </tr>
+                <tr>
+                  <th>Государство и экономика</th>
+                  <td>
+                    <span class="hlist-sep"><a href="respublika.html">Республика</a></span>
+                    <span class="hlist-sep"><a href="zakony-denisa-aleksandrovskogo.html">Новые законы Д. Александровского</a></span>
+                    <span class="hlist-sep"><a href="konstituciya-respubliki.html">Конституция (2029)</a></span>
+                    <span class="hlist-sep"><a href="vatt-rubl.html">Ватт-рубль (₩)</a></span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="catlinks" aria-label="Категории">
+            <span><a href="#" class="new" data-page="Служебная:Категории">Категории</a>:</span>
+            <ul class="catlinks-list">
+              <li><a href="#" class="new" data-page="Категория:Стрелковое оружие">Стрелковое оружие</a></li>
+              <li><a href="#" class="new" data-page="Категория:Вооружённые силы">Вооружённые силы</a></li>
+              <li><a href="#" class="new" data-page="Категория:Республика">Республика</a></li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- TALK PAGE -->
+        <section class="wiki-tab-panel" data-wiki-panel="talk" aria-label="Обсуждение статьи">
+          <div class="ambox"><span class="ambox-icon" aria-hidden="true">💬</span><div>Это страница обсуждения статьи <b>«Автомат РС-1»</b>. Просьба не выкладывать инструкции по незаконной переделке гражданской версии РС-1П в автоматическую!</div></div>
+
+          <div class="talk-thread">
+            <h3>А не избыточен ли патрон 7,62×42 БТ-Р?</h3>
+            <p>13 мм стали на сотне метров — это, конечно, внушает, но для человеческой пехоты отдача дикая! Почему КБ «Тактильная механика» не выбрало лёгкий малоимпульсный калибр вроде 5,45? <span class="talk-sig">— Участник:ТефлоновыйСкептик, 10:12, весна 2029 (UTC)</span></p>
+            <div class="talk-reply">
+              <p>Потому что наш потенциальный противник на севере (Холодильники) и на востоке (если вдруг реванш) — это <b>толстый металл</b>, а не ватник! Лёгкая 5,45-мм пуля просто расплющится о чугунный корпус 10—12 мм и отскочит вам же в колено. Да и старый двухкамерный ДТК после майской доработки, говорят, стал заметно мягче. <span class="talk-sig">— Участник:Вольтметр99, 10:41, весна 2029 (UTC)</span></p>
+            </div>
+            <div class="talk-reply">
+              <p>Замечательно, теперь все прямо говорят, против кого предназначен «республиканский стандарт»! Спасибо за честность, коллеги. <span class="talk-sig">— Участник:ЧугунныйКонсерватор, 11:05, весна 2029 (UTC)</span></p>
+            </div>
+          </div>
+
+          <div class="talk-thread">
+            <h3>Прозвище в войсках и 1 180 ₩ за штуку</h3>
+            <p>Удивлён, что в инфобоксе указана такая низкая цена — <b>1 180 ₩</b> за целый автомат (это меньше месячной зарплаты калибровщика!). Это правда? И как его солдаты прозвали на полигоне в Мараганде? <span class="talk-sig">— Участник:АнонимИзПрохладного, 13:20, весна 2029 (UTC)</span></p>
+            <div class="talk-reply">
+              <p>Цена реальная для массовой штампованной серии (не путать с ценой за первую опытную партию — та стоила под 3 500 ₩). А на полигоне солдаты зовут его <i>«дырокол»</i> или <i>«синеплечий»</i> — понятно за что! <span class="talk-sig">— Участник:ЛадоньНаПульсе, 13:49, весна 2029 (UTC)</span></p>
+            </div>
+          </div>
+
+          <div class="talk-thread">
+            <h3>Попали ли РС-1 в руки уличных погромщиков в Миеве?</h3>
+            <p>В разделе 7 упомянут «риск попадания на чёрный рынок». Были ли уже подтверждённые случаи стрельбы из РС-1 на улицах столицы? <span class="talk-sig">— Участник:ПаровойАрхивариус, 16:08, весна 2029 (UTC)</span></p>
+            <div class="talk-reply">
+              <p>К счастью, в отчётах МВД № 39 и № 41 этого нет: армейские склады в Миеве и Боронеже охраняются спецназом круглосуточно. Но за карабины РС-1П в районных отделениях милиции все страшно переживают — если хоть раз разнесут оружейку, будет беда. <span class="talk-sig">— Участник:ТактильныйЮрист, 16:40, весна 2029 (UTC)</span></p>
+            </div>
+          </div>
+        </section>
+
+        <section class="wiki-tab-panel" data-wiki-panel="source" aria-label="Вики-код статьи">
+          <textarea class="wikitext-viewer" readonly aria-label="Исходный вики-код">{{Оружие
+| название     = Автомат РС-1
+| тип          = Штурмовая винтовка (автомат)
+| страна       = [[Республика]]
+| принят       = весна 2029
+| патрон       = 7,62×42 мм БТ-Р
+| масса        = 3,45 кг
+| длина        = 890 мм (645 мм)
+| магазин      = 30 патронов
+| стоимость    = ~1 180 ₩
+}}
+'''Автомат РС-1''' — первый массовый штатный автомат [[Вооружённые силы|Вооружённых сил]] [[Республика|Республики]].
+[[Категория:Стрелковое оружие]]</textarea>
+        </section>
+
+        <section class="wiki-tab-panel" data-wiki-panel="history" aria-label="История изменений">
+          <ul class="history-list">
+            <li><span>(тек. | пред.)</span> <strong>весна 2029</strong> <a href="#" class="new" data-page="Участник:Вольтметр99">Вольтметр99</a> <span class="hist-bytes-pos">(+23 890)</span> <span class="hist-comment">(создание подробной статьи об автомате РС-1 с инфобоксом, схемой компоновки и диаграммой бронепробиваемости)</span></li>
+          </ul>
+        </section>
+      </main>
+
+      <aside class="vector-column-end" aria-label="Внешний вид">
+        <div class="vector-pinnable-header"><span class="vector-pinnable-header-label">Внешний вид</span></div>
+        <div class="appearance-group"><fieldset><legend>Текст</legend><label class="appearance-radio"><input type="radio" name="wiki-font-size" value="small"> Малый</label><label class="appearance-radio"><input type="radio" name="wiki-font-size" value="standard" checked> Стандартный</label><label class="appearance-radio"><input type="radio" name="wiki-font-size" value="large"> Большой</label></fieldset></div>
+        <div class="appearance-group"><fieldset><legend>Ширина</legend><label class="appearance-radio"><input type="radio" name="wiki-width" value="standard" checked> Стандартная</label><label class="appearance-radio"><input type="radio" name="wiki-width" value="wide"> Широкая</label></fieldset></div>
+        <div class="appearance-group"><fieldset><legend>Цвет</legend><label class="appearance-radio"><input type="radio" name="wiki-color" value="auto" checked> Автоматически</label><span class="appearance-system-hint" id="system-scheme-hint"></span><label class="appearance-radio"><input type="radio" name="wiki-color" value="light"> Светлая</label><label class="appearance-radio"><input type="radio" name="wiki-color" value="dark"> Тёмная</label></fieldset></div>
+      </aside>
+    </div>
+  </div>
+
+  <footer class="mw-footer-container">
+    <ul class="mw-footer-info">
+      <li>Эта страница в последний раз была отредактирована весной 2029 года.</li>
+      <li>Текст доступен по лицензии Creative Commons CC BY-SA 4.0.</li>
+    </ul>
+    <ul class="mw-footer-places">
+      <li><a href="index.html">Заглавная страница</a></li>
+      <li><a href="respublika.html">Республика</a></li>
+      <li><a href="vooruzhennye-sily-utyuzhey-imperii.html">Вооружённые силы</a></li>
+      <li><a href="vatt-rubl.html">Ватт-рубль</a></li>
+      <li><a href="javascript:window.print()">Версия для печати</a></li>
+    </ul>
+  </footer>
+  <script src="js/wiki.js" defer></script>
+</body>
+</html>
