@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem('color-scheme') ?? 'light dark';
+    } catch (e) {}
+  </script>
+  <title>Миевская область — Википедия</title>
+  <link rel="icon" type="image/svg+xml" href="assets/wiki-globe.svg">
+  <link rel="stylesheet" href="css/wiki.css">
+</head>
+<body>
+  <a class="mw-jump-link" href="#content">Перейти к содержимому</a>
+  <div id="mobile-drawer-backdrop" class="mobile-drawer-backdrop" aria-hidden="true"></div>
+
+  <!-- Vector 2022 Top Header -->
+  <div class="vector-header-container">
+    <header class="vector-header">
+      <div class="vector-header-start">
+        <button type="button" class="vector-icon-btn" id="toggle-left-menu" aria-label="Содержание и меню" title="Содержание и меню">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path d="M1 3v2h18V3zm0 8h18V9H1zm0 6h18v-2H1z"/>
+          </svg>
+        </button>
+        <a href="index.html" class="mw-logo">
+          <img class="mw-logo-icon" src="assets/wiki-globe.svg" alt="" width="46" height="46">
+          <span class="mw-logo-container">
+            <span class="mw-logo-wordmark">ВИКИПЕДИЯ</span>
+            <span class="mw-logo-tagline">Свободная энциклопедия</span>
+          </span>
+        </a>
+      </div>
+
+      <div class="vector-header-end">
+        <div class="vector-search-box" role="search">
+          <form class="vector-search-form" id="wiki-search-form" autocomplete="off">
+            <div class="vector-search-input-wrap">
+              <svg class="vector-search-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path d="M12.2 13.6a7 7 0 1 1 1.4-1.4l5.4 5.4-1.4 1.4-5.4-5.4zM8 13a5 5 0 1 0 0-10 5 5 0 0 0 0 10z"/>
+              </svg>
+              <input type="search" id="wiki-search-input" class="vector-search-input" placeholder="Искать в Википедии" aria-label="Искать в Википедии">
+            </div>
+            <button type="submit" class="vector-search-btn">Найти</button>
+          </form>
+          <ul class="vector-search-results" id="wiki-search-results" role="listbox" aria-label="Подсказки поиска"></ul>
+        </div>
+
+        <nav class="vector-user-links" aria-label="Персональные инструменты">
+          <a href="index.html">Заглавная</a>
+          <a href="utyuzhya-imperiya.html">Утюжья империя</a>
+          <a href="snepr-reka.html">Снепр (река)</a>
+          <a href="konstituciya-respubliki.html">Конституция 2029</a>
+          <button type="button" class="vector-icon-btn" id="toggle-appearance-menu" aria-label="Внешний вид" title="Внешний вид">
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path d="M10 2a8 8 0 1 0 0 16V2zM0 10a10 10 0 1 1 20 0 10 10 0 0 1-20 0z"/>
+            </svg>
+          </button>
+        </nav>
+      </div>
+    </header>
+  </div>
+
+  <!-- 3-Column Vector 2022 Container -->
+  <div class="mw-page-container">
+    <div class="mw-page-container-inner">
+      <!-- Left Sticky Sidebar: Table of Contents -->
+      <aside class="vector-column-start" aria-label="Содержание статьи">
+        <div class="vector-pinnable-header">
+          <span class="vector-pinnable-header-label">Содержание</span>
+          <a href="index.html" class="vector-pinnable-btn" style="text-decoration:none;">Главная</a>
+        </div>
+
+        <nav aria-label="Оглавление">
+          <ul class="vector-toc-list">
+            <li class="vector-toc-list-item"><a class="vector-toc-link active" href="#top">Начало</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#geografiya-oblasti">1 География и Снепрский узел</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#istoriya">2 История: от княжества до Республики</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#naselenie">3 Население и либеральный уклад</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#ekonomika">4 Экономика, энергетика и ВПК</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#krizis-2026">5 Область в кризисе 2026 года</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#sobytiya-2029">6 Реформы и потрясения 2029 года</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#rayony">7 Основные города и пригороды</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#sm-takzhe">8 См. также</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#primechaniya">9 Примечания</a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <!-- Main Article Content Column -->
+      <main id="content" class="mw-content-container">
+        <div id="top" class="mw-body-header">
+          <h1 class="mw-first-heading">
+            Миевская область
+            <span class="featured-star" title="Новая актуальная статья Википедии" aria-label="Новая статья">★</span>
+          </h1>
+          <button type="button" class="vector-lang-btn" title="Доступна на русском и паро-славянском языках">
+            <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path d="M10 0a10 10 0 1 0 10 10A10 10 0 0 0 10 0zm6.93 6h-2.95a15.65 15.65 0 0 0-1.38-3.56A8.03 8.03 0 0 1 16.93 6zM10 2.04c.83 1.2 1.48 2.53 1.91 3.96H8.09c.43-1.43 1.08-2.76 1.91-3.96zM2.26 12A8.1 8.1 0 0 1 2 10c0-.69.09-1.36.26-2h3.38a16.4 16.4 0 0 0-.14 2c0 .68.05 1.35.14 2H2.26zm.81 2h2.95a15.65 15.65 0 0 0 1.38 3.56A8.03 8.03 0 0 1 3.07 14zm2.95-8H3.07a8.03 8.03 0 0 1 4.33-3.56A15.65 15.65 0 0 0 6.02 6zM10 17.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM12.34 12H7.66a14.4 14.4 0 0 1-.16-2c0-.69.06-1.36.16-2h4.68c.1.64.16 1.31.16 2s-.06 1.36-.16 2zm.25 5.56A15.65 15.65 0 0 0 13.98 14h2.95a8.03 8.03 0 0 1-4.34 3.56zM14.36 12c.09-.65.14-1.32.14-2s-.05-1.35-.14-2h3.38c.17.64.26 1.31.26 2s-.09 1.36-.26 2h-3.38z"/>
+            </svg>
+            <span>2 языка</span>
+          </button>
+        </div>
+
+        <div class="vector-page-toolbar" aria-label="Инструменты страницы">
+          <ul class="vector-tab-list">
+            <li class="vector-tab-item selected"><button type="button" data-wiki-tab="article">Статья</button></li>
+            <li class="vector-tab-item"><button type="button" data-wiki-tab="talk">Обсуждение</button></li>
+          </ul>
+          <ul class="vector-tab-list">
+            <li class="vector-tab-item selected"><button type="button" data-wiki-tab="read">Читать</button></li>
+            <li class="vector-tab-item"><button type="button" data-wiki-tab="source">Править код</button></li>
+            <li class="vector-tab-item"><button type="button" data-wiki-tab="history">История</button></li>
+          </ul>
+        </div>
+
+        <div id="siteSub">Материал из Википедии — свободной энциклопедии</div>
+
+        <!-- =================================================================
+             TAB 1: MAIN ENCYCLOPEDIC ARTICLE
+             ================================================================= -->
+        <article class="mw-parser-output wiki-tab-panel active" data-wiki-panel="article">
+          <div class="hatnote">
+            О столице государства см. раздел <a href="utyuzhya-imperiya.html#miev">Миев</a>. О самопровозглашённой республике 2026 года, существовавшей исключительно в городской черте столицы, см. <a href="ravnaya-narodnaya-respublika.html">Равная Народная Республика</a>.
+          </div>
+
+          <!-- INFOBOX -->
+          <table class="infobox" aria-label="Карточка региона: Миевская область">
+            <tbody>
+              <tr>
+                <th colspan="2" class="infobox-above">
+                  Миевская область
+                  <span class="infobox-subtitle">паро-слав. <i>Міевская Область</i><br>Столичный регион Республики (область № 1)</span>
+                </th>
+              </tr>
+              <tr>
+                <td colspan="2" class="infobox-map">
+                  <img src="assets/map-oblasts.svg" alt="Положение Миевской области на карте 18 областей">
+                  <div class="infobox-caption">Миевская область — центрально-западное столичное ядро на карте 18 областей</div>
+                </td>
+              </tr>
+              <tr><th colspan="2" class="infobox-header">Общие сведения</th></tr>
+              <tr>
+                <th class="infobox-label">Государство</th>
+                <td><b>Республика</b> <span style="color:var(--text-subtle);">(до 11 марта 2029 — <a href="utyuzhya-imperiya.html">Утюжья империя</a>)</span></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Административный центр</th>
+                <td><a href="utyuzhya-imperiya.html#miev"><b>Миев</b></a> <span style="color:var(--text-subtle);">(агломерация ~4,12 млн жит.)</span></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Площадь</th>
+                <td><b>44 200 км²</b> <span style="color:var(--text-subtle);">(7,18 % территории страны)</span><sup class="reference"><a href="#cite_note-1">[1]</a></sup></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Население</th>
+                <td><b>6 800 000</b> чел./ед. <span style="color:var(--text-subtle);">(1-е место среди 18 областей)</span><sup class="reference"><a href="#cite_note-1">[1]</a></sup></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Плотность</th>
+                <td>153,8 жит./км²</td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Видовой состав</th>
+                <td><b>90,2 % утюги</b> (~6,13 млн)<br><b>9,8 % люди</b> (~666 тыс.)<sup class="reference"><a href="#cite_note-1">[1]</a></sup></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Исторический пояс</th>
+                <td><span class="regime-badge regime-lib">Либеральное</span> <span style="color:var(--text-subtle);">(Либеральный пояс)</span></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Главная река</th>
+                <td><a href="snepr-reka.html">Снепр</a> <span style="color:var(--text-subtle);">(Снепрская ГЭС)</span></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Орган управления</th>
+                <td>Областной совет Миевской области <span style="color:var(--text-subtle);">(по <a href="konstituciya-respubliki.html#statya-25">ст. 25 Конституции 2029</a>)</span></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Специализация</th>
+                <td>Столичные ведомства, микроэлектроника, тонкая калибровка, дипломатия, энергетика и ВПК</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <!-- LEAD SECTION -->
+          <p>
+            <b>Ми́евская о́бласть</b> (паро-слав. <i>Міевская Область</i>) — столичная административно-территориальная единица <b>Республики</b> (ранее — бывшей <a href="utyuzhya-imperiya.html">Утюжьей империи</a>), крупнейшая по численности населения среди всех <a href="utyuzhya-imperiya.html#administrativnoe-delenie">18 областей</a> страны<sup class="reference"><a href="#cite_note-1">[1]</a></sup>. Занимает площадь <b>44 200 км²</b> в долине <a href="snepr-reka.html">реки Снепр</a> и насчитывает около <b>6,80 млн жителей</b>, из которых <b>9,8 %</b> (~666 тыс.) составляют люди — один из самых высоких показателей на континенте. Административным центром является столица государства город <a href="utyuzhya-imperiya.html#miev">Миев</a>.
+          </p>
+          <p>
+            Исторически Миевская область сложилась на землях средневекового Великого Княжества Миевского и на протяжении всей эпохи империи входила в <b>либеральный пояс</b>, отличаясь развитой тактильной экономикой, университетами, свободными профсоюзами и смешанной <a href="miliciya-utyuzhey-imperii.html#zapadnaya-miliciya">милицией</a>. Во время <a href="vosstanie-v-kovecke-i-ustyanske.html">кризиса 2026 года</a> область пережила уникальный территориальный раскол: <a href="ravnaya-narodnaya-respublika.html">Равная Народная Республика</a> была провозглашена строго в черте Миева, тогда как сельские районы и пригородные промзоны области стали зоной блокады и плацдармом <a href="vtoroy-shturm-mieva.html">Второго штурма Миева</a><sup class="reference"><a href="#cite_note-2">[2]</a></sup>. Весной 2029 года область стала эпицентром <a href="politicheskiy-krizis-2029-goda.html">политического кризиса</a>, <a href="zakony-denisa-aleksandrovskogo.html">земельного передела</a> и трагических уличных погромов против утюгов в столице<sup class="reference"><a href="#cite_note-4">[4]</a></sup>.
+          </p>
+
+          <!-- SECTION 1 -->
+          <h2 id="geografiya-oblasti">География и Снепрский узел <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <p>
+            Миевская область расположена в плодородной лесостепной зоне на пересечении западных торговых путей и водной магистрали <a href="snepr-reka.html">реки Снепр</a>. Рельеф представлен мягкими правобережными холмами (на которых стоит верхний Миев и Миевская лавра) и обширной левобережной террасой с пойменными лугами, пригородными садами и промышленными поясами.
+          </p>
+          <p>
+            Ключевым инженерным и гидрографическим объектом региона является <b>Снепрская ГЭС</b> на северной окраине Миева, образующая Миевское водохранилище. Станция не только защищает низинные кварталы Подола от весенних паводков, но и служит опорным узлом энергосистемы всей центральной и западной части страны. Климат области умеренно континентальный с прохладной зимой и тёплым влажным летом, что требует круглогодичного обслуживания антикоррозийных покрытий на магистральных контактных трассах.
+          </p>
+
+          <!-- SECTION 2 -->
+          <h2 id="istoriya">История: от княжества до Республики <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <p>
+            Земли современной Миевской области составили историческое ядро <b>Великого Княжества Миевского</b>, вокруг которого в 1864 году после Десятилетней чугунной войны была провозглашена <a href="utyuzhya-imperiya.html">Утюжья империя</a>. В 1924—1938 годах, в эпоху Великой электрификации, область первой получила сплошную сеть высоковольтных ЛЭП, трамвайно-контактных линий и пригородных электроподстанций.
+          </p>
+          <p>
+            Во второй половине XX века в области сформировалась уникальная модель сосуществования металлического большинства и человеческого меньшинства: именно здесь в 1973 году был подписан <a href="vikiteka.html#taktilny-pakt">«Тактильный пакт»</a>, а областной устав 1998 года закрепил за людьми свободу передвижения, право на собственные профсоюзы, учебные заведения и службу в столичной милиции. После упразднения империи <a href="politicheskiy-krizis-2029-goda.html#zakon-11-marta">11 марта 2029 года</a> Миевская область была закреплена <a href="konstituciya-respubliki.html#statya-3">статьёй 3 Конституции Республики</a> как столичный регион нового государства.
+          </p>
+
+          <!-- SECTION 3 -->
+          <h2 id="naselenie">Население и либеральный уклад <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <p>
+            При общей численности населения в <b>6,80 млн</b> (плотность 153,8 жит./км² — почти вдвое выше средней по стране) более 60 % жителей области сосредоточено в Миевской агломерации (4,12 млн в самой столице и примыкающих спутниках). Остальные 2,68 млн проживают в городах-спутниках, узловых посёлках вдоль железных дорог и аграрных районах правобережья и левобережья Снепра<sup class="reference"><a href="#cite_note-1">[1]</a></sup>.
+          </p>
+          <ul>
+            <li><b>Утюги (90,2 %):</b> преобладают городские паровые и мобильные тефлоновые утюги — чиновники, инженеры, преподаватели, энергетики и работники сферы услуг. Чугунная знать в области традиционно составляла меньшинство по сравнению с Ковецкой и Устянской областями.</li>
+            <li><b>Люди (9,8 %, ~666 тыс.):</b> крупнейшая человеческая община страны, притянутая возможностями образования в Миевском университете, работой в тактильных артелях Прохладного квартала, микроэлектронике и медицине.</li>
+          </ul>
+
+          <!-- SECTION 4 -->
+          <h2 id="ekonomika">Экономика, энергетика и ВПК <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <p>
+            Миевская область формирует около четверти ВВП Республики. В эпоху империи её профиль определяли государственное управление, банковский сектор (Центральный энергобанк, ныне Республиканский банк), дипломатические миссии, микроэлектроника, тонкая калибровка термостатов и пригородное сельское хозяйство (обеспечивавшее продовольствием человеческое население столицы и либерального пояса).
+          </p>
+          <p>
+            Весной 2029 года, в рамках <a href="zakony-denisa-aleksandrovskogo.html#voennaya-reforma">военно-промышленной кампании Дениса Александровского</a>, пригородные машиностроительные и авиационные заводы Миевской области стали главным центром <b>переделки старой военной техники под людей</b>, а также базой серийного выпуска новых реактивных <b>самолётов</b> и штатных автоматов <b>РС-1</b><sup class="reference"><a href="#cite_note-3">[3]</a></sup>.
+          </p>
+
+          <!-- SECTION 5 -->
+          <h2 id="krizis-2026">Область в кризисе 2026 года <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <p>
+            Во время <a href="vosstanie-v-kovecke-i-ustyanske.html">Восстания 2026 года</a> Миевская область оказалась физически рассечена линией фронта. Когда летом 2026 года в черте столицы была провозглашена <a href="ravnaya-narodnaya-respublika.html">Равная Народная Республика</a>, её руководство сознательно ограничило свою власть городской чертой Миева. В результате сельские районы, пригородные промзоны и областное управление милиции Миевской области остались под контролем имперского центра<sup class="reference"><a href="#cite_note-2">[2]</a></sup>.
+          </p>
+          <p>
+            Осенью 2026 года пригородное кольцо области стало зоной жёсткой блокады Миева, а с 20 ноября — позиционным районом имперской артиллерии и авиации. Во время <a href="vtoroy-shturm-mieva.html">Второго штурма Миева</a> (3—26 декабря 2026) северные районы области приняли более <b>68 000 эвакуированных мирных жителей</b>, выведенных через гуманитарный коридор после сдачи Снепрской ГЭС без боя Денисом Александровским<sup class="reference"><a href="#cite_note-2">[2]</a></sup>.
+          </p>
+
+          <!-- SECTION 6 -->
+          <h2 id="sobytiya-2029">Реформы и потрясения 2029 года <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <p>
+            Весна 2029 года принесла Миевской области глубокие потрясения. После гибели Генерального Термостата IV (3 марта), «тройной смены караула» во дворце и вступления в должность президента Дениса Александровского в регионе вступили в силу <a href="zakony-denisa-aleksandrovskogo.html">новые законы</a> и <a href="konstituciya-respubliki.html">Конституция из 27 статей</a>:
+          </p>
+          <ul>
+            <li><b>Пригородный земельный передел:</b> запрет утюгам покупать и продавать землю (<a href="konstituciya-respubliki.html#statya-10">ст. 10</a>) ударил по пригородным дачным и складским поясам вокруг Миева особенно остро — рынок недвижимости утюгов оказался заморожен, а свободные участки начали массово переходить в руки муниципалитетов и покупателей-людей.</li>
+            <li><b>Уличные погромы в Миеве и отток утюгов в пригороды:</b> когда на улицах самой столицы вспыхнули <a href="zakony-denisa-aleksandrovskogo.html#pogromy-v-mieve">массовые убийства утюгов людьми</a>, которые милиции не удавалось остановить, десятки тысяч мирных утюгов стали временно перебираться из центра Миева в более тихие пригородные посёлки Миевской области и соседние центральные регионы<sup class="reference"><a href="#cite_note-4">[4]</a></sup>.</li>
+            <li><b>Областное самоуправление:</b> согласно <a href="konstituciya-respubliki.html#statya-25">статье 25 Конституции</a>, в области началось формирование выборного Областного совета, заменившего прежнюю имперскую губернскую вертикаль.</li>
+          </ul>
+
+          <!-- SECTION 7 -->
+          <h2 id="rayony">Основные города и пригороды <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <div tabindex="0" role="region" aria-labelledby="miev-oblast-towns-caption" class="table-wrapper">
+            <table class="wikitable sortable stackable">
+              <caption id="miev-oblast-towns-caption">Крупнейшие населённые пункты и узлы Миевской области (оценка 2026—2029 гг.)</caption>
+              <thead>
+                <tr>
+                  <th data-sort="text">Город / узел</th>
+                  <th data-sort="number">Население, тыс.</th>
+                  <th data-sort="text">Расположение</th>
+                  <th data-sort="text">Профиль и значение</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row"><a href="utyuzhya-imperiya.html#miev">Миев</a></th>
+                  <td class="num" data-label="Население, тыс.">4 120</td>
+                  <td data-label="Расположение">Оба берега Снепра</td>
+                  <td data-label="Профиль и значение">Столица Республики, политический, научный и культурный центр</td>
+                </tr>
+                <tr>
+                  <th scope="row">Североплотинск</th>
+                  <td class="num" data-label="Население, тыс.">245</td>
+                  <td data-label="Расположение">Севернее Миева, у Снепрской ГЭС</td>
+                  <td data-label="Профиль и значение">Энергоузел Снепрской ГЭС, база ремонтников и шлюзовой порт</td>
+                </tr>
+                <tr>
+                  <th scope="row">Тефлоногорск</th>
+                  <td class="num" data-label="Население, тыс.">190</td>
+                  <td data-label="Расположение">Западный пригород</td>
+                  <td data-label="Профиль и значение">Микроэлектроника, приборостроение, переделка техники под людей</td>
+                </tr>
+                <tr>
+                  <th scope="row">Ладонье</th>
+                  <td class="num" data-label="Население, тыс.">138</td>
+                  <td data-label="Расположение">Правобережье Снепра</td>
+                  <td data-label="Профиль и значение">Аграрный и дерматологический центр, продовольственный пояс столицы</td>
+                </tr>
+                <tr>
+                  <th scope="row">Парозаводск</th>
+                  <td class="num" data-label="Население, тыс.">215</td>
+                  <td data-label="Расположение">Юго-восточная промзона</td>
+                  <td data-label="Профиль и значение">Авиаремонт, машиностроение, с 2029 г. — линии сборки автоматов РС-1</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- SECTION 8 -->
+          <h2 id="sm-takzhe">См. также <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <ul>
+            <li><a href="utyuzhya-imperiya.html#administrativnoe-delenie">Административное деление (18 областей)</a></li>
+            <li><a href="snepr-reka.html">Снепр (река)</a></li>
+            <li><a href="ravnaya-narodnaya-respublika.html">Равная Народная Республика</a></li>
+            <li><a href="vtoroy-shturm-mieva.html">Второй штурм Миева</a></li>
+            <li><a href="politicheskiy-krizis-2029-goda.html">Политический кризис 2029 года</a></li>
+            <li><a href="zakony-denisa-aleksandrovskogo.html">Новые законы Дениса Александровского</a></li>
+            <li><a href="konstituciya-respubliki.html">Конституция Республики (2029)</a></li>
+            <li><a href="mievskaya-pravda.html">Миевская правда</a></li>
+          </ul>
+
+          <!-- SECTION 9 -->
+          <h2 id="primechaniya">Примечания <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <div class="reflist">
+            <ol>
+              <li id="cite_note-1"><span class="reference-text"><i>Статистический ежегодник и атлас 18 областей.</i> Итоги переписи 2024 года: площадь, население и видовая структура Миевской области. — Миев, 2025.</span></li>
+              <li id="cite_note-2"><span class="reference-text"><i>Главное управление милиции Миева.</i> Итоговый отчёт по событиям декабря 2026 года: эвакуация через Снепрскую ГЭС и восстановление контроля в пригородах // Викитека, 29 декабря 2026.</span></li>
+              <li id="cite_note-3"><span class="reference-text"><i>Военно-технический бюллетень Республики.</i> Перепрофилирование заводов Миевской области под выпуск авиации и автоматов РС-1 // ВТБР. — апрель 2029. — № 1.</span></li>
+              <li id="cite_note-4"><span class="reference-text"><i>Миевская правда.</i> «Пригороды переполнены, а земля заморожена»: как мартовские указы и уличные погромы изменили Миевскую область // Миевская правда. — весна 2029. — № 46.</span></li>
+            </ol>
+          </div>
+
+          <!-- NAVBOX -->
+          <div class="navbox" aria-label="Навигационный шаблон: Миевская область и Республика">
+            <div class="navbox-title">
+              <span><b>Миевская область</b> и <a href="utyuzhya-imperiya.html">Утюжья империя</a> / Республика</span>
+              <button type="button" class="navbox-toggle" aria-expanded="true">[скрыть]</button>
+            </div>
+            <table class="navbox-body">
+              <tbody>
+                <tr>
+                  <th>Столичный регион и география</th>
+                  <td>
+                    <span class="hlist-sep"><b>Миевская область</b></span>
+                    <span class="hlist-sep"><a href="utyuzhya-imperiya.html#miev">Миев (столица)</a></span>
+                    <span class="hlist-sep"><a href="snepr-reka.html">Снепр (река)</a></span>
+                    <span class="hlist-sep"><a href="utyuzhya-imperiya.html#administrativnoe-delenie">Все 18 областей</a></span>
+                    <span class="hlist-sep"><a href="mievskaya-pravda.html">«Миевская правда»</a></span>
+                  </td>
+                </tr>
+                <tr>
+                  <th>Ключевые события 2026—2029</th>
+                  <td>
+                    <span class="hlist-sep"><a href="ravnaya-narodnaya-respublika.html">РНР (2026)</a></span>
+                    <span class="hlist-sep"><a href="vtoroy-shturm-mieva.html">Второй штурм Миева</a></span>
+                    <span class="hlist-sep"><a href="politicheskiy-krizis-2029-goda.html">Политический кризис 2029</a></span>
+                    <span class="hlist-sep"><a href="zakony-denisa-aleksandrovskogo.html">Новые законы Д. Александровского</a></span>
+                    <span class="hlist-sep"><a href="konstituciya-respubliki.html">Конституция (27 статей)</a></span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="catlinks" aria-label="Категории">
+            <span><a href="#" class="new" data-page="Служебная:Категории">Категории</a>:</span>
+            <ul class="catlinks-list">
+              <li><a href="#" class="new" data-page="Категория:Области Республики">Области Республики</a></li>
+              <li><a href="#" class="new" data-page="Категория:Миевская область">Миевская область</a></li>
+              <li><a href="#" class="new" data-page="Категория:География Утюжьей империи">География Утюжьей империи</a></li>
+              <li><a href="#" class="new" data-page="Категория:Либеральный пояс">Либеральный пояс</a></li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- TAB 2: TALK -->
+        <section class="wiki-tab-panel" data-wiki-panel="talk" aria-label="Обсуждение статьи">
+          <div class="ambox"><span class="ambox-icon" aria-hidden="true">💬</span><div>Это страница обсуждения статьи <b>«Миевская область»</b>. Просим не путать границы области (44 200 км²) с городской чертой Миева (бывшая территория РНР).</div></div>
+          <div class="talk-thread">
+            <h3>Война правок из-за дачного посёлка «Тихая Розетка»</h3>
+            <p>Коллеги, кто опять вписал в таблицу городов дачный кооператив «Тихая Розетка» с населением 42 утюга и одним сторожем-человеком? Я понимаю, что после <a href="zakony-denisa-aleksandrovskogo.html#zapret-zemli">земельного запрета 16 марта</a> их председатель подал жалобу сразу в три суда, но это не город-спутник! Откатил по ВП:ЗНАЧ. <span class="talk-sig">— Участник:КартографМиева, 11:04, весна 2029 (UTC)</span></p>
+            <div class="talk-reply">
+              <p>Не трогайте «Тихую Розетку»! Там сейчас временно пережидают погромы триста утюгов из Подола, включая двух бывших заместителей министра энергетики и одного дирижёра парового органа. Плотность населения там выше, чем в центре Миева! <span class="talk-sig">— Участник:АнонимИзПрохладного, 11:22, весна 2029 (UTC)</span></p>
+            </div>
+            <div class="talk-reply">
+              <p>Подтверждаю, вчера ездил туда с дистиллированной водой — на шести сотках реально запарковано 18 паровых утюгов в три ряда. Но для энциклопедической таблицы всё же нужны официальные города-спутники вроде Североплотинска и Тефлоногорска, а не дачные кооперативы. <span class="talk-sig">— Участник:МиевскийРедактор, 11:45, весна 2029 (UTC)</span></p>
+            </div>
+          </div>
+          <div class="talk-thread">
+            <h3>Почему в 2026 году РНР не включила в себя всю Миевскую область?</h3>
+            <p>Читатели постоянно задают этот вопрос на форуме. На мой взгляд, в разделе «Область в кризисе 2026 года» нужно ещё жирнее выделить, что РНР была ровно по кольцевой дороге Миева, а уже в двух километрах за табличкой «Конец населённого пункта» стояли посты областного МВД и имперской армии. Иначе люди думают, что Североплотинск тоже был частью РНР. <span class="talk-sig">— Участник:ТермоИсторик, 13:10, весна 2029 (UTC)</span></p>
+            <div class="talk-reply">
+              <p>Самое смешное, что у моего соседа гараж оказался на территории РНР, а огород — в Миевской области Утюжьей империи. Он полгода ходил за картошкой «за границу» и шутил, что ему нужна виза от дуумвирата. Потом, правда, всё это стало зоной блокады, и стало не до шуток. <span class="talk-sig">— Участник:Вольтметр99, 13:38, весна 2029 (UTC)</span></p>
+            </div>
+            <div class="talk-reply">
+              <p>Уточнил формулировку в разделе и добавил ссылку на отчёт милиции в Викитеке, где прямо разграничены черта города и областные пригороды. <span class="talk-sig">— Участник:ТермоИсторик, 14:02, весна 2029 (UTC)</span></p>
+            </div>
+          </div>
+          <div class="talk-thread">
+            <h3>Название города Ладонье — это не шутка?</h3>
+            <p>Серьёзно, откуда название «Ладонье»? Неужели его назвали в честь Первого министра РНР Аркадия Ладонева? Тогда это анахронизм! <span class="talk-sig">— Участник:ТефлоновыйСкептик, 16:15, весна 2029 (UTC)</span></p>
+            <div class="talk-reply">
+              <p>Спокойствие, коллега, откройте атлас 1974 года! Посёлок Ладонье вырос вокруг первого дерматологического санатория «Тактильного пакта» ещё в 1970-е — именно там мастерам-людям лечили ожоги ладоней. У Аркадия Ладонева просто говорящая фамилия, а не наоборот. <span class="talk-sig">— Участник:ПаровойАрхивариус, 16:40, весна 2029 (UTC)</span></p>
+            </div>
+            <div class="talk-reply">
+              <p>Ох уж эти ваши говорящие фамилии: Ладонев, Нагревин, Заломов, Паровский… Половина нашей энциклопедии звучит так, будто паспорта выдавал поэт-символист. Но по АИ всё чисто, претензию снимаю! <span class="talk-sig">— Участник:ТефлоновыйСкептик, 17:01, весна 2029 (UTC)</span></p>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 3: SOURCE -->
+        <section class="wiki-tab-panel" data-wiki-panel="source" aria-label="Вики-код статьи">
+          <textarea class="wikitext-viewer" readonly aria-label="Исходный вики-код">{{Регион
+| название   = Миевская область
+| оригинал   = Міевская Область
+| страна     = Республика (ранее [[Утюжья империя]])
+| центр      = [[Миев]]
+| площадь    = 44 200
+| население  = 6 800 000 (90,2 % утюги, 9,8 % люди)
+| река       = [[Снепр (река)|Снепр]]
+}}
+
+'''Миевская область''' — столичная область Республики (площадь 44 200 км², население 6,8 млн)...
+[[Категория:Области Республики]]</textarea>
+        </section>
+
+        <!-- TAB 4: HISTORY -->
+        <section class="wiki-tab-panel" data-wiki-panel="history" aria-label="История изменений">
+          <ul class="history-list">
+            <li><span>(тек. | пред.)</span> <strong>весна 2029</strong> <a href="#" class="new" data-page="Участник:КартографМиева">КартографМиева</a> <span class="hist-bytes-pos">(+21 640)</span> <span class="hist-comment">(создание развёрнутой статьи «Миевская область»: география Снепра, демография 6,8 млн, события 2026 и 2029 годов, города-спутники)</span></li>
+          </ul>
+        </section>
+      </main>
+
+      <!-- Right Sidebar: Appearance -->
+      <aside class="vector-column-end" aria-label="Внешний вид">
+        <div class="vector-pinnable-header"><span class="vector-pinnable-header-label">Внешний вид</span></div>
+        <div class="appearance-group"><fieldset><legend>Текст</legend><label class="appearance-radio"><input type="radio" name="wiki-font-size" value="small"> Малый</label><label class="appearance-radio"><input type="radio" name="wiki-font-size" value="standard" checked> Стандартный</label><label class="appearance-radio"><input type="radio" name="wiki-font-size" value="large"> Большой</label></fieldset></div>
+        <div class="appearance-group"><fieldset><legend>Ширина</legend><label class="appearance-radio"><input type="radio" name="wiki-width" value="standard" checked> Стандартная</label><label class="appearance-radio"><input type="radio" name="wiki-width" value="wide"> Широкая</label></fieldset></div>
+        <div class="appearance-group"><fieldset><legend>Цвет</legend><label class="appearance-radio"><input type="radio" name="wiki-color" value="auto" checked> Автоматически</label><span class="appearance-system-hint" id="system-scheme-hint"></span><label class="appearance-radio"><input type="radio" name="wiki-color" value="light"> Светлая</label><label class="appearance-radio"><input type="radio" name="wiki-color" value="dark"> Тёмная</label></fieldset></div>
+      </aside>
+    </div>
+  </div>
+
+  <footer class="mw-footer-container">
+    <ul class="mw-footer-info">
+      <li>Эта страница в последний раз была отредактирована весной 2029 года.</li>
+      <li>Текст доступен по лицензии Creative Commons CC BY-SA 4.0.</li>
+    </ul>
+    <ul class="mw-footer-places">
+      <li><a href="index.html">Заглавная страница</a></li>
+      <li><a href="utyuzhya-imperiya.html">Утюжья империя</a></li>
+      <li><a href="snepr-reka.html">Снепр (река)</a></li>
+      <li><a href="konstituciya-respubliki.html">Конституция 2029</a></li>
+      <li><a href="javascript:window.print()">Версия для печати</a></li>
+    </ul>
+  </footer>
+
+  <script src="js/wiki.js" defer></script>
+</body>
+</html>

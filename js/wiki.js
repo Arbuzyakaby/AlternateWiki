@@ -285,6 +285,12 @@
       keywords: 'главная заглавная страница википедия портал'
     },
     {
+      title: 'Миевская область',
+      desc: 'Столичная область Республики (44 200 км², 6,8 млн жителей, 9,8 % людей): Миев, Снепрская ГЭС, Североплотинск, Тефлоногорск, Ладонье, Парозаводск',
+      url: 'mievskaya-oblast.html',
+      keywords: 'миевская область регион 44200 6800000 миев снепрская гэс североплотинск тефлоногорск ладонье парозаводск либеральный пояс пригороды'
+    },
+    {
       title: 'Миев',
       desc: 'Раздел статьи «Утюжья империя» — столица государства и крупнейший город',
       url: 'utyuzhya-imperiya.html#miev',
@@ -594,6 +600,12 @@
       thumb: 'assets/mievskaya-pravda.svg',
       thumbAlt: 'Первая полоса газеты Миевская правда'
     },
+    'mievskaya-oblast.html': {
+      title: 'Миевская область',
+      extract: 'Столичный регион Республики (44 200 км², 6,80 млн жителей, 9,8 % людей): долина Снепра, Снепрская ГЭС, города-спутники, роль в блокаде 2026 года и события весны 2029 года.',
+      thumb: 'assets/map-oblasts.svg',
+      thumbAlt: 'Карта 18 областей — Миевская область'
+    },
     'smert-generalnogo-termostata-iv.html': {
       title: 'Смерть Генерального Термостата IV',
       extract: 'Трагическая гибель последнего императора Утюжьей империи 3 марта 2029 года: во время утренней прогулки в дворцовом парке Миева он упал в пруд, и у него замкнуло контакты.',
@@ -726,9 +738,13 @@
     'denis-aleksandrovskiy': 'Раздел: Запасной вариант — Денис Александровский',
     'voennaya-reforma': 'Раздел: Переделка техники, танки, самолёты и автомат РС-1',
     'zapret-armii': 'Раздел: Запрет утюгам служить в армии',
+    'zapret-zemli': 'Раздел: Запрет утюгам покупать и продавать землю',
     'pogromy-v-mieve': 'Раздел: Уличные убийства утюгов в Миеве и попытки милиции',
     'statya-11': 'Конституция (2029): Статья 11 — запрет службы утюгов в армии',
     'statya-23': 'Конституция (2029): Статья 23 — милиция, спецназ и Нацгвардия',
+    'statya-3': 'Конституция (2029): Статья 3 — территориальная целостность и 18 областей',
+    'statya-10': 'Конституция (2029): Статья 10 — запрет утюгам на сделки с землёй',
+    'statya-25': 'Конституция (2029): Статья 25 — областное управление и самоуправление',
     'administrativnoe-delenie': 'Раздел: Административное деление (18 областей)',
     'tablica-oblastey': 'Раздел: Полная таблица 18 областей',
     'geografiya': 'Раздел: География и климат',
@@ -965,7 +981,7 @@
     if (bodyEl) {
       bodyEl.innerHTML = `
         <p>В этой Википедии пока нет статьи с названием <strong>«${escapeHtml(pageName || 'Без названия')}»</strong>.</p>
-        <p>На данный момент в энциклопедии созданы <a href="index.html#article-list"><strong>20 полных статей</strong></a> и архив <a href="vikiteka.html"><strong>Викитеки</strong></a> (10 документов). Среди основных статей: <a href="utyuzhya-imperiya.html"><strong>Утюжья империя</strong></a>, <a href="generalny-termostat-iv.html"><strong>Генеральный Термостат IV</strong></a>, <a href="smert-generalnogo-termostata-iv.html"><strong>Смерть Генерального Термостата IV</strong></a>, <a href="politicheskiy-krizis-2029-goda.html"><strong>Политический кризис 2029 года</strong></a>, <a href="zakony-denisa-aleksandrovskogo.html"><strong>Новые законы Дениса Александровского</strong></a>, <a href="konstituciya-respubliki.html"><strong>Конституция Республики (2029)</strong></a>, <a href="vosstanie-v-kovecke-i-ustyanske.html"><strong>Восстание в Ковецке и Устянске</strong></a>, <a href="ravnaya-narodnaya-respublika.html"><strong>РНР</strong></a>, <a href="vtoroy-shturm-mieva.html"><strong>Второй штурм Миева</strong></a>, <a href="skladka.html"><strong>«Складка»</strong></a>, <a href="snepr-reka.html"><strong>Снепр (река)</strong></a> и <a href="mievskaya-pravda.html"><strong>«Миевская правда»</strong></a>. Красные ссылки оформлены в традиционном стиле Википедии для обозначения ещё не написанных материалов.</p>
+        <p>На данный момент в энциклопедии созданы <a href="index.html#article-list"><strong>21 полная статья</strong></a> и архив <a href="vikiteka.html"><strong>Викитеки</strong></a> (10 документов). Среди основных статей: <a href="utyuzhya-imperiya.html"><strong>Утюжья империя</strong></a>, <a href="mievskaya-oblast.html"><strong>Миевская область</strong></a>, <a href="generalny-termostat-iv.html"><strong>Генеральный Термостат IV</strong></a>, <a href="smert-generalnogo-termostata-iv.html"><strong>Смерть Генерального Термостата IV</strong></a>, <a href="politicheskiy-krizis-2029-goda.html"><strong>Политический кризис 2029 года</strong></a>, <a href="zakony-denisa-aleksandrovskogo.html"><strong>Новые законы Дениса Александровского</strong></a>, <a href="konstituciya-respubliki.html"><strong>Конституция Республики (2029)</strong></a>, <a href="vosstanie-v-kovecke-i-ustyanske.html"><strong>Восстание в Ковецке и Устянске</strong></a>, <a href="ravnaya-narodnaya-respublika.html"><strong>РНР</strong></a>, <a href="vtoroy-shturm-mieva.html"><strong>Второй штурм Миева</strong></a>, <a href="skladka.html"><strong>«Складка»</strong></a>, <a href="snepr-reka.html"><strong>Снепр (река)</strong></a> и <a href="mievskaya-pravda.html"><strong>«Миевская правда»</strong></a>. Красные ссылки оформлены в традиционном стиле Википедии для обозначения ещё не написанных материалов.</p>
       `;
     }
     if (typeof redlinkDialog.showModal === 'function') {
