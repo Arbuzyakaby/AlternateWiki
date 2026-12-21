@@ -105,6 +105,18 @@
      ========================================================================= */
   const SEARCH_INDEX = [
     {
+      title: 'Александровский, Денис Сергеевич (ДСА)',
+      desc: '1-й Президент Республики (с 14 марта 2029), экс-глава ГУВД Миева (2018—2029), Снепрская ГЭС, Тагаданский разгром; впервые 6 реальных фотографий и обсуждение',
+      url: 'denis-aleksandrovskiy.html',
+      keywords: 'денис сергеевич александровский дса президент республики гувд миев милиция уи снепрская гэс тагаданский разгром присяга декрет 1 реформы шашлык уаз реальные фотографии фото архив группа крови a ii rh-'
+    },
+    {
+      title: 'Обсуждение: Александровский, Денис Сергеевич',
+      desc: 'Страница обсуждения статьи о ДСА: спор о первых реальных фото, фото с шашлыком, 160×160, группе крови, погонах, ВП:НТЗ и «инциденте с кирпичом»',
+      url: 'denis-aleksandrovskiy.html#talk',
+      keywords: 'обсуждение дса александровский спор шашлык фото фотографии 160x160 погоны кирпич нтз совр'
+    },
+    {
       title: 'Республика',
       desc: 'Действующее государство (с 11 марта 2029; без прилагательных; 616 000 км², 18 областей, Миев, Президент Д. Александровский, Конституция 43 ст., реформы 2029 г.)',
       url: 'respublika.html',
@@ -630,6 +642,12 @@
      5b. Wikipedia Page Previews (Hovercards on internal article links)
      ========================================================================= */
   const PAGE_PREVIEWS = {
+    'denis-aleksandrovskiy.html': {
+      title: 'Александровский, Денис Сергеевич (ДСА)',
+      extract: 'Первый Президент Республики (с 14 марта 2029) и бывший начальник ГУВД Миева (2018—2029). Первый человек во главе государства; впервые в Википедии проиллюстрирована 6 подлинными фотографиями.',
+      thumb: 'assets/dsa-president-2029.jpg',
+      thumbAlt: 'Официальный портрет Президента Республики Д. С. Александровского'
+    },
     'respublika.html': {
       title: 'Республика',
       extract: 'Действующее суверенное государство (с 11 марта 2029; без прилагательных; 616 000 км², 18 областей, столица Миев). Президент Д. Александровский, Конституция (43 статьи), пакет гражданских и экономических реформ, ВПК и Тагаданская победа 2029 года.',
@@ -914,7 +932,13 @@
     'termoukaz-ceha': 'Викитека: Термоуказ № 114-Ч (2026)',
     'opredelenie-gorenupol': 'Викитека: Определение трибунала по Горенуполю',
     'obraschenie-18-noyabrya': 'Викитека: Обращение 18 ноября и ответ Миева',
-    'reskript-duumvirat': 'Викитека: Рескрипт о награждении и высылке дуумвирата'
+    'reskript-duumvirat': 'Викитека: Рескрипт о награждении и высылке дуумвирата',
+    'fotograficheskiy-arhiv': 'Раздел: Первые реальные фотографии в Википедии (6 фото)',
+    'bolshaya-perezagruzka': 'Раздел: «Большая перезагрузка Дениса» (2029)',
+    'pogromy-2029': 'Раздел: Кризис уличных погромов в Миеве (весна 2029)',
+    'lichny-stil': 'Раздел: Личный стиль, характер и образ жизни',
+    'incident-s-kirpichom': 'Раздел: «Инцидент с кирпичом» и выбор элит (12 марта 2029)',
+    'talk': 'Страница обсуждения статьи'
   };
 
   const mainContent = document.querySelector('main.mw-content-container');
@@ -1071,6 +1095,20 @@
           item.classList.toggle('selected', t === 'article' || t === 'read');
         });
       }
+
+      // Sync URL hash so #talk / #source / #history links can be copied directly
+      const normalized = tabName === 'read' ? 'article' : tabName;
+      if (history.replaceState) {
+        if (normalized === 'article') {
+          if (['#talk', '#source', '#history'].includes(window.location.hash) || window.location.hash.startsWith('#talk-')) {
+            history.replaceState(null, '', window.location.pathname + window.location.search);
+          }
+        } else if (['talk', 'source', 'history'].includes(normalized)) {
+          if (!(normalized === 'talk' && window.location.hash.startsWith('#talk-'))) {
+            history.replaceState(null, '', `#${normalized}`);
+          }
+        }
+      }
     }
 
     tabButtons.forEach((btn) => {
@@ -1088,6 +1126,35 @@
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });
     });
+
+    // Allow in-article jump links to open talk/source/history tabs
+    document.querySelectorAll('[data-wiki-tab-jump]').forEach((link) => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const targetTab = link.getAttribute('data-wiki-tab-jump');
+        if (targetTab) {
+          activateTab(targetTab);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      });
+    });
+
+    // Support direct hash links to #talk, #talk-*, #source, #history
+    function syncTabFromHash() {
+      const h = (window.location.hash || '').slice(1);
+      if (!h) return;
+      if (h === 'talk' || h.startsWith('talk-')) {
+        activateTab('talk');
+        const el = document.getElementById(h);
+        if (el) {
+          requestAnimationFrame(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+        }
+      } else if (h === 'source' || h === 'history') {
+        activateTab(h);
+      }
+    }
+    syncTabFromHash();
+    window.addEventListener('hashchange', syncTabFromHash);
   }
 
   /* =========================================================================
@@ -1119,7 +1186,7 @@
     if (bodyEl) {
       bodyEl.innerHTML = `
         <p>В этой Википедии пока нет статьи с названием <strong>«${escapeHtml(pageName || 'Без названия')}»</strong>.</p>
-        <p>На данный момент в энциклопедии созданы <a href="index.html#article-list"><strong>31 полная статья</strong></a> и архив <a href="vikiteka.html"><strong>Викитеки</strong></a> (10 документов). Среди основных статей: <a href="respublika.html"><strong>Республика</strong></a>, <a href="tagadanskiy-proryv-2029.html"><strong>Тагаданский разгром</strong></a>, <a href="vneshnyaya-politika-respubliki.html"><strong>Внешняя политика</strong></a>, <a href="kharyev.html"><strong>Харьев</strong></a>, <a href="snepr-gorod.html"><strong>Снепр (город)</strong></a>, <a href="ustyansk.html"><strong>Устянск</strong></a>, <a href="livov.html"><strong>Ливов</strong></a>, <a href="arvassk.html"><strong>Арвасск</strong></a>, <a href="utyuzhya-imperiya.html"><strong>Утюжья империя</strong></a>, <a href="vatt-rubl.html"><strong>Ватт-рубль</strong></a>, <a href="avtomat-rs-1.html"><strong>Автомат РС-1</strong></a>, <a href="iskusstvennaya-ladon-2025.html"><strong>«Искусственная ладонь — 2025»</strong></a>, <a href="mievskaya-oblast.html"><strong>Миевская область</strong></a>, <a href="generalny-termostat-iv.html"><strong>Генеральный Термостат IV</strong></a>, <a href="smert-generalnogo-termostata-iv.html"><strong>Смерть Генерального Термостата IV</strong></a>, <a href="politicheskiy-krizis-2029-goda.html"><strong>Политический кризис 2029 года</strong></a>, <a href="zakony-denisa-aleksandrovskogo.html"><strong>Новые законы Дениса Александровского</strong></a>, <a href="konstituciya-respubliki.html"><strong>Конституция Республики (2029)</strong></a>, <a href="vosstanie-v-kovecke-i-ustyanske.html"><strong>Восстание в Ковецке и Устянске</strong></a>, <a href="ravnaya-narodnaya-respublika.html"><strong>РНР</strong></a>, <a href="vtoroy-shturm-mieva.html"><strong>Второй штурм Миева</strong></a>, <a href="vooruzhennye-sily-utyuzhey-imperii.html"><strong>Вооружённые силы</strong></a>, <a href="miliciya-utyuzhey-imperii.html"><strong>Милиция</strong></a> и <a href="mievskaya-pravda.html"><strong>«Миевская правда»</strong></a>. Красные ссылки оформлены в традиционном стиле Википедии для обозначения ещё не написанных материалов.</p>
+        <p>На данный момент в энциклопедии созданы <a href="index.html#article-list"><strong>32 полные статьи</strong></a> и архив <a href="vikiteka.html"><strong>Викитеки</strong></a> (10 документов). Среди основных статей: <a href="denis-aleksandrovskiy.html"><strong>Денис Александровский (ДСА)</strong></a>, <a href="respublika.html"><strong>Республика</strong></a>, <a href="tagadanskiy-proryv-2029.html"><strong>Тагаданский разгром</strong></a>, <a href="vneshnyaya-politika-respubliki.html"><strong>Внешняя политика</strong></a>, <a href="kharyev.html"><strong>Харьев</strong></a>, <a href="snepr-gorod.html"><strong>Снепр (город)</strong></a>, <a href="ustyansk.html"><strong>Устянск</strong></a>, <a href="livov.html"><strong>Ливов</strong></a>, <a href="arvassk.html"><strong>Арвасск</strong></a>, <a href="utyuzhya-imperiya.html"><strong>Утюжья империя</strong></a>, <a href="vatt-rubl.html"><strong>Ватт-рубль</strong></a>, <a href="avtomat-rs-1.html"><strong>Автомат РС-1</strong></a>, <a href="iskusstvennaya-ladon-2025.html"><strong>«Искусственная ладонь — 2025»</strong></a>, <a href="mievskaya-oblast.html"><strong>Миевская область</strong></a>, <a href="generalny-termostat-iv.html"><strong>Генеральный Термостат IV</strong></a>, <a href="smert-generalnogo-termostata-iv.html"><strong>Смерть Генерального Термостата IV</strong></a>, <a href="politicheskiy-krizis-2029-goda.html"><strong>Политический кризис 2029 года</strong></a>, <a href="zakony-denisa-aleksandrovskogo.html"><strong>Новые законы Дениса Александровского</strong></a>, <a href="konstituciya-respubliki.html"><strong>Конституция Республики (2029)</strong></a>, <a href="vosstanie-v-kovecke-i-ustyanske.html"><strong>Восстание в Ковецке и Устянске</strong></a>, <a href="ravnaya-narodnaya-respublika.html"><strong>РНР</strong></a>, <a href="vtoroy-shturm-mieva.html"><strong>Второй штурм Миева</strong></a>, <a href="vooruzhennye-sily-utyuzhey-imperii.html"><strong>Вооружённые силы</strong></a>, <a href="miliciya-utyuzhey-imperii.html"><strong>Милиция</strong></a> и <a href="mievskaya-pravda.html"><strong>«Миевская правда»</strong></a>. Красные ссылки оформлены в традиционном стиле Википедии для обозначения ещё не написанных материалов.</p>
       `;
     }
     if (typeof redlinkDialog.showModal === 'function') {
@@ -1185,10 +1252,10 @@
   });
 
   /* =========================================================================
-     9. Wikipedia Media Viewer (Native <dialog> Lightbox for Illustrations)
+     9. Wikipedia Media Viewer v2 (Fullscreen Lightbox, Filmstrip, Pan & Zoom)
      ========================================================================= */
   const mediaImages = Array.from(
-    document.querySelectorAll('figure.thumb img, .infobox img, .mp-thumb-float img')
+    document.querySelectorAll('figure.thumb img, .infobox img, .mp-thumb-float img, .wiki-photo-gallery img')
   ).filter((img) => {
     const src = img.getAttribute('src') || '';
     return src && !src.includes('wiki-globe.svg');
@@ -1197,6 +1264,7 @@
   if (mediaImages.length > 0) {
     const getImageMeta = (img) => {
       const fig = img.closest('figure.thumb');
+      const galleryItem = img.closest('.gallerybox');
       const infoboxCell = img.closest('td');
       const symbolItem = img.closest('.infobox-symbol-item');
       const mpBox = img.closest('.mp-thumb-float');
@@ -1204,8 +1272,12 @@
       let caption = '';
       if (fig) {
         caption = fig.querySelector('figcaption')?.textContent?.trim() || '';
+      } else if (galleryItem) {
+        caption = galleryItem.querySelector('.gallerytext')?.textContent?.trim() || '';
       } else if (symbolItem) {
         caption = symbolItem.querySelector('a, span')?.textContent?.trim() || '';
+      } else if (img.closest('.infobox-photo-subrow')) {
+        caption = img.closest('.infobox-photo-subrow').querySelector('.infobox-photo-native-meta')?.textContent?.trim() || '';
       } else if (infoboxCell) {
         caption = infoboxCell.querySelector('.infobox-caption')?.textContent?.trim() || '';
       } else if (mpBox) {
@@ -1214,19 +1286,48 @@
 
       const alt = img.getAttribute('alt')?.trim() || '';
       const src = img.getAttribute('src') || '';
-      const fileName = src.split('/').pop() || src;
+      const fileName = src.split('/').pop()?.split('?')[0] || src;
+      const isSvg = /\.svg(\?|$)/i.test(src);
 
       return {
         src,
         alt: alt || caption || fileName,
         title: alt || fileName,
         caption: caption || alt || '',
-        fileName
+        fileName,
+        isSvg
       };
     };
 
-    const items = mediaImages.map(getImageMeta);
+    // Deduplicate repeated images across infobox/article/gallery by normalized src
+    const items = [];
+    const srcToIndex = new Map();
+    const imgToItemIndex = mediaImages.map((img) => {
+      const meta = getImageMeta(img);
+      const key = meta.src.trim();
+      if (srcToIndex.has(key)) {
+        const existingIdx = srcToIndex.get(key);
+        // Prefer richer caption if the duplicate has a longer one
+        if (meta.caption.length > items[existingIdx].caption.length) {
+          items[existingIdx].caption = meta.caption;
+        }
+        return existingIdx;
+      }
+      const newIdx = items.length;
+      srcToIndex.set(key, newIdx);
+      items.push(meta);
+      return newIdx;
+    });
+
     let currentIndex = 0;
+    let scale = 1;
+    let tx = 0;
+    let ty = 0;
+    let dragState = null;
+    let didDrag = false;
+    let baseW = 0;
+    let baseH = 0;
+    let fitScale = 1;
 
     const mvDialog = document.createElement('dialog');
     mvDialog.className = 'mw-mediaviewer';
@@ -1237,91 +1338,217 @@
         <div class="mw-mv-heading">
           <h1 id="mw-mv-title" class="mw-mv-title">Изображение</h1>
           <span class="mw-mv-counter" id="mw-mv-counter"></span>
+          <span class="mw-mv-dims" id="mw-mv-dims"></span>
         </div>
         <div class="mw-mv-actions">
-          <button type="button" class="mw-mv-btn" id="mw-mv-zoom" title="Увеличить / вписать">
-            <span aria-hidden="true">＋</span> <span class="mw-mv-btn-label">Масштаб</span>
-          </button>
+          <div class="mw-mv-zoom-group" role="group" aria-label="Масштаб изображения">
+            <button type="button" class="mw-mv-btn" id="mw-mv-zoom-out" title="Уменьшить (−)" aria-label="Уменьшить">−</button>
+            <button type="button" class="mw-mv-btn mw-mv-zoom-readout" id="mw-mv-zoom-reset" title="Сбросить масштаб (0)">100%</button>
+            <button type="button" class="mw-mv-btn" id="mw-mv-zoom-in" title="Увеличить (+)" aria-label="Увеличить">＋</button>
+          </div>
           <a class="mw-mv-btn" id="mw-mv-original" target="_blank" rel="noopener" title="Открыть исходный файл в новой вкладке">
             <span aria-hidden="true">↗</span> <span class="mw-mv-btn-label">Оригинал</span>
           </a>
-          <button type="button" class="mw-mv-btn mw-mv-btn--close" id="mw-mv-close" aria-label="Закрыть просмотр" autofocus>×</button>
+          <button type="button" class="mw-mv-btn mw-mv-btn--close" id="mw-mv-close" aria-label="Закрыть просмотр" title="Закрыть (Esc)" autofocus>×</button>
         </div>
       </div>
-      <div class="mw-mv-stage" id="mw-mv-stage">
-        <button type="button" class="mw-mv-nav mw-mv-nav--prev" id="mw-mv-prev" aria-label="Предыдущее изображение">‹</button>
-        <div class="mw-mv-canvas">
-          <img class="mw-mv-img" id="mw-mv-img" alt="">
+      <div class="mw-mv-body">
+        <button type="button" class="mw-mv-nav mw-mv-nav--prev" id="mw-mv-prev" aria-label="Предыдущее изображение" title="Предыдущее (←)">‹</button>
+        <div class="mw-mv-stage" id="mw-mv-stage">
+          <div class="mw-mv-canvas" id="mw-mv-canvas">
+            <img class="mw-mv-img" id="mw-mv-img" alt="" draggable="false">
+          </div>
         </div>
-        <button type="button" class="mw-mv-nav mw-mv-nav--next" id="mw-mv-next" aria-label="Следующее изображение">›</button>
+        <button type="button" class="mw-mv-nav mw-mv-nav--next" id="mw-mv-next" aria-label="Следующее изображение" title="Следующее (→)">›</button>
       </div>
       <div class="mw-mv-footer">
-        <p class="mw-mv-caption" id="mw-mv-caption"></p>
-        <p class="mw-mv-filename" id="mw-mv-filename"></p>
+        <div class="mw-mv-caption-row">
+          <p class="mw-mv-caption" id="mw-mv-caption"></p>
+          <p class="mw-mv-filename" id="mw-mv-filename"></p>
+        </div>
+        <div class="mw-mv-strip" id="mw-mv-strip" role="listbox" aria-label="Все изображения статьи"></div>
       </div>
     `;
     document.body.appendChild(mvDialog);
 
     const mvImg = mvDialog.querySelector('#mw-mv-img');
+    const mvCanvas = mvDialog.querySelector('#mw-mv-canvas');
+    const mvStage = mvDialog.querySelector('#mw-mv-stage');
     const mvTitle = mvDialog.querySelector('#mw-mv-title');
     const mvCounter = mvDialog.querySelector('#mw-mv-counter');
+    const mvDims = mvDialog.querySelector('#mw-mv-dims');
     const mvCaption = mvDialog.querySelector('#mw-mv-caption');
     const mvFilename = mvDialog.querySelector('#mw-mv-filename');
     const mvOriginal = mvDialog.querySelector('#mw-mv-original');
-    const mvZoom = mvDialog.querySelector('#mw-mv-zoom');
+    const mvZoomIn = mvDialog.querySelector('#mw-mv-zoom-in');
+    const mvZoomOut = mvDialog.querySelector('#mw-mv-zoom-out');
+    const mvZoomReset = mvDialog.querySelector('#mw-mv-zoom-reset');
     const mvPrev = mvDialog.querySelector('#mw-mv-prev');
     const mvNext = mvDialog.querySelector('#mw-mv-next');
     const mvClose = mvDialog.querySelector('#mw-mv-close');
-    const mvStage = mvDialog.querySelector('#mw-mv-stage');
+    const mvStrip = mvDialog.querySelector('#mw-mv-strip');
 
-    function setZoom(zoomed) {
-      mvDialog.classList.toggle('is-zoomed', zoomed);
-      mvZoom.innerHTML = zoomed
-        ? '<span aria-hidden="true">－</span> <span class="mw-mv-btn-label">Вписать</span>'
-        : '<span aria-hidden="true">＋</span> <span class="mw-mv-btn-label">Масштаб</span>';
-      mvZoom.setAttribute('aria-pressed', String(zoomed));
-      if (mvStage) {
-        mvStage.scrollTop = 0;
-        mvStage.scrollLeft = 0;
+    // Build thumbnail filmstrip once for multi-image pages
+    const stripButtons = [];
+    if (items.length > 1) {
+      items.forEach((item, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `mw-mv-thumb${item.isSvg ? ' is-svg' : ''}`;
+        btn.setAttribute('role', 'option');
+        btn.setAttribute('aria-label', `${idx + 1}. ${item.title}`);
+        btn.title = item.title;
+        btn.innerHTML = `<img src="${item.src}" alt="" loading="lazy">`;
+        btn.addEventListener('click', () => renderMediaItem(idx));
+        mvStrip.appendChild(btn);
+        stripButtons.push(btn);
+      });
+    } else {
+      mvStrip.hidden = true;
+    }
+
+    function computeBaseMetrics() {
+      const stageRect = mvStage.getBoundingClientRect();
+      const stageStyle = getComputedStyle(mvStage);
+      const padX = parseFloat(stageStyle.paddingLeft) + parseFloat(stageStyle.paddingRight);
+      const padY = parseFloat(stageStyle.paddingTop) + parseFloat(stageStyle.paddingBottom);
+      const availW = Math.max(120, stageRect.width - padX);
+      const availH = Math.max(120, stageRect.height - padY);
+
+      const item = items[currentIndex];
+      const nw = mvImg.naturalWidth || 800;
+      const nh = mvImg.naturalHeight || 600;
+
+      if (item.isSvg) {
+        // Fit SVGs crisply to viewport up to 1100px wide
+        const svgFit = Math.min(availW / nw, availH / nh, 1100 / Math.max(nw, 1));
+        baseW = Math.round(nw * svgFit);
+        baseH = Math.round(nh * svgFit);
+        fitScale = 1;
+        mvImg.style.width = `${baseW}px`;
+        mvImg.style.height = `${baseH}px`;
+        mvDims.textContent = 'SVG';
+      } else {
+        // Real raster photos: fit cleanly without upscaling tiny 160x160 originals into blurry blobs
+        const maxDisplayFactor = Math.max(nw, nh) <= 240 ? 1.5 : 1.0;
+        fitScale = Math.min(availW / nw, availH / nh, maxDisplayFactor);
+        baseW = Math.round(nw * fitScale);
+        baseH = Math.round(nh * fitScale);
+        mvImg.style.width = `${baseW}px`;
+        mvImg.style.height = `${baseH}px`;
+        mvDims.textContent = `${nw} × ${nh} px`;
       }
+    }
+
+    function clampTranslation() {
+      const stageRect = mvStage.getBoundingClientRect();
+      const scaledW = baseW * scale;
+      const scaledH = baseH * scale;
+      const maxX = Math.max(0, (scaledW - stageRect.width + 64) / 2);
+      const maxY = Math.max(0, (scaledH - stageRect.height + 64) / 2);
+      tx = Math.max(-maxX, Math.min(maxX, tx));
+      ty = Math.max(-maxY, Math.min(maxY, ty));
+    }
+
+    function applyTransform(animate = false) {
+      clampTranslation();
+      mvCanvas.style.transition = animate ? 'transform 0.18s ease-out' : 'none';
+      mvCanvas.style.transform = `translate3d(${Math.round(tx)}px, ${Math.round(ty)}px, 0) scale(${scale})`;
+
+      const isZoomed = scale > 1.02;
+      mvDialog.classList.toggle('is-zoomed', isZoomed);
+      mvStage.classList.toggle('is-pannable', isZoomed);
+
+      const pct = Math.round(scale * 100);
+      mvZoomReset.textContent = isZoomed ? `${pct}%` : 'Впис.';
+      mvZoomOut.disabled = scale <= 1.01;
+      mvZoomIn.disabled = scale >= 4;
+    }
+
+    function setScale(nextScale, animate = true) {
+      const clamped = Math.max(1, Math.min(4, nextScale));
+      if (clamped <= 1.01) {
+        scale = 1;
+        tx = 0;
+        ty = 0;
+      } else {
+        scale = clamped;
+      }
+      applyTransform(animate);
+    }
+
+    function updateStrip() {
+      stripButtons.forEach((btn, idx) => {
+        const active = idx === currentIndex;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-selected', String(active));
+        if (active) {
+          btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        }
+      });
     }
 
     function renderMediaItem(idx) {
       currentIndex = (idx + items.length) % items.length;
       const item = items[currentIndex];
-      setZoom(false);
-      mvImg.src = item.src;
-      mvImg.alt = item.alt;
+      scale = 1;
+      tx = 0;
+      ty = 0;
+
+      mvCanvas.classList.toggle('is-svg', item.isSvg);
+      mvImg.classList.add('is-loading');
+      mvImg.style.width = '';
+      mvImg.style.height = '';
+      mvCanvas.style.transform = 'none';
       mvTitle.textContent = item.title;
       mvCaption.textContent = item.caption;
-      mvFilename.textContent = `Файл: ${item.fileName}`;
+      mvFilename.textContent = item.fileName;
       mvOriginal.href = item.src;
+      mvDims.textContent = item.isSvg ? 'SVG' : '';
       mvCounter.textContent = items.length > 1 ? `${currentIndex + 1} / ${items.length}` : '';
       mvPrev.hidden = items.length <= 1;
       mvNext.hidden = items.length <= 1;
+      mvZoomReset.textContent = 'Впис.';
+      mvZoomOut.disabled = true;
+      mvZoomIn.disabled = false;
+
+      const finishLoad = () => {
+        mvImg.classList.remove('is-loading');
+        computeBaseMetrics();
+        applyTransform(false);
+      };
+
+      mvImg.onload = finishLoad;
+      mvImg.src = item.src;
+      mvImg.alt = item.alt;
+      if (mvImg.complete && mvImg.naturalWidth > 0) {
+        finishLoad();
+      }
+      updateStrip();
     }
 
     function openMediaViewer(idx) {
-      renderMediaItem(idx);
       if (typeof mvDialog.showModal === 'function') {
         mvDialog.showModal();
       }
+      renderMediaItem(idx);
     }
 
-    mediaImages.forEach((img, idx) => {
+    mediaImages.forEach((img, domIdx) => {
+      const targetIdx = imgToItemIndex[domIdx];
       img.classList.add('mw-mv-trigger');
       img.setAttribute('tabindex', '0');
       img.setAttribute('role', 'button');
-      img.setAttribute('aria-label', `Увеличить изображение: ${items[idx].title}`);
+      img.setAttribute('aria-label', `Увеличить изображение: ${items[targetIdx].title}`);
       img.addEventListener('click', (e) => {
         e.preventDefault();
         e.stopPropagation();
-        openMediaViewer(idx);
+        openMediaViewer(targetIdx);
       });
       img.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
-          openMediaViewer(idx);
+          openMediaViewer(targetIdx);
         }
       });
     });
@@ -1329,23 +1556,108 @@
     mvClose.addEventListener('click', () => mvDialog.close());
     mvPrev.addEventListener('click', () => renderMediaItem(currentIndex - 1));
     mvNext.addEventListener('click', () => renderMediaItem(currentIndex + 1));
-    mvZoom.addEventListener('click', () => setZoom(!mvDialog.classList.contains('is-zoomed')));
-    mvImg.addEventListener('click', () => setZoom(!mvDialog.classList.contains('is-zoomed')));
+    mvZoomIn.addEventListener('click', () => setScale(scale * 1.45, true));
+    mvZoomOut.addEventListener('click', () => setScale(scale / 1.45, true));
+    mvZoomReset.addEventListener('click', () => setScale(scale > 1.02 ? 1 : 2, true));
 
+    // Wheel zoom (smoothly zooms around center)
+    mvStage.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      const factor = e.deltaY < 0 ? 1.2 : 1 / 1.2;
+      setScale(scale * factor, false);
+    }, { passive: false });
+
+    // Double-click image to toggle Fit <-> 2x Zoom
+    mvImg.addEventListener('dblclick', (e) => {
+      e.preventDefault();
+      setScale(scale > 1.02 ? 1 : 2, true);
+    });
+
+    // Pointer drag-to-pan (when zoomed) OR swipe left/right (when fit) OR backdrop click to close
+    mvStage.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0 && e.pointerType === 'mouse') return;
+      didDrag = false;
+      dragState = {
+        pointerId: e.pointerId,
+        startX: e.clientX,
+        startY: e.clientY,
+        origTx: tx,
+        origTy: ty,
+        startedOnBackdrop: e.target === mvStage
+      };
+      if (scale > 1.02) {
+        mvStage.classList.add('is-dragging');
+      }
+      mvStage.setPointerCapture?.(e.pointerId);
+    });
+
+    mvStage.addEventListener('pointermove', (e) => {
+      if (!dragState || e.pointerId !== dragState.pointerId) return;
+      const dx = e.clientX - dragState.startX;
+      const dy = e.clientY - dragState.startY;
+      if (Math.hypot(dx, dy) > 5) didDrag = true;
+
+      if (scale > 1.02 && didDrag) {
+        tx = dragState.origTx + dx;
+        ty = dragState.origTy + dy;
+        applyTransform(false);
+      }
+    });
+
+    function endPointer(e) {
+      if (!dragState || e.pointerId !== dragState.pointerId) return;
+      const dx = e.clientX - dragState.startX;
+      const dy = e.clientY - dragState.startY;
+      const wasBackdropClick = dragState.startedOnBackdrop && !didDrag;
+      const wasSwipe = scale <= 1.02 && items.length > 1 && Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4;
+
+      mvStage.classList.remove('is-dragging');
+      dragState = null;
+
+      if (wasSwipe) {
+        renderMediaItem(dx < 0 ? currentIndex + 1 : currentIndex - 1);
+      } else if (wasBackdropClick) {
+        mvDialog.close();
+      }
+    }
+
+    mvStage.addEventListener('pointerup', endPointer);
+    mvStage.addEventListener('pointercancel', endPointer);
+
+    // Keyboard shortcuts
     mvDialog.addEventListener('keydown', (e) => {
-      if (items.length <= 1) return;
-      if (e.key === 'ArrowLeft') {
+      if (e.key === 'ArrowLeft' && items.length > 1) {
         e.preventDefault();
         renderMediaItem(currentIndex - 1);
-      } else if (e.key === 'ArrowRight') {
+      } else if (e.key === 'ArrowRight' && items.length > 1) {
         e.preventDefault();
         renderMediaItem(currentIndex + 1);
+      } else if (e.key === '+' || e.key === '=') {
+        e.preventDefault();
+        setScale(scale * 1.35, true);
+      } else if (e.key === '-' || e.key === '_') {
+        e.preventDefault();
+        setScale(scale / 1.35, true);
+      } else if (e.key === '0') {
+        e.preventDefault();
+        setScale(1, true);
       }
+    });
+
+    window.addEventListener('resize', () => {
+      if (!mvDialog.open) return;
+      computeBaseMetrics();
+      applyTransform(false);
     });
 
     mvDialog.addEventListener('close', () => {
       mvDialog.returnValue = '';
-      setZoom(false);
+      scale = 1;
+      tx = 0;
+      ty = 0;
+      dragState = null;
+      mvStage.classList.remove('is-dragging', 'is-pannable');
+      mvDialog.classList.remove('is-zoomed');
     });
 
     // Mandatory fallback for browsers without native <dialog closedby="any">

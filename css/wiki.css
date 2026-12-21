@@ -1880,24 +1880,27 @@ dialog.wiki-dialog::backdrop {
 }
 
 /* ==========================================================================
-   Wikipedia Media Viewer (Lightbox Dialog for Article Images)
+   Wikipedia Media Viewer v2 (Modern Fullscreen Lightbox, Filmstrip, Pan/Zoom)
    ========================================================================== */
 figure.thumb img.mw-mv-trigger,
 .infobox img.mw-mv-trigger,
-.mp-thumb-float img.mw-mv-trigger {
+.mp-thumb-float img.mw-mv-trigger,
+.wiki-photo-gallery img.mw-mv-trigger {
   cursor: zoom-in;
-  transition: opacity 0.15s ease, outline-color 0.15s ease;
+  transition: opacity 0.15s ease, transform 0.15s ease;
 }
 
 figure.thumb img.mw-mv-trigger:hover,
 .infobox img.mw-mv-trigger:hover,
-.mp-thumb-float img.mw-mv-trigger:hover {
+.mp-thumb-float img.mw-mv-trigger:hover,
+.wiki-photo-gallery img.mw-mv-trigger:hover {
   opacity: 0.92;
 }
 
 figure.thumb img.mw-mv-trigger:focus-visible,
 .infobox img.mw-mv-trigger:focus-visible,
-.mp-thumb-float img.mw-mv-trigger:focus-visible {
+.mp-thumb-float img.mw-mv-trigger:focus-visible,
+.wiki-photo-gallery img.mw-mv-trigger:focus-visible {
   outline: 2px solid var(--link);
   outline-offset: 2px;
 }
@@ -1911,20 +1914,23 @@ dialog::backdrop {
   overscroll-behavior: contain;
 }
 
+html:has(dialog.mw-mediaviewer[open]) {
+  overflow: hidden;
+}
+
 dialog.mw-mediaviewer {
   position: fixed;
   inset: 0;
-  width: min(96vw, 1180px);
-  height: min(92vh, 860px);
+  width: 100vw;
+  height: 100dvh;
   max-width: none;
   max-height: none;
-  margin: auto;
+  margin: 0;
   padding: 0;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: 3px;
-  background: #14171a;
-  color: #f2f4f7;
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.72);
+  border: none;
+  border-radius: 0;
+  background: rgba(11, 13, 17, 0.96);
+  color: #f1f3f5;
   overflow: hidden;
 }
 
@@ -1934,32 +1940,34 @@ dialog.mw-mediaviewer[open] {
 }
 
 dialog.mw-mediaviewer::backdrop {
-  background: rgba(8, 10, 14, 0.86);
-  backdrop-filter: blur(2px);
+  background: rgba(5, 7, 10, 0.92);
+  backdrop-filter: blur(8px);
 }
 
+/* Top Toolbar */
 .mw-mv-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  padding: 0.6rem 0.9rem;
-  background: #1d2126;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 0.55rem 0.95rem;
+  background: rgba(18, 21, 27, 0.94);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   flex-shrink: 0;
+  z-index: 5;
 }
 
 .mw-mv-heading {
   min-width: 0;
   display: flex;
-  align-items: baseline;
-  gap: 0.65rem;
+  align-items: center;
+  gap: 0.6rem;
 }
 
 .mw-mv-title {
   margin: 0;
-  font-size: 0.95rem;
-  font-weight: 700;
+  font-size: 0.92rem;
+  font-weight: 600;
   font-family: var(--font-sans);
   color: #f8f9fa;
   white-space: nowrap;
@@ -1967,11 +1975,20 @@ dialog.mw-mediaviewer::backdrop {
   text-overflow: ellipsis;
 }
 
-.mw-mv-counter {
-  font-size: 0.78rem;
-  color: #a2a9b1;
+.mw-mv-counter,
+.mw-mv-dims {
+  font-size: 0.75rem;
+  color: #adb5bd;
   flex-shrink: 0;
   font-variant-numeric: tabular-nums;
+  padding: 0.14rem 0.45rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.mw-mv-dims:empty,
+.mw-mv-counter:empty {
+  display: none;
 }
 
 .mw-mv-actions {
@@ -1981,29 +1998,64 @@ dialog.mw-mediaviewer::backdrop {
   flex-shrink: 0;
 }
 
+.mw-mv-zoom-group {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+}
+
+.mw-mv-zoom-group .mw-mv-btn {
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  height: 30px;
+}
+
+.mw-mv-zoom-group .mw-mv-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.mw-mv-zoom-readout {
+  min-width: 52px;
+  font-size: 0.76rem;
+  font-variant-numeric: tabular-nums;
+  border-left: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
 .mw-mv-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 34px;
+  gap: 0.3rem;
+  min-width: 32px;
   height: 32px;
-  padding: 0 0.55rem;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: 2px;
-  background: #272c33;
-  color: #f2f4f7;
-  font-size: 0.84rem;
-  font-weight: 600;
+  padding: 0 0.6rem;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #f1f3f5;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 500;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
 }
 
-.mw-mv-btn:hover {
-  background: #363d46;
-  border-color: rgba(255, 255, 255, 0.35);
+.mw-mv-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.3);
   color: #ffffff;
   text-decoration: none;
+}
+
+.mw-mv-btn:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
 }
 
 .mw-mv-btn:focus-visible {
@@ -2012,9 +2064,25 @@ dialog.mw-mediaviewer::backdrop {
 }
 
 .mw-mv-btn--close {
-  font-size: 1.25rem;
+  font-size: 1.35rem;
   line-height: 1;
   padding: 0;
+  width: 34px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.mw-mv-btn--close:hover {
+  background: rgba(220, 53, 69, 0.85);
+  border-color: rgba(220, 53, 69, 0.95);
+}
+
+/* Non-scrolling wrapper so prev/next arrows NEVER scroll offscreen */
+.mw-mv-body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
 }
 
 .mw-mv-stage {
@@ -2024,10 +2092,20 @@ dialog.mw-mediaviewer::backdrop {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 1.1rem 3.4rem;
-  background:
-    radial-gradient(circle at center, #20252b 0%, #101316 100%);
-  overflow: auto;
+  padding: 1rem 4.25rem;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  cursor: default;
+}
+
+.mw-mv-stage.is-pannable {
+  cursor: grab;
+}
+
+.mw-mv-stage.is-dragging {
+  cursor: grabbing;
 }
 
 .mw-mv-canvas {
@@ -2036,51 +2114,59 @@ dialog.mw-mediaviewer::backdrop {
   justify-content: center;
   max-width: 100%;
   max-height: 100%;
-  padding: 0.65rem;
-  background: #ffffff;
+  transform-origin: center center;
+  will-change: transform;
   border-radius: 2px;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+}
+
+.mw-mv-canvas.is-svg {
+  background: #ffffff;
+  padding: 0.85rem;
+  border-radius: 4px;
+  box-shadow: 0 12px 42px rgba(0, 0, 0, 0.55);
+}
+
+.mw-mv-canvas:not(.is-svg) .mw-mv-img {
+  box-shadow: 0 14px 48px rgba(0, 0, 0, 0.72);
+  border-radius: 2px;
 }
 
 .mw-mv-img {
   display: block;
   max-width: 100%;
-  max-height: calc(min(92vh, 860px) - 185px);
+  max-height: 100%;
   width: auto;
   height: auto;
   object-fit: contain;
+  pointer-events: auto;
+  -webkit-user-drag: none;
   cursor: zoom-in;
+  transition: opacity 0.16s ease;
 }
 
-dialog.mw-mediaviewer.is-zoomed .mw-mv-stage {
-  align-items: flex-start;
-  justify-content: flex-start;
-  padding: 1.1rem;
+.mw-mv-stage.is-pannable .mw-mv-img {
+  cursor: grab;
 }
 
-dialog.mw-mediaviewer.is-zoomed .mw-mv-canvas {
-  max-width: none;
-  max-height: none;
-  margin: auto;
+.mw-mv-stage.is-dragging .mw-mv-img {
+  cursor: grabbing;
 }
 
-dialog.mw-mediaviewer.is-zoomed .mw-mv-img {
-  max-width: none;
-  max-height: none;
-  width: min(1450px, 165vw);
-  min-width: 680px;
-  cursor: zoom-out;
+.mw-mv-img.is-loading {
+  opacity: 0.25;
 }
 
+/* Floating Navigation Arrows (always pinned to viewport center) */
 .mw-mv-nav {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  width: 42px;
-  height: 58px;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  border-radius: 3px;
-  background: rgba(20, 23, 26, 0.72);
+  width: 44px;
+  height: 64px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 8px;
+  background: rgba(20, 24, 31, 0.68);
+  backdrop-filter: blur(6px);
   color: #f8f9fa;
   font-size: 2rem;
   line-height: 1;
@@ -2088,13 +2174,13 @@ dialog.mw-mediaviewer.is-zoomed .mw-mv-img {
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  z-index: 2;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
+  z-index: 4;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
 }
 
 .mw-mv-nav:hover {
-  background: rgba(45, 52, 60, 0.92);
-  border-color: rgba(255, 255, 255, 0.45);
+  background: rgba(50, 58, 72, 0.92);
+  border-color: rgba(255, 255, 255, 0.42);
 }
 
 .mw-mv-nav:focus-visible {
@@ -2103,71 +2189,156 @@ dialog.mw-mediaviewer.is-zoomed .mw-mv-img {
 }
 
 .mw-mv-nav--prev {
-  left: 0.75rem;
+  left: 0.85rem;
 }
 
 .mw-mv-nav--next {
-  right: 0.75rem;
+  right: 0.85rem;
 }
 
 .mw-mv-nav[hidden] {
   display: none;
 }
 
+/* Footer: Caption + Thumbnail Filmstrip */
 .mw-mv-footer {
-  padding: 0.7rem 1rem 0.8rem;
-  background: #1d2126;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
-  font-size: 0.85rem;
-  line-height: 1.48;
-  color: #eaecf0;
+  padding: 0.6rem 1rem 0.7rem;
+  background: rgba(18, 21, 27, 0.95);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  color: #e9ecef;
   flex-shrink: 0;
-  max-height: 112px;
-  overflow-y: auto;
+  z-index: 5;
+}
+
+.mw-mv-caption-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: 1120px;
+  margin: 0 auto;
 }
 
 .mw-mv-caption {
   margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: #f1f3f5;
+  max-height: 5.8em;
+  overflow-y: auto;
 }
 
 .mw-mv-filename {
-  margin: 0.22rem 0 0;
-  font-size: 0.75rem;
-  color: #9aa2ac;
+  margin: 0;
+  font-size: 0.72rem;
+  color: #8f99a3;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
-@media (max-width: 680px) {
-  dialog.mw-mediaviewer {
-    width: 100vw;
-    height: 100dvh;
-    border: none;
-    border-radius: 0;
+/* Filmstrip */
+.mw-mv-strip {
+  display: flex;
+  align-items: center;
+  justify-content: safe center;
+  gap: 0.45rem;
+  margin-top: 0.55rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.25) transparent;
+}
+
+.mw-mv-strip[hidden] {
+  display: none;
+}
+
+.mw-mv-thumb {
+  width: 56px;
+  height: 44px;
+  padding: 2px;
+  flex: 0 0 auto;
+  border: 2px solid transparent;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.06);
+  cursor: pointer;
+  overflow: hidden;
+  opacity: 0.6;
+  transition: opacity 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.mw-mv-thumb.is-svg {
+  background: #ffffff;
+}
+
+.mw-mv-thumb:hover {
+  opacity: 0.92;
+}
+
+.mw-mv-thumb.is-active {
+  opacity: 1;
+  border-color: #6ea8fe;
+  transform: translateY(-1px);
+}
+
+.mw-mv-thumb:focus-visible {
+  outline: 2px solid #7aa7ff;
+  outline-offset: 2px;
+}
+
+.mw-mv-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: 2px;
+}
+
+.mw-mv-thumb.is-svg img {
+  object-fit: contain;
+}
+
+@media (max-width: 720px) {
+  .mw-mv-header {
+    padding: 0.45rem 0.6rem;
+    gap: 0.45rem;
+  }
+
+  .mw-mv-dims {
+    display: none;
   }
 
   .mw-mv-stage {
-    padding: 0.65rem;
-  }
-
-  .mw-mv-img {
-    max-height: calc(100dvh - 185px);
+    padding: 0.55rem 0.6rem;
   }
 
   .mw-mv-nav {
     width: 36px;
-    height: 46px;
-    font-size: 1.7rem;
+    height: 48px;
+    font-size: 1.65rem;
   }
 
   .mw-mv-nav--prev {
-    left: 0.4rem;
+    left: 0.35rem;
   }
 
   .mw-mv-nav--next {
-    right: 0.4rem;
+    right: 0.35rem;
   }
 
   .mw-mv-btn-label {
     display: none;
+  }
+
+  .mw-mv-caption-row {
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .mw-mv-thumb {
+    width: 48px;
+    height: 38px;
   }
 }
 
@@ -2175,8 +2346,222 @@ dialog.mw-mediaviewer.is-zoomed .mw-mv-img {
   figure.thumb img.mw-mv-trigger,
   .infobox img.mw-mv-trigger,
   .mp-thumb-float img.mw-mv-trigger,
+  .wiki-photo-gallery img.mw-mv-trigger,
   .mw-mv-btn,
-  .mw-mv-nav {
+  .mw-mv-nav,
+  .mw-mv-img,
+  .mw-mv-thumb {
     transition: none;
+  }
+}
+
+/* ==========================================================================
+   Real Photographs, Native-Res Archive Frames & Wikipedia Photo Gallery
+   ========================================================================== */
+.infobox-photo-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.45rem 0.35rem 0.25rem;
+}
+
+.infobox-photo-wrap img.infobox-photo-hd {
+  width: 100%;
+  max-width: 248px;
+  height: auto;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-page);
+  display: block;
+}
+
+.infobox-photo-subrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  margin-top: 0.45rem;
+  padding-top: 0.45rem;
+  border-top: 1px solid var(--border-divider);
+  width: 100%;
+}
+
+.infobox-photo-native-box {
+  width: 102px;
+  flex-shrink: 0;
+  padding: 3px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-page);
+  text-align: center;
+}
+
+.infobox-photo-native-box img {
+  width: 94px;
+  height: 94px;
+  object-fit: cover;
+  display: block;
+  margin: 0 auto;
+}
+
+.infobox-photo-native-meta {
+  font-size: 0.72rem;
+  line-height: 1.35;
+  color: var(--text-subtle);
+  text-align: left;
+}
+
+.infobox-photo-native-meta strong {
+  color: var(--text-base);
+}
+
+/* Native-size archival thumbnail (prevents blurry upscaling of 160x160 originals) */
+figure.thumb.thumb-native {
+  width: 184px;
+}
+
+figure.thumb.thumb-native .thumb-native-mat {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  background: var(--bg-page);
+  border: 1px solid var(--border-divider);
+}
+
+figure.thumb.thumb-native img {
+  width: 160px;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--border-subtle);
+}
+
+/* Photo badge note for first-ever real photographs */
+.photo-archive-badge {
+  display: inline-block;
+  padding: 0.08rem 0.38rem;
+  border: 1px solid var(--mp-blue-bd);
+  border-radius: 2px;
+  background: var(--mp-blue-bg);
+  color: var(--text-base);
+  font-size: 0.7rem;
+  font-weight: 600;
+  vertical-align: middle;
+}
+
+/* Wikipedia <gallery>-style responsive grid */
+.wiki-photo-gallery {
+  list-style: none;
+  margin: 0.85rem 0 1.25rem;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+  gap: 0.75rem;
+}
+
+.wiki-photo-gallery .gallerybox {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  padding: 0.35rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.wiki-photo-gallery .gallery-thumb {
+  background: var(--bg-page);
+  border: 1px solid var(--border-divider);
+  height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 4px;
+}
+
+.wiki-photo-gallery .gallery-thumb img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.wiki-photo-gallery .gallery-thumb.is-native img {
+  width: 160px;
+  height: 160px;
+  max-width: 160px;
+  max-height: 160px;
+}
+
+.wiki-photo-gallery .gallerytext {
+  font-size: 0.76rem;
+  line-height: 1.4;
+  color: var(--text-base);
+  padding: 0.4rem 0.15rem 0.1rem;
+  text-align: center;
+}
+
+.wiki-photo-gallery img.mw-mv-trigger {
+  cursor: zoom-in;
+  transition: opacity 0.15s ease;
+}
+
+.wiki-photo-gallery img.mw-mv-trigger:hover {
+  opacity: 0.9;
+}
+
+.wiki-photo-gallery img.mw-mv-trigger:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+
+/* Enhanced Talk Page blocks (banner, TOC, admin consensus box) */
+.talk-toc {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  padding: 0.65rem 1rem;
+  margin: 0.85rem 0 1rem;
+  max-width: 520px;
+  font-size: 0.83rem;
+}
+
+.talk-toc-title {
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+}
+
+.talk-toc ol {
+  margin: 0;
+  padding-left: 1.4rem;
+}
+
+.talk-toc li {
+  margin-bottom: 0.2rem;
+}
+
+.talk-banner-blp {
+  border-left-color: #d97706;
+  background: var(--mp-amber-bg);
+}
+
+.talk-consensus {
+  margin-top: 0.55rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--mp-blue-bg);
+  border: 1px solid var(--mp-blue-bd);
+  border-left: 4px solid var(--link);
+  font-size: 0.84rem;
+}
+
+@media (max-width: 680px) {
+  figure.thumb.thumb-native {
+    width: auto;
+    max-width: 240px;
+    margin: 0.8rem auto 1rem;
+  }
+  .wiki-photo-gallery {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  }
+  .wiki-photo-gallery .gallery-thumb {
+    height: 185px;
   }
 }
