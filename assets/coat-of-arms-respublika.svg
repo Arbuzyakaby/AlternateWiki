@@ -34,8 +34,8 @@
     <rect x="130" y="107" width="8" height="36" rx="1"/>
     <rect x="74" y="145" width="72" height="7" rx="1.5"/>
   </g>
-  <!-- Golden "XXVII" subtle inscription for 27 constitutional articles -->
-  <text x="110" y="94" text-anchor="middle" font-family="Georgia, serif" font-size="9.5" font-weight="700" fill="#1b3a5c">XXVII</text>
+  <!-- Golden "XLIII" subtle inscription for 43 constitutional articles -->
+  <text x="110" y="94" text-anchor="middle" font-family="Georgia, serif" font-size="8.6" font-weight="700" fill="#1b3a5c">XLIII</text>
 
   <!-- Stylized Snepr River waves at shield base -->
   <path d="M 72 167 Q 91 158, 110 167 T 148 167" fill="none" stroke="#c9a24b" stroke-width="3.6" stroke-linecap="round"/>

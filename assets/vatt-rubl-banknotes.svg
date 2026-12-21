@@ -35,7 +35,7 @@
     <rect x="7" y="7" width="288" height="128" rx="2" fill="none" stroke="#4f7b9e" stroke-width="1.2" stroke-dasharray="4 2"/>
     <!-- Left accent tint -->
     <rect x="8" y="8" width="90" height="126" fill="#d8e4ef"/>
-    <!-- Republican Portico XXVII motif -->
+    <!-- Republican Portico XLIII motif -->
     <circle cx="53" cy="68" r="28" fill="#ffffff" stroke="#1b3a5c" stroke-width="1.6"/>
     <polygon points="53,48 33,62 73,62" fill="#1b3a5c"/>
     <rect x="37" y="64" width="5" height="16" fill="#465362"/>
@@ -43,7 +43,7 @@
     <rect x="55" y="64" width="5" height="16" fill="#465362"/>
     <rect x="64" y="64" width="5" height="16" fill="#1b3a5c"/>
     <rect x="33" y="81" width="40" height="3.5" fill="#c9a24b"/>
-    <text x="53" y="108" text-anchor="middle" font-family="Arial, sans-serif" font-size="8" font-weight="700" fill="#1b3a5c">МИЕВ • XXVII</text>
+    <text x="53" y="108" text-anchor="middle" font-family="Arial, sans-serif" font-size="8" font-weight="700" fill="#1b3a5c">МИЕВ • XLIII</text>
 
     <!-- Denomination and header -->
     <text x="112" y="26" font-family="Arial, sans-serif" font-size="9" font-weight="700" fill="#1b3a5c" letter-spacing="0.3">РЕСПУБЛИКАНСКИЙ БАНК</text>

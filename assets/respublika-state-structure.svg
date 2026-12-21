@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 350" role="img" aria-label="Схема государственного устройства Республики по Конституции 2029 года">
   <rect width="680" height="350" fill="#f8f9fa" stroke="#c8ccd1"/>
-  <text x="340" y="24" text-anchor="middle" font-family="Arial, sans-serif" font-size="13.5" font-weight="700" fill="#202122">Государственное устройство Республики (Конституция 2029 года, 27 статей)</text>
+  <text x="340" y="24" text-anchor="middle" font-family="Arial, sans-serif" font-size="13.5" font-weight="700" fill="#202122">Государственное устройство Республики (Конституция 2029 года, 43 статьи)</text>
   <text x="340" y="40" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#54595d">Переходная модель власти после Закона от 11 марта 2029 года • Столица: Миев</text>
 
   <defs>
@@ -80,5 +80,5 @@
     <path d="M 395 224 L 556 254" marker-end="url(#arr)"/>
   </g>
 
-  <text x="340" y="339" text-anchor="middle" font-family="Arial, sans-serif" font-size="8.5" fill="#54595d">Источник: официальный текст Конституции Республики («Уставъ Основный Республіки», 27 статей) и Закон от 11 марта 2029 года.</text>
+  <text x="340" y="339" text-anchor="middle" font-family="Arial, sans-serif" font-size="8.5" fill="#54595d">Источник: официальный текст Конституции Республики («Уставъ Основный Республіки», 43 статьи) и Закон от 11 марта 2029 года.</text>
 </svg>
