@@ -129,6 +129,30 @@
       keywords: 'политический кризис 2029 ботинковый блок верховный совет дворец радикалы аристократы спецназ 11 марта республика без прилагательных священник кирпич денис александровский президент негласные элиты'
     },
     {
+      title: 'Новые законы Дениса Александровского',
+      desc: 'Первые законы Республики (2029): запрет утюгам служить в армии и покупать/продавать землю, временный запрет партий в ВС, переделка техники, танки, самолёты, автомат РС-1 и уличные убийства утюгов в Миеве',
+      url: 'zakony-denisa-aleksandrovskogo.html',
+      keywords: 'новые законы денис александровский 2029 запрет утюгам армия земля покупка продажа временный запрет партии верховный совет переделка техники танки самолеты автомат рс-1 убийства утюгов миев милиция погромы'
+    },
+    {
+      title: 'Конституция Республики (2029)',
+      desc: 'Полный развёрнутый текст всех 27 статей новой Конституции Республики (5 глав), принятой при Денисе Александровском',
+      url: 'konstituciya-respubliki.html',
+      keywords: 'конституция республики 2029 27 статей основной закон устав денис александровский верховный совет армия земля партии рс-1 права граждан'
+    },
+    {
+      title: 'Автомат РС-1 и перевооружение Республики',
+      desc: 'Кампания по переделке военной техники под людей, серийные танки, самолёты и штатный автомат РС-1',
+      url: 'zakony-denisa-aleksandrovskogo.html#voennaya-reforma',
+      keywords: 'автомат рс-1 рс1 танки самолеты переделка военной техники люди армия впк 2029'
+    },
+    {
+      title: 'Уличные убийства утюгов в Миеве (2029)',
+      desc: 'Массовые нападения людей на утюгов в столице после мартовских законов и неудачные попытки милиции остановить погромы',
+      url: 'zakony-denisa-aleksandrovskogo.html#pogromy-v-mieve',
+      keywords: 'уличные убийства утюгов миев погромы милиция не получалось насилие 2029'
+    },
+    {
       title: 'Восстание в Ковецке и Устянске',
       desc: 'Кризис 2026 года: «цеха утилизации», подавление КНР и УНР, Горенуполь, РНР, Второй штурм Миева и парад',
       url: 'vosstanie-v-kovecke-i-ustyanske.html',
@@ -582,6 +606,18 @@
       thumb: 'assets/miev-palace.svg',
       thumbAlt: 'Дворец в Миеве'
     },
+    'zakony-denisa-aleksandrovskogo.html': {
+      title: 'Новые законы Дениса Александровского',
+      extract: 'Пакет законов первых дней правления (2029): запрет утюгам служить в армии и покупать/продавать землю, временный запрет партий в Верховном совете, переделка техники под людей, выпуск танков, самолётов и автомата РС-1, а также уличные убийства утюгов в Миеве.',
+      thumb: 'assets/miev-palace.svg',
+      thumbAlt: 'Правительственный квартал Миева'
+    },
+    'konstituciya-respubliki.html': {
+      title: 'Конституция Республики (2029)',
+      extract: 'Основной закон Республики из 5 глав и 27 развёрнутых статей, принятый весной 2029 года. Закрепил республиканский строй, единство 18 областей, переходные ограничения для утюгов, временный запрет партий и программу перевооружения.',
+      thumb: 'assets/vikiteka-seal.svg',
+      thumbAlt: 'Печать Конституции Республики'
+    },
     'vosstanie-v-kovecke-i-ustyanske.html': {
       title: 'Восстание в Ковецке и Устянске',
       extract: 'Крупнейший военно-политический кризис 2026 года в Утюжьей империи: «цеха утилизации», подавление КНР и УНР, удар по Горенуполю, РНР в Миеве и завершение войны Вторым штурмом Миева (3—26 декабря).',
@@ -687,7 +723,9 @@
     'prisyaga-aleksandrovskogo': 'Викитека: Присяга президента Д. Александровского (14 марта 2029)',
     'botinkovy-blok': 'Раздел: Занятие дворца депутатами и «ботинковый блок»',
     'zakon-11-marta': 'Раздел: Закон 11 марта и провозглашение Республики',
-    'denis-aleksandrovskiy': 'Раздел: Запасной вариант — Денис Александровский'
+    'denis-aleksandrovskiy': 'Раздел: Запасной вариант — Денис Александровский',
+    'voennaya-reforma': 'Раздел: Переделка техники, танки, самолёты и автомат РС-1',
+    'pogromy-v-mieve': 'Раздел: Уличные убийства утюгов в Миеве и попытки милиции'
   };
 
   const mainContent = document.querySelector('main.mw-content-container');
@@ -892,7 +930,7 @@
     if (bodyEl) {
       bodyEl.innerHTML = `
         <p>В этой Википедии пока нет статьи с названием <strong>«${escapeHtml(pageName || 'Без названия')}»</strong>.</p>
-        <p>На данный момент в энциклопедии созданы <a href="index.html#article-list"><strong>18 полных статей</strong></a> и архив <a href="vikiteka.html"><strong>Викитеки</strong></a> (10 документов). Среди основных статей: <a href="utyuzhya-imperiya.html"><strong>Утюжья империя</strong></a>, <a href="generalny-termostat-iv.html"><strong>Генеральный Термостат IV</strong></a>, <a href="smert-generalnogo-termostata-iv.html"><strong>Смерть Генерального Термостата IV</strong></a>, <a href="politicheskiy-krizis-2029-goda.html"><strong>Политический кризис 2029 года</strong></a>, <a href="vosstanie-v-kovecke-i-ustyanske.html"><strong>Восстание в Ковецке и Устянске</strong></a>, <a href="ravnaya-narodnaya-respublika.html"><strong>РНР</strong></a>, <a href="vtoroy-shturm-mieva.html"><strong>Второй штурм Миева</strong></a>, <a href="skladka.html"><strong>«Складка»</strong></a>, <a href="snepr-reka.html"><strong>Снепр (река)</strong></a> и <a href="mievskaya-pravda.html"><strong>«Миевская правда»</strong></a>. Красные ссылки оформлены в традиционном стиле Википедии для обозначения ещё не написанных материалов.</p>
+        <p>На данный момент в энциклопедии созданы <a href="index.html#article-list"><strong>20 полных статей</strong></a> и архив <a href="vikiteka.html"><strong>Викитеки</strong></a> (10 документов). Среди основных статей: <a href="utyuzhya-imperiya.html"><strong>Утюжья империя</strong></a>, <a href="generalny-termostat-iv.html"><strong>Генеральный Термостат IV</strong></a>, <a href="smert-generalnogo-termostata-iv.html"><strong>Смерть Генерального Термостата IV</strong></a>, <a href="politicheskiy-krizis-2029-goda.html"><strong>Политический кризис 2029 года</strong></a>, <a href="zakony-denisa-aleksandrovskogo.html"><strong>Новые законы Дениса Александровского</strong></a>, <a href="konstituciya-respubliki.html"><strong>Конституция Республики (2029)</strong></a>, <a href="vosstanie-v-kovecke-i-ustyanske.html"><strong>Восстание в Ковецке и Устянске</strong></a>, <a href="ravnaya-narodnaya-respublika.html"><strong>РНР</strong></a>, <a href="vtoroy-shturm-mieva.html"><strong>Второй штурм Миева</strong></a>, <a href="skladka.html"><strong>«Складка»</strong></a>, <a href="snepr-reka.html"><strong>Снепр (река)</strong></a> и <a href="mievskaya-pravda.html"><strong>«Миевская правда»</strong></a>. Красные ссылки оформлены в традиционном стиле Википедии для обозначения ещё не написанных материалов.</p>
       `;
     }
     if (typeof redlinkDialog.showModal === 'function') {
