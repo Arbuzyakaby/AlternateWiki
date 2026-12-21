@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 320" role="img" aria-label="Тактическая схема разгрома кавалеристов-аристократов-утюгов в Тагаданской области (весна 2029 года)">
+  <defs>
+    <marker id="tArrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#8f1d21"/>
+    </marker>
+    <marker id="tArrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1b3a5c"/>
+    </marker>
+    <marker id="tArrowGold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#c4781f"/>
+    </marker>
+  </defs>
+
+  <rect width="660" height="320" fill="#f8f9fa" stroke="#c8ccd1"/>
+  <text x="330" y="23" text-anchor="middle" font-family="Arial, sans-serif" font-size="13.5" font-weight="700" fill="#202122">Тагаданское сражение (весна 2029): разгром кавалеристов-аристократов-утюгов</text>
+  <text x="330" y="38" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.2" fill="#54595d">Операция «Гладкий капкан»: первый боевой триумф новой армии Республики и Д. С. Александровского</text>
+
+  <!-- Tactical Map -->
+  <g transform="translate(20 48)">
+    <rect width="424" height="252" fill="#ede9df" stroke="#a2a9b1"/>
+    <!-- Foreign eastern steppe -->
+    <rect x="338" y="0" width="86" height="252" fill="#dfd5cc"/>
+    <!-- International border -->
+    <line x1="338" y1="0" x2="338" y2="252" stroke="#5c2828" stroke-width="2.5" stroke-dasharray="8 4"/>
+    <text x="381" y="22" text-anchor="middle" font-family="Arial, sans-serif" font-size="8" font-weight="700" fill="#5c2828">Зарубежье</text>
+    <text x="381" y="33" text-anchor="middle" font-family="Arial, sans-serif" font-size="6.8" fill="#6b3c3c">(Восточные</text>
+    <text x="381" y="42" text-anchor="middle" font-family="Arial, sans-serif" font-size="6.8" fill="#6b3c3c">баронства)</text>
+
+    <!-- Tagadan Steppe Label -->
+    <text x="150" y="24" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" font-weight="700" fill="#465362">ТАГАДАНСКАЯ ОБЛАСТЬ (№ 18)</text>
+
+    <!-- River / Ravine: Red Clay Gorge -->
+    <path d="M180 0 C166 56 202 104 186 156 C176 196 208 228 196 252" fill="none" stroke="#b5c9d8" stroke-width="11"/>
+    <text x="172" y="138" text-anchor="end" font-family="Arial, sans-serif" font-size="7" fill="#2b5f82" font-weight="700">р. Рудянка</text>
+
+    <!-- Tagadan city (West of river) -->
+    <circle cx="96" cy="134" r="14" fill="#1b3a5c" stroke="#c9a24b" stroke-width="2.5"/>
+    <text x="96" y="137" text-anchor="middle" font-family="Arial, sans-serif" font-size="6.8" font-weight="700" fill="#fff">ТАГ</text>
+    <text x="96" y="160" text-anchor="middle" font-family="Arial, sans-serif" font-size="8.2" font-weight="700" fill="#1b3a5c">г. Тагадан</text>
+    <text x="96" y="170" text-anchor="middle" font-family="Arial, sans-serif" font-size="6.8" fill="#54595d">штаб обороны Д. Александровского</text>
+
+    <!-- Encirclement Kill Zone ("Tagadan Cauldron") -->
+    <ellipse cx="262" cy="132" rx="48" ry="38" fill="#f5d5d5" stroke="#8f1d21" stroke-width="2" stroke-dasharray="4 3"/>
+    <text x="262" y="128" text-anchor="middle" font-family="Arial, sans-serif" font-size="8.2" font-weight="700" fill="#8f1d21">«Утюжий котёл»</text>
+    <text x="262" y="140" text-anchor="middle" font-family="Arial, sans-serif" font-size="6.8" fill="#701518">разгром кавалерии</text>
+    <text x="262" y="149" text-anchor="middle" font-family="Arial, sans-serif" font-size="6.8" fill="#701518">и захват обозов</text>
+
+    <!-- Enemy cavalry invasion arrows -->
+    <path d="M412 104 L308 118" fill="none" stroke="#8f1d21" stroke-width="3.2" marker-end="url(#tArrowRed)"/>
+    <path d="M412 152 L310 144" fill="none" stroke="#8f1d21" stroke-width="3.2" marker-end="url(#tArrowRed)"/>
+    <text x="378" y="96" text-anchor="middle" font-family="Arial, sans-serif" font-size="7" font-weight="700" fill="#8f1d21">Аристократическая</text>
+    <text x="378" y="168" text-anchor="middle" font-family="Arial, sans-serif" font-size="7" font-weight="700" fill="#8f1d21">кавалерия-утюги</text>
+
+    <!-- New Republican Army Pincer Strikes (Normal Tanks!) -->
+    <path d="M110 124 Q190 36 286 86" fill="none" stroke="#1b3a5c" stroke-width="3.4" marker-end="url(#tArrowBlue)"/>
+    <text x="206" y="54" text-anchor="middle" font-family="Arial, sans-serif" font-size="7.4" font-weight="700" fill="#1b3a5c">1-й танковый удар (ОБТ)</text>
+
+    <path d="M110 146 Q192 224 288 182" fill="none" stroke="#1b3a5c" stroke-width="3.4" marker-end="url(#tArrowBlue)"/>
+    <text x="208" y="218" text-anchor="middle" font-family="Arial, sans-serif" font-size="7.4" font-weight="700" fill="#1b3a5c">2-й охват (мотострелки с РС-1)</text>
+
+    <!-- Air support strikes -->
+    <path d="M62 46 L236 108" fill="none" stroke="#c4781f" stroke-width="2.2" stroke-dasharray="5 3" marker-end="url(#tArrowGold)"/>
+    <text x="80" y="42" text-anchor="middle" font-family="Arial, sans-serif" font-size="7.1" font-weight="700" fill="#9c5d12">Реактивная авиация</text>
+    <text x="80" y="51" text-anchor="middle" font-family="Arial, sans-serif" font-size="6.5" fill="#9c5d12">(по кабельным обозам)</text>
+
+    <!-- Border cutoff line -->
+    <line x1="316" y1="84" x2="316" y2="180" stroke="#1b3a5c" stroke-width="3.5"/>
+    <text x="322" y="76" font-family="Arial, sans-serif" font-size="6.6" font-weight="700" fill="#1b3a5c">Заслон</text>
+  </g>
+
+  <!-- Right summary panel -->
+  <g transform="translate(460 54)" font-family="Arial, sans-serif" font-size="9" fill="#202122">
+    <text x="0" y="10" font-size="11" font-weight="700">Ключевые итоги:</text>
+
+    <line x1="0" y1="26" x2="26" y2="26" stroke="#8f1d21" stroke-width="3"/>
+    <text x="34" y="29">Рейд кавалеристов-утюгов</text>
+
+    <line x1="0" y1="45" x2="26" y2="45" stroke="#1b3a5c" stroke-width="3"/>
+    <text x="34" y="48">Клещи армии Республики</text>
+
+    <line x1="0" y1="64" x2="26" y2="64" stroke="#c4781f" stroke-width="2.2" stroke-dasharray="4 3"/>
+    <text x="34" y="67">Удары новых штурмовиков</text>
+
+    <rect x="0" y="84" width="180" height="154" rx="4" fill="#eef3f8" stroke="#1b3a5c"/>
+    <text x="10" y="103" font-size="9.5" font-weight="700" fill="#1b3a5c">Триумф новой армии</text>
+    <text x="10" y="121" font-size="8.3">• Командование: президент</text>
+    <text x="18" y="132" font-size="8.3">Д. С. Александровский</text>
+    <text x="10" y="149" font-size="8.3">• Дизельные ОБТ не зависели</text>
+    <text x="18" y="160" font-size="8.3">от повреждённых ЛЭП</text>
+    <text x="10" y="177" font-size="8.3">• Автомат РС-1 пробивал</text>
+    <text x="18" y="188" font-size="8.3">парадные кирасы знати</text>
+    <text x="10" y="205" font-size="8.3">• Вражеская кавалерия</text>
+    <text x="18" y="216" font-size="8.3">потеряла &gt;85 % состава</text>
+    <text x="10" y="231" font-size="7.9" font-weight="700" fill="#2c7a4b">Итог: феерический разгром!</text>
+  </g>
+</svg>

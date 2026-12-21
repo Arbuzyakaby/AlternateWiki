@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem('color-scheme') ?? 'light dark';
+    } catch (e) {}
+  </script>
+  <title>Снепр (город) — Википедия</title>
+  <link rel="icon" type="image/svg+xml" href="assets/wiki-globe.svg">
+  <link rel="stylesheet" href="css/wiki.css">
+</head>
+<body>
+  <a class="mw-jump-link" href="#content">Перейти к содержимому</a>
+  <div id="mobile-drawer-backdrop" class="mobile-drawer-backdrop" aria-hidden="true"></div>
+
+  <div class="vector-header-container">
+    <header class="vector-header">
+      <div class="vector-header-start">
+        <button type="button" class="vector-icon-btn" id="toggle-left-menu" aria-label="Содержание и меню" title="Содержание и меню">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path d="M1 3v2h18V3zm0 8h18V9H1zm0 6h18v-2H1z"/>
+          </svg>
+        </button>
+        <a href="index.html" class="mw-logo">
+          <img class="mw-logo-icon" src="assets/wiki-globe.svg" alt="" width="46" height="46">
+          <span class="mw-logo-container">
+            <span class="mw-logo-wordmark">ВИКИПЕДИЯ</span>
+            <span class="mw-logo-tagline">Свободная энциклопедия</span>
+          </span>
+        </a>
+      </div>
+
+      <div class="vector-header-end">
+        <div class="vector-search-box" role="search">
+          <form class="vector-search-form" id="wiki-search-form" autocomplete="off">
+            <div class="vector-search-input-wrap">
+              <svg class="vector-search-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path d="M12.2 13.6a7 7 0 1 1 1.4-1.4l5.4 5.4-1.4 1.4-5.4-5.4zM8 13a5 5 0 1 0 0-10 5 5 0 0 0 0 10z"/>
+              </svg>
+              <input type="search" id="wiki-search-input" class="vector-search-input" placeholder="Искать в Википедии" aria-label="Искать в Википедии">
+            </div>
+            <button type="submit" class="vector-search-btn">Найти</button>
+          </form>
+          <ul class="vector-search-results" id="wiki-search-results" role="listbox" aria-label="Подсказки поиска"></ul>
+        </div>
+
+        <nav class="vector-user-links" aria-label="Персональные инструменты">
+          <a href="index.html">Заглавная</a>
+          <a href="snepr-reka.html">Снепр (река)</a>
+          <a href="respublika.html">Республика</a>
+          <a href="vatt-rubl.html">Ватт-рубль</a>
+          <button type="button" class="vector-icon-btn" id="toggle-appearance-menu" aria-label="Внешний вид" title="Внешний вид">
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path d="M10 2a8 8 0 1 0 0 16V2zM0 10a10 10 0 1 1 20 0 10 10 0 0 1-20 0z"/>
+            </svg>
+          </button>
+        </nav>
+      </div>
+    </header>
+  </div>
+
+  <div class="mw-page-container">
+    <div class="mw-page-container-inner">
+      <aside class="vector-column-start" aria-label="Содержание статьи">
+        <div class="vector-pinnable-header">
+          <span class="vector-pinnable-header-label">Содержание</span>
+          <a href="index.html" class="vector-pinnable-btn" style="text-decoration:none;">Главная</a>
+        </div>
+        <nav aria-label="Оглавление">
+          <ul class="vector-toc-list">
+            <li class="vector-toc-list-item"><a class="vector-toc-link active" href="#top">Начало</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#geografiya">1 Положение на реке Снепр</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#istoriya">2 История: от верфи до центра ГАЭС</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#energetika">3 Гидроэнергетика и «Снепрэнерго»</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#flot-i-armiya">4 Речная флотилия и военные заводы</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#sobytiya-2026-2029">5 События 2026 и 2029 годов</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#byt">6 Городской быт и культура</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#sm-takzhe">7 См. также</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#primechaniya">8 Примечания</a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <main id="content" class="mw-content-container">
+        <div id="top" class="mw-body-header">
+          <h1 class="mw-first-heading">
+            Снепр (город)
+            <span class="featured-star" title="Новая актуальная статья Википедии" aria-label="Новая статья">★</span>
+          </h1>
+          <button type="button" class="vector-lang-btn" title="Доступна на русском и паро-славянском языках">
+            <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path d="M10 0a10 10 0 1 0 10 10A10 10 0 0 0 10 0zm6.93 6h-2.95a15.65 15.65 0 0 0-1.38-3.56A8.03 8.03 0 0 1 16.93 6zM10 2.04c.83 1.2 1.48 2.53 1.91 3.96H8.09c.43-1.43 1.08-2.76 1.91-3.96zM2.26 12A8.1 8.1 0 0 1 2 10c0-.69.09-1.36.26-2h3.38a16.4 16.4 0 0 0-.14 2c0 .68.05 1.35.14 2H2.26zm.81 2h2.95a15.65 15.65 0 0 0 1.38 3.56A8.03 8.03 0 0 1 3.07 14zm2.95-8H3.07a8.03 8.03 0 0 1 4.33-3.56A15.65 15.65 0 0 0 6.02 6zM10 17.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM12.34 12H7.66a14.4 14.4 0 0 1-.16-2c0-.69.06-1.36.16-2h4.68c.1.64.16 1.31.16 2s-.06 1.36-.16 2zm.25 5.56A15.65 15.65 0 0 0 13.98 14h2.95a8.03 8.03 0 0 1-4.34 3.56zM14.36 12c.09-.65.14-1.32.14-2s-.05-1.35-.14-2h3.38c.17.64.26 1.31.26 2s-.09 1.36-.26 2h-3.38z"/>
+            </svg>
+            <span>2 языка</span>
+          </button>
+        </div>
+
+        <div class="vector-page-toolbar" aria-label="Инструменты страницы">
+          <ul class="vector-tab-list">
+            <li class="vector-tab-item selected"><button type="button" data-wiki-tab="article">Статья</button></li>
+            <li class="vector-tab-item"><button type="button" data-wiki-tab="talk">Обсуждение</button></li>
+          </ul>
+          <ul class="vector-tab-list">
+            <li class="vector-tab-item selected"><button type="button" data-wiki-tab="read">Читать</button></li>
+            <li class="vector-tab-item"><button type="button" data-wiki-tab="source">Править код</button></li>
+            <li class="vector-tab-item"><button type="button" data-wiki-tab="history">История</button></li>
+          </ul>
+        </div>
+
+        <div id="siteSub">Материал из Википедии — свободной энциклопедии</div>
+
+        <article class="mw-parser-output wiki-tab-panel active" data-wiki-panel="article">
+          <div class="hatnote">
+            Эта статья — <b>о городе Снепр</b>. Об одноимённой <b>главной реке страны</b>, на берегах которой стоит город, см. <a href="snepr-reka.html">Снепр (река)</a>.
+          </div>
+
+          <table class="infobox" aria-label="Карточка города: Снепр">
+            <tbody>
+              <tr>
+                <th colspan="2" class="infobox-above">
+                  Снепр (город)
+                  <span class="infobox-subtitle">паро-слав. <i>Снѣпръ-градъ</i><br>Энергетическая столица среднего течения</span>
+                </th>
+              </tr>
+              <tr>
+                <td colspan="2" style="text-align:center;padding:0.75rem;">
+                  <img src="assets/coat-of-arms-snepr.svg" alt="Герб города Снепр" style="width:128px;height:auto;">
+                  <div class="infobox-caption">Герб г. Снепр: арочная плотина, волны реки и турбинная звезда</div>
+                </td>
+              </tr>
+              <tr><th colspan="2" class="infobox-header">Общие сведения</th></tr>
+              <tr>
+                <th class="infobox-label">Государство</th>
+                <td><a href="respublika.html"><b>Республика</b></a> <span style="color:var(--text-subtle);">(до 11 марта 2029 — <a href="utyuzhya-imperiya.html">УИ</a>)</span></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Область</th>
+                <td><b>Снепровская область</b> <span style="color:var(--text-subtle);">(область № 8, центр)</span></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Исторический пояс</th>
+                <td><span class="regime-badge regime-mod">Умеренный</span> <span style="color:var(--text-subtle);">(упразднён ст. 13 Конституции)</span></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Основан</th>
+                <td>1741 год <span style="color:var(--text-subtle);">(пристань и плотина)</span></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Население (2029)</th>
+                <td>≈ <b>1 390 000</b> чел./ед. <span style="color:var(--text-subtle);">(в области 3,14 млн)</span><sup class="reference"><a href="#cite_note-1">[1]</a></sup></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Видовой состав</th>
+                <td><b>93,8 % утюги</b> • <b>6,2 % люди</b></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Ключевые объекты</th>
+                <td>Каскад ГАЭС, штаб «Снепрэнерго», база Речной флотилии, завод бронепоездов</td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Сокращение в документах</th>
+                <td><i>«г. Снепр»</i> (для отличия от <i>р. Снепр</i>)</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <p>
+            <b>Город Снепр</b> (в официальных справочниках обязательно <b>г. Снепр</b>, паро-слав. <i>Снѣпръ-градъ</i>) — крупный промышленный, энергетический и военно-транспортный город <a href="respublika.html"><b>Республики</b></a>, административный центр <b>Снепровской области</b> (область № 8; 32 100 км², 3,14 млн жителей)<sup class="reference"><a href="#cite_note-1">[1]</a></sup>. Расположен на обоих берегах среднего течения одноимённой <a href="snepr-reka.html"><b>реки Снепр</b></a>, примерно на полпути между <a href="mievskaya-oblast.html">Миевом</a> и южным морским портом Оресса.
+          </p>
+          <p>
+            В сознании жителей Республики г. Снепр неразрывно связан с двумя символами: <b>энергетической безопасностью ватт-рубля (₩)</b> (здесь находится главный диспетчерский центр <i>«Снепрэнерго»</i> и каскад гидроаккумулирующих станций) и <b>речным флотом</b> — город служит главной тыловой базой Речной флотилии на Снепре, а также крупным центром паровой артиллерии, бронепоездов и дизельной конверсии военной техники<sup class="reference"><a href="#cite_note-2">[2]</a></sup>.
+          </p>
+
+          <h2 id="geografiya">Положение на реке Снепр <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <p>
+            Город раскинулся на высоких скалистых берегах Снепровских порогов — единственного места в среднем течении реки, где естественный перепад высот позволил возвести многоярусную арочную плотину и серию водохранилищ. Правый берег («Турбинный») занят историческим центром, речным портом и корпусами диспетчерской академии; левый («Заречный») — гигантскими цехами тяжёлого парогенераторостроения, сортировочными путями и жилыми массивами.
+          </p>
+          <p>
+            Два берега связывают <b>четыре совмещённых моста</b> — железнодорожных, автомобильных и высоковольтных (под мостами проложены герметичные галереи шин питания 110 кВ, защищённые от речных брызг и туманов).
+          </p>
+
+          <h2 id="istoriya">История: от верфи до центра ГАЭС <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <p>
+            В <b>1741 году</b> по указу миевских князей у порогов заложили речную верфь и караванную пристань для перегрузки руды и тканей. Настоящий расцвет наступил после 1928 года, когда в рамках Великой электрификации на Снепровских порогах началось возведение первой в стране <b>гидроаккумулирующей станции (ГАЭС-1)</b>. В 1954 году диспетчерский пульт города подключили к единому кольцу со Снепрской ГЭС Миева, что сделало возможным введение знаменитого <i>«киловаттного стандарта»</i> <a href="vatt-rubl.html">ватт-рубля</a><sup class="reference"><a href="#cite_note-2">[2]</a></sup>.
+          </p>
+          <p>
+            Чтобы избежать постоянной путаницы в телеграфных сводках, правительство в 1959 году официально утвердило обязательное канцелярское написание <b>«г. Снепр»</b> для населённого пункта и <b>«р. Снепр»</b> для водной артерии.
+          </p>
+
+          <h2 id="energetika">Гидроэнергетика и «Снепрэнерго» <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <p>
+            В городе размещена штаб-квартира государственной компании <b>«Снепрэнерго»</b>, объединяющей каскад плотин, высоковольтные линии и стратегические аккумуляторные резервуары. Поскольку 93 % населения Республики составляют электрические и паровые утюги, бесперебойная работа частотного диспетчерского зала в г. Снепр приравнена к вопросам национальной безопасности.
+          </p>
+          <p>
+            Весной 2029 года в рамках экономических реформ Дениса Александровского в г. Снепр запущена новая программа <b>«Умная розетка»</b> — автоматическая балансировка пиковых нагрузок между дневным промпроизводством и ночной зарядкой бытовых кварталов, позволившая удержать фиксированный социальный тариф на электричество в 12 областях<sup class="reference"><a href="#cite_note-3">[3]</a></sup>.
+          </p>
+
+          <h2 id="flot-i-armiya">Речная флотилия и военные заводы <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <p>
+            Наряду с энергетикой г. Снепр традиционно считается «сухим доком» армии и флота:
+          </p>
+          <ul>
+            <li><b>Южно-речная база Речной флотилии:</b> верфи строят и модернизируют электроизолированные мониторы и бронекатера с герметичными корпусами, а с 2029 года — новые катера под смешанные и полностью человеческие экипажи.</li>
+            <li><b>База паровой артиллерии и бронепоездов:</b> в период империи здесь находились главные склады железнодорожной артиллерии; сейчас на тех же путях собирают мобильные дизельные электростанции и санитарные составы.</li>
+            <li><b>Завод конверсии бронемашин:</b> один из четырёх опорных центров (вместе с Миевом, <a href="kharyev.html">Харьевом</a> и <a href="livov.html">Ливовом</a>) по переделке унаследованных бронеплатформ под обитаемые кабины<sup class="reference"><a href="#cite_note-4">[4]</a></sup>.</li>
+          </ul>
+
+          <h2 id="sobytiya-2026-2029">События 2026 и 2029 годов <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <p>
+            Во время <a href="vosstanie-v-kovecke-i-ustyanske.html">восстания 2026 года</a> Снепровская область оказалась в тыловом кольце кризиса: в заброшенных пойменных складах под г. Снепр находились тайные схроны запрещённой <a href="skladka.html">«Складки»</a>, а областные радарные посты зафиксировали траекторию самолёта-носителя по делу об <a href="incident-v-gorenupole.html"><b>Инциденте в Горенуполе</b></a>. Именно в г. Снепр летом 2026 года прорвалась основная часть речных мониторов, ушедших вниз по Снепру из блокированного Миева<sup class="reference"><a href="#cite_note-5">[5]</a></sup>.
+          </p>
+          <p>
+            В марте — апреле 2029 года в городе прошла мирная передача власти местному Областному совету. На судоверфях были организованы ускоренные курсы переобучения бывших военных-утюгов на гражданских гидротехников и монтажников турбин, что заметно смягчило социальный удар от Декрета № 1.
+          </p>
+
+          <h2 id="byt">Городской быт и культура <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <p>
+            Город славится ежегодными летними <b>паровыми регатами</b> на акватории Снепровского водохранилища, Музеем Электрификации (в здании турбинного зала 1931 года) и одной из крупнейших в стране школ инженеров-криогенщиков и гидротехников. По местному поверью, если провести монетой по бронзовой ограде плотины ГАЭС-1, в доме никогда не выбьет пробки.
+          </p>
+
+          <h2 id="sm-takzhe">См. также <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <ul>
+            <li><a href="snepr-reka.html">Снепр (река)</a> — не путать с городом!</li>
+            <li><a href="vatt-rubl.html">Ватт-рубль (₩)</a></li>
+            <li><a href="kharyev.html">Харьев</a> • <a href="livov.html">Ливов</a> • <a href="ustyansk.html">Устянск</a> • <a href="arvassk.html">Арвасск</a></li>
+            <li><a href="respublika.html#ekonomika">Экономические реформы Республики (2029)</a></li>
+          </ul>
+
+          <h2 id="primechaniya">Примечания <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <div class="reflist">
+            <ol>
+              <li id="cite_note-1"><span class="reference-text"><i>Республиканское статистическое бюро.</i> Предварительная пересчётная сводка населения на I квартал 2029 года. — Миев, 2029.</span></li>
+              <li id="cite_note-2"><span class="reference-text"><i>Атлас энергетики и транспорта бассейна Снепра.</i> Каскад ГЭС, ГАЭС и г. Снепр. — г. Снепр, 2024.</span></li>
+              <li id="cite_note-3"><span class="reference-text"><i>Снепрэнерго.</i> Отчёт о прохождении весеннего паводка 2029 года и запуске системы «Умная розетка». — г. Снепр — Миев, 2029.</span></li>
+              <li id="cite_note-4"><span class="reference-text"><i>Республиканский вестник.</i> Перечень базовых площадок конверсии бронетехники. — Миев, 2029. — № 5.</span></li>
+              <li id="cite_note-5"><span class="reference-text"><i>Викитека.</i> <a href="vikiteka.html#opredelenie-gorenupol">Определение Специального трибунала в Талыне по делу Горенуполя</a> (радарные ленты Снепровского узла).</span></li>
+            </ol>
+          </div>
+
+          <div class="navbox" aria-label="Навигационный шаблон: Города Республики">
+            <div class="navbox-title">
+              <span>Крупнейшие и исторические города <b>Республики</b></span>
+              <button type="button" class="navbox-toggle" aria-expanded="true">[скрыть]</button>
+            </div>
+            <table class="navbox-body">
+              <tbody>
+                <tr>
+                  <th>Города</th>
+                  <td>
+                    <span class="hlist-sep"><a href="mievskaya-oblast.html">Миев (столица)</a></span>
+                    <span class="hlist-sep"><a href="kharyev.html">Харьев</a></span>
+                    <span class="hlist-sep"><b>Снепр (город)</b></span>
+                    <span class="hlist-sep"><a href="livov.html">Ливов</a></span>
+                    <span class="hlist-sep"><a href="ustyansk.html">Устянск</a></span>
+                    <span class="hlist-sep"><a href="arvassk.html">Арвасск</a></span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="catlinks" aria-label="Категории">
+            <span><a href="#" class="new" data-page="Служебная:Категории">Категории</a>:</span>
+            <ul class="catlinks-list">
+              <li><a href="#" class="new" data-page="Категория:Города Республики">Города Республики</a></li>
+              <li><a href="#" class="new" data-page="Категория:Снепровская область">Снепровская область</a></li>
+              <li><a href="#" class="new" data-page="Категория:Гидроэнергетика">Гидроэнергетика</a></li>
+            </ul>
+          </div>
+        </article>
+
+        <section class="wiki-tab-panel" data-wiki-panel="talk" aria-label="Обсуждение статьи">
+          <div class="ambox"><span class="ambox-icon" aria-hidden="true">💬</span><div>Обсуждение статьи <b>«Снепр (город)»</b>. Ура! Наконец-то статью отделили от реки Снепр!</div></div>
+          <div class="talk-thread">
+            <h3>Свершилось: больше никто не перепутает город и реку</h3>
+            <p>Три года на Заглавной висела красная ссылка на г. Снепр, и все туристы писали «мы поплыли в Снепр по Снепру в Снепре». Спасибо авторам за чёткое уточнение «г. Снепр»! <span class="talk-sig">— Участник:Вольтметр99, 10:12, весна 2029 (UTC)</span></p>
+            <div class="talk-reply">
+              <p>Полностью поддерживаю! Осталось только поправить в старых обсуждениях ссылки там, где имелся в виду именно город. <span class="talk-sig">— Участник:КартографМиева, 10:39, весна 2029 (UTC)</span></p>
+            </div>
+          </div>
+        </section>
+
+        <section class="wiki-tab-panel" data-wiki-panel="source" aria-label="Вики-код статьи">
+          <p>Просмотр вики-кода страницы <strong>Снепр (город)</strong> (только для чтения):</p>
+          <textarea class="wikitext-viewer" readonly aria-label="Исходный вики-код">{{НП
+| название       = Снепр (город)
+| страна         = [[Республика]]
+| область        = Снепровская область
+| основан        = 1741
+| население      = 1 390 000
+| герб           = coat-of-arms-snepr.svg
+}}
+'''Город Снепр''' ('''г. Снепр''') — административный центр Снепровской области на среднем течении реки [[Снепр (река)|Снепр]].
+[[Категория:Города Республики]]</textarea>
+        </section>
+
+        <section class="wiki-tab-panel" data-wiki-panel="history" aria-label="История изменений">
+          <ul class="history-list">
+            <li><span>(тек. | пред.)</span> <strong>весна 2029</strong> <a href="#" class="new" data-page="Участник:КартографМиева">КартографМиева</a> <span class="hist-bytes-pos">(+14 150)</span> <span class="hist-comment">(создание отдельной статьи о городе Снепр, разграничение с рекой Снепр, добавлен герб)</span></li>
+          </ul>
+        </section>
+      </main>
+
+      <aside class="vector-column-end" aria-label="Внешний вид">
+        <div class="vector-pinnable-header"><span class="vector-pinnable-header-label">Внешний вид</span></div>
+        <div class="appearance-group"><fieldset><legend>Текст</legend><label class="appearance-radio"><input type="radio" name="wiki-font-size" value="small"> Малый</label><label class="appearance-radio"><input type="radio" name="wiki-font-size" value="standard" checked> Стандартный</label><label class="appearance-radio"><input type="radio" name="wiki-font-size" value="large"> Большой</label></fieldset></div>
+        <div class="appearance-group"><fieldset><legend>Ширина</legend><label class="appearance-radio"><input type="radio" name="wiki-width" value="standard" checked> Стандартная</label><label class="appearance-radio"><input type="radio" name="wiki-width" value="wide"> Широкая</label></fieldset></div>
+        <div class="appearance-group"><fieldset><legend>Цвет</legend><label class="appearance-radio"><input type="radio" name="wiki-color" value="auto" checked> Автоматически</label><span class="appearance-system-hint" id="system-scheme-hint"></span><label class="appearance-radio"><input type="radio" name="wiki-color" value="light"> Светлая</label><label class="appearance-radio"><input type="radio" name="wiki-color" value="dark"> Тёмная</label></fieldset></div>
+      </aside>
+    </div>
+  </div>
+
+  <footer class="mw-footer-container">
+    <ul class="mw-footer-info">
+      <li>Эта страница в последний раз была отредактирована весной 2029 года.</li>
+      <li>Текст доступен по лицензии Creative Commons CC BY-SA 4.0.</li>
+    </ul>
+    <ul class="mw-footer-places">
+      <li><a href="index.html">Заглавная страница</a></li>
+      <li><a href="snepr-reka.html">Снепр (река)</a></li>
+      <li><a href="respublika.html">Республика</a></li>
+      <li><a href="javascript:window.print()">Версия для печати</a></li>
+    </ul>
+  </footer>
+
+  <script src="js/wiki.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 310" role="img" aria-label="План-схема Арвасска (несостоявшейся столицы в Миевской области)">
+  <rect width="640" height="310" fill="#f8f9fa" stroke="#c8ccd1"/>
+  <text x="320" y="23" text-anchor="middle" font-family="Arial, sans-serif" font-size="13.5" font-weight="700" fill="#202122">Арвасск: проект «Большой столицы» (1910—1926) и современное ядро</text>
+
+  <!-- Map panel -->
+  <g transform="translate(20 36)">
+    <rect width="400" height="252" fill="#efeae0" stroke="#a2a9b1"/>
+    <!-- River Arva (tributary of Snepr) -->
+    <path d="M0 164 Q100 132 190 154 T400 120" fill="none" stroke="#8ab8d8" stroke-width="18" stroke-linecap="round"/>
+    <path d="M0 164 Q100 132 190 154 T400 120" fill="none" stroke="#b3d5ec" stroke-width="9"/>
+    <text x="336" y="114" font-family="Arial, sans-serif" font-size="8" font-weight="700" fill="#2b5f82">р. Арва → к Снепру</text>
+
+    <!-- Dashed unrealized Grand Capital Boulevard Ring (1912 plan) -->
+    <ellipse cx="194" cy="128" rx="146" ry="96" fill="none" stroke="#8f1d21" stroke-width="2" stroke-dasharray="7 5"/>
+    <text x="194" y="25" text-anchor="middle" font-family="Arial, sans-serif" font-size="8" font-weight="700" fill="#8f1d21">Проект «Имперского кольца» (1912 — не построено)</text>
+
+    <!-- Radial avenues (mostly ruined / dirt tracks now) -->
+    <line x1="194" y1="32" x2="194" y2="110" stroke="#8f1d21" stroke-width="1.3" stroke-dasharray="4 3"/>
+    <line x1="76" y1="78" x2="170" y2="118" stroke="#8f1d21" stroke-width="1.3" stroke-dasharray="4 3"/>
+    <line x1="312" y1="78" x2="220" y2="118" stroke="#8f1d21" stroke-width="1.3" stroke-dasharray="4 3"/>
+
+    <!-- Old Fortress / Grand Citadel -->
+    <rect x="148" y="96" width="92" height="54" rx="4" fill="#d9cbb0" stroke="#6d5634" stroke-width="2"/>
+    <text x="194" y="117" text-anchor="middle" font-family="Arial, sans-serif" font-size="8.5" font-weight="700" fill="#3a2a14">Старый Кремль</text>
+    <text x="194" y="128" text-anchor="middle" font-family="Arial, sans-serif" font-size="7" fill="#5e4625">Фундамент Сената (1914)</text>
+    <text x="194" y="139" text-anchor="middle" font-family="Arial, sans-serif" font-size="6.8" fill="#5e4625">и площадь Гранита</text>
+
+    <!-- Unfinished Palace site -->
+    <rect x="252" y="88" width="54" height="32" rx="2" fill="#e6d3d3" stroke="#8f1d21" stroke-dasharray="3 2"/>
+    <text x="279" y="102" text-anchor="middle" font-family="Arial, sans-serif" font-size="7" font-weight="700" fill="#701518">Недострой</text>
+    <text x="279" y="111" text-anchor="middle" font-family="Arial, sans-serif" font-size="6.4" fill="#701518">Дворца Жара</text>
+
+    <!-- Modern living quarters (shrunk town) -->
+    <rect x="116" y="168" width="110" height="44" rx="3" fill="#b7d4c0" stroke="#2c7a4b" stroke-width="1.5"/>
+    <text x="171" y="187" text-anchor="middle" font-family="Arial, sans-serif" font-size="8" font-weight="700" fill="#18472b">Современный Арвасск</text>
+    <text x="171" y="199" text-anchor="middle" font-family="Arial, sans-serif" font-size="6.8" fill="#1f5c37">жилые кварталы (~84 тыс.)</text>
+
+    <!-- Old Imperial Highway & Railway -->
+    <path d="M0 212 L400 212" stroke="#465362" stroke-width="3.2"/>
+    <path d="M0 212 L400 212" stroke="#f8f9fa" stroke-width="1.2" stroke-dasharray="8 8"/>
+    <text x="64" y="226" font-family="Arial, sans-serif" font-size="7.4" fill="#343a40" font-weight="700">← к Миеву (118 км)</text>
+    <text x="315" y="226" font-family="Arial, sans-serif" font-size="7.4" fill="#343a40" font-weight="700">к Харьеву →</text>
+
+    <!-- Station -->
+    <rect x="160" y="206" width="38" height="12" rx="1" fill="#1b3a5c"/>
+    <text x="179" y="214.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="6.2" font-weight="700" fill="#ffffff">Вокзал</text>
+  </g>
+
+  <!-- Right Legend & Key Dates -->
+  <g transform="translate(436 44)" font-family="Arial, sans-serif" font-size="9" fill="#202122">
+    <text x="0" y="10" font-size="11" font-weight="700">Экспликация</text>
+    <line x1="0" y1="26" x2="24" y2="26" stroke="#8f1d21" stroke-width="2" stroke-dasharray="5 3"/>
+    <text x="32" y="29">План 1912 г. (заброшен)</text>
+
+    <rect x="0" y="42" width="16" height="12" fill="#d9cbb0" stroke="#6d5634"/>
+    <text x="24" y="51">Исторический центр XVII в.</text>
+
+    <rect x="0" y="62" width="16" height="12" fill="#e6d3d3" stroke="#8f1d21" stroke-dasharray="2 2"/>
+    <text x="24" y="71">Руины и фундаменты</text>
+
+    <rect x="0" y="82" width="16" height="12" fill="#b7d4c0" stroke="#2c7a4b"/>
+    <text x="24" y="91">Жилая зона 2029 г.</text>
+
+    <line x1="0" y1="108" x2="24" y2="108" stroke="#465362" stroke-width="3"/>
+    <text x="32" y="111">Восточная ж/д линия</text>
+
+    <rect x="0" y="128" width="184" height="114" rx="4" fill="#eef3f8" stroke="#b6c6d6"/>
+    <text x="10" y="146" font-size="9.5" font-weight="700" fill="#1b3a5c">Почему не стал столицей:</text>
+    <text x="10" y="162" font-size="8.2">• 1910 — указ о переносе</text>
+    <text x="10" y="175" font-size="8.2">• 1914 — пик (310 тыс. жит.)</text>
+    <text x="10" y="188" font-size="8.2">• 1924 — обход Снепрской</text>
+    <text x="18" y="199" font-size="8.2">энергомагистрали</text>
+    <text x="10" y="213" font-size="8.2">• 1926 — отказ от проекта</text>
+    <text x="10" y="227" font-size="8.2">• 2029 — город музеев и архивов</text>
+  </g>
+</svg>

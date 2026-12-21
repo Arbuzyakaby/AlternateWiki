@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem('color-scheme') ?? 'light dark';
+    } catch (e) {}
+  </script>
+  <title>Внешняя политика Республики — Википедия</title>
+  <link rel="icon" type="image/svg+xml" href="assets/wiki-globe.svg">
+  <link rel="stylesheet" href="css/wiki.css">
+</head>
+<body>
+  <a class="mw-jump-link" href="#content">Перейти к содержимому</a>
+  <div id="mobile-drawer-backdrop" class="mobile-drawer-backdrop" aria-hidden="true"></div>
+
+  <div class="vector-header-container">
+    <header class="vector-header">
+      <div class="vector-header-start">
+        <button type="button" class="vector-icon-btn" id="toggle-left-menu" aria-label="Содержание и меню" title="Содержание и меню">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path d="M1 3v2h18V3zm0 8h18V9H1zm0 6h18v-2H1z"/>
+          </svg>
+        </button>
+        <a href="index.html" class="mw-logo">
+          <img class="mw-logo-icon" src="assets/wiki-globe.svg" alt="" width="46" height="46">
+          <span class="mw-logo-container">
+            <span class="mw-logo-wordmark">ВИКИПЕДИЯ</span>
+            <span class="mw-logo-tagline">Свободная энциклопедия</span>
+          </span>
+        </a>
+      </div>
+
+      <div class="vector-header-end">
+        <div class="vector-search-box" role="search">
+          <form class="vector-search-form" id="wiki-search-form" autocomplete="off">
+            <div class="vector-search-input-wrap">
+              <svg class="vector-search-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path d="M12.2 13.6a7 7 0 1 1 1.4-1.4l5.4 5.4-1.4 1.4-5.4-5.4zM8 13a5 5 0 1 0 0-10 5 5 0 0 0 0 10z"/>
+              </svg>
+              <input type="search" id="wiki-search-input" class="vector-search-input" placeholder="Искать в Википедии" aria-label="Искать в Википедии">
+            </div>
+            <button type="submit" class="vector-search-btn">Найти</button>
+          </form>
+          <ul class="vector-search-results" id="wiki-search-results" role="listbox" aria-label="Подсказки поиска"></ul>
+        </div>
+
+        <nav class="vector-user-links" aria-label="Персональные инструменты">
+          <a href="index.html">Заглавная</a>
+          <a href="respublika.html">Республика</a>
+          <a href="tagadanskiy-proryv-2029.html">Тагадан</a>
+          <a href="vatt-rubl.html">Ватт-рубль</a>
+          <button type="button" class="vector-icon-btn" id="toggle-appearance-menu" aria-label="Внешний вид" title="Внешний вид">
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path d="M10 2a8 8 0 1 0 0 16V2zM0 10a10 10 0 1 1 20 0 10 10 0 0 1-20 0z"/>
+            </svg>
+          </button>
+        </nav>
+      </div>
+    </header>
+  </div>
+
+  <div class="mw-page-container">
+    <div class="mw-page-container-inner">
+      <aside class="vector-column-start" aria-label="Содержание статьи">
+        <div class="vector-pinnable-header">
+          <span class="vector-pinnable-header-label">Содержание</span>
+          <a href="index.html" class="vector-pinnable-btn" style="text-decoration:none;">Главная</a>
+        </div>
+        <nav aria-label="Оглавление">
+          <ul class="vector-toc-list">
+            <li class="vector-toc-list-item"><a class="vector-toc-link active" href="#top">Начало</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#principy">1 Принципы и МИД Республики</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#holodilniki">2 Федерация Холодильников</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#tkachi">3 Республика Ткачей</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#chayniki">4 Союз Чайников и южный транзит</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#baronstva">5 Восточные баронства и кризис в Тагадане</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#malyye">6 Малые соседи и многосторонние форматы</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#torgovlya">7 Торговля, топливо и дипломатические вызовы</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#sm-takzhe">8 См. также</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#primechaniya">9 Примечания</a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <main id="content" class="mw-content-container">
+        <div id="top" class="mw-body-header">
+          <h1 class="mw-first-heading">
+            Внешняя политика Республики
+            <span class="featured-star" title="Новая актуальная статья Википедии" aria-label="Новая статья">★</span>
+          </h1>
+          <button type="button" class="vector-lang-btn" title="Доступна на русском и паро-славянском языках">
+            <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path d="M10 0a10 10 0 1 0 10 10A10 10 0 0 0 10 0zm6.93 6h-2.95a15.65 15.65 0 0 0-1.38-3.56A8.03 8.03 0 0 1 16.93 6zM10 2.04c.83 1.2 1.48 2.53 1.91 3.96H8.09c.43-1.43 1.08-2.76 1.91-3.96zM2.26 12A8.1 8.1 0 0 1 2 10c0-.69.09-1.36.26-2h3.38a16.4 16.4 0 0 0-.14 2c0 .68.05 1.35.14 2H2.26zm.81 2h2.95a15.65 15.65 0 0 0 1.38 3.56A8.03 8.03 0 0 1 3.07 14zm2.95-8H3.07a8.03 8.03 0 0 1 4.33-3.56A15.65 15.65 0 0 0 6.02 6zM10 17.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM12.34 12H7.66a14.4 14.4 0 0 1-.16-2c0-.69.06-1.36.16-2h4.68c.1.64.16 1.31.16 2s-.06 1.36-.16 2zm.25 5.56A15.65 15.65 0 0 0 13.98 14h2.95a8.03 8.03 0 0 1-4.34 3.56zM14.36 12c.09-.65.14-1.32.14-2s-.05-1.35-.14-2h3.38c.17.64.26 1.31.26 2s-.09 1.36-.26 2h-3.38z"/>
+            </svg>
+            <span>2 языка</span>
+          </button>
+        </div>
+
+        <div class="vector-page-toolbar" aria-label="Инструменты страницы">
+          <ul class="vector-tab-list">
+            <li class="vector-tab-item selected"><button type="button" data-wiki-tab="article">Статья</button></li>
+            <li class="vector-tab-item"><button type="button" data-wiki-tab="talk">Обсуждение</button></li>
+          </ul>
+          <ul class="vector-tab-list">
+            <li class="vector-tab-item selected"><button type="button" data-wiki-tab="read">Читать</button></li>
+            <li class="vector-tab-item"><button type="button" data-wiki-tab="source">Править код</button></li>
+            <li class="vector-tab-item"><button type="button" data-wiki-tab="history">История</button></li>
+          </ul>
+        </div>
+
+        <div id="siteSub">Материал из Википедии — свободной энциклопедии</div>
+
+        <article class="mw-parser-output wiki-tab-panel active" data-wiki-panel="article">
+          <div class="hatnote">
+            Краткую сводку см. в разделе <a href="respublika.html#vneshnyaya-politika">Республика § Внешняя политика и признание</a>. О приграничной победе над зарубежным корпусом аристократов см. <a href="tagadanskiy-proryv-2029.html">Тагаданский разгром (2029)</a>.
+          </div>
+
+          <table class="infobox" aria-label="Карточка: Внешняя политика Республики">
+            <tbody>
+              <tr>
+                <th colspan="2" class="infobox-above">
+                  Внешняя политика Республики
+                  <span class="infobox-subtitle">Международные отношения с 11 марта 2029 года</span>
+                </th>
+              </tr>
+              <tr>
+                <td colspan="2" class="infobox-map">
+                  <img src="assets/foreign-policy-map-2029.svg" alt="Схема внешнеполитического контура Республики в 2029 году">
+                  <div class="infobox-caption">Основные соседи и векторы дипломатии Миева (2029)</div>
+                </td>
+              </tr>
+              <tr><th colspan="2" class="infobox-header">Основные сведения</th></tr>
+              <tr>
+                <th class="infobox-label">Ведомство</th>
+                <td>Министерство иностранных дел Республики <span style="color:var(--text-subtle);">(Миев — представительство в Орессе)</span></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Министр (2029)</th>
+                <td>Елена В. Подольская <span style="color:var(--text-subtle);">(бывш. дипломат либерального крыла из <a href="livov.html">Ливова</a>)</span></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Доктрина</th>
+                <td>Прагматичный нейтралитет, энергетическая безопасность и непризнание реванша</td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Первое признание</th>
+                <td><b>Республика Ткачей</b> (19 марта 2029)</td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Главные вызовы</th>
+                <td>Урегулирование погромов, поставки дизеля и керосина, охрана восточной границы</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <p>
+            <b>Вне́шняя поли́тика Респу́блики</b> — курс международных, торговых и оборонных отношений государства <a href="respublika.html"><b>Республика</b></a>, формирующийся с момента провозглашения <b>11 марта 2029 года</b> на месте упразднённой <a href="utyuzhya-imperiya.html">Утюжьей империи</a>. Закреплённый статьями 1 и 32 <a href="konstituciya-respubliki.html">Конституции 2029 года</a>, этот курс строится на принципе <b>полного международного правопреемства</b> империи при одновременном отказе от имперского сословного протокола и переходе к прагматичной ресурсной дипломатии<sup class="reference"><a href="#cite_note-1">[1]</a></sup>.
+          </p>
+          <p>
+            В первые месяцы главными задачами МИД Республики стали снятие настороженности северных и южных соседей из-за переходных ограничений (ст. 10 и 11), поиск стабильных поставок <b>дизельного топлива и авиакеросина</b> для новой человеческой армии и международная изоляция беглых аристократов-утюгов после их <a href="tagadanskiy-proryv-2029.html">разгрома в Тагаданской области</a>.
+          </p>
+
+          <h2 id="principy">Принципы и МИД Республики <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <p>
+            После отставки прежней Коллегии Внешних Сношений и назначения весной 2029 года министром иностранных дел выпускницы <a href="livov.html">Ливовского университета</a> <b>Елены Подольской</b> дипломатическое ведомство сформулировало так называемые <i>«Четыре пункта Миева»</i>:
+          </p>
+          <ol>
+            <li><b>Непрерывность договоров и границ:</b> Республика признаёт все торговые и пограничные конвенции 1864—2029 годов (кроме тайных династических обязательств).</li>
+            <li><b>Энерго-топливный баланс:</b> диверсификация закупок солярки, авиакеросина, хладагентов для турбин и продовольствия через порты Орессы и Талына.</li>
+            <li><b>Невмешательство в обмен на спокойствие границ:</b> Миев не экспортирует республиканскую модель соседям, но требует выдачи или разоружения боевиков-реваншистов на сопредельных территориях.</li>
+            <li><b>Гуманная открытость:</b> сохранение культурного и научного обмена (включая международные зеркала архива <a href="vikiteka.html">Викитеки</a> и доступ к <a href="index.html">Википедии</a>).</li>
+          </ol>
+
+          <h2 id="holodilniki">Федерация Холодильников (Север) <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <p>
+            Северный гигант — <b>Федерация Холодильников</b> — традиционно остаётся главным геополитическим соперником и одновременно крупнейшим торговым партнёром страны. В XX—XXI веках стороны пережили три пограничных «Конденсатных кризиса» (1968, 1989, 2019), однако экономически обе державы тесно переплетены: Республика экспортирует ткани, точную оптику и металлы, закупая у северян <b>криогенные хладагенты для турбин, газ и светлые нефтепродукты</b><sup class="reference"><a href="#cite_note-2">[2]</a></sup>.
+          </p>
+          <p>
+            Весной 2029 года отношения резко охладились:
+          </p>
+          <ul>
+            <li>Северный кабинет приостановил подписание нового энергопротокола на 2029 год, сославшись на «опасность миевских погромов и правовой вакуум для 93 % утюжьего населения».</li>
+            <li>В ответ правительство Дениса Александровского подтвердило, что не допустит закрытия транзита через Риву и Снепрско-Северный канал.</li>
+            <li><b>Перелом после Тагадана:</b> северная пресса, ещё в марте ехидно шутившая о «дизельных новичках без кабелей», после молниеносного разгрома аристократической кавалерии в <a href="tagadanskiy-proryv-2029.html">Тагаданской области</a> сменила тон на уважительно-сдержанный, а в конце весны дипломаты возобновили технические консультации в порту Талын.</li>
+          </ul>
+
+          <h2 id="tkachi">Республика Ткачей (Запад) <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <p>
+            <b>Республика Ткачей</b> (самый близкий по духу и экономике западный сосед, граничащий с <a href="livov.html">Ливовской областью</a>) стала <b>первым государством, де-факто признавшим новое правительство в Миеве</b> — уже <b>19 марта 2029 года</b><sup class="reference"><a href="#cite_note-1">[1]</a></sup>. Ткачи заинтересованы в закупке высококачественных сплавов, электротехники и в совместных проектах по тонкой текстильной обработке, а также привлечении ливовских и миевских программистов.
+          </p>
+          <p>
+            В то же время МИД Ткачей направил две официальные ноты с «глубокой тревогой по поводу уличного насилия против утюгов в Миеве». Стороны договорились о создании совместной торговой комиссии и упрощённых виз для студентов и инженеров.
+          </p>
+
+          <h2 id="chayniki">Союз Чайников и южный транзит <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <p>
+            Южный морской сосед — <b>Союз Чайников</b> — с самого начала занял позицию <i>строгого прагматичного нейтралитета</i>. Для Миева это критически важный партнер: именно через баржи Союза Чайников, заходящие в Южный залив и порт <b>Оресса</b>, Республика получает альтернативные партии <b>сырой нефти, дизеля, дистиллированных реагентов и тропического продовольствия</b> (чая, круп, каучука для авиашин). В апреле 2029 года обе страны подтвердили сохранение прежних портовых пошлин на три года вперёд.
+          </p>
+
+          <h2 id="baronstva">Восточные баронства и кризис в Тагадане <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <p>
+            На крайнем востоке, за границей Тагаданской и Марагандинской областей, расположены рыхлые <b>Зарубежные баронства</b> — полуавтономные степные анклавы, где весной 2029 года укрылись беглые путчисты и консервативные офицеры прежней империи. Попытка баронств силовым рейдом «восстановить трон» вылилась в <a href="tagadanskiy-proryv-2029.html"><b>Тагаданский разгром</b></a>.
+          </p>
+          <p>
+            После капитуляции кавалеристов-аристократов МИД Республики объявил о полном разрыве приграничных соглашений с анклавами, потребовал выдачи организаторов путча и добился от более крупного соседа — <b>Степного Конкордата</b> — официального запрета на транзит оружия и вооружённых эмигрантов через свою территорию.
+          </p>
+
+          <h2 id="malyye">Малые соседи и многосторонние форматы <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <ul>
+            <li><b>Лига Тостеров:</b> небольшое приморское торговое государство, сохраняющее статус наблюдателя при переговорах по южному коридору; поставляет в Республику микрореле, станочную керамику и бытовую электронику.</li>
+            <li><b>Степной Конкордат:</b> после Тагаданской победы Миева быстро подписал <i>«Протокол о спокойной границе»</i> и согласился принимать зерновой и угольный транзит через восточные разъезды.</li>
+            <li><b>Международная конвенция о защите сетей:</b> Республика подтвердила своё участие в договоре о неприкосновенности трансграничных ЛЭП и подводных кабелей, рассчитывая на страхование экспортных контрактов.</li>
+          </ul>
+
+          <h2 id="torgovlya">Торговля, топливо и дипломатические вызовы <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <div tabindex="0" role="region" aria-labelledby="fp-partners-caption" class="table-wrapper">
+            <table class="wikitable sortable stackable">
+              <caption id="fp-partners-caption">Ключевые внешние партнёры и оппоненты Республики (весна — лето 2029 г.)</caption>
+              <thead>
+                <tr>
+                  <th data-sort="text">Государство / субъект</th>
+                  <th data-sort="text">Направление</th>
+                  <th data-sort="text">Статус отношений</th>
+                  <th data-sort="text">Главные товары / предмет торга</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Федерация Холодильников</th>
+                  <td data-label="Направление">Север</td>
+                  <td data-label="Статус">Сдержанно-напряжённые (идут переговоры)</td>
+                  <td data-label="Торговля">Хладагенты, газ, топливо ↔ ткани, оптика, транзит</td>
+                </tr>
+                <tr>
+                  <th scope="row">Республика Ткачей</th>
+                  <td data-label="Направление">Запад</td>
+                  <td data-label="Статус">Дружественные (признание 19.03.2029)</td>
+                  <td data-label="Торговля">Текстильное сырьё, ИТ ↔ металлы, приборостроение</td>
+                </tr>
+                <tr>
+                  <th scope="row">Союз Чайников</th>
+                  <td data-label="Направление">Юг (море)</td>
+                  <td data-label="Статус">Прагматичный нейтралитет</td>
+                  <td data-label="Торговля">Нефть, дизель, каучук, продовольствие ↔ уголь, сталь</td>
+                </tr>
+                <tr>
+                  <th scope="row">Степной Конкордат</th>
+                  <td data-label="Направление">Юго-Восток</td>
+                  <td data-label="Статус">Нормализованы после Тагадана</td>
+                  <td data-label="Торговля">Охрана границы, транзит руды и зерна</td>
+                </tr>
+                <tr>
+                  <th scope="row">Лига Тостеров</th>
+                  <td data-label="Направление">Юго-Запад</td>
+                  <td data-label="Статус">Партнёр-наблюдатель</td>
+                  <td data-label="Торговля">Электроника, керамика, мелкие запчасти</td>
+                </tr>
+                <tr>
+                  <th scope="row">Зарубежные баронства</th>
+                  <td data-label="Направление">Восток</td>
+                  <td data-label="Статус">Враждебны (блокада после рейда)</td>
+                  <td data-label="Торговля">Нет; требование выдачи организаторов путча</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            Главной уязвимостью внешнеэкономической позиции Республики в 2029 году остаётся <b>новая зависимость армии от дизеля и авиакеросина</b>: перевод войск с имперских электрокабелей на автономные двигатели сделал контракты с Союзом Чайников и Федерацией Холодильников вопросом выживания обороны<sup class="reference"><a href="#cite_note-3">[3]</a></sup>. Кроме того, восстановление полноценного доверия за рубежом напрямую зависит от того, удастся ли Миеву остановить уличные погромы против утюгов и сгладить остроту переходных ограничений.
+          </p>
+
+          <h2 id="sm-takzhe">См. также <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <ul>
+            <li><a href="respublika.html">Республика</a></li>
+            <li><a href="tagadanskiy-proryv-2029.html">Тагаданский разгром (2029)</a></li>
+            <li><a href="vatt-rubl.html">Ватт-рубль (₩)</a></li>
+            <li><a href="livov.html">Ливов</a> • <a href="snepr-reka.html">Снепр (река)</a></li>
+          </ul>
+
+          <h2 id="primechaniya">Примечания <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <div class="reflist">
+            <ol>
+              <li id="cite_note-1"><span class="reference-text"><i>Дипломатический вестник МИД Республики.</i> «Четыре пункта Миева» и первые ноты о признании (март — апрель 2029). — Оресса — Миев, 2029.</span></li>
+              <li id="cite_note-2"><span class="reference-text"><i>Республиканский банк.</i> Внешнеторговый баланс 2028 года и риски энергопротокола с Федерацией Холодильников. — Миев, 2029.</span></li>
+              <li id="cite_note-3"><span class="reference-text"><i>Талынское обозрение.</i> «Дизельная цена свободы»: откуда Республика берёт топливо для новых ОБТ // Талынское обозрение. — весна 2029.</span></li>
+            </ol>
+          </div>
+
+          <div class="navbox" aria-label="Навигационный шаблон: Республика (2029)">
+            <div class="navbox-title">
+              <span><b>Республика</b> (2029)</span>
+              <button type="button" class="navbox-toggle" aria-expanded="true">[скрыть]</button>
+            </div>
+            <table class="navbox-body">
+              <tbody>
+                <tr>
+                  <th>Разделы</th>
+                  <td>
+                    <span class="hlist-sep"><a href="respublika.html">Республика</a></span>
+                    <span class="hlist-sep"><b>Внешняя политика</b></span>
+                    <span class="hlist-sep"><a href="tagadanskiy-proryv-2029.html">Тагаданский разгром</a></span>
+                    <span class="hlist-sep"><a href="konstituciya-respubliki.html">Конституция (43 статьи)</a></span>
+                    <span class="hlist-sep"><a href="zakony-denisa-aleksandrovskogo.html">Новые законы</a></span>
+                    <span class="hlist-sep"><a href="vatt-rubl.html">Ватт-рубль</a></span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="catlinks" aria-label="Категории">
+            <span><a href="#" class="new" data-page="Служебная:Категории">Категории</a>:</span>
+            <ul class="catlinks-list">
+              <li><a href="#" class="new" data-page="Категория:Республика">Республика</a></li>
+              <li><a href="#" class="new" data-page="Категория:Внешняя политика">Внешняя политика</a></li>
+              <li><a href="#" class="new" data-page="Категория:Международные отношения 2029">Международные отношения 2029</a></li>
+            </ul>
+          </div>
+        </article>
+
+        <section class="wiki-tab-panel" data-wiki-panel="talk" aria-label="Обсуждение статьи">
+          <div class="ambox"><span class="ambox-icon" aria-hidden="true">💬</span><div>Обсуждение статьи <b>«Внешняя политика Республики»</b>.</div></div>
+          <div class="talk-thread">
+            <h3>Не перепутают ли читатели Лигу Тостеров с Союзом Чайников?</h3>
+            <p>Для них обеих неплохо бы со временем сделать отдельные статьи, а пока таблица отлично разграничивает: Чайники — большой южный морской партнёр по нефти, Тостеры — маленький поставщик керамики и реле. <span class="talk-sig">— Участник:ТактильныйЮрист, 16:12, весна 2029 (UTC)</span></p>
+            <div class="talk-reply">
+              <p>Поддерживаю! И отдельно спасибо за честное упоминание топливной уязвимости: многие забывают, что за отказ от кабелей теперь приходится платить баржами нефти через Орессу. <span class="talk-sig">— Участник:Вольтметр99, 16:45, весна 2029 (UTC)</span></p>
+            </div>
+          </div>
+        </section>
+
+        <section class="wiki-tab-panel" data-wiki-panel="source" aria-label="Вики-код статьи">
+          <p>Просмотр вики-кода страницы <strong>Внешняя политика Республики</strong> (только для чтения):</p>
+          <textarea class="wikitext-viewer" readonly aria-label="Исходный вики-код">'''Внешняя политика Республики''' — международный и внешнеэкономический курс [[Республика|Республики]] с 11 марта 2029 года.
+Основные партнёры и соседи: Федерация Холодильников, Республика Ткачей, Союз Чайников, Степной Конкордат, Лига Тостеров.
+[[Категория:Внешняя политика]]</textarea>
+        </section>
+
+        <section class="wiki-tab-panel" data-wiki-panel="history" aria-label="История изменений">
+          <ul class="history-list">
+            <li><span>(тек. | пред.)</span> <strong>весна 2029</strong> <a href="#" class="new" data-page="Участник:ТактильныйЮрист">ТактильныйЮрист</a> <span class="hist-bytes-pos">(+16 540)</span> <span class="hist-comment">(создание обзорной статьи о внешней политике Республики со схемой контура 2029 года и таблицей партнёров)</span></li>
+          </ul>
+        </section>
+      </main>
+
+      <aside class="vector-column-end" aria-label="Внешний вид">
+        <div class="vector-pinnable-header"><span class="vector-pinnable-header-label">Внешний вид</span></div>
+        <div class="appearance-group"><fieldset><legend>Текст</legend><label class="appearance-radio"><input type="radio" name="wiki-font-size" value="small"> Малый</label><label class="appearance-radio"><input type="radio" name="wiki-font-size" value="standard" checked> Стандартный</label><label class="appearance-radio"><input type="radio" name="wiki-font-size" value="large"> Большой</label></fieldset></div>
+        <div class="appearance-group"><fieldset><legend>Ширина</legend><label class="appearance-radio"><input type="radio" name="wiki-width" value="standard" checked> Стандартная</label><label class="appearance-radio"><input type="radio" name="wiki-width" value="wide"> Широкая</label></fieldset></div>
+        <div class="appearance-group"><fieldset><legend>Цвет</legend><label class="appearance-radio"><input type="radio" name="wiki-color" value="auto" checked> Автоматически</label><span class="appearance-system-hint" id="system-scheme-hint"></span><label class="appearance-radio"><input type="radio" name="wiki-color" value="light"> Светлая</label><label class="appearance-radio"><input type="radio" name="wiki-color" value="dark"> Тёмная</label></fieldset></div>
+      </aside>
+    </div>
+  </div>
+
+  <footer class="mw-footer-container">
+    <ul class="mw-footer-info">
+      <li>Эта страница в последний раз была отредактирована весной 2029 года.</li>
+      <li>Текст доступен по лицензии Creative Commons CC BY-SA 4.0.</li>
+    </ul>
+    <ul class="mw-footer-places">
+      <li><a href="index.html">Заглавная страница</a></li>
+      <li><a href="respublika.html">Республика</a></li>
+      <li><a href="tagadanskiy-proryv-2029.html">Тагаданский разгром</a></li>
+      <li><a href="javascript:window.print()">Версия для печати</a></li>
+    </ul>
+  </footer>
+
+  <script src="js/wiki.js" defer></script>
+</body>
+</html>

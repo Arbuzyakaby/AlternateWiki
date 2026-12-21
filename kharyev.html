@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem('color-scheme') ?? 'light dark';
+    } catch (e) {}
+  </script>
+  <title>Харьев — Википедия</title>
+  <link rel="icon" type="image/svg+xml" href="assets/wiki-globe.svg">
+  <link rel="stylesheet" href="css/wiki.css">
+</head>
+<body>
+  <a class="mw-jump-link" href="#content">Перейти к содержимому</a>
+  <div id="mobile-drawer-backdrop" class="mobile-drawer-backdrop" aria-hidden="true"></div>
+
+  <!-- Vector 2022 Top Header -->
+  <div class="vector-header-container">
+    <header class="vector-header">
+      <div class="vector-header-start">
+        <button type="button" class="vector-icon-btn" id="toggle-left-menu" aria-label="Содержание и меню" title="Содержание и меню">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path d="M1 3v2h18V3zm0 8h18V9H1zm0 6h18v-2H1z"/>
+          </svg>
+        </button>
+        <a href="index.html" class="mw-logo">
+          <img class="mw-logo-icon" src="assets/wiki-globe.svg" alt="" width="46" height="46">
+          <span class="mw-logo-container">
+            <span class="mw-logo-wordmark">ВИКИПЕДИЯ</span>
+            <span class="mw-logo-tagline">Свободная энциклопедия</span>
+          </span>
+        </a>
+      </div>
+
+      <div class="vector-header-end">
+        <div class="vector-search-box" role="search">
+          <form class="vector-search-form" id="wiki-search-form" autocomplete="off">
+            <div class="vector-search-input-wrap">
+              <svg class="vector-search-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path d="M12.2 13.6a7 7 0 1 1 1.4-1.4l5.4 5.4-1.4 1.4-5.4-5.4zM8 13a5 5 0 1 0 0-10 5 5 0 0 0 0 10z"/>
+              </svg>
+              <input type="search" id="wiki-search-input" class="vector-search-input" placeholder="Искать в Википедии" aria-label="Искать в Википедии">
+            </div>
+            <button type="submit" class="vector-search-btn">Найти</button>
+          </form>
+          <ul class="vector-search-results" id="wiki-search-results" role="listbox" aria-label="Подсказки поиска"></ul>
+        </div>
+
+        <nav class="vector-user-links" aria-label="Персональные инструменты">
+          <a href="index.html">Заглавная</a>
+          <a href="respublika.html">Республика</a>
+          <a href="iskusstvennaya-ladon-2025.html">«Искусственная ладонь»</a>
+          <a href="tagadanskiy-proryv-2029.html">Тагадан</a>
+          <button type="button" class="vector-icon-btn" id="toggle-appearance-menu" aria-label="Внешний вид" title="Внешний вид">
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path d="M10 2a8 8 0 1 0 0 16V2zM0 10a10 10 0 1 1 20 0 10 10 0 0 1-20 0z"/>
+            </svg>
+          </button>
+        </nav>
+      </div>
+    </header>
+  </div>
+
+  <!-- 3-Column Vector 2022 Container -->
+  <div class="mw-page-container">
+    <div class="mw-page-container-inner">
+      <aside class="vector-column-start" aria-label="Содержание статьи">
+        <div class="vector-pinnable-header">
+          <span class="vector-pinnable-header-label">Содержание</span>
+          <a href="index.html" class="vector-pinnable-btn" style="text-decoration:none;">Главная</a>
+        </div>
+        <nav aria-label="Оглавление">
+          <ul class="vector-toc-list">
+            <li class="vector-toc-list-item"><a class="vector-toc-link active" href="#top">Начало</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#geografiya">1 География и планировка</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#istoriya">2 История</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#naselenie">3 Население и общество</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#promyshlennost">4 Промышленность и «кузница танков»</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#nauka">5 Наука и «Искусственная ладонь — 2025»</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#kultura">6 Образование, пресса и транспорт</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#sm-takzhe">7 См. также</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#primechaniya">8 Примечания</a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <main id="content" class="mw-content-container">
+        <div id="top" class="mw-body-header">
+          <h1 class="mw-first-heading">
+            Харьев
+            <span class="featured-star" title="Новая актуальная статья Википедии" aria-label="Новая статья">★</span>
+          </h1>
+          <button type="button" class="vector-lang-btn" title="Доступна на русском и паро-славянском языках">
+            <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path d="M10 0a10 10 0 1 0 10 10A10 10 0 0 0 10 0zm6.93 6h-2.95a15.65 15.65 0 0 0-1.38-3.56A8.03 8.03 0 0 1 16.93 6zM10 2.04c.83 1.2 1.48 2.53 1.91 3.96H8.09c.43-1.43 1.08-2.76 1.91-3.96zM2.26 12A8.1 8.1 0 0 1 2 10c0-.69.09-1.36.26-2h3.38a16.4 16.4 0 0 0-.14 2c0 .68.05 1.35.14 2H2.26zm.81 2h2.95a15.65 15.65 0 0 0 1.38 3.56A8.03 8.03 0 0 1 3.07 14zm2.95-8H3.07a8.03 8.03 0 0 1 4.33-3.56A15.65 15.65 0 0 0 6.02 6zM10 17.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM12.34 12H7.66a14.4 14.4 0 0 1-.16-2c0-.69.06-1.36.16-2h4.68c.1.64.16 1.31.16 2s-.06 1.36-.16 2zm.25 5.56A15.65 15.65 0 0 0 13.98 14h2.95a8.03 8.03 0 0 1-4.34 3.56zM14.36 12c.09-.65.14-1.32.14-2s-.05-1.35-.14-2h3.38c.17.64.26 1.31.26 2s-.09 1.36-.26 2h-3.38z"/>
+            </svg>
+            <span>2 языка</span>
+          </button>
+        </div>
+
+        <div class="vector-page-toolbar" aria-label="Инструменты страницы">
+          <ul class="vector-tab-list">
+            <li class="vector-tab-item selected"><button type="button" data-wiki-tab="article">Статья</button></li>
+            <li class="vector-tab-item"><button type="button" data-wiki-tab="talk">Обсуждение</button></li>
+          </ul>
+          <ul class="vector-tab-list">
+            <li class="vector-tab-item selected"><button type="button" data-wiki-tab="read">Читать</button></li>
+            <li class="vector-tab-item"><button type="button" data-wiki-tab="source">Править код</button></li>
+            <li class="vector-tab-item"><button type="button" data-wiki-tab="history">История</button></li>
+          </ul>
+        </div>
+
+        <div id="siteSub">Материал из Википедии — свободной энциклопедии</div>
+
+        <article class="mw-parser-output wiki-tab-panel active" data-wiki-panel="article">
+          <div class="hatnote">
+            О научно-технической программе, базировавшейся в городе, см. <a href="iskusstvennaya-ladon-2025.html">Искусственная ладонь — 2025</a>. О соседней столичной области см. <a href="mievskaya-oblast.html">Миевская область</a>.
+          </div>
+
+          <table class="infobox" aria-label="Карточка города: Харьев">
+            <tbody>
+              <tr>
+                <th colspan="2" class="infobox-above">
+                  Харьев
+                  <span class="infobox-subtitle">паро-слав. <i>Харьевъ</i><br>Второй город страны и столица ВПК</span>
+                </th>
+              </tr>
+              <tr>
+                <td colspan="2" style="text-align:center;padding:0.75rem;">
+                  <img src="assets/coat-of-arms-kharyev.svg" alt="Герб города Харьев" style="width:128px;height:auto;">
+                  <div class="infobox-caption">Герб Харьева: шестерня, циркуль и силуэт бронебашни</div>
+                </td>
+              </tr>
+              <tr><th colspan="2" class="infobox-header">Общие сведения</th></tr>
+              <tr>
+                <th class="infobox-label">Государство</th>
+                <td><a href="respublika.html"><b>Республика</b></a> <span style="color:var(--text-subtle);">(до 11 марта 2029 — <a href="utyuzhya-imperiya.html">УИ</a>)</span></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Область</th>
+                <td><b>Харьевская область</b> <span style="color:var(--text-subtle);">(область № 7, центр)</span></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Исторический пояс</th>
+                <td><span class="regime-badge regime-mod">Умеренный</span> <span style="color:var(--text-subtle);">(упразднён ст. 13 Конституции)</span></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Основан</th>
+                <td>1694 год <span style="color:var(--text-subtle);">(слобода паровых кузниц)</span></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Население (2029)</th>
+                <td>≈ <b>1 840 000</b> чел./ед. <span style="color:var(--text-subtle);">(агломерация ~2,35 млн; в области 3,76 млн)</span><sup class="reference"><a href="#cite_note-1">[1]</a></sup></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Видовой состав</th>
+                <td><b>93,5 % утюги</b> • <b>6,5 % люди</b> <span style="color:var(--text-subtle);">(в городе доля людей ~8,1 %)</span></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Ключевые центры</th>
+                <td>Харьевский танковый завод, НИИРоМ, Военная академия термодинамики</td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Прозвища</th>
+                <td><i>«Инженерная столица»</i>, <i>«Кузница Республики»</i></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <p>
+            <b>Ха́рьев</b> (паро-слав. <i>Харьевъ</i>) — второй по численности населения и промышленному значению город <a href="respublika.html"><b>Республики</b></a>, административный центр <b>Харьевской области</b> (область № 7; 36 400 км², 3,76 млн жителей)<sup class="reference"><a href="#cite_note-1">[1]</a></sup>. Расположен на восточном фланге центрального индустриального пояса, примерно в 310 км к востоку от <a href="mievskaya-oblast.html">Миева</a>. Исторически входил в умеренный правовой пояс, благодаря чему стал связующим мостом между либеральным западом и тяжёлой металлургией Ковецка и Устянска.
+          </p>
+          <p>
+            На протяжении XX и начала XXI века Харьев приобрёл славу главной научной и оборонно-промышленной столицы страны: здесь располагались <b>Императорская Военная Академия Термодинамики</b>, головной институт закрытой программы <a href="iskusstvennaya-ladon-2025.html"><b>«Искусственная ладонь — 2025»</b></a> (НИИРоМ) и крупнейшие цеха бронетанкового машиностроения. Весной 2029 года именно Харьевский танковый завод выпустил первую серию «нормальных» дизельных основных боевых танков (ОБТ) под человеческие экипажи, сыгравших ключевую роль в <a href="tagadanskiy-proryv-2029.html"><b>Тагаданском разгроме</b></a> кавалеристов-аристократов<sup class="reference"><a href="#cite_note-2">[2]</a></sup>.
+          </p>
+
+          <h2 id="geografiya">География и планировка <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <p>
+            Город вырос на широком водоразделе между бассейном <a href="snepr-reka.html">Снепра</a> и восточными степными реками, на пересечении Трансдержавной магистрали и рокадной линии Миев — <a href="arvassk.html">Арвасск</a> — Ковецк. Планировка Харьева подчёркнуто технократична: три широких проспекта-луча (Инженерный, Проспект Турбин и Республиканский, бывший Регуляторский) сходятся у Площади Маховика, окружённой строгими кварталами конструктивистских НИИ и заводских общежитий.
+          </p>
+          <p>
+            Одной из архитектурных особенностей города являются <b>раздельные тепловые эстакады</b> 1960-х годов: верхние закрытые галереи предназначены для прохода людей в зимние метели, а нижние усиленные магистрали оборудованы индукционными полосами подзарядки для грузовых и городских утюгов.
+          </p>
+
+          <h2 id="istoriya">История <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <p>
+            Поселение было основано в <b>1694 году</b> как слобода мастеровых кузниц на тракте к восточным угольным копям. После провозглашения <a href="utyuzhya-imperiya.html">Утюжьей империи</a> в 1864 году и прокладки железной дороги (1879) Харьев превратился в главный узел ремонта паровых котлов и бронедрезин. В 1924—1938 годах, в эпоху Великой электрификации, здесь открылась <b>Императорская Военная Академия Термодинамики</b>, подготовившая несколько поколений инженеров и генералов.
+          </p>
+          <p>
+            В <a href="vosstanie-v-kovecke-i-ustyanske.html">кризисе 2026 года</a> власти Харьева заняли прагматичный нейтралитет по отношению к восточным «цехам утилизации»: город отказался присоединяться к восстанию КНР и УНР, принял тысячи эвакуированных армейских контрактников-людей и сохранил заводы в рабочем состоянии<sup class="reference"><a href="#cite_note-3">[3]</a></sup>. В марте 2029 года харьевские промышленники вошли в круг «негласных элит», утвердивших кандидатуру Дениса Александровского на пост Президента Республики.
+          </p>
+
+          <h2 id="naselenie">Население и общество <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <p>
+            В черте города проживает около <b>1,84 млн</b> жителей (в пределах агломерации со спутниками Станкоградом и Полимерным — до 2,35 млн). Хотя в целом по Харьевской области доля людей составляет <b>6,5 %</b>, внутри самого Харьева она достигает <b>8,1 %</b> (~149 тыс. человек) благодаря высокому спросу на токарей-наладчиков, конструкторов, программистов и испытателей новой военной техники<sup class="reference"><a href="#cite_note-1">[1]</a></sup>.
+          </p>
+          <p>
+            Весной 2029 года Харьев стал одним из немногих крупных городов, сумевших избежать массовых уличных погромов против утюгов, сопоставимых с миевскими: местный областной совет, смешанная <a href="miliciya-utyuzhey-imperii.html">милиция</a> и заводские профсоюзы подписали «Харьевскую заводскую хартию о ненападении у станка», жёстко пресекая любые провокации на проходных<sup class="reference"><a href="#cite_note-4">[4]</a></sup>.
+          </p>
+
+          <h2 id="promyshlennost">Промышленность и «кузница танков» <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <p>
+            Основу экономики составляют тяжёлое машиностроение, турбостроение, оборонно-промышленный комплекс, приборостроение и производство энергетического оборудования. После подписания <a href="zakony-denisa-aleksandrovskogo.html#voennaya-reforma">Декрета № 1</a> и мартовской программы перевооружения Харьев стал главным локомотивом реформы <a href="vooruzhennye-sily-utyuzhey-imperii.html">Вооружённых сил Республики</a>:
+          </p>
+          <ul>
+            <li><b>Харьевский танковый завод (ХТЗ):</b> совместно с Велябинском освоил серийную сборку дизельных «нормальных» ОБТ (экипаж 3—4 человека, стабилизированная пушка, автономность от кабельных ЛЭП).</li>
+            <li><b>Цех конверсии и ремонта:</b> переоборудовал десятки старых имперских БТР, вырезая магнитные контактные гнёзда и устанавливая обитаемые отсеки с педалями, креслами и вентиляцией.</li>
+            <li><b>Авиамоторное и турбинное бюро:</b> выпускает узлы для новых реактивных штурмовиков и газотурбинных электростанций резерва.</li>
+          </ul>
+          <p>
+            Уже весной 2029 года первая рота серийных харьевских танков была спешно переброшена эшелонами на восток и отличилась при окружении вражеских сил в <a href="tagadanskiy-proryv-2029.html"><b>Тагаданской области</b></a><sup class="reference"><a href="#cite_note-2">[2]</a></sup>.
+          </p>
+
+          <h2 id="nauka">Наука и «Искусственная ладонь — 2025» <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <p>
+            Харьев — родина самой знаменитой незавершённой госпрограммы страны. С 2021 года местный <b>НИИ Робототехники и манипуляторов (НИИРоМ)</b> под руководством академика П. Н. Сервоприводова и доцента И. Лысенко разрабатывал тактильные манипуляторы по проекту <a href="iskusstvennaya-ladon-2025.html"><b>«Искусственная ладонь — 2025»</b></a> (общие расходы — около 4,8 млрд ₩)<sup class="reference"><a href="#cite_note-5">[5]</a></sup>.
+          </p>
+          <p>
+            После публикации отчёта 2026 года о непреодолимом отставании сенсорных матриц и официальной приостановки финансирования в <b>феврале 2029 года</b> (ещё при старой монархии) значительная часть корпусов НИИРоМ была законсервирована по ст. 28 Конституции Республики, а свободные станочные площади переданы под выпуск стабилизаторов танковых башен и прицельных приводов.
+          </p>
+
+          <h2 id="kultura">Образование, пресса и транспорт <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <p>
+            В городе работают Харьевский политехнический университет, Республиканская военная академия (преобразованная из императорской), три драматических и инженерно-экспериментальных театра. Главным деловым изданием региона остаётся осторожный и ориентированный на цифры <i>«Харьевский вестник промышленности»</i>; военно-техническая аналитика выходит в журнале <i>«Харьевский военно-технический обзор»</i> (ХВТО).
+          </p>
+          <p>
+            Транспортная система включает две линии <b>харьевского метрополитена</b> (открытого в 1981 году с широкими раздельными платформами), крупный железнодорожный узел «Харьев-Главный» и реконструированный международный аэродром «Степной», откуда весной 2029 года осуществлялись рейсы военно-транспортной авиации в Тагадан.
+          </p>
+
+          <h2 id="sm-takzhe">См. также <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <ul>
+            <li><a href="iskusstvennaya-ladon-2025.html">Искусственная ладонь — 2025</a></li>
+            <li><a href="tagadanskiy-proryv-2029.html">Тагаданский разгром (2029)</a></li>
+            <li><a href="snepr-gorod.html">Снепр (город)</a> • <a href="livov.html">Ливов</a> • <a href="ustyansk.html">Устянск</a> • <a href="arvassk.html">Арвасск</a></li>
+            <li><a href="vooruzhennye-sily-utyuzhey-imperii.html">Вооружённые силы Республики</a></li>
+          </ul>
+
+          <h2 id="primechaniya">Примечания <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <div class="reflist">
+            <ol>
+              <li id="cite_note-1"><span class="reference-text"><i>Республиканское статистическое бюро.</i> Предварительная пересчётная сводка городов и областей Республики на I квартал 2029 года. — Миев, 2029.</span></li>
+              <li id="cite_note-2"><span class="reference-text"><i>Харьевский военно-технический обзор.</i> Первое боевое применение дизельных ОБТ под Тагаданом: доклад испытательной бригады // ХВТО. — весна 2029. — № 6.</span></li>
+              <li id="cite_note-3"><span class="reference-text"><i>Миевская правда.</i> «Тыловой щит империи»: как Харьев принял инженеров-контрактников в 2026 году. — Миев, 2026. — № 98.</span></li>
+              <li id="cite_note-4"><span class="reference-text"><i>Харьевский вестник промышленности.</i> Текст «Заводской хартии о ненападении у станка» от 24 марта 2029 года.</span></li>
+              <li id="cite_note-5"><span class="reference-text"><i>НИИРоМ (Харьев).</i> Отчёт по программе «Искусственная ладонь — 2025»: причины отставания сенсорных матриц от человеческого осязания. — Харьев, 2026.</span></li>
+            </ol>
+          </div>
+
+          <div class="navbox" aria-label="Навигационный шаблон: Города Республики">
+            <div class="navbox-title">
+              <span>Крупнейшие и исторические города <b>Республики</b></span>
+              <button type="button" class="navbox-toggle" aria-expanded="true">[скрыть]</button>
+            </div>
+            <table class="navbox-body">
+              <tbody>
+                <tr>
+                  <th>Города</th>
+                  <td>
+                    <span class="hlist-sep"><a href="mievskaya-oblast.html">Миев (столица)</a></span>
+                    <span class="hlist-sep"><b>Харьев</b></span>
+                    <span class="hlist-sep"><a href="snepr-gorod.html">Снепр (город)</a></span>
+                    <span class="hlist-sep"><a href="livov.html">Ливов</a></span>
+                    <span class="hlist-sep"><a href="ustyansk.html">Устянск</a></span>
+                    <span class="hlist-sep"><a href="arvassk.html">Арвасск</a></span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="catlinks" aria-label="Категории">
+            <span><a href="#" class="new" data-page="Служебная:Категории">Категории</a>:</span>
+            <ul class="catlinks-list">
+              <li><a href="#" class="new" data-page="Категория:Города Республики">Города Республики</a></li>
+              <li><a href="#" class="new" data-page="Категория:Харьевская область">Харьевская область</a></li>
+              <li><a href="#" class="new" data-page="Категория:Центры ВПК">Центры ВПК</a></li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- TALK TAB -->
+        <section class="wiki-tab-panel" data-wiki-panel="talk" aria-label="Обсуждение статьи">
+          <div class="ambox"><span class="ambox-icon" aria-hidden="true">💬</span><div>Страница обсуждения статьи <b>«Харьев»</b>. Просьба не переносить сюда бесконечные споры про бюджет «Искусственной ладони» — для этого есть отдельная статья!</div></div>
+          <div class="talk-thread">
+            <h3>Харьев — всё-таки второй город страны или уже третий?</h3>
+            <p>В старых атласах 2015 года Ковецк иногда дышал Харьеву в затылок по объёму литья, но по населению самого города (без сельских районов) Харьев уверенно держит второе место после Миева! <span class="talk-sig">— Участник:КартографМиева, 11:08, весна 2029 (UTC)</span></p>
+            <div class="talk-reply">
+              <p>Подтверждаю, особенно после оттока мастеров из Ковецка и набора на танковый завод. Кстати, у нас в Харьеве реально самая спокойная весна 2029 года — заводской патруль никого не пускает буянить на проходную. <span class="talk-sig">— Участник:ИнженерХТЗ, 11:32, весна 2029 (UTC)</span></p>
+            </div>
+          </div>
+          <div class="talk-thread">
+            <h3>Надо ли добавить про «Ладонь-М4» в карточку?</h3>
+            <p>Оставив в графе «Ключевые центры» просто НИИРоМ, мы не перегружаем инфобокс. Зато ссылка на «Искусственную ладонь — 2025» есть и во втором абзаце, и в отдельном разделе. <span class="talk-sig">— Участник:ТермоИсторик, 13:15, весна 2029 (UTC)</span></p>
+          </div>
+        </section>
+
+        <!-- SOURCE TAB -->
+        <section class="wiki-tab-panel" data-wiki-panel="source" aria-label="Вики-код статьи">
+          <p>Просмотр вики-кода страницы <strong>Харьев</strong> (только для чтения):</p>
+          <textarea class="wikitext-viewer" readonly aria-label="Исходный вики-код">{{НП
+| статус         = Город, административный центр области
+| русское название = Харьев
+| страна         = [[Республика]]
+| субъект федерации = Харьевская область
+| основан        = 1694
+| население      = 1 840 000
+| герб           = coat-of-arms-kharyev.svg
+}}
+'''Ха́рьев''' — второй по населению и промышленному значению город [[Республика|Республики]], административный центр Харьевской области.
+[[Категория:Города Республики]]</textarea>
+        </section>
+
+        <!-- HISTORY TAB -->
+        <section class="wiki-tab-panel" data-wiki-panel="history" aria-label="История изменений">
+          <ul class="history-list">
+            <li><span>(тек. | пред.)</span> <strong>весна 2029</strong> <a href="#" class="new" data-page="Участник:ИнженерХТЗ">ИнженерХТЗ</a> <span class="hist-bytes-pos">(+17 420)</span> <span class="hist-comment">(создание полной статьи о Харьеве: история, промышленность, НИИРоМ, Заводская хартия 2029 года и герб)</span></li>
+          </ul>
+        </section>
+      </main>
+
+      <aside class="vector-column-end" aria-label="Внешний вид">
+        <div class="vector-pinnable-header"><span class="vector-pinnable-header-label">Внешний вид</span></div>
+        <div class="appearance-group"><fieldset><legend>Текст</legend><label class="appearance-radio"><input type="radio" name="wiki-font-size" value="small"> Малый</label><label class="appearance-radio"><input type="radio" name="wiki-font-size" value="standard" checked> Стандартный</label><label class="appearance-radio"><input type="radio" name="wiki-font-size" value="large"> Большой</label></fieldset></div>
+        <div class="appearance-group"><fieldset><legend>Ширина</legend><label class="appearance-radio"><input type="radio" name="wiki-width" value="standard" checked> Стандартная</label><label class="appearance-radio"><input type="radio" name="wiki-width" value="wide"> Широкая</label></fieldset></div>
+        <div class="appearance-group"><fieldset><legend>Цвет</legend><label class="appearance-radio"><input type="radio" name="wiki-color" value="auto" checked> Автоматически</label><span class="appearance-system-hint" id="system-scheme-hint"></span><label class="appearance-radio"><input type="radio" name="wiki-color" value="light"> Светлая</label><label class="appearance-radio"><input type="radio" name="wiki-color" value="dark"> Тёмная</label></fieldset></div>
+      </aside>
+    </div>
+  </div>
+
+  <footer class="mw-footer-container">
+    <ul class="mw-footer-info">
+      <li>Эта страница в последний раз была отредактирована весной 2029 года.</li>
+      <li>Текст доступен по лицензии Creative Commons CC BY-SA 4.0.</li>
+    </ul>
+    <ul class="mw-footer-places">
+      <li><a href="index.html">Заглавная страница</a></li>
+      <li><a href="respublika.html">Республика</a></li>
+      <li><a href="iskusstvennaya-ladon-2025.html">«Искусственная ладонь — 2025»</a></li>
+      <li><a href="javascript:window.print()">Версия для печати</a></li>
+    </ul>
+  </footer>
+
+  <script src="js/wiki.js" defer></script>
+</body>
+</html>

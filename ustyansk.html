@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem('color-scheme') ?? 'light dark';
+    } catch (e) {}
+  </script>
+  <title>Устянск — Википедия</title>
+  <link rel="icon" type="image/svg+xml" href="assets/wiki-globe.svg">
+  <link rel="stylesheet" href="css/wiki.css">
+</head>
+<body>
+  <a class="mw-jump-link" href="#content">Перейти к содержимому</a>
+  <div id="mobile-drawer-backdrop" class="mobile-drawer-backdrop" aria-hidden="true"></div>
+
+  <div class="vector-header-container">
+    <header class="vector-header">
+      <div class="vector-header-start">
+        <button type="button" class="vector-icon-btn" id="toggle-left-menu" aria-label="Содержание и меню" title="Содержание и меню">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path d="M1 3v2h18V3zm0 8h18V9H1zm0 6h18v-2H1z"/>
+          </svg>
+        </button>
+        <a href="index.html" class="mw-logo">
+          <img class="mw-logo-icon" src="assets/wiki-globe.svg" alt="" width="46" height="46">
+          <span class="mw-logo-container">
+            <span class="mw-logo-wordmark">ВИКИПЕДИЯ</span>
+            <span class="mw-logo-tagline">Свободная энциклопедия</span>
+          </span>
+        </a>
+      </div>
+
+      <div class="vector-header-end">
+        <div class="vector-search-box" role="search">
+          <form class="vector-search-form" id="wiki-search-form" autocomplete="off">
+            <div class="vector-search-input-wrap">
+              <svg class="vector-search-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path d="M12.2 13.6a7 7 0 1 1 1.4-1.4l5.4 5.4-1.4 1.4-5.4-5.4zM8 13a5 5 0 1 0 0-10 5 5 0 0 0 0 10z"/>
+              </svg>
+              <input type="search" id="wiki-search-input" class="vector-search-input" placeholder="Искать в Википедии" aria-label="Искать в Википедии">
+            </div>
+            <button type="submit" class="vector-search-btn">Найти</button>
+          </form>
+          <ul class="vector-search-results" id="wiki-search-results" role="listbox" aria-label="Подсказки поиска"></ul>
+        </div>
+
+        <nav class="vector-user-links" aria-label="Персональные инструменты">
+          <a href="index.html">Заглавная</a>
+          <a href="vosstanie-v-kovecke-i-ustyanske.html">Восстание 2026</a>
+          <a href="incident-v-gorenupole.html">Горенуполь</a>
+          <a href="respublika.html">Республика</a>
+          <button type="button" class="vector-icon-btn" id="toggle-appearance-menu" aria-label="Внешний вид" title="Внешний вид">
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path d="M10 2a8 8 0 1 0 0 16V2zM0 10a10 10 0 1 1 20 0 10 10 0 0 1-20 0z"/>
+            </svg>
+          </button>
+        </nav>
+      </div>
+    </header>
+  </div>
+
+  <div class="mw-page-container">
+    <div class="mw-page-container-inner">
+      <aside class="vector-column-start" aria-label="Содержание статьи">
+        <div class="vector-pinnable-header">
+          <span class="vector-pinnable-header-label">Содержание</span>
+          <a href="index.html" class="vector-pinnable-btn" style="text-decoration:none;">Главная</a>
+        </div>
+        <nav aria-label="Оглавление">
+          <ul class="vector-toc-list">
+            <li class="vector-toc-list-item"><a class="vector-toc-link active" href="#top">Начало</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#geografiya">1 География и угольный пояс</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#istoriya">2 История: от шахт до режимной столицы</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#krizis-2026">3 Устянск в кризисе 2026 года (УНР)</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#filial-rnr">4 Предложение о «филиале РНР» (18 ноября)</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#ekonomika">5 Экономика и экология после 2026 года</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#respublika-2029">6 Жизнь в Республике (2029)</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#sm-takzhe">7 См. также</a></li>
+            <li class="vector-toc-list-item"><a class="vector-toc-link" href="#primechaniya">8 Примечания</a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <main id="content" class="mw-content-container">
+        <div id="top" class="mw-body-header">
+          <h1 class="mw-first-heading">
+            Устянск
+            <span class="featured-star" title="Новая актуальная статья Википедии" aria-label="Новая статья">★</span>
+          </h1>
+          <button type="button" class="vector-lang-btn" title="Доступна на русском и паро-славянском языках">
+            <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path d="M10 0a10 10 0 1 0 10 10A10 10 0 0 0 10 0zm6.93 6h-2.95a15.65 15.65 0 0 0-1.38-3.56A8.03 8.03 0 0 1 16.93 6zM10 2.04c.83 1.2 1.48 2.53 1.91 3.96H8.09c.43-1.43 1.08-2.76 1.91-3.96zM2.26 12A8.1 8.1 0 0 1 2 10c0-.69.09-1.36.26-2h3.38a16.4 16.4 0 0 0-.14 2c0 .68.05 1.35.14 2H2.26zm.81 2h2.95a15.65 15.65 0 0 0 1.38 3.56A8.03 8.03 0 0 1 3.07 14zm2.95-8H3.07a8.03 8.03 0 0 1 4.33-3.56A15.65 15.65 0 0 0 6.02 6zM10 17.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM12.34 12H7.66a14.4 14.4 0 0 1-.16-2c0-.69.06-1.36.16-2h4.68c.1.64.16 1.31.16 2s-.06 1.36-.16 2zm.25 5.56A15.65 15.65 0 0 0 13.98 14h2.95a8.03 8.03 0 0 1-4.34 3.56zM14.36 12c.09-.65.14-1.32.14-2s-.05-1.35-.14-2h3.38c.17.64.26 1.31.26 2s-.09 1.36-.26 2h-3.38z"/>
+            </svg>
+            <span>2 языка</span>
+          </button>
+        </div>
+
+        <div class="vector-page-toolbar" aria-label="Инструменты страницы">
+          <ul class="vector-tab-list">
+            <li class="vector-tab-item selected"><button type="button" data-wiki-tab="article">Статья</button></li>
+            <li class="vector-tab-item"><button type="button" data-wiki-tab="talk">Обсуждение</button></li>
+          </ul>
+          <ul class="vector-tab-list">
+            <li class="vector-tab-item selected"><button type="button" data-wiki-tab="read">Читать</button></li>
+            <li class="vector-tab-item"><button type="button" data-wiki-tab="source">Править код</button></li>
+            <li class="vector-tab-item"><button type="button" data-wiki-tab="history">История</button></li>
+          </ul>
+        </div>
+
+        <div id="siteSub">Материал из Википедии — свободной энциклопедии</div>
+
+        <article class="mw-parser-output wiki-tab-panel active" data-wiki-panel="article">
+          <div class="hatnote">
+            О событиях гражданского конфликта 2026 года см. <a href="vosstanie-v-kovecke-i-ustyanske.html">Восстание в Ковецке и Устянске</a>. О трагедии в соседнем городе области см. <a href="incident-v-gorenupole.html">Инцидент в Горенуполе</a>.
+          </div>
+
+          <table class="infobox" aria-label="Карточка города: Устянск">
+            <tbody>
+              <tr>
+                <th colspan="2" class="infobox-above">
+                  Устянск
+                  <span class="infobox-subtitle">паро-слав. <i>Устянскъ</i><br>Крупный угольно-энергетический центр востока</span>
+                </th>
+              </tr>
+              <tr>
+                <td colspan="2" style="text-align:center;padding:0.75rem;">
+                  <img src="assets/coat-of-arms-ustyansk.svg" alt="Герб города Устянск" style="width:128px;height:auto;">
+                  <div class="infobox-caption">Герб Устянска: терриконы, градирни ТЭЦ и зелёная лента восстановления</div>
+                </td>
+              </tr>
+              <tr><th colspan="2" class="infobox-header">Общие сведения</th></tr>
+              <tr>
+                <th class="infobox-label">Государство</th>
+                <td><a href="respublika.html"><b>Республика</b></a> <span style="color:var(--text-subtle);">(до 11 марта 2029 — <a href="utyuzhya-imperiya.html">УИ</a>)</span></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Область</th>
+                <td><b>Устянская область</b> <span style="color:var(--text-subtle);">(область № 13, центр)</span></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Прежний пояс</th>
+                <td><span class="regime-badge regime-sev">Режимный (отменён)</span> <span style="color:var(--text-subtle);">(ст. 13 Конституции)</span></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Основан</th>
+                <td>1798 год <span style="color:var(--text-subtle);">(угольные копи и литейный двор)</span></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Население (2029)</th>
+                <td>≈ <b>1 180 000</b> чел./ед. <span style="color:var(--text-subtle);">(в области 2,64 млн)</span><sup class="reference"><a href="#cite_note-1">[1]</a></sup></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Видовой состав</th>
+                <td><b>95,8 % утюги</b> • <b>4,2 % люди</b> <span style="color:var(--text-subtle);">(до оттока 2029 г.)</span></td>
+              </tr>
+              <tr>
+                <th class="infobox-label">Статус в 2026 г.</th>
+                <td>Столица самопровозглашённой <b>Устянской НР (УНР)</b></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <p>
+            <b>Устя́нск</b> (паро-слав. <i>Устянскъ</i>) — крупный промышленный и угольно-энергетический город на востоке <a href="respublika.html"><b>Республики</b></a>, административный центр <b>Устянской области</b> (область № 13; 42 800 км², 2,64 млн жителей)<sup class="reference"><a href="#cite_note-1">[1]</a></sup>. В годы <a href="utyuzhya-imperiya.html">Утюжьей империи</a> Устянск снискал мрачную известность как один из центров <b>режимного пояса</b> с «температурными пропусками», а в <b>2026 году</b> стал эпицентром <a href="vosstanie-v-kovecke-i-ustyanske.html">гражданской войны</a> и столицей самопровозглашённой <b>Устянской Народной Республики (УНР)</b>.
+          </p>
+          <p>
+            Весной 2029 года новая <a href="konstituciya-respubliki.html">Конституция Республики</a> юридически отменила все дискриминационные режимные уставы (ст. 13), но одновременно запреты на службу утюгов в армии и сделки с землёй вызвали в городе глубокое социальное напряжение и волну отъезда человеческих семей на запад.
+          </p>
+
+          <h2 id="geografiya">География и угольный пояс <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <p>
+            Устянск расположен в холмистом предгорье Восточного угольного кряжа, в 68 км от промышленного <a href="incident-v-gorenupole.html">Горенуполя</a>. Городская застройка вытянута вдоль долины реки Чёрной Усти и окружена поясом терриконов, коксовых батарей и четырёх мощных угольных ТЭЦ, обеспечивающих электричеством весь северо-восток страны.
+          </p>
+
+          <h2 id="istoriya">История: от шахт до режимной столицы <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <p>
+            Возникший в <b>1798 году</b> вокруг богатых залежей антрацита, Устянск в XIX веке снабжал топливом паровые батальоны Утюжьей империи. В 1970-е годы, когда западные регионы перешли к модели <a href="vikiteka.html#taktilny-pakt">«Тактильного пакта»</a>, в Устянске усилилась власть консервативных литейно-угольных кланов. В <b>2016 году</b> здесь был жёстко подавлен мирный марш рабочих-людей, что послужило толчком к появлению радикального подполья <a href="skladka.html">«Складки»</a><sup class="reference"><a href="#cite_note-2">[2]</a></sup>.
+          </p>
+
+          <h2 id="krizis-2026">Устянск в кризисе 2026 года (УНР) <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <p>
+            Весной 2026 года именно в Устянске и соседнем Ковецке местные власти начали бесконтрольные расправы над людьми и возведение <b>«цехов утилизации»</b>. После резкого <a href="vikiteka.html#termoukaz-ceha">Термоуказа № 114-Ч</a> Генерального Термостата IV город провозгласил <b>Устянскую Народную Республику (УНР)</b><sup class="reference"><a href="#cite_note-3">[3]</a></sup>.
+          </p>
+          <ul>
+            <li><b>Удар по Горенуполю:</b> сброс кислородной бомбы на соседний промцентр области унёс не менее 1 180 жизней и радикализировал противостояние.</li>
+            <li><b>Госпереворот и хунта Шлакова:</b> после смены власти в УНР местные отряды перешли в кратковременное наступление, однако после роспуска ополчений либеральных областей были разгромлены регулярной Императорской армией.</li>
+            <li><b>Взятие города (осень 2026):</b> после падения УНР военная комендатура закрыла «цеха утилизации», а уцелевшие корпуса ТЭЦ и вокзала начали восстанавливать с помощью инженерных частей.</li>
+          </ul>
+
+          <h2 id="filial-rnr">Предложение о «филиале РНР» (18 ноября) <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <p>
+            Неожиданной страницей истории Устянска стало <a href="vikiteka.html#obraschenie-18-noyabrya">обращение Генерального Термостата IV от 18 ноября 2026 года</a>: пытаясь избежать кровопролитного штурма Миева, император публично предложил сторонникам <a href="ravnaya-narodnaya-respublika.html">Равной Народной Республики</a> «свободно переехать в восстановленный Устянск и открыть там легальный филиал РНР»<sup class="reference"><a href="#cite_note-4">[4]</a></sup>. Жители блокированного Миева идею с возмущением отвергли, и уже 20 ноября начались массированные бомбардировки столицы, перешедшие во <a href="vtoroy-shturm-mieva.html">Второй штурм Миева</a>.
+          </p>
+
+          <h2 id="ekonomika">Экономика и экология после 2026 года <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <p>
+            Хозяйство Устянска опирается на добычу угля, тяжёлую теплоэнергетику и производство огнеупорного кирпича. После 2026 года город превратился в крупную тыловую базу рекультивации почв соседнего Горенуполя (после учреждения Республики эти расходы закреплены статьёй 31 Конституции). Угольные ТЭЦ города остаются критическим резервом энергосистемы на случай маловодья на <a href="snepr-reka.html">Снепре</a>.
+          </p>
+
+          <h2 id="respublika-2029">Жизнь в Республике (2029) <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <p>
+            После 11 марта 2029 года в Устянске впервые за десятилетия прошли выборы городского и областного советов без имущественного и видового ценза. Однако обстановка остаётся непростой:
+          </p>
+          <ul>
+            <li><b>Отток людей и возвращение утюгов:</b> многие человеческие семьи поспешили перебраться из Устянска в <a href="livov.html">Ливов</a>, Миев и <a href="kharyev.html">Харьев</a>; одновременно в город вернулись тысячи демобилизованных по Декрету № 1 бывших солдат-утюгов.</li>
+            <li><b>Недовольство статьями 10 и 11:</b> бывшие угольные и литейные директора публично протестуют против запрета сделок с землёй, указывая, что в регионе почти не осталось покупателей-людей.</li>
+            <li><b>Реформы Д. Александровского:</b> для снижения безработицы среди бывших военных и шахтёров правительство запустило программу льготного кредитования ремонта ТЭЦ и субсидируемых курсов переквалификации (см. <a href="respublika.html#drugie-reformy-denisa">реформы Дениса</a>).</li>
+          </ul>
+
+          <h2 id="sm-takzhe">См. также <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <ul>
+            <li><a href="vosstanie-v-kovecke-i-ustyanske.html">Восстание в Ковецке и Устянске</a></li>
+            <li><a href="incident-v-gorenupole.html">Инцидент в Горенуполе</a></li>
+            <li><a href="kharyev.html">Харьев</a> • <a href="snepr-gorod.html">Снепр (город)</a> • <a href="livov.html">Ливов</a> • <a href="arvassk.html">Арвасск</a></li>
+            <li><a href="respublika.html">Республика</a></li>
+          </ul>
+
+          <h2 id="primechaniya">Примечания <span class="mw-editsection">[<a href="#source">править</a> | <a href="#source">править код</a>]</span></h2>
+          <div class="reflist">
+            <ol>
+              <li id="cite_note-1"><span class="reference-text"><i>Республиканское статистическое бюро.</i> Предварительная пересчётная сводка населения на I квартал 2029 года. — Миев, 2029.</span></li>
+              <li id="cite_note-2"><span class="reference-text"><i>История рабочего движения.</i> Устянский марш 2016 года и истоки подполья «Складки». — Ливов, 2027.</span></li>
+              <li id="cite_note-3"><span class="reference-text"><i>Викитека.</i> <a href="vikiteka.html#termoukaz-ceha">Термоуказ № 114-Ч (весна 2026 года)</a>.</span></li>
+              <li id="cite_note-4"><span class="reference-text"><i>Викитека.</i> <a href="vikiteka.html#obraschenie-18-noyabrya">Обращение Императора от 18 ноября 2026 года и ответ Миева</a>.</span></li>
+            </ol>
+          </div>
+
+          <div class="navbox" aria-label="Навигационный шаблон: Города Республики">
+            <div class="navbox-title">
+              <span>Крупнейшие и исторические города <b>Республики</b></span>
+              <button type="button" class="navbox-toggle" aria-expanded="true">[скрыть]</button>
+            </div>
+            <table class="navbox-body">
+              <tbody>
+                <tr>
+                  <th>Города</th>
+                  <td>
+                    <span class="hlist-sep"><a href="mievskaya-oblast.html">Миев (столица)</a></span>
+                    <span class="hlist-sep"><a href="kharyev.html">Харьев</a></span>
+                    <span class="hlist-sep"><a href="snepr-gorod.html">Снепр (город)</a></span>
+                    <span class="hlist-sep"><a href="livov.html">Ливов</a></span>
+                    <span class="hlist-sep"><b>Устянск</b></span>
+                    <span class="hlist-sep"><a href="arvassk.html">Арвасск</a></span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="catlinks" aria-label="Категории">
+            <span><a href="#" class="new" data-page="Служебная:Категории">Категории</a>:</span>
+            <ul class="catlinks-list">
+              <li><a href="#" class="new" data-page="Категория:Города Республики">Города Республики</a></li>
+              <li><a href="#" class="new" data-page="Категория:Устянская область">Устянская область</a></li>
+              <li><a href="#" class="new" data-page="Категория:Восстание 2026 года">Восстание 2026 года</a></li>
+            </ul>
+          </div>
+        </article>
+
+        <section class="wiki-tab-panel" data-wiki-panel="talk" aria-label="Обсуждение статьи">
+          <div class="ambox"><span class="ambox-icon" aria-hidden="true">💬</span><div>Обсуждение статьи <b>«Устянск»</b>. Просим разделять действия хунты 2026 года и мирное население города.</div></div>
+          <div class="talk-thread">
+            <h3>Не слишком ли мягко про «примирение» в 2029 году?</h3>
+            <p>Вы так пишете, будто в Устянске всё уже наладилось, а между тем почти все мои знакомые мастера-люди ещё в марте уехали в Ливов от греха подальше! <span class="talk-sig">— Участник:ЛадоньНаПульсе, 14:11, весна 2029 (UTC)</span></p>
+            <div class="talk-reply">
+              <p>В тексте честно указан и отток людей, и протесты против статей 10 и 11. Просто нельзя сводить миллионный город к одним «цехам» 2026 года — сегодня там живут обычные работяги на ТЭЦ. <span class="talk-sig">— Участник:ЧугунныйКонсерватор, 14:40, весна 2029 (UTC)</span></p>
+            </div>
+          </div>
+        </section>
+
+        <section class="wiki-tab-panel" data-wiki-panel="source" aria-label="Вики-код статьи">
+          <p>Просмотр вики-кода страницы <strong>Устянск</strong> (только для чтения):</p>
+          <textarea class="wikitext-viewer" readonly aria-label="Исходный вики-код">{{НП
+| название       = Устянск
+| страна         = [[Республика]]
+| область        = Устянская область
+| основан        = 1798
+| население      = 1 180 000
+| герб           = coat-of-arms-ustyansk.svg
+}}
+'''Устя́нск''' — административный центр Устянской области на востоке [[Республика|Республики]].
+[[Категория:Города Республики]]</textarea>
+        </section>
+
+        <section class="wiki-tab-panel" data-wiki-panel="history" aria-label="История изменений">
+          <ul class="history-list">
+            <li><span>(тек. | пред.)</span> <strong>весна 2029</strong> <a href="#" class="new" data-page="Участник:ТермоИсторик">ТермоИсторик</a> <span class="hist-bytes-pos">(+13 940)</span> <span class="hist-comment">(создание статьи «Устянск» с гербом и разделами о 2026 и 2029 годах)</span></li>
+          </ul>
+        </section>
+      </main>
+
+      <aside class="vector-column-end" aria-label="Внешний вид">
+        <div class="vector-pinnable-header"><span class="vector-pinnable-header-label">Внешний вид</span></div>
+        <div class="appearance-group"><fieldset><legend>Текст</legend><label class="appearance-radio"><input type="radio" name="wiki-font-size" value="small"> Малый</label><label class="appearance-radio"><input type="radio" name="wiki-font-size" value="standard" checked> Стандартный</label><label class="appearance-radio"><input type="radio" name="wiki-font-size" value="large"> Большой</label></fieldset></div>
+        <div class="appearance-group"><fieldset><legend>Ширина</legend><label class="appearance-radio"><input type="radio" name="wiki-width" value="standard" checked> Стандартная</label><label class="appearance-radio"><input type="radio" name="wiki-width" value="wide"> Широкая</label></fieldset></div>
+        <div class="appearance-group"><fieldset><legend>Цвет</legend><label class="appearance-radio"><input type="radio" name="wiki-color" value="auto" checked> Автоматически</label><span class="appearance-system-hint" id="system-scheme-hint"></span><label class="appearance-radio"><input type="radio" name="wiki-color" value="light"> Светлая</label><label class="appearance-radio"><input type="radio" name="wiki-color" value="dark"> Тёмная</label></fieldset></div>
+      </aside>
+    </div>
+  </div>
+
+  <footer class="mw-footer-container">
+    <ul class="mw-footer-info">
+      <li>Эта страница в последний раз была отредактирована весной 2029 года.</li>
+      <li>Текст доступен по лицензии Creative Commons CC BY-SA 4.0.</li>
+    </ul>
+    <ul class="mw-footer-places">
+      <li><a href="index.html">Заглавная страница</a></li>
+      <li><a href="vosstanie-v-kovecke-i-ustyanske.html">Восстание 2026</a></li>
+      <li><a href="respublika.html">Республика</a></li>
+      <li><a href="javascript:window.print()">Версия для печати</a></li>
+    </ul>
+  </footer>
+
+  <script src="js/wiki.js" defer></script>
+</body>
+</html>

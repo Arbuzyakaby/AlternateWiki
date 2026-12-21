@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 260" role="img" aria-label="Герб города Снепр">
+  <defs>
+    <linearGradient id="snSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1b4965"/>
+      <stop offset="100%" stop-color="#0f2f44"/>
+    </linearGradient>
+    <linearGradient id="snGold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f0d484"/>
+      <stop offset="100%" stop-color="#b99038"/>
+    </linearGradient>
+  </defs>
+  <!-- Shield -->
+  <path d="M24 22 H196 V132 C196 196 110 238 110 238 C110 238 24 196 24 132 Z" fill="url(#snSky)" stroke="url(#snGold)" stroke-width="5"/>
+  <!-- Dam arches -->
+  <g fill="#d6dde3" stroke="#1b4965" stroke-width="1.5">
+    <rect x="30" y="102" width="160" height="22"/>
+    <path d="M46 124 V112 A10 10 0 0 1 66 112 V124 Z" fill="#1b4965"/>
+    <path d="M84 124 V112 A10 10 0 0 1 104 112 V124 Z" fill="#1b4965"/>
+    <path d="M116 124 V112 A10 10 0 0 1 136 112 V124 Z" fill="#1b4965"/>
+    <path d="M154 124 V112 A10 10 0 0 1 174 112 V124 Z" fill="#1b4965"/>
+  </g>
+  <!-- River Snepr waves -->
+  <path d="M28 142 Q68 128 110 142 T192 142 V190 C175 210 135 228 110 234 C85 228 45 210 28 190 Z" fill="#2d7da8"/>
+  <path d="M32 156 Q70 144 110 156 T188 156" fill="none" stroke="#c8e8fa" stroke-width="4" stroke-linecap="round"/>
+  <path d="M42 174 Q76 164 110 174 T178 174" fill="none" stroke="#9cd3f0" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M60 193 Q85 186 110 193 T160 193" fill="none" stroke="#d8f0fc" stroke-width="2.6" stroke-linecap="round"/>
+  <!-- Turbine / energy star above dam -->
+  <g transform="translate(110 64)">
+    <circle r="24" fill="#1b3a5c" stroke="url(#snGold)" stroke-width="3"/>
+    <polygon points="-2,-18 7,-2 1,-2 4,18 -8,2 -1,2" fill="#f0d484"/>
+  </g>
+  <!-- Mural crown -->
+  <g fill="url(#snGold)" stroke="#6e4f16" stroke-width="1.2">
+    <rect x="66" y="8" width="88" height="14" rx="2"/>
+    <rect x="68" y="2" width="14" height="8"/>
+    <rect x="92" y="2" width="14" height="8"/>
+    <rect x="114" y="2" width="14" height="8"/>
+    <rect x="138" y="2" width="14" height="8"/>
+  </g>
+  <text x="110" y="253" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#202122">г. СНЕПР</text>
+</svg>
