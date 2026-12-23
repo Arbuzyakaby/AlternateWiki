@@ -394,6 +394,7 @@ a.new:hover {
 .vector-search-box {
   position: relative;
   flex: 1;
+  min-width: 0;
   max-width: 31rem;
   margin-left: 1.5rem;
 }
@@ -407,6 +408,7 @@ a.new:hover {
 .vector-search-input-wrap {
   position: relative;
   flex: 1;
+  min-width: 0;
   display: flex;
   align-items: center;
 }
@@ -422,6 +424,7 @@ a.new:hover {
 
 .vector-search-input {
   width: 100%;
+  min-width: 0;
   height: 2rem;
   padding: 0.25rem 0.6rem 0.25rem 2.1rem;
   border: 1px solid var(--border-base);
@@ -440,6 +443,7 @@ a.new:hover {
 }
 
 .vector-search-btn {
+  flex-shrink: 0;
   height: 2rem;
   padding: 0 0.85rem;
   border: 1px solid var(--border-base);
@@ -488,7 +492,8 @@ a.new:hover {
   border-bottom: none;
 }
 
-.vector-search-results li a:hover {
+.vector-search-results li a:hover,
+.vector-search-results li[aria-selected="true"] a {
   background: var(--bg-hover);
   text-decoration: none;
 }
@@ -1832,14 +1837,42 @@ dialog.wiki-dialog::backdrop {
     padding: 0.5rem 0.9rem;
     flex-wrap: wrap;
   }
+  .vector-header-start,
+  .mw-logo,
+  .mw-logo-container {
+    min-width: 0;
+  }
+  .vector-header-start {
+    flex-shrink: 1;
+  }
+  .vector-header-start .vector-icon-btn {
+    flex-shrink: 0;
+  }
+  .mw-logo-tagline {
+    overflow-wrap: anywhere;
+  }
   .vector-search-box {
     margin-left: 0;
     max-width: 100%;
-    order: 3;
+    flex-basis: 0;
+  }
+  .vector-header-end {
     flex-basis: 100%;
+    gap: 0.5rem;
+  }
+  .vector-user-links a {
+    display: none;
   }
   .vector-user-links {
-    display: none;
+    flex-shrink: 0;
+  }
+  .mw-body-header,
+  .vector-tab-list {
+    flex-wrap: wrap;
+  }
+  .mw-first-heading {
+    min-width: 0;
+    overflow-wrap: anywhere;
   }
   .mw-page-container {
     padding: 0 0.9rem 2rem;

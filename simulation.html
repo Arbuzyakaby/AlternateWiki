@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark light">
+  <script>
+    try {
+      const saved = localStorage.getItem('sim-color-scheme');
+      const theme = (saved === 'dark' || saved === 'light') ? saved : 'dark';
+      document.documentElement.dataset.theme = theme;
+      document.querySelector('meta[name="color-scheme"]').content = theme;
+    } catch (e) {
+      document.documentElement.dataset.theme = 'dark';
+    }
+  </script>
+  <meta name="description" content="Альтернативная энциклопедия. Интерактивная карта областей и историческая симуляция Утюжьей империи и Республики">
+  <meta property="og:title" content="Атлас и Симуляция — Утюжья империя и Республика (1864—2029)">
+  <meta property="og:description" content="Альтернативная энциклопедия. Интерактивная карта областей и историческая симуляция Утюжьей империи и Республики">
+  <meta property="og:type" content="website">
+  <title>Атлас и Симуляция — Утюжья империя и Республика (1864—2029)</title>
+  <link rel="icon" type="image/svg+xml" href="assets/flag-respublika.svg">
+  <link rel="stylesheet" href="css/simulation.css">
+</head>
+<body data-era="empire">
+  <a class="skip-link visually-hidden" href="#main-stage">Перейти к интерактивной карте</a>
+
+  <!-- Ambient Steam / Embers Canvas Layer -->
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+
+  <!-- Top Command Header -->
+  <header class="sim-header">
+    <div class="sim-brand">
+      <div class="sim-emblem-wrap" id="state-emblem-wrap" aria-live="polite">
+        <img id="state-flag" src="assets/flag.svg" alt="Флаг Утюжьей империи" width="54" height="36">
+        <img id="state-crest" class="sim-crest-mini" src="assets/coat-of-arms.svg" alt="" width="24" height="28">
+      </div>
+      <div class="sim-title-block">
+        <p class="sim-eyebrow" id="state-eyebrow">14 октября 1864 — 11 марта 2029 · 616 000 км²</p>
+        <h1 class="sim-title" id="state-title">Утюжья империя</h1>
+      </div>
+    </div>
+
+    <!-- Primary Mode Switcher -->
+    <nav class="sim-mode-nav" aria-label="Режимы симуляции">
+      <button type="button" class="mode-btn is-active" data-mode="chronicle" aria-pressed="true">
+        <span class="mode-icon" aria-hidden="true">◎</span> Хроника
+      </button>
+      <button type="button" class="mode-btn" data-mode="crisis" aria-pressed="false">
+        <span class="mode-icon" aria-hidden="true">⚡</span> Что если?
+      </button>
+      <button type="button" class="mode-btn" id="open-labs-btn" command="show-modal" commandfor="labs-dialog">
+        <span class="mode-icon" aria-hidden="true">⚙</span> Лаборатории
+      </button>
+    </nav>
+
+    <!-- Utility Controls -->
+    <div class="sim-utils">
+      <button type="button" class="util-btn" id="toggle-ambient-btn" title="Остановить или запустить анимацию пара и искр" aria-label="Пауза фоновой анимации">
+        <span id="ambient-icon" aria-hidden="true">⏸</span>
+        <span class="util-label">Пар</span>
+      </button>
+      <button type="button" class="util-btn" id="toggle-audio-btn" title="Включить или выключить процедурные звуковые сигналы" aria-pressed="false" aria-label="Звук выключен">
+        <span id="audio-icon" aria-hidden="true">🔇</span>
+        <span class="util-label">Звук</span>
+      </button>
+      <button type="button" class="util-btn" id="toggle-theme-btn" title="Переключить тему оформления" aria-label="Светлый атлас">
+        <span id="theme-icon" aria-hidden="true">☀</span>
+        <span class="util-label">Тема</span>
+      </button>
+      <a href="index.html" class="util-btn util-link" title="Вернуться в Альтернативную Википедию">
+        <span aria-hidden="true">←</span>
+        <span class="util-label">Вики</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Breaking Dispatch Ticker: Миевская правда -->
+  <div class="dispatch-bar" role="status" aria-live="polite">
+    <span class="dispatch-badge">«МИЕВСКАЯ ПРАВДА»</span>
+    <span class="dispatch-issue" id="dispatch-issue">Архивный выпуск</span>
+    <p class="dispatch-headline" id="dispatch-headline">Основание Высочайшей Термократической Утюжьей империи: 18 областей объединены вокруг долины Снепра.</p>
+    <a class="dispatch-source" id="dispatch-link" href="utyuzhya-imperiya.html">Статья →</a>
+  </div>
+
+  <!-- Main Interactive Workspace -->
+  <main id="main-stage" class="sim-layout">
+    <!-- Left Column: Interactive Cartographic Viewport -->
+    <section class="map-panel" aria-label="Интерактивная карта государства">
+      <div class="map-toolbar">
+        <div class="map-view-tabs" role="tablist" aria-label="Вид карты">
+          <button type="button" class="view-tab is-active" data-map-view="empire" role="tab" aria-selected="true" aria-controls="empire-map-stage">
+            18 областей
+          </button>
+          <button type="button" class="view-tab" data-map-view="miev" role="tab" aria-selected="false" aria-controls="miev-map-stage">
+            Штурм Миева (2026)
+          </button>
+        </div>
+
+        <div class="map-layers" id="empire-layers">
+          <label class="layer-chip">
+            <input type="checkbox" id="layer-regime" checked>
+            <span>Режим</span>
+          </label>
+          <label class="layer-chip">
+            <input type="checkbox" id="layer-river" checked>
+            <span>Река Снепр</span>
+          </label>
+          <label class="layer-chip">
+            <input type="checkbox" id="layer-events" checked>
+            <span>Фронт и события</span>
+          </label>
+          <label class="layer-chip">
+            <input type="checkbox" id="layer-labels" checked>
+            <span>Подписи</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- 18 Oblasts Interactive SVG Stage -->
+      <div class="map-stage is-active" id="empire-map-stage" role="tabpanel">
+        <svg id="empire-map" viewBox="0 0 720 468" role="img" aria-label="Интерактивная карта 18 областей Утюжьей империи и Республики">
+          <defs>
+            <linearGradient id="oceanGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="var(--sea-a)"/>
+              <stop offset="100%" stop-color="var(--sea-b)"/>
+            </linearGradient>
+            <pattern id="seaGrid" width="36" height="36" patternUnits="userSpaceOnUse">
+              <path d="M 36 0 L 0 0 0 36" fill="none" stroke="var(--grid-line)" stroke-width="0.7"/>
+            </pattern>
+            <pattern id="rebelHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <rect width="8" height="8" fill="var(--reg-rebel)"/>
+              <line x1="0" y1="0" x2="0" y2="8" stroke="rgba(255, 220, 220, 0.28)" stroke-width="2.5"/>
+            </pattern>
+            <filter id="glowSoft" x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur stdDeviation="3.5" result="blur"/>
+              <feMerge>
+                <feMergeNode in="blur"/>
+                <feMergeNode in="SourceGraphic"/>
+              </feMerge>
+            </filter>
+            <marker id="simArrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#4f83d6"/>
+            </marker>
+            <marker id="simArrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#e04848"/>
+            </marker>
+            <marker id="simArrowGold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#e3b64b"/>
+            </marker>
+            <marker id="simArrowPurple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#a864e8"/>
+            </marker>
+          </defs>
+
+          <!-- Sea background + Cartographic graticule -->
+          <rect width="720" height="468" fill="url(#oceanGrad)"/>
+          <rect width="720" height="468" fill="url(#seaGrid)" opacity="0.65"/>
+
+          <!-- Subtle compass rose -->
+          <g class="compass-rose" transform="translate(656 410)" aria-hidden="true">
+            <circle r="30" fill="none" stroke="var(--brass)" stroke-width="1" opacity="0.55"/>
+            <circle r="24" fill="none" stroke="var(--brass)" stroke-width="0.6" stroke-dasharray="2 3" opacity="0.5"/>
+            <polygon points="0,-24 4,-4 24,0 4,4 0,24 -4,4 -24,0 -4,-4" fill="var(--brass)" opacity="0.45"/>
+            <polygon points="0,-24 4,-4 0,0 -4,-4" fill="var(--brass)" opacity="0.9"/>
+            <text y="-33" text-anchor="middle" class="compass-txt">С</text>
+            <text y="41" text-anchor="middle" class="compass-txt">Ю</text>
+            <text x="-38" y="3.5" text-anchor="middle" class="compass-txt">З</text>
+            <text x="38" y="3.5" text-anchor="middle" class="compass-txt">В</text>
+          </g>
+
+          <!-- Sea names -->
+          <text x="92" y="48" class="sea-label">Северное море</text>
+          <text x="515" y="438" class="sea-label">Южный залив</text>
+
+          <!-- Neighboring territories -->
+          <path d="M 0 110 L 65 130 L 82 260 L 40 380 L 0 420 Z" class="neighbor-land"/>
+          <path d="M 655 0 L 720 0 L 720 280 L 665 250 L 642 125 Z" class="neighbor-land"/>
+          <text x="16" y="76" class="neighbor-label">Федерация</text>
+          <text x="16" y="88" class="neighbor-label">Холодильников</text>
+
+          <!-- 18 Oblasts Layer (populated dynamically for hover/click/keyboard) -->
+          <g id="oblasts-layer"></g>
+
+          <!-- Snepr River Layer -->
+          <g id="river-layer">
+            <path id="snepr-river-glow" d="M 272 88 C 258 148, 232 190, 224 248 C 216 300, 198 348, 178 408"
+                  fill="none" stroke="#4ea8de" stroke-width="7.5" stroke-linecap="round" opacity="0.22"/>
+            <path id="snepr-river-path" d="M 272 88 C 258 148, 232 190, 224 248 C 216 300, 198 348, 178 408"
+                  fill="none" stroke="#3c8fd1" stroke-width="3.2" stroke-linecap="round"/>
+            <path class="river-flow-line" d="M 272 88 C 258 148, 232 190, 224 248 C 216 300, 198 348, 178 408"
+                  fill="none" stroke="#cdeaff" stroke-width="1.5" stroke-dasharray="6 14" stroke-linecap="round"/>
+            <!-- Snepr Hydro Dam marker -->
+            <rect x="242" y="164" width="16" height="5" rx="1" fill="#e3b64b" stroke="#231c0b" stroke-width="0.9" transform="rotate(-14 250 166)"/>
+          </g>
+
+          <!-- Dynamic Military / Crisis Events Layer -->
+          <g id="events-layer"></g>
+
+          <!-- Labels Layer -->
+          <g id="labels-layer"></g>
+
+          <!-- Capital Star: МИЕВ -->
+          <g id="capital-marker" transform="translate(242 200)" class="capital-group">
+            <circle r="13" class="capital-pulse" aria-hidden="true"/>
+            <polygon points="0,-8 2.2,-2.5 8,-2.5 3.3,1.2 5,7 0,3.5 -5,7 -3.3,1.2 -8,-2.5 -2.2,-2.5"
+                     fill="#e3b64b" stroke="#18202c" stroke-width="1.1"/>
+            <text x="12" y="4" class="capital-label">МИЕВ</text>
+          </g>
+
+          <!-- Dynamic Map Legend -->
+          <g id="map-legend" transform="translate(14 388)">
+            <rect width="346" height="68" rx="6" class="legend-card"/>
+            <text x="12" y="17" class="legend-title" id="legend-title">Правовой режим (18 областей):</text>
+            <g id="legend-items"></g>
+          </g>
+        </svg>
+
+        <!-- Hover Tooltip for Oblasts -->
+        <div id="map-tooltip" class="map-tooltip" role="tooltip" hidden></div>
+      </div>
+
+      <!-- Tactical Second Assault on Miev SVG Stage -->
+      <div class="map-stage" id="miev-map-stage" role="tabpanel" hidden>
+        <div class="tactical-header">
+          <div>
+            <h2>Второй штурм Миева (3—26 декабря 2026)</h2>
+            <p>Нажимайте на узлы обороны столицы, чтобы изучить ход сражения и роль Дениса Александровского</p>
+          </div>
+          <div class="tactical-step-controls">
+            <button type="button" class="mini-btn" data-tactical-phase="0">18—20 нояб.</button>
+            <button type="button" class="mini-btn is-active" data-tactical-phase="1">3—4 дек.</button>
+            <button type="button" class="mini-btn" data-tactical-phase="2">Фосфор и ГЭС</button>
+            <button type="button" class="mini-btn" data-tactical-phase="3">26 дек.</button>
+          </div>
+        </div>
+        <svg id="miev-map" viewBox="0 0 640 360" role="img" aria-label="Тактическая схема Второго штурма Миева">
+          <rect width="640" height="360" fill="var(--tactical-bg)"/>
+          <rect x="20" y="18" width="400" height="324" rx="8" fill="var(--tactical-land)" stroke="var(--border-brass)" stroke-width="1.2"/>
+          <!-- Outer city boundary -->
+          <ellipse cx="220" cy="182" rx="164" ry="120" fill="var(--tactical-city)" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="6 4"/>
+          <text x="292" y="92" text-anchor="middle" class="tac-sub">Граница РНР (Миев)</text>
+
+          <!-- River Snepr -->
+          <path d="M150 18 C166 90 144 156 164 226 C178 272 152 310 140 342" fill="none" stroke="#3c8fd1" stroke-width="22" stroke-linecap="round" opacity="0.65"/>
+          <path class="river-flow-line" d="M150 18 C166 90 144 156 164 226 C178 272 152 310 140 342" fill="none" stroke="#d8f0ff" stroke-width="2.2" stroke-dasharray="8 16"/>
+          <text x="148" y="314" text-anchor="middle" class="tac-river">р. Снепр</text>
+
+          <!-- Evacuation corridor -->
+          <g id="tac-evac" class="tac-overlay">
+            <line x1="184" y1="62" x2="264" y2="26" stroke="#2fb37c" stroke-width="3.6" marker-end="url(#simArrowGold)"/>
+            <text x="280" y="38" class="tac-note-green">Коридор эвакуации</text>
+            <text x="280" y="51" class="tac-note-sub">&gt;68 000 мирных жителей</text>
+          </g>
+
+          <!-- Tunnels -->
+          <path id="tac-tunnels" d="M174 242 Q220 264 274 244" fill="none" stroke="#9b72cf" stroke-width="3.6" stroke-dasharray="4 4"/>
+          <text x="226" y="274" text-anchor="middle" class="tac-note-purple">Тоннели Миева</text>
+
+          <!-- Assault Arrows -->
+          <g id="tac-arrows">
+            <line x1="28" y1="184" x2="98" y2="184" stroke="#e04848" stroke-width="4" marker-end="url(#simArrowRed)" class="campaign-arrow"/>
+            <line x1="224" y1="336" x2="224" y2="288" stroke="#e04848" stroke-width="4" marker-end="url(#simArrowRed)" class="campaign-arrow"/>
+            <line x1="412" y1="180" x2="362" y2="180" stroke="#e04848" stroke-width="4" marker-end="url(#simArrowRed)" class="campaign-arrow"/>
+            <line x1="88" y1="78" x2="128" y2="104" stroke="#e04848" stroke-width="3" marker-end="url(#simArrowRed)" class="campaign-arrow"/>
+          </g>
+
+          <!-- Clickable Tactical Nodes -->
+          <g class="tac-node" data-tac-id="ges" tabindex="0" role="button" aria-label="Снепрская ГЭС">
+            <rect x="132" y="52" width="76" height="32" rx="5" fill="#236b4c" stroke="#6ee7b7" stroke-width="1.6"/>
+            <text x="170" y="66" text-anchor="middle" class="tac-node-title">Снепрская ГЭС</text>
+            <text x="170" y="78" text-anchor="middle" class="tac-node-sub">сдана без боя</text>
+          </g>
+
+          <g class="tac-node" data-tac-id="minkult" tabindex="0" role="button" aria-label="Здание Минкульта">
+            <rect x="192" y="122" width="84" height="36" rx="5" fill="#9a721a" stroke="#f5d57a" stroke-width="1.6"/>
+            <text x="234" y="138" text-anchor="middle" class="tac-node-title">Минкульт</text>
+            <text x="234" y="150" text-anchor="middle" class="tac-node-sub">4 дек. · дуумвират</text>
+          </g>
+
+          <g class="tac-node" data-tac-id="vs" tabindex="0" role="button" aria-label="Верховный совет">
+            <rect x="184" y="176" width="96" height="38" rx="5" fill="#a83d19" stroke="#ffb07d" stroke-width="1.6"/>
+            <text x="232" y="193" text-anchor="middle" class="tac-node-title">Верховный совет</text>
+            <text x="232" y="206" text-anchor="middle" class="tac-node-sub">белый фосфор</text>
+          </g>
+
+          <g class="tac-node is-selected" data-tac-id="citadel" tabindex="0" role="button" aria-label="Цитадель СИЗО и ГУВД">
+            <rect x="292" y="158" width="84" height="58" rx="6" fill="#1d3557" stroke="#c9a24b" stroke-width="2"/>
+            <text x="334" y="178" text-anchor="middle" class="tac-node-title">Цитадель</text>
+            <text x="334" y="192" text-anchor="middle" class="tac-node-sub">СИЗО — ГУВД</text>
+            <text x="334" y="206" text-anchor="middle" class="tac-node-sub">до 26 дек.</text>
+          </g>
+
+          <!-- Info panel on right inside SVG area? Use HTML side card below/overlay! -->
+          <foreignObject x="434" y="18" width="188" height="324">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="tac-side-card" id="tac-info-card">
+              <div class="tac-side-kicker" id="tac-kicker">3—26 декабря 2026</div>
+              <h3 id="tac-title">Цитадель СИЗО — ГУВД</h3>
+              <p id="tac-desc">Последний узел обороны РНР в Миеве. Бои шли три недели; 26 декабря внутренний проход был вскрыт, что положило конец существованию республики.</p>
+              <a id="tac-link" href="vtoroy-shturm-mieva.html">Читать в Википедии →</a>
+            </div>
+          </foreignObject>
+        </svg>
+      </div>
+
+      <!-- Timeline Playback Scrubber (visible in Chronicle Mode) -->
+      <div class="timeline-dock" id="timeline-dock">
+        <div class="playback-controls">
+          <button type="button" class="play-btn" id="btn-prev" aria-label="Предыдущий этап" title="Предыдущий этап">⏮</button>
+          <button type="button" class="play-btn play-btn--main" id="btn-play" aria-label="Запустить хронику" title="Запустить / приостановить хронику">▶</button>
+          <button type="button" class="play-btn" id="btn-next" aria-label="Следующий этап" title="Следующий этап">⏭</button>
+          <button type="button" class="speed-btn" id="btn-speed" title="Скорость воспроизведения">1×</button>
+        </div>
+        <div class="scrubber-wrap">
+          <div class="scrubber-meta">
+            <span class="scrub-date" id="scrub-date">1864</span>
+            <span class="scrub-title" id="scrub-title">Основание Утюжьей империи</span>
+            <span class="scrub-counter" id="scrub-counter">1 / 12</span>
+          </div>
+          <label class="visually-hidden" for="timeline-range">Этап исторической хроники</label>
+          <input type="range" id="timeline-range" min="0" max="11" step="1" value="0">
+          <div class="timeline-ticks" id="timeline-ticks" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <!-- Crisis Interactive Decision Panel (visible in Crisis Mode) -->
+      <div class="crisis-dock" id="crisis-dock" hidden>
+        <div class="crisis-progress">
+          <span id="crisis-step-label">Развилка 1 из 6 · Весна 2026</span>
+          <div class="crisis-dots" id="crisis-dots" aria-hidden="true"></div>
+          <button type="button" class="mini-btn" id="crisis-reset-btn">Начать заново</button>
+        </div>
+        <div id="crisis-card-body"></div>
+      </div>
+    </section>
+
+    <!-- Right Column: Telemetry, Thermostat Gauge, Story & Oblast Inspector -->
+    <aside class="inspector-panel" aria-label="Телеметрия и инспектор">
+      <!-- Live Thermostat Temperature Gauge + Key Metrics -->
+      <section class="panel-card thermo-card" aria-label="Термостат стабильности государства">
+        <div class="card-head">
+          <h2>Термостат государства</h2>
+          <span class="status-pill" id="thermo-status">Умеренный нагрев</span>
+        </div>
+
+        <div class="thermo-body">
+          <!-- Bespoke Animated Brass Thermostat Dial -->
+          <div class="dial-wrap" aria-hidden="true">
+            <svg viewBox="0 0 180 112" class="thermo-dial">
+              <defs>
+                <linearGradient id="dialArcGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#4ea8de"/>
+                  <stop offset="45%" stop-color="#2fb37c"/>
+                  <stop offset="75%" stop-color="#e3b64b"/>
+                  <stop offset="100%" stop-color="#e04848"/>
+                </linearGradient>
+              </defs>
+              <path d="M 18 96 A 72 72 0 0 1 162 96" fill="none" stroke="var(--track-bg)" stroke-width="14" stroke-linecap="round"/>
+              <path d="M 18 96 A 72 72 0 0 1 162 96" fill="none" stroke="url(#dialArcGrad)" stroke-width="10" stroke-linecap="round" opacity="0.9"/>
+              <g id="dial-needle" transform="rotate(-12 90 96)">
+                <line x1="90" y1="96" x2="90" y2="38" stroke="var(--ink-strong)" stroke-width="3.2" stroke-linecap="round"/>
+                <circle cx="90" cy="96" r="7" fill="var(--brass)" stroke="var(--bg-elevated)" stroke-width="2"/>
+              </g>
+              <rect x="54" y="60" width="72" height="24" rx="12" fill="var(--bg-surface)" stroke="var(--border-brass)" stroke-width="1" opacity="0.95"/>
+              <text x="90" y="77" text-anchor="middle" class="dial-temp" id="dial-temp-text">145 °C</text>
+              <text x="20" y="109" text-anchor="middle" class="dial-min">Холод</text>
+              <text x="160" y="109" text-anchor="middle" class="dial-max">Перекал</text>
+            </svg>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-tile">
+              <span class="kpi-label">Ватт-рубль (₩)</span>
+              <strong class="kpi-value" id="kpi-wtr">100</strong>
+              <span class="kpi-sub" id="kpi-wtr-delta">2020 = 100</span>
+            </div>
+            <div class="kpi-tile">
+              <span class="kpi-label">Население</span>
+              <strong class="kpi-value" id="kpi-pop">48,41 млн</strong>
+              <span class="kpi-sub" id="kpi-ratio">93% утюги · 7% люди</span>
+            </div>
+            <div class="kpi-tile">
+              <span class="kpi-label">Тактильный индекс</span>
+              <strong class="kpi-value" id="kpi-tactile">96%</strong>
+              <span class="kpi-sub" id="kpi-tactile-sub">Тактильный пакт</span>
+            </div>
+            <div class="kpi-tile">
+              <span class="kpi-label">Энергорезерв Снепра</span>
+              <strong class="kpi-value" id="kpi-energy">92%</strong>
+              <span class="kpi-sub" id="kpi-energy-sub">ГЭС / ГАЭС</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live WTR Sparkline Chart -->
+        <div class="sparkline-box">
+          <div class="sparkline-head">
+            <span>Индекс покупательной способности ₩ (2018—2029)</span>
+            <span class="sparkline-live" id="spark-current">100</span>
+          </div>
+          <svg id="wtr-chart" viewBox="0 0 340 84" role="img" aria-label="График индекса покупательной способности ватт-рубля">
+            <line x1="8" y1="24" x2="332" y2="24" stroke="var(--grid-line)" stroke-dasharray="3 3"/>
+            <text x="10" y="20" class="chart-axis">100</text>
+            <path id="wtr-area" fill="var(--accent-soft)" d=""/>
+            <path id="wtr-line" fill="none" stroke="var(--brass)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" d=""/>
+            <g id="wtr-dots"></g>
+          </svg>
+        </div>
+
+        <!-- Population / Balance Bars -->
+        <div class="balance-bars" aria-label="Баланс общества и власти">
+          <div class="bar-row">
+            <span class="bar-name">Права людей</span>
+            <div class="bar-track"><div class="bar-fill bar-fill--emerald" id="bar-humans" style="width:52%"></div></div>
+            <span class="bar-num" id="num-humans">52</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-name">Положение утюгов</span>
+            <div class="bar-track"><div class="bar-fill bar-fill--steel" id="bar-irons" style="width:88%"></div></div>
+            <span class="bar-num" id="num-irons">88</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-name">Готовность ВПК</span>
+            <div class="bar-track"><div class="bar-fill bar-fill--crimson" id="bar-army" style="width:58%"></div></div>
+            <span class="bar-num" id="num-army">58</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Active Chapter Narrative Brief -->
+      <section class="panel-card story-card" id="chapter-card" aria-live="polite">
+        <div class="card-head">
+          <span class="chapter-kicker" id="chapter-kicker">Эпоха I · 1864</span>
+          <a class="wiki-pill-link" id="chapter-link" href="utyuzhya-imperiya.html">Открыть статью →</a>
+        </div>
+        <h2 id="chapter-title">Основание Утюжьей империи</h2>
+        <p id="chapter-text"></p>
+        <div class="chapter-tags" id="chapter-tags"></div>
+      </section>
+
+      <!-- Selected Oblast Inspector -->
+      <section class="panel-card oblast-card" id="oblast-inspector" aria-label="Инспектор выбранной области">
+        <div class="card-head">
+          <div class="oblast-head-left">
+            <span class="oblast-num-badge" id="ob-num">1</span>
+            <div>
+              <h2 id="ob-name">Миевская область</h2>
+              <p class="oblast-sub" id="ob-capital">Адм. центр: Миев · Столичный регион</p>
+            </div>
+          </div>
+          <span class="regime-badge" id="ob-regime">Либеральное</span>
+        </div>
+
+        <div class="ob-stats-grid">
+          <div><span class="ob-label">Площадь</span><strong id="ob-area">44 200 км²</strong></div>
+          <div><span class="ob-label">Население (оценка 2025 г.)</span><strong id="ob-pop">6,80 млн</strong></div>
+          <div><span class="ob-label">Люди / Утюги</span><strong id="ob-demog">9,8% / 90,2%</strong></div>
+          <div><span class="ob-label">Напряжённость</span><strong id="ob-tension">18%</strong></div>
+        </div>
+
+        <p class="ob-desc" id="ob-desc"></p>
+
+        <div class="ob-footer">
+          <a class="wiki-pill-link" id="ob-link" href="mievskaya-oblast.html">Статья об области →</a>
+          <span class="ob-hint">Нажмите любую область на карте</span>
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <!-- Encyclopedia Mini-Labs Modal (<dialog>) -->
+  <dialog id="labs-dialog" class="sim-dialog" closedby="any" aria-labelledby="labs-title">
+    <div class="dialog-header">
+      <div>
+        <p class="dialog-kicker">Интерактивные стенды по материалам Википедии</p>
+        <h1 id="labs-title">Энциклопедические лаборатории</h1>
+      </div>
+      <form method="dialog">
+        <button type="submit" class="dialog-close" aria-label="Закрыть лаборатории" autofocus>✕</button>
+      </form>
+    </div>
+
+    <div class="lab-tabs" role="tablist" aria-label="Выбор лаборатории">
+      <button type="button" class="lab-tab is-active" data-lab="ladon" role="tab" aria-selected="true">
+        «Искусственная ладонь»
+      </button>
+      <button type="button" class="lab-tab" data-lab="rs1" role="tab" aria-selected="false">
+        Полигон «Автомат РС-1»
+      </button>
+      <button type="button" class="lab-tab" data-lab="wtr" role="tab" aria-selected="false">
+        Экономика Ватт-рубля (₩)
+      </button>
+    </div>
+
+    <!-- Lab 1: Artificial Palm vs Human Hand -->
+    <div class="lab-body is-active" data-lab-panel="ladon">
+      <p class="lab-intro">Сравните прототипы НИИРоМ (Харьев, бюджет 4,80 млрд ₩, заморожен в феврале 2029 г.) с живой человеческой рукой. Данные взяты из отчёта 2026 года.</p>
+      <div class="lab-controls">
+        <label for="ladon-select">Выберите образец:</label>
+        <select id="ladon-select" class="lab-select">
+          <option value="0">«Ладонь-М1» (2022) — шаг 3,4 мм</option>
+          <option value="1">«Ладонь-М2Т» (2023) — шаг 2,1 мм</option>
+          <option value="2">«Ладонь-М3» (2024) — шаг 1,4 мм</option>
+          <option value="3" selected>«Ладонь-М4 / Харьев» (2025—2026) — шаг 0,9 мм</option>
+          <option value="4">«Пальцевой модуль М5» (2028) — шаг 0,55 мм</option>
+          <option value="5">Эталон: рука человека — шаг 0,08 мм</option>
+        </select>
+        <button type="button" class="action-btn" id="run-tactile-test">Запустить тест ткани и термостата</button>
+      </div>
+
+      <div class="tactile-stage">
+        <div class="tactile-grid-wrap">
+          <canvas id="tactile-canvas" width="280" height="190" aria-label="Визуализация сенсорной матрицы манипулятора"></canvas>
+          <span class="tactile-caption" id="tactile-caption">Плотность сенсорной матрицы</span>
+        </div>
+        <div class="tactile-metrics">
+          <div class="t-metric"><span>Шаг матрицы</span><strong id="tm-pitch">0,9 мм</strong></div>
+          <div class="t-metric"><span>Задержка отклика</span><strong id="tm-latency">42 мс</strong></div>
+          <div class="t-metric"><span>Масса блока</span><strong id="tm-mass">2,4 кг</strong></div>
+          <div class="t-metric"><span>Тест тонкой ткани</span><strong id="tm-silk">37%</strong></div>
+          <div class="t-metric"><span>Ремонт термостата</span><strong id="tm-repair">19%</strong></div>
+          <p class="t-note" id="tm-note"></p>
+          <a href="iskusstvennaya-ladon-2025.html" class="wiki-pill-link">Статья «Искусственная ладонь — 2025» →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Lab 2: RS-1 Rifle vs Electro-Arc Carbine -->
+    <div class="lab-body" data-lab-panel="rs1" hidden>
+      <p class="lab-intro">Проверьте различие между новым штатным автоматом Республики <strong>РС-1</strong> (7,62×42 мм БТ-Р, весна 2029) и старым электродуговым карабином имперской эпохи в разных погодных условиях.</p>
+      <div class="weather-toggle">
+        <button type="button" class="mini-btn is-active" data-weather="dry">☀ Сухая погода</button>
+        <button type="button" class="mini-btn" data-weather="rain">🌧 Дождь и влажность</button>
+        <button type="button" class="action-btn" id="fire-test-btn">Испытательный залп</button>
+      </div>
+      <div class="weapon-compare">
+        <article class="weapon-card" id="card-rs1">
+          <h3>Автомат РС-1 (армейский)</h3>
+          <div class="weapon-bar"><div class="weapon-bar-fill" id="rs1-rel" style="width:98%"></div></div>
+          <p class="weapon-status" id="rs1-status">Готов к бою: пробивает 13 мм стали на 100 м</p>
+          <ul>
+            <li>Калибр: <strong>7,62×42 мм БТ-Р</strong></li>
+            <li>Масса: <strong>3,45 кг</strong> · Магазин: <strong>30 патр.</strong></li>
+            <li>Эфф. дальность: <strong>350 м</strong> (до 500 м)</li>
+            <li>Цена серии: <strong>≈ 1 180 ₩</strong></li>
+          </ul>
+          <a href="avtomat-rs-1.html" class="wiki-pill-link">Статья об автомате РС-1 →</a>
+        </article>
+        <article class="weapon-card weapon-card--old" id="card-arc">
+          <h3>Электродуговой карабин (до 2029)</h3>
+          <div class="weapon-bar"><div class="weapon-bar-fill weapon-bar-fill--amber" id="arc-rel" style="width:74%"></div></div>
+          <p class="weapon-status" id="arc-status">Работает от аккумуляторной ячейки (12 импульсов)</p>
+          <ul>
+            <li>Питание: <strong>ячейка (12 выстр.)</strong></li>
+            <li>Масса: <strong>4,60 кг</strong></li>
+            <li>Эфф. дальность: <strong>60—80 м</strong></li>
+            <li>В дождь: <strong>риск короткого замыкания</strong></li>
+          </ul>
+          <a href="vooruzhennye-sily-utyuzhey-imperii.html" class="wiki-pill-link">Вооружённые силы →</a>
+        </article>
+      </div>
+      <div class="ballistic-result" id="ballistic-result" aria-live="polite">
+        Выберите погоду и нажмите «Испытательный залп».
+      </div>
+    </div>
+
+    <!-- Lab 3: Watt-Rubl Calculator -->
+    <div class="lab-body" data-lab-panel="wtr" hidden>
+      <p class="lab-intro">Национальная валюта <strong>Ватт-рубль (₩, код WTR)</strong> обеспечена энергорезервом каскада ГЭС и ГАЭС реки Снепр. Посмотрите, как изменилась покупательная способность суммы между пиком 2024 года (индекс 103) и весной 2029 года (индекс 74).</p>
+      <div class="calc-box">
+        <label for="wtr-amount">Сумма в ватт-рублях (₩):</label>
+        <input type="range" id="wtr-amount" min="100" max="50000" step="100" value="1180">
+        <strong class="calc-amount" id="wtr-amount-out">1 180 ₩</strong>
+      </div>
+      <div class="calc-grid">
+        <div class="t-metric"><span>В ценах 2024 г. (пик 103)</span><strong id="wtr-2024">1 180 ₩</strong></div>
+        <div class="t-metric"><span>Война 2026 г. (индекс 78)</span><strong id="wtr-2026">1 558 ₩</strong></div>
+        <div class="t-metric"><span>Отскок 2027 г. (индекс 84)</span><strong id="wtr-2027">1 447 ₩</strong></div>
+        <div class="t-metric"><span>Весна 2029 г. (индекс 74)</span><strong id="wtr-2029">1 642 ₩</strong></div>
+      </div>
+      <div class="calc-presets">
+        <button type="button" class="mini-btn" data-wtr-preset="100">Купюра 100 ₩ (2018)</button>
+        <button type="button" class="mini-btn" data-wtr-preset="500">Купюра 500 ₩ (2029)</button>
+        <button type="button" class="mini-btn" data-wtr-preset="1180">Автомат РС-1 (1 180 ₩)</button>
+        <button type="button" class="mini-btn" data-wtr-preset="25000">Узел танка под людей</button>
+      </div>
+      <p class="lab-note">Бюджет программы «Искусственная ладонь — 2025» составил <strong>4,80 млрд ₩</strong> (план до 2030 г. — 11,2 млрд ₩). В феврале 2029 г. её приостановили, перенаправив средства в ВПК.</p>
+      <a href="vatt-rubl.html" class="wiki-pill-link">Статья «Ватт-рубль (₩)» →</a>
+    </div>
+  </dialog>
+
+  <!-- Ending Summary Modal for Crisis Mode -->
+  <dialog id="ending-dialog" class="sim-dialog" closedby="any" aria-labelledby="ending-title">
+    <div class="dialog-header">
+      <div>
+        <p class="dialog-kicker" id="ending-kicker">Итог альтернативной истории · 2029</p>
+        <h1 id="ending-title">Финал симуляции</h1>
+      </div>
+      <form method="dialog">
+        <button type="submit" class="dialog-close" aria-label="Закрыть итог" autofocus>✕</button>
+      </form>
+    </div>
+    <div class="ending-body">
+      <div class="ending-hero">
+        <img id="ending-flag" src="assets/flag-respublika.svg" alt="" width="120" height="80">
+        <div>
+          <p id="ending-desc"></p>
+          <p class="ending-canon" id="ending-canon"></p>
+        </div>
+      </div>
+      <div class="ending-metrics" id="ending-metrics"></div>
+      <div class="ending-actions">
+        <button type="button" class="action-btn" id="ending-replay-btn">Пройти с другими решениями</button>
+        <a href="respublika.html" class="util-btn util-link" id="ending-wiki-link">Читать статью в Вики →</a>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="js/simulation.js" defer></script>
+</body>
+</html>

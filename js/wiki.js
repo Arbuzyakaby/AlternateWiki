@@ -105,7 +105,8 @@
      ========================================================================= */
   const SEARCH_INDEX = [
     {
-      title: 'Александровский, Денис Сергеевич (ДСА)',
+      title: 'Александровский, Денис Сергеевич',
+      aliases: ['Денис Александровский', 'Денис Сергеевич Александровский', 'ДСА', 'Александровский, Денис Сергеевич (ДСА)'],
       desc: '1-й Президент Республики (с 14 марта 2029), экс-глава ГУВД Миева (2018—2029), Снепрская ГЭС, Тагаданский разгром; впервые 6 реальных фотографий и обсуждение',
       url: 'denis-aleksandrovskiy.html',
       keywords: 'денис сергеевич александровский дса президент республики гувд миев милиция уи снепрская гэс тагаданский разгром присяга декрет 1 реформы шашлык уаз реальные фотографии фото архив группа крови a ii rh-'
@@ -142,6 +143,7 @@
     },
     {
       title: 'Снепр (город)',
+      aliases: ['Снепр'],
       desc: 'Центр Снепровской области (1,39 млн; не путать с рекой Снепр!): «Снепрэнерго», каскад ГАЭС, «Умная розетка», база Речной флотилии и конверсия бронемашин',
       url: 'snepr-gorod.html',
       keywords: 'снепр город г. снепр снепровская область снепрэнерго гаэс речная флотилия бронепоезда умная розетка не река'
@@ -316,7 +318,7 @@
     },
     {
       title: 'Скоростная глажка с препятствиями',
-      desc: 'Национальный вид спорта Утюжьей империи: 400-метровая трасса, Кубок Генерального Термостата (14 окт.), «малый перекал» и судейство людей',
+      desc: 'Национальный вид спорта Утюжьей империи: 400-метровая трасса, Кубок Республики (ранее Кубок Генерального Термостата), «малый перекал» и судейство людей',
       url: 'skorostnaya-glazhka.html',
       keywords: 'скоростная глажка с препятствиями спорт кубок генерального термостата 14 октября малый перекал тефлоновый спринт пуговичный слалом эстафета ткань и ладонь'
     },
@@ -327,13 +329,15 @@
       keywords: 'паро-славянский язык извод книга первого жара славянопаров тихопаръ равножаръ перекалъ ладонь-градъ паръ и гладъ орфография ять'
     },
     {
-      title: 'Вооружённые силы (Армия империи и Республики)',
+      title: 'Вооружённые силы Утюжьей империи',
+      aliases: ['Императорская армия', 'Вооружённые силы (Армия империи и Республики)'],
       desc: 'Императорская армия (410 тыс., 1864—2029) и реформа весны 2029 года: демобилизация утюгов, «нормальные» танки, самолёты и автомат РС-1',
       url: 'vooruzhennye-sily-utyuzhey-imperii.html',
       keywords: 'вооруженные силы вс армия императорская республика бронедивизии артиллерия кабельные полки флот вос конденсатные кризисы реформа 2029 рс-1 танки'
     },
     {
-      title: 'Милиция (Императорская и Республики)',
+      title: 'Императорская милиция Утюжьей империи',
+      aliases: ['Милиция', 'Милиция (Императорская и Республики)'],
       desc: 'Гражданская полиция МВД (230 тыс.), история 1929—2029, звания, громкие дела, раскол 2026 г. и кризис с уличными убийствами утюгов 2029 г.',
       url: 'miliciya-utyuzhey-imperii.html',
       keywords: 'милиция полиция мвд правопорядок криминалисты раскол миевская милиция погромы 2029 александровский струнова'
@@ -345,10 +349,18 @@
       keywords: 'миевская правда газета пресса источник обёрточная бумага 2026 2029 89 94 99 112 28 31 тройная смена караула снепрская гэс'
     },
     {
-      title: 'Викитека — Архив первоисточников',
+      title: 'Викитека: Архив первоисточников',
+      aliases: ['Викитека'],
       desc: '10 документов: Присяга президента Д. Александровского (2029), Закон о запрете уничтожения людей, Декларация РНР, Отчёт милиции 2026 и др.',
       url: 'vikiteka.html',
       keywords: 'викитека документы первоисточники архив присяга александровский президент республика указ закон декларация отчет милиции рескрипт книга первого жара тактильный пакт 18 ноября'
+    },
+    {
+      title: 'Интерактивная симуляция',
+      aliases: ['Симуляция', 'Атлас'],
+      desc: 'Интерактивная карта областей и историческая симуляция Утюжьей империи и Республики',
+      url: 'simulation.html',
+      keywords: 'симуляция атлас карта хронология кризис'
     },
     {
       title: 'Заглавная страница',
@@ -388,6 +400,7 @@
     },
     {
       title: 'Снепр (река)',
+      aliases: ['Снепр'],
       desc: 'Главная река бывшей Утюжьей империи и Республики (не путать с городом Снепр!): Снепрская ГЭС, каскад ГАЭС, Речная флотилия',
       url: 'snepr-reka.html',
       keywords: 'снепр река не город водная артерия снепрская гэс гаэс речная флотилия южный залив северный канал регаты ватт-рубль'
@@ -410,80 +423,128 @@
   const searchResults = document.getElementById('wiki-search-results');
   const searchForm = document.getElementById('wiki-search-form');
 
-  function renderSearch(query) {
-    if (!searchResults) return;
-    const q = query.trim().toLowerCase();
-    if (!q) {
+  function normalizeSearch(value) {
+    return value.trim().toLowerCase().replace(/ё/g, 'е').replace(/\s+/g, ' ');
+  }
+
+  function searchRank(item, query) {
+    const names = [item.title, ...(item.aliases || [])].map(normalizeSearch);
+    if (names.includes(query)) return 0;
+    if (names.some(name => name.includes(query))) return 1;
+    if (normalizeSearch(`${item.desc} ${item.keywords}`).includes(query)) return 2;
+    return Infinity;
+  }
+
+  function findSearchMatches(query) {
+    const normalized = normalizeSearch(query);
+    if (!normalized) return [];
+    return SEARCH_INDEX.map(item => ({ item, rank: searchRank(item, normalized) }))
+      .filter(match => Number.isFinite(match.rank))
+      .sort((a, b) => a.rank - b.rank)
+      .map(match => match.item);
+  }
+
+  if (searchInput && searchResults && searchForm) {
+    let matches = [];
+    let activeIndex = -1;
+    searchInput.setAttribute('role', 'combobox');
+    searchInput.setAttribute('aria-autocomplete', 'list');
+    searchInput.setAttribute('aria-controls', searchResults.id);
+    searchInput.setAttribute('aria-expanded', 'false');
+
+    function setActive(index) {
+      activeIndex = index;
+      searchResults.querySelectorAll('[role="option"]').forEach((option, i) => {
+        option.setAttribute('aria-selected', String(i === index));
+      });
+      if (index >= 0) {
+        searchInput.setAttribute('aria-activedescendant', `wiki-search-option-${index}`);
+      } else {
+        searchInput.removeAttribute('aria-activedescendant');
+      }
+    }
+
+    function closeSearch() {
       searchResults.classList.remove('open');
-      searchResults.innerHTML = '';
-      return;
+      searchInput.setAttribute('aria-expanded', 'false');
+      setActive(-1);
     }
 
-    const matches = SEARCH_INDEX.filter((item) =>
-      item.title.toLowerCase().includes(q) ||
-      item.desc.toLowerCase().includes(q) ||
-      item.keywords.includes(q)
-    ).slice(0, 6);
-
-    if (matches.length === 0) {
-      searchResults.innerHTML = `
-        <li>
-          <a href="#" data-missing-query="${escapeHtml(query.trim())}">
-            <span class="search-item-title">Поиск страниц, содержащих «${escapeHtml(query.trim())}»</span>
-            <span class="search-item-desc">Статья не найдена — нажмите для справки</span>
-          </a>
-        </li>`;
-    } else {
-      searchResults.innerHTML = matches.map((m) => `
-        <li>
-          <a href="${m.url}">
-            <span class="search-item-title">${escapeHtml(m.title)}</span>
-            <span class="search-item-desc">${escapeHtml(m.desc)}</span>
-          </a>
-        </li>
-      `).join('');
-    }
-    searchResults.classList.add('open');
-  }
-
-  if (searchInput && searchResults) {
-    searchInput.addEventListener('input', () => renderSearch(searchInput.value));
-    searchInput.addEventListener('focus', () => {
-      if (searchInput.value.trim()) renderSearch(searchInput.value);
-    });
-
-    document.addEventListener('click', (e) => {
-      if (!e.target.closest('.vector-search-box')) {
-        searchResults.classList.remove('open');
+    function renderSearch() {
+      const query = searchInput.value.trim();
+      matches = findSearchMatches(query).slice(0, 6);
+      closeSearch();
+      if (!query) {
+        searchResults.innerHTML = '';
+        return;
       }
-    });
+      const options = matches.length ? matches : [{
+        url: '#', title: `Поиск страниц, содержащих «${query}»`,
+        desc: 'Статья не найдена — нажмите для справки'
+      }];
+      searchResults.innerHTML = options.map((item, i) => `
+        <li id="wiki-search-option-${i}" role="option" aria-selected="false">
+          <a href="${item.url}" tabindex="-1" ${matches.length ? '' : 'data-missing-query'}>
+            <span class="search-item-title">${escapeHtml(item.title)}</span>
+            <span class="search-item-desc">${escapeHtml(item.desc)}</span>
+          </a>
+        </li>`).join('');
+      searchResults.classList.add('open');
+      searchInput.setAttribute('aria-expanded', 'true');
+    }
 
-    searchResults.addEventListener('click', (e) => {
-      const missingLink = e.target.closest('[data-missing-query]');
-      if (missingLink) {
+    searchInput.addEventListener('input', renderSearch);
+    searchInput.addEventListener('focus', renderSearch);
+    searchInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (searchResults.classList.contains('open')) {
+          e.preventDefault();
+          closeSearch();
+        }
+      } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        if (!searchInput.value.trim()) return;
         e.preventDefault();
-        searchResults.classList.remove('open');
-        openRedlinkDialog(missingLink.getAttribute('data-missing-query'));
+        if (!searchResults.classList.contains('open')) renderSearch();
+        const count = searchResults.children.length;
+        const next = e.key === 'ArrowDown' ? activeIndex + 1 : (activeIndex < 0 ? count - 1 : activeIndex - 1);
+        setActive((next + count) % count);
       }
     });
-  }
-
-  if (searchForm && searchInput) {
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.vector-search-box')) closeSearch();
+    });
+    searchForm.addEventListener('focusout', (e) => {
+      if (!e.relatedTarget?.closest('.vector-search-box')) closeSearch();
+    });
+    searchResults.addEventListener('mousedown', (e) => e.preventDefault());
+    searchResults.addEventListener('click', (e) => {
+      if (e.target.closest('[data-missing-query]')) {
+        e.preventDefault();
+        closeSearch();
+        openRedlinkDialog(searchInput.value.trim());
+      }
+    });
     searchForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      const q = searchInput.value.trim();
-      if (!q) return;
-      const lower = q.toLowerCase();
-      const exact = SEARCH_INDEX.find((item) =>
-        item.title.toLowerCase().includes(lower) || item.keywords.includes(lower)
-      );
-      if (exact) {
-        window.location.href = exact.url;
+      const query = normalizeSearch(searchInput.value);
+      if (!query) return;
+      if (!searchResults.classList.contains('open')) renderSearch();
+      if (!matches.length) {
+        closeSearch();
+        openRedlinkDialog(searchInput.value.trim());
+      } else if (activeIndex >= 0 || !matches[1] || searchRank(matches[1], query) !== 0) {
+        window.location.href = matches[Math.max(0, activeIndex)].url;
       } else {
-        if (searchResults) searchResults.classList.remove('open');
-        openRedlinkDialog(q);
+        searchInput.focus();
       }
     });
+  }
+
+  const randomLink = document.querySelector('[data-random-article]');
+  if (randomLink) {
+    const articles = SEARCH_INDEX.filter(item => !item.url.includes('#') &&
+      !['index.html', 'vikiteka.html', 'simulation.html'].includes(item.url));
+    randomLink.href = articles[Math.floor(Math.random() * articles.length)].url;
   }
 
   /* =========================================================================
@@ -643,7 +704,8 @@
      ========================================================================= */
   const PAGE_PREVIEWS = {
     'denis-aleksandrovskiy.html': {
-      title: 'Александровский, Денис Сергеевич (ДСА)',
+      title: 'Александровский, Денис Сергеевич',
+      aliases: ['Денис Александровский', 'Денис Сергеевич Александровский', 'ДСА', 'Александровский, Денис Сергеевич (ДСА)'],
       extract: 'Первый Президент Республики (с 14 марта 2029) и бывший начальник ГУВД Миева (2018—2029). Первый человек во главе государства; впервые в Википедии проиллюстрирована 6 подлинными фотографиями.',
       thumb: 'assets/dsa-president-2029.jpg',
       thumbAlt: 'Официальный портрет Президента Республики Д. С. Александровского'
@@ -662,6 +724,7 @@
     },
     'snepr-gorod.html': {
       title: 'Снепр (город)',
+      aliases: ['Снепр'],
       extract: 'Административный центр Снепровской области (1,39 млн жит.; не путать с рекой Снепр!): штаб «Снепрэнерго», каскад ГАЭС, программа «Умная розетка», база Речной флотилии и конверсия бронетехники.',
       thumb: 'assets/coat-of-arms-snepr.svg',
       thumbAlt: 'Герб города Снепр'
@@ -734,6 +797,7 @@
     },
     'snepr-reka.html': {
       title: 'Снепр (река)',
+      aliases: ['Снепр'],
       extract: 'Главная река бывшей Утюжьей империи и современной Республики (не путать с городом Снепр!). Протекает от Снепрско-Северного канала и Миева до Южного залива; Снепрская ГЭС и каскад ГАЭС.',
       thumb: 'assets/snepr-river-map.svg',
       thumbAlt: 'Карта бассейна реки Снепр'
@@ -835,7 +899,8 @@
       thumbAlt: 'Образец паро-славянской рукописи'
     },
     'vikiteka.html': {
-      title: 'Викитека — Архив первоисточников',
+      title: 'Викитека: Архив первоисточников',
+      aliases: ['Викитека'],
       extract: 'Свободная библиотека из 10 ключевых документов бывшей Утюжьей империи и Республики: Присяга президента Д. Александровского (2029), Закон о запрете уничтожения людей, Декларация равенства РНР, Отчёт милиции 2026 и др.',
       thumb: 'assets/vikiteka-seal.svg',
       thumbAlt: 'Экслибрис Викитеки'
@@ -1151,6 +1216,12 @@
         }
       } else if (h === 'source' || h === 'history') {
         activateTab(h);
+      } else {
+        const target = document.getElementById(h);
+        if (target && (target.closest('[data-wiki-panel="article"]') || h === 'top')) {
+          activateTab('article');
+          requestAnimationFrame(() => target.scrollIntoView({ block: 'start' }));
+        }
       }
     }
     syncTabFromHash();
@@ -1183,7 +1254,9 @@
     const titleEl = document.getElementById('redlink-dialog-title');
     const bodyEl = document.getElementById('redlink-dialog-body');
     if (titleEl) titleEl.textContent = pageName || 'Страница не существует';
-    if (bodyEl) {
+    if (bodyEl && ['Служебная:Вход', 'Служебная:Создать учётную запись'].includes(pageName)) {
+      bodyEl.textContent = 'Это статический макет энциклопедии. Регистрация и вход в аккаунт имитируются, данные для входа не запрашиваются.';
+    } else if (bodyEl) {
       bodyEl.innerHTML = `
         <p>В этой Википедии пока нет статьи с названием <strong>«${escapeHtml(pageName || 'Без названия')}»</strong>.</p>
         <p>На данный момент в энциклопедии созданы <a href="index.html#article-list"><strong>32 полные статьи</strong></a> и архив <a href="vikiteka.html"><strong>Викитеки</strong></a> (10 документов). Среди основных статей: <a href="denis-aleksandrovskiy.html"><strong>Денис Александровский (ДСА)</strong></a>, <a href="respublika.html"><strong>Республика</strong></a>, <a href="tagadanskiy-proryv-2029.html"><strong>Тагаданский разгром</strong></a>, <a href="vneshnyaya-politika-respubliki.html"><strong>Внешняя политика</strong></a>, <a href="kharyev.html"><strong>Харьев</strong></a>, <a href="snepr-gorod.html"><strong>Снепр (город)</strong></a>, <a href="ustyansk.html"><strong>Устянск</strong></a>, <a href="livov.html"><strong>Ливов</strong></a>, <a href="arvassk.html"><strong>Арвасск</strong></a>, <a href="utyuzhya-imperiya.html"><strong>Утюжья империя</strong></a>, <a href="vatt-rubl.html"><strong>Ватт-рубль</strong></a>, <a href="avtomat-rs-1.html"><strong>Автомат РС-1</strong></a>, <a href="iskusstvennaya-ladon-2025.html"><strong>«Искусственная ладонь — 2025»</strong></a>, <a href="mievskaya-oblast.html"><strong>Миевская область</strong></a>, <a href="generalny-termostat-iv.html"><strong>Генеральный Термостат IV</strong></a>, <a href="smert-generalnogo-termostata-iv.html"><strong>Смерть Генерального Термостата IV</strong></a>, <a href="politicheskiy-krizis-2029-goda.html"><strong>Политический кризис 2029 года</strong></a>, <a href="zakony-denisa-aleksandrovskogo.html"><strong>Новые законы Дениса Александровского</strong></a>, <a href="konstituciya-respubliki.html"><strong>Конституция Республики (2029)</strong></a>, <a href="vosstanie-v-kovecke-i-ustyanske.html"><strong>Восстание в Ковецке и Устянске</strong></a>, <a href="ravnaya-narodnaya-respublika.html"><strong>РНР</strong></a>, <a href="vtoroy-shturm-mieva.html"><strong>Второй штурм Миева</strong></a>, <a href="vooruzhennye-sily-utyuzhey-imperii.html"><strong>Вооружённые силы</strong></a>, <a href="miliciya-utyuzhey-imperii.html"><strong>Милиция</strong></a> и <a href="mievskaya-pravda.html"><strong>«Миевская правда»</strong></a>. Красные ссылки оформлены в традиционном стиле Википедии для обозначения ещё не написанных материалов.</p>
@@ -1233,16 +1306,25 @@
     backdrop?.classList.remove('open');
   }
 
-  document.getElementById('toggle-left-menu')?.addEventListener('click', () => {
-    const isOpen = leftCol?.classList.toggle('mobile-open');
-    rightCol?.classList.remove('mobile-open');
-    backdrop?.classList.toggle('open', Boolean(isOpen));
-  });
+  const leftDrawer = window.matchMedia('(max-width: 880px)');
+  const rightDrawer = window.matchMedia('(max-width: 1120px)');
 
-  document.getElementById('toggle-appearance-menu')?.addEventListener('click', () => {
-    const isOpen = rightCol?.classList.toggle('mobile-open');
-    leftCol?.classList.remove('mobile-open');
-    backdrop?.classList.toggle('open', Boolean(isOpen));
+  function toggleDrawer(column, breakpoint) {
+    if (!column || !breakpoint.matches) return;
+    const wasOpen = column.classList.contains('mobile-open');
+    closeDrawers();
+    if (!wasOpen) {
+      column.classList.add('mobile-open');
+      backdrop?.classList.add('open');
+    }
+  }
+
+  document.getElementById('toggle-left-menu')?.addEventListener('click', () => toggleDrawer(leftCol, leftDrawer));
+  document.getElementById('toggle-appearance-menu')?.addEventListener('click', () => toggleDrawer(rightCol, rightDrawer));
+  leftDrawer.addEventListener('change', closeDrawers);
+  rightDrawer.addEventListener('change', closeDrawers);
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeDrawers();
   });
 
   backdrop?.addEventListener('click', closeDrawers);
