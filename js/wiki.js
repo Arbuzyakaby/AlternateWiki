@@ -155,6 +155,12 @@
       keywords: 'устянск устянская область уголь тэц унр горенуполь цеха утилизации 2026 2029 филиал рнр режимный пояс'
     },
     {
+      title: 'Республика Ткачей',
+      desc: 'Богатейшая страна мира, основанная разумными ткацкими станками. Навой, двенадцать земель, банки и промышленность',
+      url: 'respublika-tkachey.html',
+      keywords: 'ткачи ткачей навой ткацкие станки марка богатейшая страна крома шёлк'
+    },
+    {
       title: 'Ливов',
       desc: 'Центр Ливовской области (1,12 млн): университет, «Лига живых рук», газета «Голос Ливова», либеральный пояс и переделка техники в 2029 году',
       url: 'livov.html',
@@ -376,8 +382,8 @@
     },
     {
       title: 'Миев',
-      desc: 'Раздел статьи «Утюжья империя» — столица государства и крупнейший город',
-      url: 'utyuzhya-imperiya.html#miev',
+      desc: 'Столица Республики на Снепре, Подол, лавра, блокада 2026 года и Большая Гладильная площадь',
+      url: 'miev.html',
       keywords: 'миев столица дворец большая гладильная площадь'
     },
     {
@@ -738,6 +744,18 @@
       extract: 'Крупный угольно-энергетический центр востока (1,18 млн жит.): бывший режимный пояс (отменён ст. 13 Конституции), столица УНР в 2026 году, предложение о «филиале РНР» 18 ноября и сложная адаптация к Республике в 2029 году.',
       thumb: 'assets/coat-of-arms-ustyansk.svg',
       thumbAlt: 'Герб Устянска'
+    },
+    'miev.html': {
+      title: 'Миев',
+      extract: 'Столица Республики и крупнейший город страны. В городской черте на двух берегах Снепра насчитывается около 4,12 млн жителей. С лета по декабрь 2026 года здесь существовала Равная Народная Республика.',
+      thumb: 'assets/miev.jpg',
+      thumbAlt: 'Снепр и Миевская лавра'
+    },
+    'respublika-tkachey.html': {
+      title: 'Республика Ткачей',
+      extract: 'Богатейшее государство мира. Основано общинами разумных ткацких станков. Столица Навой известна каналами, страховыми домами и расчётной палатой.',
+      thumb: 'assets/navoy.jpg',
+      thumbAlt: 'Канал в Навое'
     },
     'livov.html': {
       title: 'Ливов',
@@ -1263,7 +1281,7 @@
     } else if (bodyEl) {
       bodyEl.innerHTML = `
         <p>В этой Википедии пока нет статьи с названием <strong>«${escapeHtml(pageName || 'Без названия')}»</strong>.</p>
-        <p>На данный момент в энциклопедии созданы <a href="index.html#article-list"><strong>32 полные статьи</strong></a> и архив <a href="vikiteka.html"><strong>Викитеки</strong></a> (10 документов). Среди основных статей: <a href="denis-aleksandrovskiy.html"><strong>Денис Александровский (ДСА)</strong></a>, <a href="respublika.html"><strong>Республика</strong></a>, <a href="tagadanskiy-proryv-2029.html"><strong>Тагаданский разгром</strong></a>, <a href="vneshnyaya-politika-respubliki.html"><strong>Внешняя политика</strong></a>, <a href="kharyev.html"><strong>Харьев</strong></a>, <a href="snepr-gorod.html"><strong>Снепр (город)</strong></a>, <a href="ustyansk.html"><strong>Устянск</strong></a>, <a href="livov.html"><strong>Ливов</strong></a>, <a href="arvassk.html"><strong>Арвасск</strong></a>, <a href="utyuzhya-imperiya.html"><strong>Утюжья империя</strong></a>, <a href="vatt-rubl.html"><strong>Ватт-рубль</strong></a>, <a href="avtomat-rs-1.html"><strong>Автомат РС-1</strong></a>, <a href="iskusstvennaya-ladon-2025.html"><strong>«Искусственная ладонь — 2025»</strong></a>, <a href="mievskaya-oblast.html"><strong>Миевская область</strong></a>, <a href="generalny-termostat-iv.html"><strong>Генеральный Термостат IV</strong></a>, <a href="smert-generalnogo-termostata-iv.html"><strong>Смерть Генерального Термостата IV</strong></a>, <a href="politicheskiy-krizis-2029-goda.html"><strong>Политический кризис 2029 года</strong></a>, <a href="zakony-denisa-aleksandrovskogo.html"><strong>Новые законы Дениса Александровского</strong></a>, <a href="konstituciya-respubliki.html"><strong>Конституция Республики (2029)</strong></a>, <a href="vosstanie-v-kovecke-i-ustyanske.html"><strong>Восстание в Ковецке и Устянске</strong></a>, <a href="ravnaya-narodnaya-respublika.html"><strong>РНР</strong></a>, <a href="vtoroy-shturm-mieva.html"><strong>Второй штурм Миева</strong></a>, <a href="vooruzhennye-sily-utyuzhey-imperii.html"><strong>Вооружённые силы</strong></a>, <a href="miliciya-utyuzhey-imperii.html"><strong>Милиция</strong></a> и <a href="mievskaya-pravda.html"><strong>«Миевская правда»</strong></a>. Красные ссылки оформлены в традиционном стиле Википедии для обозначения ещё не написанных материалов.</p>
+        <p>На данный момент в энциклопедии созданы <a href="index.html#article-list"><strong>34 полные статьи</strong></a> и архив <a href="vikiteka.html"><strong>Викитеки</strong></a> (10 документов). Среди основных статей: <a href="denis-aleksandrovskiy.html"><strong>Денис Александровский (ДСА)</strong></a>, <a href="respublika.html"><strong>Республика</strong></a>, <a href="tagadanskiy-proryv-2029.html"><strong>Тагаданский разгром</strong></a>, <a href="vneshnyaya-politika-respubliki.html"><strong>Внешняя политика</strong></a>, <a href="kharyev.html"><strong>Харьев</strong></a>, <a href="snepr-gorod.html"><strong>Снепр (город)</strong></a>, <a href="ustyansk.html"><strong>Устянск</strong></a>, <a href="livov.html"><strong>Ливов</strong></a>, <a href="arvassk.html"><strong>Арвасск</strong></a>, <a href="utyuzhya-imperiya.html"><strong>Утюжья империя</strong></a>, <a href="vatt-rubl.html"><strong>Ватт-рубль</strong></a>, <a href="avtomat-rs-1.html"><strong>Автомат РС-1</strong></a>, <a href="iskusstvennaya-ladon-2025.html"><strong>«Искусственная ладонь — 2025»</strong></a>, <a href="mievskaya-oblast.html"><strong>Миевская область</strong></a>, <a href="generalny-termostat-iv.html"><strong>Генеральный Термостат IV</strong></a>, <a href="smert-generalnogo-termostata-iv.html"><strong>Смерть Генерального Термостата IV</strong></a>, <a href="politicheskiy-krizis-2029-goda.html"><strong>Политический кризис 2029 года</strong></a>, <a href="zakony-denisa-aleksandrovskogo.html"><strong>Новые законы Дениса Александровского</strong></a>, <a href="konstituciya-respubliki.html"><strong>Конституция Республики (2029)</strong></a>, <a href="vosstanie-v-kovecke-i-ustyanske.html"><strong>Восстание в Ковецке и Устянске</strong></a>, <a href="ravnaya-narodnaya-respublika.html"><strong>РНР</strong></a>, <a href="vtoroy-shturm-mieva.html"><strong>Второй штурм Миева</strong></a>, <a href="vooruzhennye-sily-utyuzhey-imperii.html"><strong>Вооружённые силы</strong></a>, <a href="miliciya-utyuzhey-imperii.html"><strong>Милиция</strong></a> и <a href="mievskaya-pravda.html"><strong>«Миевская правда»</strong></a>. Красные ссылки оформлены в традиционном стиле Википедии для обозначения ещё не написанных материалов.</p>
       `;
     }
     if (typeof redlinkDialog.showModal === 'function') {
