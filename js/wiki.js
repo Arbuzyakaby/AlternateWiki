@@ -109,7 +109,7 @@
       aliases: ['Денис Александровский', 'Денис Сергеевич Александровский', 'ДСА', 'Александровский, Денис Сергеевич (ДСА)'],
       desc: '1-й Президент Республики (с 14 марта 2029), экс-глава ГУВД Миева (2018—2029), Снепрская ГЭС, Тагаданский разгром; впервые 6 реальных фотографий и обсуждение',
       url: 'denis-aleksandrovskiy.html',
-      keywords: 'денис сергеевич александровский дса президент республики гувд миев милиция уи снепрская гэс тагаданский разгром присяга декрет 1 реформы шашлык уаз реальные фотографии фото архив группа крови a ii rh-'
+      keywords: 'нулевой срок 2034 2039 выборы восстания модернизация денис сергеевич александровский дса президент республики гувд миев милиция уи снепрская гэс тагаданский разгром присяга декрет 1 реформы шашлык уаз реальные фотографии фото архив группа крови a ii rh-'
     },
     {
       title: 'Обсуждение: Александровский, Денис Сергеевич',
@@ -209,10 +209,16 @@
       keywords: 'новые законы денис александровский 2029 запрет утюгам армия земля покупка продажа временный запрет партии верховный совет переделка техники танки самолеты автомат рс-1 убийства утюгов миев милиция погромы'
     },
     {
+      title: 'Конституционный референдум в Республике (2032)',
+      desc: 'Голосование 17 октября 2032 года о поправках к пяти статьям Конституции и добавлении статей 44—59.',
+      url: 'referendum-2032.html',
+      keywords: 'референдум 2032 поправки голосование конституция 59 статей'
+    },
+    {
       title: 'Конституция Республики (2029)',
-      desc: 'Полный развёрнутый текст всех 43 статей новой Конституции Республики (7 глав), принятой при Денисе Александровском',
+      desc: 'Конституция Республики в редакции 2032 года. Девять глав, 59 статей и первоначальные формулировки 2029 года',
       url: 'konstituciya-respubliki.html',
-      keywords: 'конституция республики 2029 43 статьи 7 глав основной закон устав денис александровский верховный совет армия земля партии рс-1 права граждан википедия достояние культуры омбудсмен'
+      keywords: 'конституция республики 2029 2032 59 статей 9 глав основной закон устав денис александровский верховный совет армия земля партии рс-1 права граждан википедия достояние культуры омбудсмен'
     },
     {
       title: 'Ватт-рубль (₩)',
@@ -722,7 +728,7 @@
     },
     'respublika.html': {
       title: 'Республика',
-      extract: 'Действующее суверенное государство (с 11 марта 2029; без прилагательных; 616 000 км², 18 областей, столица Миев). Президент Д. Александровский, Конституция (43 статьи), пакет гражданских и экономических реформ, ВПК и Тагаданская победа 2029 года.',
+      extract: 'Действующее суверенное государство (с 11 марта 2029; без прилагательных; 616 000 км², 18 областей, столица Миев). Президент Д. Александровский, Конституция (59 статей), пакет гражданских и экономических реформ, ВПК и Тагаданская победа 2029 года.',
       thumb: 'assets/flag-respublika.svg',
       thumbAlt: 'Флаг Республики (2029)'
     },
@@ -854,9 +860,15 @@
       thumb: 'assets/miev-palace.svg',
       thumbAlt: 'Правительственный квартал Миева'
     },
+    'referendum-2032.html': {
+      title: 'Конституционный референдум в Республике (2032)',
+      extract: 'Голосование 17 октября 2032 года о поправках к пяти статьям Конституции и добавлении статей 44—59. Проект поддержали 64 % при явке 75 %.',
+      thumb: 'assets/vikiteka-seal.svg',
+      thumbAlt: 'Печать'
+    },
     'konstituciya-respubliki.html': {
       title: 'Конституция Республики (2029)',
-      extract: 'Основной закон Республики из 7 глав и 43 развёрнутых статей, принятый весной 2029 года. Закрепил республиканский строй, единство 18 областей, переходные ограничения, двухвидового омбудсмена и статус Википедии как достояния культуры Республики (ст. 36).',
+      extract: 'Основной закон Республики в редакции 2032 года (9 глав, 59 статей). Закрепил республиканский строй, единство 18 областей, переходные ограничения, двухвидового омбудсмена и статус Википедии как достояния культуры Республики (ст. 36).',
       thumb: 'assets/vikiteka-seal.svg',
       thumbAlt: 'Печать Конституции Республики'
     },
@@ -1281,7 +1293,7 @@
     } else if (bodyEl) {
       bodyEl.innerHTML = `
         <p>В этой Википедии пока нет статьи с названием <strong>«${escapeHtml(pageName || 'Без названия')}»</strong>.</p>
-        <p>На данный момент в энциклопедии созданы <a href="index.html#article-list"><strong>34 полные статьи</strong></a> и архив <a href="vikiteka.html"><strong>Викитеки</strong></a> (10 документов). Среди основных статей: <a href="denis-aleksandrovskiy.html"><strong>Денис Александровский (ДСА)</strong></a>, <a href="respublika.html"><strong>Республика</strong></a>, <a href="tagadanskiy-proryv-2029.html"><strong>Тагаданский разгром</strong></a>, <a href="vneshnyaya-politika-respubliki.html"><strong>Внешняя политика</strong></a>, <a href="kharyev.html"><strong>Харьев</strong></a>, <a href="snepr-gorod.html"><strong>Снепр (город)</strong></a>, <a href="ustyansk.html"><strong>Устянск</strong></a>, <a href="livov.html"><strong>Ливов</strong></a>, <a href="arvassk.html"><strong>Арвасск</strong></a>, <a href="utyuzhya-imperiya.html"><strong>Утюжья империя</strong></a>, <a href="vatt-rubl.html"><strong>Ватт-рубль</strong></a>, <a href="avtomat-rs-1.html"><strong>Автомат РС-1</strong></a>, <a href="iskusstvennaya-ladon-2025.html"><strong>«Искусственная ладонь — 2025»</strong></a>, <a href="mievskaya-oblast.html"><strong>Миевская область</strong></a>, <a href="generalny-termostat-iv.html"><strong>Генеральный Термостат IV</strong></a>, <a href="smert-generalnogo-termostata-iv.html"><strong>Смерть Генерального Термостата IV</strong></a>, <a href="politicheskiy-krizis-2029-goda.html"><strong>Политический кризис 2029 года</strong></a>, <a href="zakony-denisa-aleksandrovskogo.html"><strong>Новые законы Дениса Александровского</strong></a>, <a href="konstituciya-respubliki.html"><strong>Конституция Республики (2029)</strong></a>, <a href="vosstanie-v-kovecke-i-ustyanske.html"><strong>Восстание в Ковецке и Устянске</strong></a>, <a href="ravnaya-narodnaya-respublika.html"><strong>РНР</strong></a>, <a href="vtoroy-shturm-mieva.html"><strong>Второй штурм Миева</strong></a>, <a href="vooruzhennye-sily-utyuzhey-imperii.html"><strong>Вооружённые силы</strong></a>, <a href="miliciya-utyuzhey-imperii.html"><strong>Милиция</strong></a> и <a href="mievskaya-pravda.html"><strong>«Миевская правда»</strong></a>. Красные ссылки оформлены в традиционном стиле Википедии для обозначения ещё не написанных материалов.</p>
+        <p>На данный момент в энциклопедии созданы <a href="index.html#article-list"><strong>35 полных статей</strong></a> и архив <a href="vikiteka.html"><strong>Викитеки</strong></a> (10 документов). Среди основных статей: <a href="denis-aleksandrovskiy.html"><strong>Денис Александровский (ДСА)</strong></a>, <a href="respublika.html"><strong>Республика</strong></a>, <a href="tagadanskiy-proryv-2029.html"><strong>Тагаданский разгром</strong></a>, <a href="vneshnyaya-politika-respubliki.html"><strong>Внешняя политика</strong></a>, <a href="kharyev.html"><strong>Харьев</strong></a>, <a href="snepr-gorod.html"><strong>Снепр (город)</strong></a>, <a href="ustyansk.html"><strong>Устянск</strong></a>, <a href="livov.html"><strong>Ливов</strong></a>, <a href="arvassk.html"><strong>Арвасск</strong></a>, <a href="utyuzhya-imperiya.html"><strong>Утюжья империя</strong></a>, <a href="vatt-rubl.html"><strong>Ватт-рубль</strong></a>, <a href="avtomat-rs-1.html"><strong>Автомат РС-1</strong></a>, <a href="iskusstvennaya-ladon-2025.html"><strong>«Искусственная ладонь — 2025»</strong></a>, <a href="mievskaya-oblast.html"><strong>Миевская область</strong></a>, <a href="generalny-termostat-iv.html"><strong>Генеральный Термостат IV</strong></a>, <a href="smert-generalnogo-termostata-iv.html"><strong>Смерть Генерального Термостата IV</strong></a>, <a href="politicheskiy-krizis-2029-goda.html"><strong>Политический кризис 2029 года</strong></a>, <a href="zakony-denisa-aleksandrovskogo.html"><strong>Новые законы Дениса Александровского</strong></a>, <a href="konstituciya-respubliki.html"><strong>Конституция Республики (2029)</strong></a>, <a href="vosstanie-v-kovecke-i-ustyanske.html"><strong>Восстание в Ковецке и Устянске</strong></a>, <a href="ravnaya-narodnaya-respublika.html"><strong>РНР</strong></a>, <a href="vtoroy-shturm-mieva.html"><strong>Второй штурм Миева</strong></a>, <a href="vooruzhennye-sily-utyuzhey-imperii.html"><strong>Вооружённые силы</strong></a>, <a href="miliciya-utyuzhey-imperii.html"><strong>Милиция</strong></a> и <a href="mievskaya-pravda.html"><strong>«Миевская правда»</strong></a>. Красные ссылки оформлены в традиционном стиле Википедии для обозначения ещё не написанных материалов.</p>
       `;
     }
     if (typeof redlinkDialog.showModal === 'function') {
