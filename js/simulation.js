@@ -159,12 +159,12 @@
       overlays: [{ type: 'marker', x: 384, y: 162, color: '#4ea8de', label: 'НИИРоМ: Ладонь-М4' }]
     },
     {
-      date: 'Нач. 2026',
+      date: 'Начало весны 2026',
       kicker: 'Эпоха V · Восстание',
       title: '«Цеха утилизации» и мятеж КНР и УНР',
       era: 'rebellion',
       stateName: 'Утюжья империя (кризис)',
-      eyebrow: 'Начало 2026 · Раскол восточных областей',
+      eyebrow: 'Начало весны 2026 · Раскол восточных областей',
       flag: 'assets/flag.svg',
       crest: 'assets/coat-of-arms.svg',
       temp: 196,
@@ -340,12 +340,12 @@
       overlays: [{ type: 'marker', x: 384, y: 162, color: '#8fa0b5', label: 'НИИРоМ заморожен' }]
     },
     {
-      date: '3—11 марта 2029',
+      date: '3—14 марта 2029',
       kicker: 'Эпоха VIII · Переворот',
       title: 'Смерть в пруду и «Тройная смена караула»',
       era: 'crisis2029',
       stateName: 'Переходный совет',
-      eyebrow: '3—11 марта 2029 · 11 дней без короны',
+      eyebrow: '3—14 марта 2029 · 11 дней без короны',
       flag: 'assets/flag-respublika.svg',
       crest: 'assets/coat-of-arms-respublika.svg',
       temp: 210,
@@ -360,9 +360,9 @@
       irons: 58,
       army: 76,
       issue: '№ 28 / № 31 · 7—10 марта 2029',
-      headline: '3 марта император упал в пруд и замкнул контакты. «Ботинковый блок», путч аристократов, спецназ — и Закон от 11 марта!',
+      headline: 'Прощание с императором в Миевской лавре и тройная смена караула во дворце.',
       link: 'politicheskiy-krizis-2029-goda.html',
-      text: 'За восемь дней дворец перешёл от депутатов Верховного совета к радикалам-аристократам, а затем — к спецназу (<40 минут). 11 марта империя была упразднена, а правопреемницей провозглашена просто «Республика» — без прилагательных.',
+      text: '3 марта погиб Генеральный Термостат IV. 9 марта спецназ отбил дворец у аристократов. 11 марта закон упразднил монархию и провозгласил Республику. После гибели кандидата 12 марта на пост президента выдвинули Дениса Александровского. 14 марта он принёс присягу.',
       tags: ['Ботинковый блок', '11 марта', 'Кирпич'],
       overrides: { 1: 'rep', 2: 'rep', 3: 'rep', 4: 'rep', 5: 'rep', 6: 'rep' },
       overlays: [
@@ -434,7 +434,8 @@
   /* Playable Crisis Mode — 6 Branching Forks */
   const CRISIS_FORKS = [
     {
-      step: 'Развилка 1 из 6 · Начало 2026',
+      link: 'vosstanie-v-kovecke-i-ustyanske.html',
+      step: 'Развилка 1 из 6 · Начало весны 2026',
       question: 'Восстание КНР и УНР на востоке',
       context: 'В Ковецкой и Устянской областях запущены «цеха утилизации» людей. Как отвечает Императорский совет?',
       choices: [
@@ -468,6 +469,7 @@
       ]
     },
     {
+      link: 'incident-v-gorenupole.html',
       step: 'Развилка 2 из 6 · Весна 2026',
       question: 'Трагедия в Горенуполе',
       context: 'Над промышленным центром Устянска взорвана кислородная бомба. Что делает трибунал в Талыне?',
@@ -502,6 +504,7 @@
       ]
     },
     {
+      link: 'ravnaya-narodnaya-respublika.html',
       step: 'Развилка 3 из 6 · Лето—декабрь 2026',
       question: 'Равная Народная Республика в Миеве',
       context: 'В столице провозглашена РНР с дуумвиратом. Какой приказ получает Денис Александровский?',
@@ -536,6 +539,7 @@
       ]
     },
     {
+      link: 'iskusstvennaya-ladon-2025.html',
       step: 'Развилка 4 из 6 · Февраль 2029',
       question: 'Судьба «Искусственной ладони — 2025»',
       context: 'Бюджет истощён. На проект НИИРоМ в Харьеве уже потрачено 4,80 млрд ₩, а датчики не дотягивают до руки человека.',
@@ -570,7 +574,8 @@
       ]
     },
     {
-      step: 'Развилка 5 из 6 · 3—11 марта 2029',
+      link: 'politicheskiy-krizis-2029-goda.html',
+      step: 'Развилка 5 из 6 · 3—14 марта 2029',
       question: 'Смерть императора и пустой дворец',
       context: 'Генеральный Термостат IV погиб в пруду. После «ботинкового блока» и путча аристократов власть берут силовики.',
       choices: [
@@ -604,6 +609,7 @@
       ]
     },
     {
+      link: 'zakony-denisa-aleksandrovskogo.html',
       step: 'Развилка 6 из 6 · Весна 2029',
       question: 'Уличные погромы и переходные законы',
       context: 'В Миеве резко участились нападения людей на утюгов. Как новая власть наводит порядок?',
@@ -657,6 +663,7 @@
     playing: false,
     speed: 1,
     timerId: null,
+    endingTimer: null,
     selectedOblastId: 1,
     ambientPaused: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
     audioEnabled: false,
@@ -1349,12 +1356,17 @@
      8. Playable Crisis Mode («Что если?»)
      ========================================================================= */
   function resetCrisis() {
+    clearTimeout(state.endingTimer);
     state.crisisIdx = 0;
     state.crisisHistory = [];
     state.crisisStats = { temp: 165, wtr: 96, humans: 54, irons: 82, army: 64, tactile: 88, energy: 86 };
     state.crisisOverrides = {};
     state.crisisWtrSeries = [99, 98, 100, 95, 99, 102, 103, 101];
     document.body.dataset.era = 'empire';
+    $('#dispatch-issue').textContent = 'Начало весны 2026 года';
+    $('#dispatch-headline').textContent = CRISIS_FORKS[0].question;
+    $('#dispatch-link').href = CRISIS_FORKS[0].link;
+    $('#state-flag').alt = 'Флаг Утюжьей империи';
     $('#state-flag').src = 'assets/flag.svg';
     $('#state-crest').src = 'assets/coat-of-arms.svg';
     $('#state-title').textContent = 'Штаб кризиса (2026—2029)';
@@ -1362,7 +1374,7 @@
     renderCrisisStep();
     updateThermostatUI(state.crisisStats);
     renderWtrChart(state.crisisWtrSeries);
-    paintMap();
+    selectOblastNoSound(state.selectedOblastId);
   }
 
   function renderCrisisStep() {
@@ -1426,12 +1438,11 @@
     document.body.dataset.era = ch.era;
     $('#dispatch-issue').textContent = 'Срочная сводка';
     $('#dispatch-headline').textContent = ch.headline;
-    if (ch.era === 'republic') {
-      $('#state-flag').src = 'assets/flag-respublika.svg';
-      $('#state-crest').src = 'assets/coat-of-arms-respublika.svg';
-    } else if (ch.era === 'rnr') {
-      $('#state-flag').src = 'assets/flag-rnr.svg';
-    }
+    $('#dispatch-link').href = fork.link;
+    const symbols = CHAPTERS.find(chapter => chapter.era === ch.era);
+    $('#state-flag').src = symbols.flag;
+    $('#state-flag').alt = 'Флаг: ' + symbols.stateName;
+    $('#state-crest').src = symbols.crest;
 
     updateThermostatUI(s);
     renderWtrChart(state.crisisWtrSeries);
@@ -1440,11 +1451,12 @@
     playTone(s.temp >= 210 ? 'alarm' : 'steam');
 
     if (state.crisisIdx >= CRISIS_FORKS.length) {
-      setTimeout(showEndingModal, 320);
+      state.endingTimer = setTimeout(showEndingModal, 320);
     }
   }
 
   function showEndingModal() {
+    clearTimeout(state.endingTimer);
     const s = state.crisisStats;
     let title = 'Республика переходного типа', flag = 'assets/flag-respublika.svg', link = 'respublika.html';
     let desc = 'Страна прошла сквозь кризис 2026—2029 годов, сменив монархию на жёсткую республиканскую модернизацию с упором на перевооружение.';
@@ -1498,7 +1510,9 @@
       const mode = btn.dataset.mode;
       if (state.mode === mode) return;
       stopPlayback();
+      clearTimeout(state.endingTimer);
       state.mode = mode;
+      $('#chapter-card').hidden = mode !== 'chronicle';
       $$('.mode-btn[data-mode]').forEach((b) => {
         const active = b === btn;
         b.classList.toggle('is-active', active);

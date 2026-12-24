@@ -458,6 +458,7 @@
         option.setAttribute('aria-selected', String(i === index));
       });
       if (index >= 0) {
+        searchResults.children[index].scrollIntoView({ block: 'nearest' });
         searchInput.setAttribute('aria-activedescendant', `wiki-search-option-${index}`);
       } else {
         searchInput.removeAttribute('aria-activedescendant');
@@ -495,6 +496,9 @@
 
     searchInput.addEventListener('input', renderSearch);
     searchInput.addEventListener('focus', renderSearch);
+    document.addEventListener('close', (event) => {
+      if (event.target.id === 'wiki-redlink-dialog') closeSearch();
+    }, true);
     searchInput.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         if (searchResults.classList.contains('open')) {

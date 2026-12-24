@@ -1818,3 +1818,5 @@ dialog::backdrop {
     align-items: flex-start;
   }
 }
+
+.timeline-dock[hidden], .story-card[hidden] { display: none; }

@@ -461,6 +461,10 @@ a.new:hover {
 }
 
 .vector-search-results {
+  max-height: 55vh;
+  max-height: 55dvh;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
   position: absolute;
   top: 100%;
   left: 0;
@@ -1724,6 +1728,7 @@ dialog.wiki-dialog::backdrop {
 }
 
 .wiki-dialog-body {
+  overflow-wrap: anywhere;
   padding: 1rem;
   font-size: 0.88rem;
   line-height: 1.55;
